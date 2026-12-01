@@ -5,7 +5,7 @@
 
 ## When to use it
 
-- Data-transformation preview: inspect intermediate/preview output here rather
+- Console data-transformation preview: inspect intermediate/preview output here rather
   than assuming preview writes to the configured business destination.
 - Legacy data-transformation task failures: inspect task status and error
   details, including `message` and `reason` when present.

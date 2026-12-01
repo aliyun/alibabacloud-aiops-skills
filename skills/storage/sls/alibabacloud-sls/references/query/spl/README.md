@@ -4,7 +4,8 @@
 
 SPL (SLS Processing Language) processes data through a sequence of pipeline commands. In log
 queries, it supports filtering, extracting structured information, computing fields, selecting
-fields, and aggregation. Data processing also uses SPL.
+fields, and aggregation. For transformation inputs, supported commands, and output datasets, see
+[SPL for data transformation](../../etl/spl.md).
 
 SPL query execution can use indexes when the referenced fields have field indexes with
 analytics enabled (`doc_value: true`); otherwise it uses scan execution. The search before the first pipe can

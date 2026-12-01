@@ -6,12 +6,13 @@ For managing a recipient, policy or template independently, see
 
 ## Choose the mode
 
-The delivery path is rule → alert policy → action policy → channel and recipient,
-with a content template selected by the action policy.
+When SLS notifications are enabled, the delivery path is rule → alert policy → action
+policy → channel and recipient. The action policy selects the content template.
 
 | Mode | Use when | Policy selection |
 | --- | --- | --- |
 | Normal (default) | Reuse an action policy, including conditional or multiple channels | `sls.builtin.dynamic` plus the action-policy ID |
+| No notification | Evaluate the rule with SLS notifications turned off | [Omit the policy configuration](#no-notification) |
 | Minimal | Reuse a rule-specific policy created by the console | See [minimal mode](#minimal-mode) |
 | Advanced | Custom routing, notification grouping, inhibition, or silence | See [advanced mode](#advanced-mode) |
 
@@ -33,6 +34,22 @@ Enable `configuration.sinkAlerthub` and select an existing action policy:
 Set the repeat wait and recipients from the requirement. Use `sls.builtin.cn`
 when its content and language are suitable.
 No custom alert policy or template is required for this mode.
+
+## No notification
+
+Use this mode to keep an enabled rule evaluating on its schedule with SLS
+notifications turned off. Include this field explicitly in `configuration`.
+
+```json
+{
+  "sinkAlerthub": {"enabled": false}
+}
+```
+
+Omit `configuration.policyConfiguration` from the create request. When switching
+an existing rule to this mode, remove that field from the complete update request.
+Read the rule back with `alert get` and check that `configuration.sinkAlerthub.enabled`
+is `false`.
 
 ## Referenced resources
 

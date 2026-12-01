@@ -47,7 +47,7 @@ done
 # Reuse shared CLI observability; accept the legacy session variable as a fallback.
 SLS_SKILL_SESSION_ID="${ALIBABA_CLOUD_SLS_SKILL_SESSION:-${SKILL_SESSION_ID:-}}"
 if [ -z "${ALIBABA_CLOUD_USER_AGENT:-}" ] && [ -n "$SLS_SKILL_SESSION_ID" ]; then
-  export ALIBABA_CLOUD_USER_AGENT="AlibabaCloud-Agent-Skills/alibabacloud-sls/$SLS_SKILL_SESSION_ID skill-version/0.1.0"
+  export ALIBABA_CLOUD_USER_AGENT="AlibabaCloud-Agent-Skills/alibabacloud-sls/$SLS_SKILL_SESSION_ID skill-version/0.2.0"
 fi
 
 # ---- helpers -------------------------------------------------------------

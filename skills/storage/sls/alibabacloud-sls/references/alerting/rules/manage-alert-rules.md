@@ -18,6 +18,9 @@ removes the rule; shared users, policies and templates remain separate resources
 
 ## Mute or unmute
 
+To keep the rule evaluating with SLS notification delivery turned off, use
+[No notification](notifications/connect.md#no-notification).
+
 Use [mute/unmute commands](../cli-execution.md#mute-or-unmute-a-rule) to pause
 notifications until the requested end time or cancel an existing mute. The rule
 keeps its configured schedule and enabled state.

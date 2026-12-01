@@ -128,7 +128,7 @@ JSON content. Each field has its own settings:
 | `alias` | string | no | Field alias, optional. |
 | `caseSensitive` | boolean | no | Case-sensitive matching for `text` / `json`. Default `false`. |
 | `chn` | boolean | no | Chinese tokenization for `text` / `json`. Default `false`; enabling it reduces tokenization and write throughput. |
-| `token` | string[] | no | Tokenizer delimiters for `text` / `json`. |
+| `token` | string[] | for `text` / `json` | Tokenizer delimiters. Use `[]` when the field needs no delimiters. |
 | `index_all` | boolean | no | For `json`. Auto-index all leaf text fields under the JSON. |
 | `max_depth` | integer | no | For `json`. Max recursion depth; -1 means unlimited depth. |
 | `json_keys` | object | no | For `json`. Per-leaf overrides: `{ <jsonPath>: <IndexJsonKey> }`. |

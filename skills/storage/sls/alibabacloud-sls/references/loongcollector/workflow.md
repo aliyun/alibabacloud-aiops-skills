@@ -9,7 +9,7 @@ rendering or validation, use the applicable helper and configuration reference.
 - [Parameters](#3-parameter-confirmation), [observability](#4-observability)
 - [Workflow selection](#5-workflow-selection), [execution](#6-execution-state-machine)
 - [Risk and rollback](#7-risk-approval--rollback), [config/index coupling](#8-config--index-coupling)
-- [Lens queries](#9-sls-lens-cloudlens-for-sls-run-logs), [troubleshooting](#10-troubleshooting-no-data-heartbeat)
+- [Service log queries](#9-project-service-log-queries), [troubleshooting](#10-troubleshooting-no-data-heartbeat)
 - [Reports](#11-report-template), [global rules](#12-global-rules)
 - [Acceptance](#13-success-verification), [cleanup](#14-cleanup)
 - [Best practices](#15-best-practices), [reference index](#references)
@@ -303,41 +303,38 @@ write. If config succeeds and index fails, record partial completion and follow
 
 **Create resource selectors:** use `--project` for `project create`, `--logstore` for `logstore create`, `--machine-group` for `machine-group create`, and `--logtail-pipeline-config` for `logtail-pipeline-config create`. Confirm command parameters before any write attempt.
 
-## 9. SLS Lens (CloudLens for SLS) run logs
+## 9. Project service log queries
 
-Lens is the primary data source for basic troubleshooting. Run-log query itself uses public `aliyun sls query`.
+Use Project service logs for collector troubleshooting. Query them with `aliyun sls query`.
 
 **Entry discovery.** Verify the business Project with `project get`, then call
-`logging get` and `parse_lens_logging.py`. If it returns a usable Lens Project/Store,
-verify and use that entry. Otherwise use a user-supplied Lens entry, or ask for its
-Project and Logstore after completing the independent non-Lens reads. Do not reuse
-the business Project or invent a diagnostic store after discovery fails. If the
-user cannot supply an entry, continue machine-group/config/business checks and
-report the Lens evidence gap. After obtaining an entry, query `logtail_alarm` and
-the version-routed metrics before completing the troubleshooting report.
+`logging get` and `parse_lens_logging.py`. Verify and use the returned service log
+Project and Logstore. If discovery fails, finish the independent checks. Ask for
+the destination if the user has not supplied it. If it remains unknown, report the
+missing service log evidence. Once located, query `logtail_alarm` and the
+version-routed metrics.
 
-**Forbidden**: STAROps/JWT/console cookies, UID-guessed Lens stores and treating
-missing Lens evidence as absence of alarms. Missing collector version on onboarding
-or configuration work asks for the version, not for a Lens entry.
+**Forbidden**: STAROps/JWT/console cookies, guessing a service log destination
+from the UID, and treating missing evidence as absence of alarms. For onboarding or
+configuration work, ask for the collector version when needed.
 
-**Query hard constraints** (full: `references/loongcollector/sls-lens-contracts.md`, `references/loongcollector/monitoring-queries.yaml`): no `select *`; version route `>=3`→`loongcollector_metric`, `<3`→`logtail_profile`/`logtail_metric` (must execute that `query` even on failure); `logtail_alarm` filters by `project` (never `config_name` in where); Incomplete → retry the identical request up to four total attempts at 15-second intervals, then report incomplete if it has not completed; Complete → report the returned completed status; report Lens project/logstore/topic/window/route/completeness.
+**Query hard constraints** (full: `references/loongcollector/sls-lens-contracts.md`, `references/loongcollector/monitoring-queries.yaml`): no `select *`; version route `>=3`→`loongcollector_metric`, `<3`→`logtail_profile`/`logtail_metric` (must execute that `query` even on failure); `logtail_alarm` filters by `project` (never `config_name` in where); Incomplete → retry the identical request up to four total attempts at 15-second intervals, then report incomplete if it has not completed; Complete → report the returned completed status; report the service log Project, Logstore, topic, window, version route and completeness.
 
 ---
 
-**Mandatory version-route call:** for every known collector version `>=3`, including `3.2.6`, execute a distinct `aliyun sls query` query containing `__topic__: loongcollector_metric`. A `logtail_status` query is additional evidence and does not replace the metric query. Execute this call even when an earlier Lens query returns no rows or an error.
+**Mandatory version-route call:** for every known collector version `>=3`, including `3.2.6`, execute a distinct `aliyun sls query` query containing `__topic__: loongcollector_metric`. A `logtail_status` query is additional evidence. Execute the metric query even when an earlier service log query returns no rows or an error.
 
 ## 10. Troubleshooting (no-data, heartbeat)
 
 Check sequence: `classify → heartbeat & version → config & binding → alarm/metric → business data → minimal fix → re-verify`.
 - The diagnostic checks should follow the chain above. Record not-found responses
   and run the remaining independent reads, including config bindings and the
-  business-store query. A missing business Project does not establish that a Lens
-  Project is missing. Follow §9 to obtain a Lens entry before its dependent queries.
+  business-store query. Check the service log destination separately using §9.
   Permission failures follow §2.
 
 - Cloud visibility and collector-side evidence corroborate each other; do not substitute one for the other.
 - No data: `logtail-pipeline-config get --logtail-pipeline-config` + `machine-group list-machines` + exact binding queries from §8 → `logtail_alarm` by project → `logtail_status` → version-matched pipeline topic → business logstore.
-- Heartbeat abnormal: `machine-group list-machines` → `logtail_status`; if Lens is unavailable, name the host-side items (collector process, reporting region, account id, `user_defined_id`). Cloud-only tasks stay in prose. `install.deploy` may re-use `run-command`/SSH/`kubectl get` for read-only status.
+- Heartbeat abnormal: `machine-group list-machines` → `logtail_status`; if service logs are unavailable, name the host-side items (collector process, reporting region, account id, `user_defined_id`). Cloud-only tasks stay in prose. `install.deploy` may re-use `run-command`/SSH/`kubectl get` for read-only status.
 - For evidence fields and report examples, refer to `troubleshooting.md`. Use the
   actual response for each attempted check, and identify missing or unexecuted evidence.
 

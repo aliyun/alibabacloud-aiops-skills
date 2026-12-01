@@ -1,4 +1,4 @@
-# SLS Lens (CloudLens for SLS) Run-Log Contracts
+# Project service log diagnostics
 
 Channel: public `aliyun sls query` on the Lens logstore (default `internal-diagnostic_log`). SQL templates: `monitoring-queries.yaml`.
 
@@ -19,9 +19,9 @@ SLS Lens entry
         report "Lens evidence missing"; DO NOT fabricate "no alarms"
 ```
 
-Forbidden: STAROps / `starops sls product-data-collection get` / ToolService JWT / console cookie; guessing `log-service-{uid}-{region}`; aborting the whole diagnosis because Lens discovery failed.
+Forbidden: STAROps, ToolService JWT, console cookies, guessing `log-service-{uid}-{region}`, and aborting the whole diagnosis because service log discovery failed.
 
-Enable guidance for users: https://help.aliyun.com/zh/sls/enable-the-log-collection-feature-1
+[Project service log settings](../sls-insights/service-logs.md#enable-change-or-disable)
 
 ## 2. Topic x version routing
 

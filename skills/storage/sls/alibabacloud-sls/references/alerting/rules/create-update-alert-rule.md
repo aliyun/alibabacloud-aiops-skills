@@ -2,7 +2,7 @@
 
 Use this operation to create a rule or change its behavior. To inspect, enable,
 disable, or delete a rule, use [rule management](manage-alert-rules.md).
-For temporary notification pauses, see [mute or unmute a rule](manage-alert-rules.md#mute-or-unmute).
+For a pause with an end time, see [mute or unmute a rule](manage-alert-rules.md#mute-or-unmute).
 
 ## Updates
 
@@ -18,8 +18,9 @@ Resolve only the settings needed for the requested behavior:
 - [Queries](queries/define-alert-queries.md): sources, time windows, and result fields.
 - [Triggering](triggering/define-alert-triggering.md): conditions, severity, and consecutive checks.
 - [Group evaluation](group-evaluation.md): independent alerts for each entity.
-- [Notification connection](notifications/connect.md): mode, selected policies,
-  and repeat wait; [recovery notifications](notifications/recovery.md) when requested.
+- [Notification connection](notifications/connect.md) covers delivery modes, including
+  [No notification](notifications/connect.md#no-notification). Configure
+  [recovery notifications](notifications/recovery.md) when requested.
 - [Labels and annotations](labels-annotations.md): routing identity and context.
 - [Dashboard design and management](../../dashboard/entry.md): when the request also
   includes creating or editing the associated dashboard.
@@ -68,7 +69,7 @@ Adjust them to the requested behavior and preserve existing choices on unrelated
 | `sendResolved`, `noDataFire` | `false`; `noDataSeverity` matters only when no-data firing is enabled |
 | `labels`, `annotations` | Omit or leave empty unless needed for routing/context |
 | `sinkCms`, `sinkEventStore` | Disabled unless requested |
-| `sinkAlerthub`, `policyConfiguration` | Normal notification mode; see [notifications](notifications/connect.md#normal-mode-baseline) |
+| `sinkAlerthub`, `policyConfiguration` | [Normal](notifications/connect.md#normal-mode-baseline) by default. Use [No notification](notifications/connect.md#no-notification) when requested. |
 
 For direct rules, `templateConfiguration` may be omitted or `null` when no
 template is configured. Preserve it during unrelated updates.
