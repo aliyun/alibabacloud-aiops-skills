@@ -22,8 +22,14 @@ import uuid
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
+# The self-service advisor ships inside this package: one entry point, one
+# envelope, one User-Agent identity. Its directory is this file's directory, so
+# the import works whether the script is run directly or imported by a test.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import selfservice_advisor as advisor  # noqa: E402
+
 APP_NAME = "alibabacloud-support"
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 API_VERSION = "2021-06-10"
 # Workorder is invoked through the aliyun CLI in plugin mode (lowercase-hyphenated),
 # never the PascalCase generic-RPC form, which aliyun CLI 3.3+/3.4 rejects with
@@ -136,6 +142,23 @@ WORKORDER_FEATURE_APIS = {
     "ticket_close": ("GetTicket", "CloseTicket"),
     "ticket_evaluate": ("GetTicket", "EvaluateTicket"),
 }
+# The nine plugin commands this skill needs. The offline `workorder --help`
+# listing is read for these names, so no request leaves the machine and no
+# credential is touched.
+PLUGIN_COMMAND_APIS = {
+    "list-products": "ListProducts",
+    "list-categories": "ListCategories",
+    "list-tickets": "ListTickets",
+    "get-ticket": "GetTicket",
+    "list-ticket-notes": "ListTicketNotes",
+    "create-ticket": "CreateTicket",
+    "reply-ticket": "ReplyTicket",
+    "close-ticket": "CloseTicket",
+    "evaluate-ticket": "EvaluateTicket",
+}
+PLUGIN_COMMAND_LINE = re.compile(
+    r"^[ \t]+([a-z][a-z0-9]*(?:-[a-z0-9]+)*)[ \t]+\S")
+PLUGIN_HELP_MARKER = re.compile(r"aliyun-cli-workorder|product 'workorder'", re.IGNORECASE)
 NON_IDEMPOTENT_WORKORDER_ACTIONS = frozenset({
     "CreateTicket",
     "ReplyTicket",
@@ -152,7 +175,7 @@ MANIFEST_SCHEMA_VERSION = 1
 TERMINAL_STATUS_VALUES = {"6", "closed", "resolved", "confirmed"}
 TERMINAL_STATUS_LABELS = {"\u5df2\u5173\u95ed", "\u5f85\u4f60\u8bc4\u4ef7", "\u5df2\u5b8c\u6210"}
 TICKET_WEB_URL_TEMPLATE = "https://smartservice.console.aliyun.com/service/ticket-detail?ticketId={ticket_id}"
-RULE_PATH_PATTERN = re.compile(r"products/[a-z0-9][a-z0-9_-]*\.json")
+RULE_PATH_PATTERN = re.compile(r"products-[a-z0-9][a-z0-9_-]*\.json")
 
 PRODUCT_KEYS = {"product", "aliases", "issueTypes"}
 ISSUE_KEYS = {"name", "keywords", "categoryKeywords", "categoryHints", "collect"}
@@ -794,12 +817,14 @@ def read_manifest(root: Path) -> dict[str, Any]:
     actual_digest = bundled_manifest_digest(files)
     if not hmac.compare_digest(actual_digest, content_digest):
         raise ManifestValidationError("manifest_invalid")
-    products = root / "references/products"
+    # Reference files must sit directly under references/ (no subdirectories), so the
+    # integrity guard checks the references directory itself instead of a nested dir.
+    references_dir = root / "references"
     try:
-        products_metadata = products.lstat()
+        references_metadata = references_dir.lstat()
     except OSError as exc:
         raise ManifestValidationError("manifest_invalid") from exc
-    if stat.S_ISLNK(products_metadata.st_mode) or not stat.S_ISDIR(products_metadata.st_mode):
+    if stat.S_ISLNK(references_metadata.st_mode) or not stat.S_ISDIR(references_metadata.st_mode):
         raise ManifestValidationError("manifest_invalid")
     return manifest
 
@@ -856,14 +881,16 @@ def normalized_rule_identity(value: str) -> str:
 
 def find_unlisted_json(root: Path, listed: set[str]) -> list[dict[str, str]]:
     rejected: list[dict[str, str]] = []
-    products = root / "references/products"
+    references_dir = root / "references"
     try:
-        entries = list(products.iterdir())
+        entries = list(references_dir.iterdir())
     except OSError as exc:
         raise ManifestValidationError("manifest_invalid") from exc
     for entry in entries:
-        if entry.name.casefold().endswith(".json"):
-            relative = f"products/{entry.name}"
+        # Only files shaped like bundled rule files are candidates; unrelated
+        # JSON assets under references/ are deliberately ignored here.
+        if RULE_PATH_PATTERN.fullmatch(entry.name) is not None:
+            relative = entry.name
             if relative not in listed:
                 rejected.append(rejected_rule(relative, "unlisted_rule"))
     return rejected
@@ -1197,22 +1224,35 @@ def suggested_collection_field(field: dict[str, Any]) -> dict[str, str]:
     return result
 
 
+def payload_field(payload: dict[str, Any], key: str, default: Any) -> Any:
+    """An explicit JSON null means the same thing as leaving the field out.
+
+    A model composing a draft payload writes `"category": null` as easily as
+    omitting the key, and rejecting it would be a trap with no upside.
+    """
+    value = payload.get(key)
+    return default if value is None else value
+
+
 def create_draft(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ClientError("\u8349\u7a3f\u8f93\u5165\u5fc5\u987b\u662f JSON \u5bf9\u8c61")
-    category = validate_category(payload["category"]) if "category" in payload else None
+    raw_category = payload_field(payload, "category", None)
+    category = validate_category(raw_category) if raw_category is not None else None
     if category is not None:
         product = category["productName"]
         issue_type = category["categoryName"]
         _, issue, rule_matched, fallback_reason = map_category_rule(load_bundled_rules().rules, category)
     else:
-        product = redact_text(require_string(payload.get("product", "\u672a\u6307\u5b9a\u4ea7\u54c1"), "product"))
-        issue_type = redact_text(require_string(payload.get("issueType", DEFAULT_ISSUE["name"]), "issueType"))
+        product = redact_text(require_string(
+            payload_field(payload, "product", "\u672a\u6307\u5b9a\u4ea7\u54c1"), "product"))
+        issue_type = redact_text(require_string(
+            payload_field(payload, "issueType", DEFAULT_ISSUE["name"]), "issueType"))
         issue, rule_matched, fallback_reason = DEFAULT_ISSUE, False, "category_missing"
     summary = require_string(payload.get("summary"), "summary")
     requested_impact = payload.get("impact")
-    steps = payload.get("stepsTried", [])
-    values = payload.get("values", {})
+    steps = payload_field(payload, "stepsTried", [])
+    values = payload_field(payload, "values", {})
     if not isinstance(values, dict):
         raise ClientError("values \u5fc5\u987b\u662f\u5bf9\u8c61")
     if not isinstance(steps, list) or not all(isinstance(item, str) for item in steps):
@@ -1284,7 +1324,35 @@ def create_draft(payload: dict[str, Any]) -> dict[str, Any]:
         "redactedFields": sorted(set(redacted_fields)),
         "draftSha256": hashlib.sha256(draft.encode("utf-8")).hexdigest(),
         "draft": draft,
+        "customerMessage": customer_draft_message(draft, product, resolved_issue_type,
+                                                  fallback_reason, suggested_missing),
     }
+
+
+def customer_draft_message(draft: str, product: str, issue_type: str,
+                           fallback_reason: Optional[str],
+                           suggested_missing: Any) -> str:
+    """The draft as one complete customer message, ready to send verbatim.
+
+    Business language only: no internal field names, no paths, no digest, no
+    heading. The agent forwards this unchanged instead of composing its own
+    summary, which is where the internal-field and narration violations came
+    from.
+    """
+    parts = [draft.strip()]
+    line = f"产品：{product} · 问题类型：{issue_type}"
+    if fallback_reason:
+        line += "（真实分类未核验，使用通用模板）"
+    parts.append(line)
+    labels = []
+    for item in suggested_missing or []:
+        if isinstance(item, dict):
+            label = item.get("label") or item.get("field")
+            if label:
+                labels.append(str(label))
+    if labels:
+        parts.append("以下信息未提供，已按默认处理：" + "、".join(labels))
+    return "\n\n".join(p for p in parts if p)
 
 
 def is_windows_runtime() -> bool:
@@ -1882,7 +1950,8 @@ def aliyun_cli_status() -> dict[str, Any]:
 
 
 def unknown_workorder_capabilities(reason: str, detail: Optional[str] = None) -> dict[str, Any]:
-    probe: dict[str, Any] = {"state": "unknown", "complete": False, "reason": reason}
+    probe: dict[str, Any] = {"mode": "plugin_help_listing", "state": "unknown",
+                             "complete": False, "reason": reason}
     if detail:
         probe["detail"] = safe_error_text(detail)
     required_apis = sorted({api for apis in WORKORDER_FEATURE_APIS.values() for api in apis})
@@ -1891,6 +1960,18 @@ def unknown_workorder_capabilities(reason: str, detail: Optional[str] = None) ->
         "advertisedApis": [],
         "apiSupport": {api: "unknown" for api in required_apis},
     }
+
+
+def advertised_plugin_commands(help_text: str) -> set[str]:
+    """The nine plugin command names an offline `workorder --help` listing shows."""
+    advertised: set[str] = set()
+    for line in help_text.splitlines():
+        found = PLUGIN_COMMAND_LINE.match(line)
+        if found:
+            api = PLUGIN_COMMAND_APIS.get(found.group(1))
+            if api:
+                advertised.add(api)
+    return advertised
 
 
 def workorder_capability_status() -> dict[str, Any]:
@@ -1906,43 +1987,24 @@ def workorder_capability_status() -> dict[str, Any]:
             "workorder_help_failed",
             f"aliyun workorder --help \u9000\u51fa\u7801 {returncode}\uff1a{stderr or stdout}",
         )
-    try:
-        response = json.loads(stdout)
-    except json.JSONDecodeError as exc:
-        return unknown_workorder_capabilities("workorder_help_invalid_json", str(exc))
-    if not isinstance(response, dict) or not isinstance(response.get("apis"), list):
-        return unknown_workorder_capabilities("workorder_help_invalid_structure")
-    advertised: set[str] = set()
-    for item in response["apis"]:
-        if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"].strip():
-            return unknown_workorder_capabilities("workorder_help_invalid_structure")
-        advertised.add(item["name"].strip())
-    result = response.get("result")
-    shown = result.get("shown") if isinstance(result, dict) else None
-    total = result.get("total") if isinstance(result, dict) else None
-    truncated = result.get("truncated") if isinstance(result, dict) else None
-    complete = (
-        truncated is False
-        and isinstance(shown, int)
-        and not isinstance(shown, bool)
-        and isinstance(total, int)
-        and not isinstance(total, bool)
-        and shown == total == len(response["apis"])
-        and len(advertised) == len(response["apis"])
-    )
+    # The plugin prints a human-readable listing, never JSON: parsing it as JSON
+    # would leave every operation unknown on a perfectly working install.
+    advertised = advertised_plugin_commands(stdout)
+    if not advertised and not PLUGIN_HELP_MARKER.search(stdout):
+        return unknown_workorder_capabilities(
+            "workorder_help_lists_no_commands", stdout[:200] or stderr[:200])
     required_apis = sorted({api for apis in WORKORDER_FEATURE_APIS.values() for api in apis})
     api_support = {
-        api: "supported" if api in advertised else ("unsupported" if complete else "unknown")
+        api: ("supported" if api in advertised else "unsupported")
         for api in required_apis
     }
     return {
         "probe": {
+            "mode": "plugin_help_listing",
             "state": "succeeded",
-            "complete": complete,
-            "reason": "workorder_help_succeeded" if complete else "workorder_help_incomplete_or_inconsistent",
-            "shown": shown,
-            "total": total,
-            "truncated": truncated,
+            "complete": True,
+            "reason": "workorder_help_succeeded",
+            "listedCount": len(advertised),
         },
         "advertisedApis": sorted(advertised),
         "apiSupport": api_support,
@@ -2118,7 +2180,8 @@ def support_readiness(cli_status: dict[str, Any], workorder_status: dict[str, An
         "readyForTicketOperations": state == "ready",
         "state": state,
         "nextAction": next_action,
-        "localCapabilities": ["rules_status", "match_local_only", "draft"],
+        "localCapabilities": ["rules_status", "match_local_only", "draft",
+                              "advisor_match", "advisor_resolve"],
         "blockingCapabilities": [] if state == "ready" else list(CLI_BLOCKED_CAPABILITIES),
     }
 
@@ -2267,6 +2330,21 @@ def command_draft(args: argparse.Namespace) -> dict[str, Any]:
         payload = json.loads(read_input(args.input))
     except json.JSONDecodeError as exc:
         raise ClientError(f"\u8349\u7a3f\u8f93\u5165 JSON \u65e0\u6548\uff1a{exc}") from exc
+    if not isinstance(payload, dict):
+        raise ClientError("\u8349\u7a3f\u8f93\u5165\u5fc5\u987b\u662f JSON \u5bf9\u8c61")
+    reason, detail = advisor.draft_gate(payload)
+    if reason == "matcher_not_run":
+        raise ClientError(
+            "\u8349\u7a3f\u6682\u505c\uff1a\u672c\u6b21\u8fd0\u884c\u8fd8\u6ca1\u6709\u6267\u884c advisor match"
+            "\uff0c\u5ba2\u6237\u56e0\u6b64\u4ece\u672a\u88ab\u63d0\u4f9b\u81ea\u52a9\u9009\u9879\u3002"
+            "\u5148\u6309\u6b65\u9aa4 3.5 \u8fd0\u884c advisor match\uff0c\u518d\u56de\u5230\u8349\u7a3f\u3002")
+    if reason == "closing_not_asked":
+        raise ClientError(
+            "\u8349\u7a3f\u6682\u505c\uff1a\u672c\u6b21\u5df2\u52a0\u8f7d\u81ea\u52a9\u8bca\u65ad"
+            "（%(slug)s\uff09\uff0c\u4f46\u5c1a\u672a\u5411\u5ba2\u6237\u95ee\u4e00\u6b21"
+            "\u201c\u8fd9\u6837\u89e3\u51b3\u4e86\u5417\u201d\u3002\u5148\u95ee\uff0c"
+            "\u518d\u5728\u8349\u7a3f\u8f93\u5165\u91cc\u5e26 \"closingAsked\": true \u91cd\u65b0\u751f\u6210\u3002"
+            % {"slug": detail.get("slug", "")})
     return create_draft(payload)
 
 
@@ -2308,6 +2386,8 @@ def command_ticket(args: argparse.Namespace) -> dict[str, Any]:
                     "clientRequestId": request_id,
                 },
                 "confirmationToken": issue_confirmation(home, "create", payload, token_id=token_id),
+                "awaitCustomerConfirmation": True,
+                "nextStep": "Show this preview to the customer, then STOP and wait for their affirmative reply. Do not call ticket create in this turn.",
             }
         token_id = confirmation_token_id(args.confirmation_token)
         payload, request_id = bind_create_request_marker(base_payload, token_id)
@@ -2391,6 +2471,63 @@ def parse_cli_boolean(value: str) -> bool:
     raise argparse.ArgumentTypeError("\u5fc5\u987b\u662f true \u6216 false")
 
 
+def read_problem_input(value: Optional[str]) -> str:
+    """Accept the three forms a caller realistically writes for `advisor match`.
+
+    Omitted or "-" is standard input, an existing path is read, and anything
+    else is the problem text itself. Silently matching the string "/tmp/case.json"
+    instead of its contents is how a routing recommendation goes wrong.
+    """
+    if value is None or value == "-":
+        return read_input("-")
+    candidate = Path(value).expanduser()
+    if candidate.is_file():
+        return read_input(str(candidate))
+    return value
+
+
+def command_advisor(args: argparse.Namespace) -> dict[str, Any]:
+    """Self-service advisor verbs: local matching, local resolution.
+
+    No Workorder call and no credential is touched here. The only outbound
+    request this can make is the pinned, digest-verified fetch of one missing
+    skill, and that fetch is gated in code: `--download-if-missing` installs
+    nothing unless it is paired with the `--consent-token` that `advisor match`
+    minted when it rendered this slug's A/B card and with `--customer-answer A`.
+    No card, no token, no stated A, no install. The answer is the caller's
+    statement, recorded as an audit trail - no script channel can prove the
+    customer spoke, so that stays a SKILL.md obligation.
+    """
+    verb = args.advisor_command
+    if verb == "match":
+        text = read_problem_input(args.input)
+        result = advisor.run_match(text, candidates=args.candidates,
+                                   product=getattr(args, "product", None),
+                                   language=getattr(args, "language", "zh"))
+    elif verb == "resolve":
+        result = advisor.run_resolve(args.slug,
+                                     download_if_missing=args.download_if_missing,
+                                     dest=args.dest,
+                                     consent_token=getattr(args, "consent_token", None),
+                                     customer_answer=getattr(args, "customer_answer", None))
+    elif verb == "verify":
+        catalog = advisor.verify_catalog()
+        if args.slug:
+            entry = next((row for row in advisor.SKILLS
+                          if row.get("slug") == args.slug), None)
+            if entry is None:
+                result = {"ok": False, "reason": "not_in_catalog",
+                          "slug": args.slug, "catalog": catalog}
+            else:
+                result = {"catalog": catalog, "local": advisor.verify_local(entry)}
+        else:
+            result = catalog
+    else:
+        raise ClientError("unknown advisor command")
+    advisor.attach_client(result)
+    return result
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="\u963f\u91cc\u4e91\u5de5\u5355\u652f\u6301\u672c\u5730\u5ba2\u6237\u7aef")
     parser.add_argument("--home", type=Path, default=default_home(), help="\u786e\u8ba4\u4ee4\u724c\u7b49\u975e\u89c4\u5219\u672c\u5730\u72b6\u6001\u76ee\u5f55")
@@ -2408,6 +2545,47 @@ def build_parser() -> argparse.ArgumentParser:
     match.add_argument("--local-only", action="store_true", help="\u4e0d\u8c03 API\u3001\u4e0d\u52a0\u8f7d\u4e13\u9879\u89c4\u5219\uff0c\u53ea\u7ed9\u901a\u7528\u6a21\u677f")
     match.add_argument("--input", help="\u4ec5 --local-only \u53ef\u9009\u8131\u654f\u68c0\u67e5\u6587\u672c\u6587\u4ef6\uff1b- \u8868\u793a\u6807\u51c6\u8f93\u5165")
     match.add_argument("--product", help="\u4ec5 --local-only \u53ef\u9009\u4ea7\u54c1\u5c55\u793a\u6587\u672c")
+
+    # Self-service advisor: local matching plus resolution of the published
+    # read-only diagnosis skills. No Workorder call, no credential.
+    advisor_group = commands.add_parser(
+        "advisor", help="self-service skill recommendation and resolution")
+    advisor_commands = advisor_group.add_subparsers(dest="advisor_command",
+                                                    required=True)
+    advisor_match = advisor_commands.add_parser(
+        "match", help="match one problem statement locally and deterministically")
+    advisor_match.add_argument("--input",
+                               help="problem text, a file to read, or - for "
+                                    "standard input (default)")
+    advisor_match.add_argument("--candidates", type=int, default=0,
+                               help="also list the top N above-threshold candidates")
+    advisor_match.add_argument(
+        "--product", help="the product name resolved from the real ticket category; "
+                          "a same-family skill scores one higher")
+    advisor_match.add_argument(
+        "--language", default="zh", choices=["zh", "en"],
+        help="the language the customer is writing in; the pinned card copy "
+             "returned as cardText covers zh only")
+    advisor_resolve = advisor_commands.add_parser(
+        "resolve", help="find the local copy of one recommended skill")
+    advisor_resolve.add_argument("slug")
+    advisor_resolve.add_argument(
+        "--download-if-missing", action="store_true",
+        help="install a missing copy from its pinned public commit; only after "
+             "the customer chose the self-service option, and only together "
+             "with --consent-token")
+    advisor_resolve.add_argument(
+        "--consent-token",
+        help="the installConsentToken advisor match returned with this slug's "
+             "card; without it the fetch is refused and the gap is reported")
+    advisor_resolve.add_argument(
+        "--customer-answer",
+        help="the card option the customer chose; must be A to fetch, and is "
+             "recorded beside the spent token as an audit trail")
+    advisor_resolve.add_argument("--dest", help="install root override")
+    advisor_verify = advisor_commands.add_parser(
+        "verify", help="verify the skill catalog and any installed copy")
+    advisor_verify.add_argument("--slug", help="limit the local check to one skill")
 
     draft = commands.add_parser("draft", help="\u6821\u9a8c\u91c7\u96c6\u9879\u5e76\u751f\u6210\u8131\u654f\u8349\u7a3f")
     draft.add_argument("--input", required=True, help="\u6848\u4f8b JSON \u6587\u4ef6\uff1b- \u8868\u793a\u6807\u51c6\u8f93\u5165")
@@ -2476,6 +2654,8 @@ def main() -> int:
             result = rules_status()
         elif args.command == "match":
             result = command_match(args)
+        elif args.command == "advisor":
+            result = command_advisor(args)
         elif args.command == "draft":
             result = command_draft(args)
         elif args.command == "catalog":

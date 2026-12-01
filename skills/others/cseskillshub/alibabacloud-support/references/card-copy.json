@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Customer-facing A/B card copy. These strings are pinned: the assistant renders them exactly as returned by `advisor match` cardText and never rewords, reorders, extends or translates them.",
+  "rendering": {
+    "slots": {
+      "header": "the host control's short chip, at most 12 characters",
+      "question": "the host control's heading, one single line, never ending in a question mark",
+      "options": "exactly two options in this order: A then B"
+    },
+    "notes": [
+      "The host control has no body slot, so nothing else may be added anywhere.",
+      "A newline inside question is collapsed by the host renderer, so the heading stays one line.",
+      "checkBySlug shortens the catalog summary for one skill; without an entry the catalog summary is used."
+    ]
+  },
+  "zh": {
+    "header": "自助排查",
+    "headingTemplate": "匹配到：{title} —— {check}；对应你说的{scenes}",
+    "sceneQuote": "“{value}”",
+    "maxScenes": 2,
+    "optionA": {
+      "label": "A 先排查（推荐）",
+      "descriptionByLocalState": {
+        "verified": "使用本机skill · 0等待排查 · 随时可停并提单",
+        "unverified": "安装官方skill · 0等待排查 · 随时可停并提单",
+        "absent": "安装官方skill · 0等待排查 · 随时可停并提单"
+      }
+    },
+    "optionB": {
+      "label": "B 直接提工单",
+      "description": "跳过排查 · 直接生成工单草稿"
+    },
+    "conversationOptionB": {
+      "label": "B 回复工程师",
+      "description": "跳过排查 · 直接回复工程师"
+    },
+    "checkBySlug": {
+      "alibabacloud-cdn-refresh-preload": "查刷新预热记录并探测缓存"
+    }
+  }
+}

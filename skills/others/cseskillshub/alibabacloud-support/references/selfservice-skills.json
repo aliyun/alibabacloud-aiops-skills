@@ -1,0 +1,4143 @@
+[
+ {
+  "slug": "alibabacloud-cdn-refresh-preload",
+  "title": "CDN 刷新 / 预热诊断",
+  "titleEn": "CDN refresh and preload diagnosis",
+  "summary": "检查刷新与预热任务记录并探测 URL 缓存状态",
+  "summaryEn": "Checks refresh and preload task records and probes the URL cache state",
+  "product": "cdn",
+  "product_terms": [
+   "cdn",
+   "加速",
+   "dcdn",
+   "esa"
+  ],
+  "mode": "read-only",
+  "suite": "cdn",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "cdn 刷新",
+   "cdn刷新",
+   "刷新后缓存",
+   "缓存还是旧",
+   "刷新不生效",
+   "预热失败",
+   "预热不生效",
+   "缓存没清",
+   "缓存未清",
+   "还是旧内容",
+   "没更新",
+   "未更新",
+   "刷新任务失败",
+   "旧内容",
+   "旧版本",
+   "缓存刷新",
+   "cdn",
+   "refresh failed",
+   "preload failed",
+   "cache not cleared",
+   "purge not working",
+   "warm up ineffective",
+   "cdn refresh",
+   "refresh not effective",
+   "old content",
+   "not updated",
+   "still serves old",
+   "缓存不生效",
+   "缓存未生效",
+   "缓存没生效",
+   "不生效了吗",
+   "预热",
+   "缓存问题",
+   "还是旧页面",
+   "旧页面"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-cdn-refresh-preload",
+   "github_path": "skills/others/cseskillshub/alibabacloud-cdn-refresh-preload",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-cdn-refresh-preload"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-cdn-refresh-preload/",
+   "fileCount": 11,
+   "totalBytes": 92898,
+   "packageDigest": "342c5961ecd3d79db0cd269dd5219dd75bacf4329da4593cb6d287f19b1ca851",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 12884,
+     "blobSha": "42d111b4f26945499e7e1b6b3a8af8ff60b30efa"
+    },
+    {
+     "path": "references/cache-rules.md",
+     "size": 3218,
+     "blobSha": "8534a2ff4707d1dd54466569ee4e21839b9c08c0"
+    },
+    {
+     "path": "references/diagnosis-tree.md",
+     "size": 1450,
+     "blobSha": "d47bd20f921a71b3f746936ec742d7f539ed91a0"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/probe-result-routing.md",
+     "size": 1734,
+     "blobSha": "2e4d4dfec93c2c39715efe1272a47dafd43fff07"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 2101,
+     "blobSha": "078d76b7b82669000d54dd854f6aa584f053f165"
+    },
+    {
+     "path": "references/report-template.md",
+     "size": 2032,
+     "blobSha": "544b754ba0983f88fef0f1740787701b9934a1ed"
+    },
+    {
+     "path": "scripts/cdn_probe.py",
+     "size": 13213,
+     "blobSha": "35f4291222a3be32f0a51902e3696bc1d65dc6c2"
+    },
+    {
+     "path": "scripts/cdn_refresh_preload.py",
+     "size": 48154,
+     "blobSha": "f77a5f9d54d0ca9faef506961ac5485994d7c6a8"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 159,
+     "blobSha": "83daacc2a663a6e3828f7bcbf6ef90aced22713b"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 7934,
+     "blobSha": "8234e0806b251f33b73b228934ada2ae5accbf13"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-ecs-vpc-publicnetwork-troubleshoot",
+  "title": "ECS 公网访问诊断",
+  "titleEn": "ECS public network access diagnosis",
+  "summary": "诊断 ECS 实例 / 安全组 / 公网 IP 出网问题（含无公网 IP 的 NAT 网关出口路径）",
+  "summaryEn": "Diagnoses ECS instance, security group and public IP egress failures, including the NAT gateway path when the instance has no public IP",
+  "product": "ecs",
+  "product_terms": [
+   "ecs",
+   "云服务器",
+   "轻量应用服务器",
+   "vpc",
+   "nat"
+  ],
+  "mode": "read-only",
+  "suite": "ecs",
+  "weight": 4,
+  "version": "0.0.3",
+  "scenes": [
+   "访问不了外网",
+   "无法访问外网",
+   "访问不了公网",
+   "公网访问不通",
+   "外网访问不了",
+   "连不上外网",
+   "无法出网",
+   "不能出网",
+   "出不了网",
+   "公网不通",
+   "公网ip不通",
+   "ping 不通公网",
+   "外网",
+   "出方向",
+   "出网超时",
+   "ping 不通",
+   "cannot reach the public internet",
+   "cannot access the public internet",
+   "no internet access",
+   "outbound connections time out",
+   "public internet",
+   "public network access",
+   "nat gateway egress",
+   "snat",
+   "公网ip",
+   "公网 ip",
+   "公网访问",
+   "外网访问",
+   "网站打不开",
+   "无法访问网站",
+   "访问不了",
+   "连接超时",
+   "公网地址",
+   "远程连不上",
+   "无法远程连接",
+   "远程登录失败",
+   "无法联网",
+   "安全组",
+   "无法访问",
+   "无法远程登录",
+   "不能远程登录",
+   "登录时显示"
+  ],
+  "excludes": [
+   "rds",
+   "数据库",
+   "mysql",
+   "postgresql",
+   "redis",
+   "mongodb",
+   "kms",
+   "凭据",
+   "a记录",
+   "解析记录",
+   "oss",
+   "对象存储",
+   "更换公网",
+   "更换ip",
+   "配置公网ipv6",
+   "回收期",
+   "举报",
+   "封禁"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-ecs-vpc-publicnetwork-troubleshoot",
+   "github_path": "skills/others/cseskillshub/alibabacloud-ecs-vpc-publicnetwork-troubleshoot",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-ecs-vpc-publicnetwork-troubleshoot"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-ecs-vpc-publicnetwork-troubleshoot/",
+   "fileCount": 12,
+   "totalBytes": 133744,
+   "packageDigest": "12b931f2518b50ed6ea9250db3c6798932a7f618fe9c873c10fa1f7925bce69d",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 14616,
+     "blobSha": "46ed5bcc9a8ce1485ddae2b6e2b08ec08d4cd556"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "966c12532ac7cec383daebe9a8bf0ed5c9a1d991"
+    },
+    {
+     "path": "references/module1_preparation.md",
+     "size": 8333,
+     "blobSha": "707bbf538c10e65507c0b99017008e5839a035f3"
+    },
+    {
+     "path": "references/module2_ecs_public.md",
+     "size": 9182,
+     "blobSha": "ca77b72456ced0139792f5944668003bacb55ec2"
+    },
+    {
+     "path": "references/module3_vpc_service.md",
+     "size": 6510,
+     "blobSha": "f067848babb1e6764d9efd1d2825e1b61b50df0b"
+    },
+    {
+     "path": "references/module4_output.md",
+     "size": 7369,
+     "blobSha": "6aff65f6fd32bfe92b5050066f18af008a29e732"
+    },
+    {
+     "path": "references/module5_solution.md",
+     "size": 12196,
+     "blobSha": "8f10f440ed246e132c77027839269927fefa76c8"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4832,
+     "blobSha": "19a03cf03d030fef75437e95a27f28df13b00f28"
+    },
+    {
+     "path": "scripts/ecs_public_troubleshoot.py",
+     "size": 26925,
+     "blobSha": "145c5c006d5a910fd7c6ba7671179332a38e9290"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 180,
+     "blobSha": "381f0a85dba35eb7bc902f48ec7c381070b7754f"
+    },
+    {
+     "path": "scripts/sts_create.py",
+     "size": 22331,
+     "blobSha": "170dcfac0021f1ecc832c94dfea556e89a7f6f0b"
+    },
+    {
+     "path": "scripts/vpc_service_public_troubleshoot.py",
+     "size": 21251,
+     "blobSha": "c6492bfe02e0410c987b7b076cc5f535833bfdaa"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-cloud-native-internet-diagnostics",
+  "title": "云原生产品公网出口诊断",
+  "titleEn": "Cloud-native product public egress diagnosis",
+  "summary": "诊断 MSE / APIG / AI 网关 / SAE / FC 等云原生产品的公网出口（NAT SNAT）能力",
+  "summaryEn": "Diagnoses public egress (NAT SNAT) for MSE, API Gateway, AI Gateway, SAE and Function Compute",
+  "product": "cloud-native",
+  "product_terms": [
+   "mse",
+   "apig",
+   "网关",
+   "sae",
+   "函数计算",
+   "fc",
+   "容器",
+   "ack",
+   "kubernetes"
+  ],
+  "mode": "read-only",
+  "suite": "cloud-native",
+  "weight": 2,
+  "version": "0.0.2",
+  "scenes": [
+   "sae",
+   "函数计算",
+   "fc 函数",
+   "云原生网关",
+   "mse",
+   "api 网关",
+   "ai 网关",
+   "公网出口",
+   "出网不通",
+   "vswitch",
+   "nat 出口",
+   "固定公网ip",
+   "sae outbound",
+   "fc function outbound",
+   "mse gateway",
+   "fixed public ip",
+   "cloud-native internet"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-cloud-native-internet-diagnostics",
+   "github_path": "skills/others/cseskillshub/alibabacloud-cloud-native-internet-diagnostics",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-cloud-native-internet-diagnostics"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-cloud-native-internet-diagnostics/",
+   "fileCount": 9,
+   "totalBytes": 83963,
+   "packageDigest": "d8b5934783351cd0d25ffcdcd4107848befcc9443a5368891366ffa4f3946387",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 14389,
+     "blobSha": "3ef2607a83a8f7f70f88b3da13dc982750d426f5"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/module1_instance_lookup.md",
+     "size": 3709,
+     "blobSha": "f8ab26de0b2c0c2bfd04a58c117999ab220aefff"
+    },
+    {
+     "path": "references/module2_vswitch_egress.md",
+     "size": 4394,
+     "blobSha": "364f766a0cea5c1731310d66ec67acfb4237c0eb"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 3006,
+     "blobSha": "c3f668c7f1af725f5cb5970fbac1a780289f0a25"
+    },
+    {
+     "path": "references/report-template.md",
+     "size": 5227,
+     "blobSha": "9cf3207aa6f5aaea0a0f23e05d7ab35f3db01c39"
+    },
+    {
+     "path": "scripts/cloud_native_internet_diag.py",
+     "size": 43221,
+     "blobSha": "389cf2f62e154bb5e50609a48f196e5defff0037"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 540,
+     "blobSha": "58b77880afb15d85dd3fa6c07f2772b640367fee"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 9458,
+     "blobSha": "68fbcbe899341a9bf447c11d1472f466dabcb0a7"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-lb-healthcheck",
+  "title": "负载均衡健康检查诊断",
+  "titleEn": "Load balancer health check diagnosis",
+  "summary": "诊断 SLB / ALB / NLB 健康检查失败、后端服务器不健康与探测异常",
+  "summaryEn": "Diagnoses SLB, ALB and NLB health check failures, unhealthy backend servers and probe anomalies",
+  "product": "lb",
+  "product_terms": [
+   "slb",
+   "alb",
+   "nlb",
+   "负载均衡",
+   "健康检查"
+  ],
+  "mode": "read-only",
+  "suite": "lb",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "健康检查失败",
+   "健康检查异常",
+   "后端不健康",
+   "后端服务器异常",
+   "不健康",
+   "健康检查配置",
+   "服务器组",
+   "slb 后端",
+   "alb 后端",
+   "nlb 后端",
+   "health check failed",
+   "unhealthy backend",
+   "backend probe abnormal",
+   "listener health check",
+   "健康检查",
+   "健康检查状态",
+   "健康检查探测",
+   "后端服务器",
+   "标记为不健康",
+   "后端异常"
+  ],
+  "excludes": [
+   "集群"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-lb-healthcheck",
+   "github_path": "skills/others/cseskillshub/alibabacloud-lb-healthcheck",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-lb-healthcheck"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-lb-healthcheck/",
+   "fileCount": 15,
+   "totalBytes": 178521,
+   "packageDigest": "18c0702be8225d0384043d659c95e65948aac9aaae0a98e32fb34149a9b42621",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 17450,
+     "blobSha": "3ffa216fccbc35c6ff628743bde4a8b4e82344f9"
+    },
+    {
+     "path": "references/alb-guide.md",
+     "size": 6539,
+     "blobSha": "a97a481ccb68cf44d945b8a4b754301d4ca330ad"
+    },
+    {
+     "path": "references/alb-reference.md",
+     "size": 8954,
+     "blobSha": "3251b70e655bf65a147b355aaf0051e20d58cfc9"
+    },
+    {
+     "path": "references/api-doc-links.md",
+     "size": 4424,
+     "blobSha": "333e6c98442694404cb1e4bfdd5df37a49cf01e8"
+    },
+    {
+     "path": "references/clb-guide.md",
+     "size": 9060,
+     "blobSha": "d12f65c5cb87a1c12aee7b59e508a227e665080e"
+    },
+    {
+     "path": "references/clb-reference.md",
+     "size": 7551,
+     "blobSha": "97fb1798c5ff8dacb24332d354b2d6a2dcffae03"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/nlb-guide.md",
+     "size": 6513,
+     "blobSha": "40b4272d7f7fc9d8628431ea82be417d8070a98e"
+    },
+    {
+     "path": "references/nlb-reference.md",
+     "size": 5756,
+     "blobSha": "baefd5d2b6ae07b0d4947d113bc210a4a7b5daa3"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 3479,
+     "blobSha": "621d3adbb44da210e64e1b6ac475ef7148399cf2"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 23250,
+     "blobSha": "9370720a92fde024e1d81c40405e95e8ea6bf84e"
+    },
+    {
+     "path": "scripts/diagnose_alb.py",
+     "size": 28304,
+     "blobSha": "02b49649a78323ff9d984e46c52b49f9e7ea9ac9"
+    },
+    {
+     "path": "scripts/diagnose_clb.py",
+     "size": 32564,
+     "blobSha": "64197bdb436be79b81c115ce39bf588001d45596"
+    },
+    {
+     "path": "scripts/diagnose_nlb.py",
+     "size": 23834,
+     "blobSha": "406a57b9e05ccd4232ffb3ab2c2a05f38ad956d5"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 824,
+     "blobSha": "5eb1eab3330eb45bea375aae098f1d45fec3498a"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-tls-cert-diagnosis",
+  "title": "TLS 证书诊断",
+  "titleEn": "TLS certificate diagnosis",
+  "summary": "诊断证书过期、证书链不完整、域名不匹配等 HTTPS 证书层问题",
+  "summaryEn": "Diagnoses HTTPS certificate problems such as expiry, incomplete chains and hostname mismatch",
+  "product": "cert",
+  "product_terms": [
+   "证书",
+   "ssl",
+   "tls",
+   "https",
+   "ssl证书",
+   "ssl 证书",
+   "https证书",
+   "https 证书",
+   "数字证书",
+   "云盾证书",
+   "cas",
+   "cdn"
+  ],
+  "mode": "read-only",
+  "suite": "cert",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "证书过期",
+   "证书不受信任",
+   "证书错误",
+   "ssl 握手失败",
+   "https 报错",
+   "证书链",
+   "域名不匹配",
+   "证书告警",
+   "不安全提示",
+   "证书校验",
+   "certificate expired",
+   "certificate not trusted",
+   "ssl handshake failed",
+   "hostname mismatch",
+   "san mismatch",
+   "ssl证书",
+   "ssl 证书",
+   "证书到期",
+   "证书即将过期",
+   "证书已过期",
+   "证书更新",
+   "证书部署",
+   "证书不生效",
+   "证书未生效",
+   "https 证书",
+   "https证书",
+   "双向认证",
+   "ca证书",
+   "证书下载",
+   "证书文件",
+   "cdn 证书",
+   "cdn证书",
+   "无法部署",
+   "部署失败"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-tls-cert-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-tls-cert-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-tls-cert-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-tls-cert-diagnosis/",
+   "fileCount": 5,
+   "totalBytes": 49311,
+   "packageDigest": "cbbb886228a939942e248a0a12cff6adb2509e5b1a1082a5bbbc1d0593e4126d",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 9053,
+     "blobSha": "4cf470be02a3cb7b952bd6110317e62ae619d1ff"
+    },
+    {
+     "path": "references/dns_diagnosis.md",
+     "size": 1512,
+     "blobSha": "4a8ad5b4e4f304a3fc3f58509600212d7444d476"
+    },
+    {
+     "path": "references/output_schema.md",
+     "size": 3026,
+     "blobSha": "2bed1d0d572c9e57bc969fb5bd6cbb0eb2349f5a"
+    },
+    {
+     "path": "references/prerequisites.md",
+     "size": 2264,
+     "blobSha": "a91848a89356985ce5efc5a65fe1498945c3b45a"
+    },
+    {
+     "path": "scripts/check_tls.py",
+     "size": 33456,
+     "blobSha": "49b8bed938312f193c5381a07fe6138d64a551c8"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-cdn-traffic-anomaly",
+  "title": "CDN 流量异常诊断",
+  "titleEn": "CDN traffic anomaly diagnosis",
+  "summary": "定位 CDN 流量 / 带宽异常时间窗，分析盗链盗刷与流量突增（离线日志 + 13 条盗刷规则）",
+  "summaryEn": "Locates the CDN traffic and bandwidth spike window and analyses hotlinking or abuse (offline logs plus 13 abuse rules)",
+  "product": "cdn",
+  "product_terms": [
+   "cdn",
+   "加速",
+   "dcdn",
+   "esa"
+  ],
+  "mode": "read-only",
+  "suite": "cdn",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "流量突增",
+   "带宽飙升",
+   "流量暴涨",
+   "被盗刷",
+   "盗链",
+   "流量异常",
+   "账单涨",
+   "费用异常",
+   "被刷流量",
+   "带宽异常",
+   "traffic spike",
+   "bandwidth anomaly",
+   "traffic theft",
+   "hotlink abuse",
+   "cdn bill surge",
+   "回源流量异常",
+   "流量增加",
+   "流量超出",
+   "带宽超出",
+   "回源带宽异常",
+   "流量异常增加",
+   "国外流量"
+  ],
+  "excludes": [
+   "防盗链"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-cdn-traffic-anomaly",
+   "github_path": "skills/others/cseskillshub/alibabacloud-cdn-traffic-anomaly",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-cdn-traffic-anomaly"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-cdn-traffic-anomaly/",
+   "fileCount": 9,
+   "totalBytes": 148225,
+   "packageDigest": "ac8fd2e2dc2d18a0d690ab858b1e54a0840b4526ba2f4b4613106c84dc17ea32",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 17594,
+     "blobSha": "06c7ce5be4d5adcd2fb2e1a4b53831d9550650cb"
+    },
+    {
+     "path": "references/anomaly-detection-flow.md",
+     "size": 9348,
+     "blobSha": "f44e273c0e5ead1acf87ca1cc8e62af890daabb2"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/protection-capabilities.md",
+     "size": 4540,
+     "blobSha": "01209f2063730074ad7f03e2edf597a2ab945755"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1718,
+     "blobSha": "b4914eb5a20353eb467024519a1ce3a0207a3caf"
+    },
+    {
+     "path": "references/report-template.md",
+     "size": 3887,
+     "blobSha": "ecfc073398b289e5ffc147bf7551a730d2295874"
+    },
+    {
+     "path": "scripts/cdn_traffic_analysis.py",
+     "size": 70277,
+     "blobSha": "ff67c2cf55394cc4faf41be34db89d14f6a957c8"
+    },
+    {
+     "path": "scripts/cdn_traffic_anomaly.py",
+     "size": 40560,
+     "blobSha": "5df312aa4cdf2c1bcdf44a8b0db6620413bf7614"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 282,
+     "blobSha": "c11f1d258bd044c60bf613561c4d59dbe62127c6"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-website-malware-check",
+  "title": "网站被黑排查",
+  "titleEn": "Website compromise check",
+  "summary": "排查网站挂马、恶意跳转、暗链与页面篡改等入侵特征",
+  "summaryEn": "Looks for injected malware, malicious redirects, hidden links and page tampering on your site",
+  "product": "security",
+  "product_terms": [
+   "云安全中心",
+   "安全中心",
+   "sas",
+   "aegis",
+   "云盾",
+   "ecs",
+   "云服务器",
+   "轻量应用服务器",
+   "swas",
+   "云虚拟主机",
+   "主机",
+   "建站"
+  ],
+  "mode": "read-only",
+  "suite": "security",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "网站被黑",
+   "被挂马",
+   "首页被篡改",
+   "恶意跳转",
+   "跳转赌博",
+   "暗链",
+   "黑帽seo",
+   "网站被篡改",
+   "网页被改",
+   "恶意代码",
+   "website hacked",
+   "site defaced",
+   "malicious redirect",
+   "hidden seo links",
+   "cloaking",
+   "web page tampered",
+   "后门",
+   "木马",
+   "webshell",
+   "入侵",
+   "黑客",
+   "恶意文件",
+   "恶意脚本",
+   "网页被篡改",
+   "网站被入侵",
+   "跳转非法",
+   "博彩",
+   "挂马",
+   "遭到攻击",
+   "被植入",
+   "内容被改",
+   "回到以前的"
+  ],
+  "excludes": [
+   "挖矿",
+   "矿池",
+   "拦截",
+   "判定为恶意脚本"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-website-malware-check",
+   "github_path": "skills/others/cseskillshub/alibabacloud-website-malware-check",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-website-malware-check"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-website-malware-check/",
+   "fileCount": 10,
+   "totalBytes": 102698,
+   "packageDigest": "e6baf75af37714a90e36439e6dbda8b2baa21c287ad506537c745d024c8bd9dd",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 16869,
+     "blobSha": "576ff2cecfc8f9d778498dfc0d3366bff979d3ff"
+    },
+    {
+     "path": "references/detection-capabilities.md",
+     "size": 7063,
+     "blobSha": "28a4356a2e6fea39e1c6624ae7e6b305bc377fc7"
+    },
+    {
+     "path": "references/injection-types.md",
+     "size": 3731,
+     "blobSha": "83fff1dc80a5a7e41ff886b72e1532aef3241d84"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 2459,
+     "blobSha": "1e6ae19ecc4038cdf8fce1bdf0b8b45e2a597755"
+    },
+    {
+     "path": "references/remediation-guide.md",
+     "size": 5828,
+     "blobSha": "ca327d45bcccc5d96f768259b3b872b85dce4f5d"
+    },
+    {
+     "path": "references/report-template.md",
+     "size": 4303,
+     "blobSha": "f27effe7d4dbced467df89b380cc9d2915089135"
+    },
+    {
+     "path": "scripts/multi_ua_probe.py",
+     "size": 19049,
+     "blobSha": "48d351fc77c9b3e5a41026f56fc8cff213e37c4c"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 158,
+     "blobSha": "4543a96a1b71547bc2e5bc40dd2d1cc1710b3869"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 7336,
+     "blobSha": "591e619fdb7671efb53851f771194d3ccc455704"
+    },
+    {
+     "path": "scripts/website_malware_check.py",
+     "size": 35902,
+     "blobSha": "f6eac476e05a7739dac71a21528ca4acacfc4c1a"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-mining-attack-diagnosis",
+  "title": "挖矿告警诊断",
+  "titleEn": "Mining alert diagnosis",
+  "summary": "诊断安全中心挖矿告警：告警检测 / IOC 提取 / 影响面 / 攻击面分析，输出处置报告",
+  "summaryEn": "Diagnoses Security Center mining alerts: detection, indicator extraction, blast radius and attack surface, with an action report",
+  "product": "security",
+  "product_terms": [
+   "云安全中心",
+   "安全中心",
+   "sas",
+   "aegis",
+   "云盾",
+   "ecs",
+   "云服务器",
+   "轻量应用服务器",
+   "swas",
+   "云虚拟主机",
+   "主机"
+  ],
+  "mode": "read-only",
+  "suite": "security",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "挖矿",
+   "被挖矿",
+   "挖矿告警",
+   "挖矿病毒",
+   "cpu 跑满",
+   "cpu 飙高",
+   "cpu 占满",
+   "xmrig",
+   "kdevtmpfsi",
+   "kinsing",
+   "恶意进程",
+   "矿池",
+   "cryptomining",
+   "cryptojacking",
+   "coin mining",
+   "mining alert",
+   "mining pool",
+   "malicious process",
+   "挖矿程序",
+   "被植入挖矿"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-mining-attack-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-mining-attack-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-mining-attack-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-mining-attack-diagnosis/",
+   "fileCount": 22,
+   "totalBytes": 154317,
+   "packageDigest": "9fc6f69df2bd6b47c0b016edda7d18258f2039fe46c785a243eb6b55c8ffe4af",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 12804,
+     "blobSha": "7c01d8b6035467e9b5e1980d084af15e7b62ecd5"
+    },
+    {
+     "path": "references/detection_flow.md",
+     "size": 3637,
+     "blobSha": "fe332b512c8931eabecd08d811f77701426f9320"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/mining_indicators.md",
+     "size": 2887,
+     "blobSha": "0c8ff103445fb3c94e8d54811442915ae8d0e2a8"
+    },
+    {
+     "path": "references/module1_alert_detection.md",
+     "size": 4562,
+     "blobSha": "a6a7a18b5bca99ba67f1bb7b4a0cdb4720e633e7"
+    },
+    {
+     "path": "references/module2_alert_detail_ioc.md",
+     "size": 2639,
+     "blobSha": "c023b3563776c71bd5d24617630bd18618b69bf9"
+    },
+    {
+     "path": "references/module3_affected_assets.md",
+     "size": 2077,
+     "blobSha": "75c67c07262a4867db30836ac905907f05615282"
+    },
+    {
+     "path": "references/module4_attack_surface.md",
+     "size": 3224,
+     "blobSha": "d614d36db4756c0a51ee4ec617ad1a4993f6ad8e"
+    },
+    {
+     "path": "references/module5_remediation_best_practices.md",
+     "size": 5732,
+     "blobSha": "aa0be3786fbf6a622b5bfa848a499eab8a238535"
+    },
+    {
+     "path": "references/module6_corroboration.md",
+     "size": 4314,
+     "blobSha": "79e5d42271af0c5a4a38997105ba1f49d8676a45"
+    },
+    {
+     "path": "references/module7_deep_scan.md",
+     "size": 2596,
+     "blobSha": "daa5f012869128be1fdcdbb5f22ade601bc7a4b6"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 3271,
+     "blobSha": "9f482286ecc7e7d79f1451cde366838733af6099"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 17153,
+     "blobSha": "fca3e2136977f4060cb057e07e8c766fbe8ebded"
+    },
+    {
+     "path": "scripts/_constants.py",
+     "size": 5180,
+     "blobSha": "6385db9f9f81566e747dbb53e5b6eca8e6bbcd7e"
+    },
+    {
+     "path": "scripts/mining_investigation.py",
+     "size": 40604,
+     "blobSha": "7f2ee9c7f76eb5a2a9000e3b389c9369c2f04b4e"
+    },
+    {
+     "path": "scripts/query_alert_detail.py",
+     "size": 7388,
+     "blobSha": "1f9683d46fcdd0a6bcbd38e9749d744ac5bdc52d"
+    },
+    {
+     "path": "scripts/query_attack_surface.py",
+     "size": 7399,
+     "blobSha": "14d1db46c030e012bef140bc92a5107d992caa2c"
+    },
+    {
+     "path": "scripts/query_cpu_metrics.py",
+     "size": 5502,
+     "blobSha": "b9af5b7afd668a72ab0020a4fe46bdc983647190"
+    },
+    {
+     "path": "scripts/query_deep_scan.py",
+     "size": 8969,
+     "blobSha": "9d32fea6bdfa52cc2671ff6812037422eee2a424"
+    },
+    {
+     "path": "scripts/query_intrusion_trace.py",
+     "size": 5538,
+     "blobSha": "9449f8df23a84159d019afd97ab1845abb0ce0b6"
+    },
+    {
+     "path": "scripts/query_mining_alerts.py",
+     "size": 8285,
+     "blobSha": "d4235b53df2299756e9f0c3233a5241dd0d6d14e"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 537,
+     "blobSha": "c20e5eb88a83826d9e189ece97aefaad0680145c"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-ak-leak-incident-response",
+  "title": "AK 泄露应急调查",
+  "titleEn": "AccessKey leak incident response",
+  "summary": "排查 AccessKey 泄露事件：告警 / IOC / 影响面 / 被盗用操作链，输出取证报告",
+  "summaryEn": "Investigates an AccessKey leak: alerts, indicators, blast radius and abused action chains, with a forensic report",
+  "product": "security",
+  "product_terms": [
+   "云安全中心",
+   "安全中心",
+   "sas",
+   "aegis",
+   "云盾",
+   "accesskey",
+   "access key",
+   "ecs",
+   "云服务器",
+   "对象存储",
+   "ram",
+   "访问控制"
+  ],
+  "mode": "read-only",
+  "suite": "security",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "accesskey 泄露",
+   "accesskey泄露",
+   "ak 泄露",
+   "ak泄露",
+   "密钥泄露",
+   "凭据泄露",
+   "ak 被盗",
+   "泄露告警",
+   "收到短信",
+   "泄露风险",
+   "accesskey leaked",
+   "ak leaked",
+   "secret key exposed",
+   "credential compromised",
+   "ak leak alert",
+   "泄露",
+   "泄漏",
+   "accesskey",
+   "access_key",
+   "access key",
+   "leaked",
+   "exposed",
+   "compromised",
+   "异常调用",
+   "非本人",
+   "被盗用",
+   "陌生 ip"
+  ],
+  "excludes": [
+   "信息泄露漏洞",
+   "漏洞"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-ak-leak-incident-response",
+   "github_path": "skills/others/cseskillshub/alibabacloud-ak-leak-incident-response",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-ak-leak-incident-response"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-ak-leak-incident-response/",
+   "fileCount": 18,
+   "totalBytes": 205680,
+   "packageDigest": "e51cfd633e459681089b77dd8327e0705ca04eb9fb7ca26e4238d3acbb8f2c1c",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 12172,
+     "blobSha": "86628dbffa5a45c412182b87dff8126ae1f353f8"
+    },
+    {
+     "path": "references/high_risk_api_list.md",
+     "size": 7098,
+     "blobSha": "b2ca0f1e14d19ac57585ce2fc03bc75f87d500d2"
+    },
+    {
+     "path": "references/internal_implementation.md",
+     "size": 3205,
+     "blobSha": "8fd1051b5f7285d08a1092c997d399f5dd2c5482"
+    },
+    {
+     "path": "references/investigation_flow.md",
+     "size": 4951,
+     "blobSha": "f2947e78e8f8f74c5e7d16a7cdd2e01dd6175ec3"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/module1_notification_check.md",
+     "size": 7301,
+     "blobSha": "eb5c413bf273d96e3ed80b213dd892866b4317d9"
+    },
+    {
+     "path": "references/module2_ak_lifecycle_lookup.md",
+     "size": 7231,
+     "blobSha": "0250336ccb3f29bd6601944e354b2bddaddd74cb"
+    },
+    {
+     "path": "references/module3_actiontrail_audit.md",
+     "size": 9478,
+     "blobSha": "9692cf3b432c45ebbdffb301286708bd473fa248"
+    },
+    {
+     "path": "references/module4_timeline_report.md",
+     "size": 7071,
+     "blobSha": "a750cec94b74ece3a34e60a37be9967ec7e36a36"
+    },
+    {
+     "path": "references/module5_remediation_best_practices.md",
+     "size": 15629,
+     "blobSha": "99811c45455414ddb74cf5c939b2af6b35ac0014"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 2375,
+     "blobSha": "06c4187917c6f232befe9bda0b942fb80078ecb1"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 27210,
+     "blobSha": "76163a95cb4c066548d3b458b52876d779d07350"
+    },
+    {
+     "path": "scripts/_constants.py",
+     "size": 4385,
+     "blobSha": "886d398cdfc43d5ddbcf2e3d47ae7662bed1383b"
+    },
+    {
+     "path": "scripts/ak_leak_investigation.py",
+     "size": 60066,
+     "blobSha": "787ed3ba123f29b94e0378003f7762f687edbf92"
+    },
+    {
+     "path": "scripts/query_account_info.py",
+     "size": 14547,
+     "blobSha": "cdc458e750ddb49339b0208611ff95b8c6107cfc"
+    },
+    {
+     "path": "scripts/query_actiontrail_audit.py",
+     "size": 10412,
+     "blobSha": "9a4d1d5749cf764843878833ebe1cfcba5315356"
+    },
+    {
+     "path": "scripts/query_notification.py",
+     "size": 11408,
+     "blobSha": "50fb16fc4f8c00a855055b3a12a3de935876dd43"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 1122,
+     "blobSha": "88374bd0f2016c9ba26ef42efbb18bad58132971"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-db-cost-diagnosis",
+  "title": "数据库费用诊断",
+  "titleEn": "Database cost diagnosis",
+  "summary": "解释 RDS / Redis / MongoDB / PolarDB 等数据库账单突增，做计费项拆解与月度归因",
+  "summaryEn": "Explains a sudden database bill (RDS, Redis, MongoDB, PolarDB) by breaking down billing items month over month",
+  "product": "database",
+  "product_terms": [
+   "数据库",
+   "rds",
+   "polardb",
+   "mongodb",
+   "redis",
+   "dbs",
+   "drds",
+   "tidb"
+  ],
+  "mode": "read-only",
+  "suite": "database",
+  "weight": 2,
+  "version": "0.0.2",
+  "scenes": [
+   "数据库账单",
+   "账单暴涨",
+   "rds 费用",
+   "费用异常",
+   "账单突增",
+   "为什么这么贵",
+   "费用高",
+   "计费异常",
+   "释放还计费",
+   "成本异常",
+   "database bill",
+   "db cost spike",
+   "database cost anomaly",
+   "unexpected database charges",
+   "rds bill breakdown",
+   "扣费",
+   "欠费",
+   "账单",
+   "扣款",
+   "费用",
+   "成本",
+   "费用明细",
+   "扣费明细",
+   "账单明细",
+   "花的钱"
+  ],
+  "excludes": [
+   "云安全",
+   "安全中心",
+   "waf",
+   "ddos",
+   "扩容",
+   "升配",
+   "变配",
+   "规格",
+   "会影响",
+   "会不会",
+   "卡住"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-db-cost-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-db-cost-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-db-cost-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-db-cost-diagnosis/",
+   "fileCount": 15,
+   "totalBytes": 249068,
+   "packageDigest": "14ce7fac346191f143e283f190e05ca3f7ac474a21bfa8582037201f6a410c51",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 24736,
+     "blobSha": "dc177431b043572643b5e803809bfa2328cefac5"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/module1_cost_query.md",
+     "size": 11607,
+     "blobSha": "18562003b562f96f5901581948816e009f992bf4"
+    },
+    {
+     "path": "references/module2_cost_faq.md",
+     "size": 19886,
+     "blobSha": "16d3b1d6fa403214625994b0788c218bbbaa92f2"
+    },
+    {
+     "path": "references/module3_cost_audit.md",
+     "size": 9180,
+     "blobSha": "ebe4fdcef9b4f78fa21e2504c148c621d277e5c6"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 6048,
+     "blobSha": "56609ce12ea4a28319dbfe0ec427ef9eb597cf2d"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 22360,
+     "blobSha": "f0d918c5ae4bc7ba6ef2e39be8e4e7dfcffd2239"
+    },
+    {
+     "path": "scripts/_constants.py",
+     "size": 19019,
+     "blobSha": "3d2f72d7ef1f151c0f673fb90d3a2270d79e9c51"
+    },
+    {
+     "path": "scripts/audit_idle_instances.py",
+     "size": 24948,
+     "blobSha": "beaa83e29ae195a89ab5a86168f4dd70917efc9c"
+    },
+    {
+     "path": "scripts/audit_paid_features.py",
+     "size": 24847,
+     "blobSha": "15c5f0c65b60cbb6743344a0bad14867ae0cde8d"
+    },
+    {
+     "path": "scripts/audit_renewal_orders.py",
+     "size": 31993,
+     "blobSha": "bcbade84a17ca792d612ee67d09697f454f7ab2c"
+    },
+    {
+     "path": "scripts/query_cost_trend.py",
+     "size": 24931,
+     "blobSha": "e9d5c6e21eeae5c56e8eeaf8425c31f86fa8cafb"
+    },
+    {
+     "path": "scripts/query_instance_bill.py",
+     "size": 24485,
+     "blobSha": "d0658938654070bd328682492080bef222d52d77"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 411,
+     "blobSha": "1708b0a5211384039e50c878e2167418f3dff9cc"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4598,
+     "blobSha": "086d4aa022d451b83ba8fdf63b04092600004afd"
+    }
+   ]
+  },
+  "product_gated": true
+ },
+ {
+  "slug": "alibabacloud-actiontrail-diagnosis",
+  "title": "操作审计追溯",
+  "titleEn": "Operation audit trail",
+  "summary": "追溯账号操作历史：谁在何时对资源做了什么（控制台登录 / API 调用 / 读写操作）",
+  "summaryEn": "Reconstructs who did what on your account and when (console logins, API calls, read and write operations)",
+  "product": "audit",
+  "product_terms": [
+   "操作审计",
+   "actiontrail",
+   "审计事件"
+  ],
+  "mode": "read-only",
+  "suite": "audit",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "操作审计",
+   "谁删除了",
+   "谁修改了",
+   "操作记录",
+   "审计日志",
+   "什么时候操作",
+   "操作历史",
+   "谁创建了",
+   "操作日志",
+   "谁改的",
+   "audit log",
+   "operation history",
+   "who deleted",
+   "who changed",
+   "operation trace",
+   "actiontrail",
+   "有变动吗",
+   "最近有变动"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-actiontrail-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-actiontrail-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-actiontrail-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-actiontrail-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 171020,
+   "packageDigest": "fd417f1168adad9e2c889f2ec24136d66f5053f9fefeb7c2bcbeb3a699d5bf92",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 16219,
+     "blobSha": "cf6f7e1ccefa0d352c7bdf1f81dbabde0ef80c75"
+    },
+    {
+     "path": "references/api-reference.md",
+     "size": 4650,
+     "blobSha": "cc52370dd807bd90fce5de597b9fbfd4c40a0435"
+    },
+    {
+     "path": "references/lookup-attribute.md",
+     "size": 3234,
+     "blobSha": "5d85d6b306e4bf92896a336e5652f784d5a31243"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/network-events-catalog.md",
+     "size": 56280,
+     "blobSha": "96706bbf26a3d919f1fb9b72a596a644d7347040"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1640,
+     "blobSha": "ef716421421d394da85c6f25239038489c1ce27f"
+    },
+    {
+     "path": "references/service-mapping.md",
+     "size": 12287,
+     "blobSha": "712dccc34f537874dedd68131e25f4366e689a45"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 31120,
+     "blobSha": "d5906bad2a4505a750325098d8c05cbc8a0b05cf"
+    },
+    {
+     "path": "scripts/lookup_events.py",
+     "size": 44375,
+     "blobSha": "65ce2ada14aaa911d3f6a6fd582e19aac62f3e0a"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 1196,
+     "blobSha": "68aad91b888e96ae144abcda0c77fb7ed4af3d8b"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-live-assistant",
+  "title": "直播质量与安全诊断",
+  "titleEn": "Live streaming quality and protection diagnosis",
+  "summary": "诊断直播卡顿 / 花屏 / 推拉流失败 / 音画不同步，探测直播 CDN 节点与防盗播",
+  "summaryEn": "Diagnoses stuttering, pixelation, push or pull failures and audio-video drift, probes live CDN nodes and checks hotlink protection",
+  "product": "live",
+  "product_terms": [
+   "直播",
+   "rts",
+   "推流",
+   "拉流"
+  ],
+  "mode": "read-only",
+  "suite": "live",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "直播卡顿",
+   "直播花屏",
+   "推流失败",
+   "拉流失败",
+   "音画不同步",
+   "直播延迟",
+   "直播盗播",
+   "直播账单",
+   "直播流异常",
+   "直播地址",
+   "live stream stuttering",
+   "live stream pixelation",
+   "push stream failed",
+   "pull stream failed",
+   "out of sync",
+   "live traffic theft",
+   "视频直播",
+   "直播流",
+   "点播",
+   "播放失败",
+   "播放不了",
+   "推流",
+   "拉流",
+   "转码",
+   "鉴权失败",
+   "播放地址",
+   "直播域名",
+   "直播录制",
+   "断流",
+   "rtmp",
+   "hls",
+   "flv"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-live-assistant",
+   "github_path": "skills/others/cseskillshub/alibabacloud-live-assistant",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-live-assistant"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-live-assistant/",
+   "fileCount": 10,
+   "totalBytes": 143044,
+   "packageDigest": "a546f7373213ecf55ce60a36bd48a3c1eae4b15365cf30fa2755630f304b432c",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 19153,
+     "blobSha": "36dfbb91c69283e010f2d6dae1f8d941c342c682"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1900,
+     "blobSha": "43a0bfb37cacd974e5f1bbeb18c420a90395b1ea"
+    },
+    {
+     "path": "references/security-hardening-guide.md",
+     "size": 3904,
+     "blobSha": "b20a4ee5d55b18622cfc29f065d4f100e56d31b9"
+    },
+    {
+     "path": "references/stream-quality-troubleshooting.md",
+     "size": 6455,
+     "blobSha": "cbc7404ef9383b34ed99f2a53547cf0eb6443bf2"
+    },
+    {
+     "path": "scripts/live_node.py",
+     "size": 12206,
+     "blobSha": "91293cde9353139f5ee0e0ab83129325d0788a86"
+    },
+    {
+     "path": "scripts/live_quality.py",
+     "size": 23632,
+     "blobSha": "2607c647983c5a517125c6d55a3d80307fe90fe4"
+    },
+    {
+     "path": "scripts/live_recorder.py",
+     "size": 20755,
+     "blobSha": "26cce283cda8190c185ded010953eec2b673e2c5"
+    },
+    {
+     "path": "scripts/live_stream_url_generator.py",
+     "size": 16284,
+     "blobSha": "666b283cd00599eb4df83ae01421bd322d36bf5c"
+    },
+    {
+     "path": "scripts/live_theft_handler.py",
+     "size": 38736,
+     "blobSha": "9df49bee731e6ddf83af0febc00433cebc01d085"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-help-doc-search",
+  "title": "帮助文档检索",
+  "titleEn": "Help documentation search",
+  "summary": "检索阿里云帮助文档与 OpenAPI 契约（错误码 / 参数语义 / 配额 / 计费规则）",
+  "summaryEn": "Searches Alibaba Cloud help docs and OpenAPI contracts for error codes, parameter semantics, quotas and billing rules",
+  "product": "help",
+  "doc_fallback": true,
+  "product_terms": [
+   "帮助中心",
+   "help center"
+  ],
+  "mode": "read-only",
+  "suite": "help",
+  "weight": 3,
+  "version": "0.0.3",
+  "scenes": [
+   "错误码",
+   "什么意思",
+   "怎么配置",
+   "官方文档",
+   "帮助文档",
+   "参数说明",
+   "配额限制",
+   "计费规则",
+   "文档",
+   "error code meaning",
+   "how to fix this error",
+   "quota and limits",
+   "billing rules",
+   "troubleshooting guide",
+   "如何配置",
+   "怎么设置",
+   "如何设置",
+   "怎么添加",
+   "如何添加",
+   "怎么修改",
+   "如何修改",
+   "怎么开通",
+   "如何开通",
+   "怎么申请",
+   "如何申请",
+   "怎么操作",
+   "如何操作",
+   "如何更改",
+   "怎么更改",
+   "在哪里看",
+   "在哪里查",
+   "在哪里找",
+   "怎么查",
+   "如何查",
+   "怎么查看",
+   "如何查看",
+   "如何进行",
+   "有什么区别",
+   "如何计费",
+   "怎么计费",
+   "计费方式",
+   "如何收费",
+   "怎么收费",
+   "在哪里填"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-help-doc-search",
+   "github_path": "skills/others/cseskillshub/alibabacloud-help-doc-search",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-help-doc-search"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-help-doc-search/",
+   "fileCount": 23,
+   "totalBytes": 319931,
+   "packageDigest": "38642e4ead70f6d0ec1effa9f403b92f7aa846f629d617a2733b47b0d9da9405",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 20901,
+     "blobSha": "62e1b119d397cf7890c27177e41d75c7b14ecfff"
+    },
+    {
+     "path": "references/api-metadata.md",
+     "size": 2263,
+     "blobSha": "0e6a79ff5ae87ec3e60f201c98a018f5c3d83b44"
+    },
+    {
+     "path": "references/ecs-knowledge-faq.md",
+     "size": 6843,
+     "blobSha": "6d7e7b78b079aa006e38ef0d0dd7daadd1203e5b"
+    },
+    {
+     "path": "references/ecs-scenario-guide.md",
+     "size": 4208,
+     "blobSha": "edc8fb1689ad7fb7d16f2a90e1a9de36b6d955e7"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "966c12532ac7cec383daebe9a8bf0ed5c9a1d991"
+    },
+    {
+     "path": "references/product-codes.md",
+     "size": 8322,
+     "blobSha": "fe68eb857586236d2b194c7b246fd52d08079aef"
+    },
+    {
+     "path": "references/query-construction.md",
+     "size": 9658,
+     "blobSha": "ed6ca890e88360f125c63fc2b40dfe03f8b74957"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 671,
+     "blobSha": "92e0c2a9e09aa22b71606694c6e68fa7cf09e286"
+    },
+    {
+     "path": "references/search-backend.md",
+     "size": 47766,
+     "blobSha": "025d92574a3808abb21453781db06ca6a48da344"
+    },
+    {
+     "path": "scripts/aliyun_help.py",
+     "size": 14007,
+     "blobSha": "2b6852e25581aa5e7e523dcbae271ff7c1b50552"
+    },
+    {
+     "path": "scripts/help_api_meta.py",
+     "size": 11880,
+     "blobSha": "3d4db2b31ac7491620056634b357c3e7d0f5d924"
+    },
+    {
+     "path": "scripts/help_cache.py",
+     "size": 12417,
+     "blobSha": "c4216531a7ad5e2256fd3af598400dd7e2374355"
+    },
+    {
+     "path": "scripts/help_core.py",
+     "size": 24226,
+     "blobSha": "c7e554b442cf931aa536497d2d2f7360fdb770f9"
+    },
+    {
+     "path": "scripts/help_http.py",
+     "size": 10309,
+     "blobSha": "0f22db63084adf304af50470b3750f6a078ab377"
+    },
+    {
+     "path": "scripts/help_llms_index.py",
+     "size": 20965,
+     "blobSha": "5a32f347907844f3434c6d38121d0c43faf0e64d"
+    },
+    {
+     "path": "scripts/help_probe.py",
+     "size": 4404,
+     "blobSha": "8e1899a31a86d1b200fbd5fcc7c526494dea8dc3"
+    },
+    {
+     "path": "scripts/help_query.py",
+     "size": 12936,
+     "blobSha": "956543ac97feea8e22bc353592af72b3f02e32a8"
+    },
+    {
+     "path": "scripts/help_read.py",
+     "size": 5810,
+     "blobSha": "47671e78061436ae2238a13a9f895d2cfe22a15c"
+    },
+    {
+     "path": "scripts/help_render.py",
+     "size": 14587,
+     "blobSha": "fa6d382e375c2b0d9e41d89d9370bde60320be07"
+    },
+    {
+     "path": "scripts/help_search.py",
+     "size": 34277,
+     "blobSha": "f0d05c52ab1bf47fe40c08958653869af216a4b1"
+    },
+    {
+     "path": "scripts/help_search_cn.py",
+     "size": 3450,
+     "blobSha": "3289e68748e28346e2099772bf355d0b1091f184"
+    },
+    {
+     "path": "scripts/help_search_intl.py",
+     "size": 8822,
+     "blobSha": "7060b9307fcc3fe10036afa88c14f94292fe479c"
+    },
+    {
+     "path": "scripts/help_selftest.py",
+     "size": 41190,
+     "blobSha": "386867786d9096653b7a0f31ab1c0e63ff0dfdbc"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-access-log-trace-diagnosis",
+  "title": "OSS 访问日志溯源",
+  "titleEn": "OSS access log trace",
+  "summary": "追踪桶 / 对象的访问记录：谁访问了、哪个 IP 下载了、日志是否开启",
+  "summaryEn": "Traces who accessed a bucket or object, which IP downloaded it and whether logging was enabled",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "访问日志",
+   "谁下载了",
+   "谁访问了",
+   "访问记录",
+   "日志没开",
+   "异常访问",
+   "哪个ip",
+   "删除记录",
+   "访问溯源",
+   "日志查询",
+   "who accessed my files",
+   "access log not enabled",
+   "which ip downloaded",
+   "who deleted my object",
+   "trace access records"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-access-log-trace-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-access-log-trace-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-access-log-trace-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-access-log-trace-diagnosis/",
+   "fileCount": 27,
+   "totalBytes": 471348,
+   "packageDigest": "a34769970bfe7dc301834a4f35ca6125e4a3fb29a12d3f0ffec87936dabb784e",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 36212,
+     "blobSha": "5f2a21035268b519d8129549cb42a5ec7b78fa4f"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/module1_log_source.md",
+     "size": 13953,
+     "blobSha": "598327a76d4848041e63ecac199908b51f57b0a2"
+    },
+    {
+     "path": "references/module2_request_trace.md",
+     "size": 9073,
+     "blobSha": "19f26e3d6deddffeaf66d27f6e11a51d61fb0cae"
+    },
+    {
+     "path": "references/module3_error_codes.md",
+     "size": 18870,
+     "blobSha": "b1c7ac8dea2da71c8fadffcb9aa65209e9012d5d"
+    },
+    {
+     "path": "references/module4_policy_analysis.md",
+     "size": 11508,
+     "blobSha": "ba109444d8a1d94eb133fcdb6139443a840f921b"
+    },
+    {
+     "path": "references/module5_escalation.md",
+     "size": 9872,
+     "blobSha": "683b2e7fd1d7725ece8e7af87c928173fc9b25da"
+    },
+    {
+     "path": "references/query-templates.md",
+     "size": 10167,
+     "blobSha": "95cdfe968d19384edbc58898c586b302cc6d11ea"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 9405,
+     "blobSha": "0635683f74c4cae5e96af972c01da55fcbb6f4b7"
+    },
+    {
+     "path": "scripts/_cli.py",
+     "size": 21343,
+     "blobSha": "c25479f9d9604ce7ec14558789550f25cac16c39"
+    },
+    {
+     "path": "scripts/_constants.py",
+     "size": 22568,
+     "blobSha": "28dd8b371d017423cedea34caa92cad09930ef7e"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 17558,
+     "blobSha": "d2e98548403689c49a73428a5d762b976b92932b"
+    },
+    {
+     "path": "scripts/_ec_knowledge.py",
+     "size": 16637,
+     "blobSha": "2cc88ee6f56d807d49b340a5772fb3bf47d9ff15"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 37193,
+     "blobSha": "fb82c9d320272ad6a8d8a1a324b2fc17c1da28f9"
+    },
+    {
+     "path": "scripts/_policy_hit.py",
+     "size": 19079,
+     "blobSha": "3d94b6e5ca4cb9808ec4b2f9b276424f1500c40f"
+    },
+    {
+     "path": "scripts/_report.py",
+     "size": 18282,
+     "blobSha": "762d20c3e77643e9674079b26f389f5c37a24e46"
+    },
+    {
+     "path": "scripts/_rule_common.py",
+     "size": 4112,
+     "blobSha": "4e18ec9645eaff0823a92e21312fc09da076d9f4"
+    },
+    {
+     "path": "scripts/_rules.py",
+     "size": 21127,
+     "blobSha": "58468eb58010f9b0f83c0c019fcc9dd25703029c"
+    },
+    {
+     "path": "scripts/_rules_authz.py",
+     "size": 19680,
+     "blobSha": "bc2da7f2353d302537404f4ab83e4d73870f7b8b"
+    },
+    {
+     "path": "scripts/_rules_resource.py",
+     "size": 20909,
+     "blobSha": "e0c5946a3a3fe0c6262d2b4b806773c2d883075d"
+    },
+    {
+     "path": "scripts/_rules_signature.py",
+     "size": 15101,
+     "blobSha": "4cca519737ba724064768e9f34a8209c72f6260e"
+    },
+    {
+     "path": "scripts/collect_config_evidence.py",
+     "size": 28801,
+     "blobSha": "1f868e6fb04c869f21631461e6b8f103999a98df"
+    },
+    {
+     "path": "scripts/diagnose_access_log.py",
+     "size": 29915,
+     "blobSha": "8333572d1f5145425933a18dd7771a7a74ff1b7f"
+    },
+    {
+     "path": "scripts/log_source_check.py",
+     "size": 18333,
+     "blobSha": "e230cb6a687162db2ab1174ac4158183a635dbd7"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 9440,
+     "blobSha": "5fefc6408b5bd05e4cdcca9a0e86643ce22f11de"
+    },
+    {
+     "path": "scripts/trace_request.py",
+     "size": 32175,
+     "blobSha": "400e20b910fc19c8572122e0028b5381911a1170"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-cross-account-auth-diagnosis",
+  "title": "OSS 跨账号授权诊断",
+  "titleEn": "OSS cross-account authorization diagnosis",
+  "summary": "诊断跨账号访问失败：信任策略 / AssumeRole / 跨账号复制授权",
+  "summaryEn": "Diagnoses cross-account access failures: trust policy, AssumeRole and cross-account replication grants",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 2,
+  "version": "0.0.1",
+  "scenes": [
+   "跨账号访问失败",
+   "跨账号授权",
+   "信任策略",
+   "assumerole 失败",
+   "跨账号复制报错",
+   "跨账号迁移",
+   "另一个账号",
+   "跨账号读不了",
+   "授权失败",
+   "扮演角色失败",
+   "cross-account access failed",
+   "trust policy error",
+   "assumerole failed",
+   "peer account cannot read",
+   "跨账号",
+   "跨账户",
+   "角色授权",
+   "另一个账号访问",
+   "跨账号访问",
+   "跨账号挂载"
+  ],
+  "excludes": [
+   "dts",
+   "rds",
+   "数据库",
+   "postgresql",
+   "mysql",
+   "迁移中心",
+   "esa",
+   "站点",
+   "迁移服务器",
+   "实例跨账号",
+   "跨账号迁移",
+   "服务器迁移"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-cross-account-auth-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-cross-account-auth-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-cross-account-auth-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-cross-account-auth-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 213512,
+   "packageDigest": "a10cc97da921680fa088cdad1fbdbf2c29744fb4ce2d505c6860fe80f45bc088",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 30705,
+     "blobSha": "8386948e066433611d8478a8b0bd821594272a76"
+    },
+    {
+     "path": "references/auth-config-templates.md",
+     "size": 12559,
+     "blobSha": "7aca6139aadf7218f70ed5074d2b6a96f280df50"
+    },
+    {
+     "path": "references/cross-account-auth-decision-tree.md",
+     "size": 18120,
+     "blobSha": "5530222d821c09b7ff32844e28bc5dc88f0321a9"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 7535,
+     "blobSha": "64e8aeadbdcc3e6d91247faaf4c99a69faa8f874"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 19234,
+     "blobSha": "ab1d631f813fbdd92f3ed00a0f525b51d303fa4c"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 35115,
+     "blobSha": "57122fb48313248cff7aae817efe9aedbb8361aa"
+    },
+    {
+     "path": "scripts/oss_cross_account_auth_diagnosis.py",
+     "size": 85386,
+     "blobSha": "23a50cf387c407198a94fda404810c121d565551"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4823,
+     "blobSha": "586a5d20c84d03a5d64b6ad2581e98d86a0c751e"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-image-processing-diagnosis",
+  "title": "OSS 图片处理诊断",
+  "titleEn": "OSS image processing diagnosis",
+  "summary": "诊断 x-oss-process 报错、图片样式 / 水印不生效、预览失败与原图保护 403",
+  "summaryEn": "Diagnoses x-oss-process errors, styles or watermarks not applied, preview failures and original-image-protection 403s",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "x-oss-process",
+   "图片处理报错",
+   "图片样式不生效",
+   "水印没加",
+   "图片预览失败",
+   "原图保护",
+   "图片处理400",
+   "webp 转换",
+   "heic 缩略图",
+   "图片处理错误",
+   "x-oss-process error",
+   "image style not working",
+   "watermark not applied",
+   "image preview fails",
+   "original image protection 403",
+   "图片处理",
+   "图片样式",
+   "缩略图",
+   "图片压缩",
+   "图片水印"
+  ],
+  "excludes": [
+   "计费规则"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-image-processing-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-image-processing-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-image-processing-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-image-processing-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 180678,
+   "packageDigest": "fc0a589883f32b2ace338d1addf04ab439610ca8f2f6fc7f6b7cf50a552cd0a6",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 27175,
+     "blobSha": "8b62ba18b24a7d842e8263b1649701669aaa87f4"
+    },
+    {
+     "path": "references/image-processing-playbook.md",
+     "size": 14129,
+     "blobSha": "833b98683ebc634358c78507b1ea4e1d448047cf"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/params-limits.md",
+     "size": 11098,
+     "blobSha": "c468acbbdde21622ba268f8597e782ae3c7f2a27"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4895,
+     "blobSha": "565c00ed89298f1e88f409657022b967acfb6d65"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 22542,
+     "blobSha": "5f1c75cb205a4d3fd9fc7334177a4305b9720406"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 39960,
+     "blobSha": "7a3da3e9540046707a8ffb73beb1704913ccfe39"
+    },
+    {
+     "path": "scripts/image_processing_diagnosis.py",
+     "size": 56245,
+     "blobSha": "7077ef24467eaff787bf995a53c086ffa6760a21"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4599,
+     "blobSha": "4a243154d7aac11785ce8d9e45c5c781b1132ceb"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-cdn-origin-config-diagnosis",
+  "title": "OSS 回源配置诊断",
+  "titleEn": "OSS back-to-origin configuration diagnosis",
+  "summary": "诊断 CDN 回源 OSS 失败：私有桶回源 403、流量绕过 CDN、回源域名 / 端口错误",
+  "summaryEn": "Diagnoses CDN origin fetch failures from OSS: private bucket 403s, traffic bypassing CDN, wrong origin host or port",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "回源 403",
+   "回源失败",
+   "私有bucket回源",
+   "流量绕过cdn",
+   "回源地址错",
+   "cdn 域名离线",
+   "回源端口",
+   "回源配置",
+   "回源域名",
+   "cdn 回源",
+   "cdn back-to-origin 403",
+   "private bucket cdn origin",
+   "traffic bypasses cdn",
+   "origin host misconfigured",
+   "cdn domain offline"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-cdn-origin-config-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-cdn-origin-config-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-cdn-origin-config-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-cdn-origin-config-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 138902,
+   "packageDigest": "c4beb9bf980a676667e95fdf8c0306a1e089eead8c45ecead15efff7bc1f22e5",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 20630,
+     "blobSha": "c247b4e994f4b73d2585db26ab7638e4b169bf52"
+    },
+    {
+     "path": "references/bypass-detection.md",
+     "size": 3481,
+     "blobSha": "f8c71f7259cd51098e12b023c4a034ecfdd6ac7a"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/origin-auth-playbook.md",
+     "size": 6064,
+     "blobSha": "e4226d95185054dc396c9674fd17caf127e148a1"
+    },
+    {
+     "path": "references/origin-config-checklist.md",
+     "size": 8575,
+     "blobSha": "8218609547f40b9eb12cdd0fcbb68e4278d339da"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4981,
+     "blobSha": "a49dd470e534b0fbeae3bbbeec92b9e6061b1ae7"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14687,
+     "blobSha": "4c0402368d4073dbb23bf288709142a4719c68ae"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 23137,
+     "blobSha": "634a10b6b37ab681acc46e53f9c7c3a0bac25297"
+    },
+    {
+     "path": "scripts/origin_config_diagnosis.py",
+     "size": 52525,
+     "blobSha": "7cd61a7b8cd33fe24bc75b40f8ba8bb989d6402f"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 88,
+     "blobSha": "ac90fa6a19fc95f332f8ea7f09c2d847b442a63d"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4715,
+     "blobSha": "0434c6929298b990e56a2a9aead633afb1da93c6"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-event-notification-diagnosis",
+  "title": "OSS 事件通知诊断",
+  "titleEn": "OSS event notification diagnosis",
+  "summary": "诊断事件通知不触发、上传回调失败（CallbackFailed / 回调超时）",
+  "summaryEn": "Diagnoses notifications that never fire and upload callback failures (CallbackFailed, callback timeouts)",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 2,
+  "version": "0.0.1",
+  "scenes": [
+   "事件通知不触发",
+   "回调失败",
+   "callbackfailed",
+   "回调 502",
+   "回调超时",
+   "上传回调",
+   "mns 通知",
+   "通知规则",
+   "事件通知",
+   "回调报错",
+   "event notification not triggering",
+   "upload callback failed",
+   "callback 502",
+   "callback timeout"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-event-notification-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-event-notification-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-event-notification-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-event-notification-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 140973,
+   "packageDigest": "5593368a0821d2d85ff18513e5fb206bf57a971dec6ff62d9449a4f88e4f815a",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 24887,
+     "blobSha": "db8eaf4db1707cac6262632c78c48fe053905b12"
+    },
+    {
+     "path": "references/callback-troubleshooting.md",
+     "size": 9244,
+     "blobSha": "8766756bd644bca04ab39cd9124d7356cd198c63"
+    },
+    {
+     "path": "references/event-notification-rules.md",
+     "size": 5561,
+     "blobSha": "27548c929366a6a9d7c9e304242589078486206f"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4817,
+     "blobSha": "b06249fe982818845632a248744d1caeec1d06ad"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14811,
+     "blobSha": "a07a1dd0de7857479c2168e142e521fdb074ac9a"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 36640,
+     "blobSha": "5643ae2cb2ebb43f822c1972becd9af638e63037"
+    },
+    {
+     "path": "scripts/oss_event_notification_diagnosis.py",
+     "size": 40221,
+     "blobSha": "8e588d6012df55614f8dc150d442117ce22137ae"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4757,
+     "blobSha": "264e8b319d5224422383d044b7fc573883ffa0f5"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-transfer-error-code-diagnosis",
+  "title": "OSS 传输错误码诊断",
+  "titleEn": "OSS transfer error code diagnosis",
+  "summary": "诊断上传 / 下载报错：403 AccessDenied、SignatureDoesNotMatch、超时、EntityTooLarge 等",
+  "summaryEn": "Diagnoses upload and download errors such as 403 AccessDenied, SignatureDoesNotMatch, timeouts and EntityTooLarge",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 4,
+  "version": "0.0.2",
+  "scenes": [
+   "403 accessdenied",
+   "signaturedoesnotmatch",
+   "上传报错",
+   "下载报错",
+   "请求超时",
+   "entitytoolarge",
+   "slowdown",
+   "invalidaccesskeyid",
+   "token 过期",
+   "上传失败",
+   "requesttimeout",
+   "securitytokenexpired",
+   "v1 signature",
+   "签名错误",
+   "签名不匹配",
+   "签名无效",
+   "签名校验失败",
+   "无权限",
+   "没有权限",
+   "拒绝访问",
+   "权限不足",
+   "访问被拒绝"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-transfer-error-code-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-transfer-error-code-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-transfer-error-code-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-transfer-error-code-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 162462,
+   "packageDigest": "f4599e62b5ee86edf9697bff073d5ec24faa0e166e0235b0b4a808bc32cc3085",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 19405,
+     "blobSha": "987a020fa21db8fb7fcc568a62d5438685838c67"
+    },
+    {
+     "path": "references/error-code-catalog.md",
+     "size": 20720,
+     "blobSha": "95ed6aa436051d58ef669f160ee2846a79808ff1"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1157,
+     "blobSha": "41cfd865949d41b1998fed7bf71b2646bbd472b1"
+    },
+    {
+     "path": "references/scope-and-limitations.md",
+     "size": 4324,
+     "blobSha": "167f95c1bac5cc02d1f788015426a0a1b29c934a"
+    },
+    {
+     "path": "references/troubleshooting-playbook.md",
+     "size": 10869,
+     "blobSha": "b1fb737b62b2d7c36b9fb9f4da2d787862d4e435"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 17800,
+     "blobSha": "f838dac39b9bfc7c6a3aef2f122390637485a85b"
+    },
+    {
+     "path": "scripts/_error_catalog.py",
+     "size": 48990,
+     "blobSha": "34006aa35feddf5b09360470fa89b4e1d59a027f"
+    },
+    {
+     "path": "scripts/oss_transfer_error_diagnosis.py",
+     "size": 38932,
+     "blobSha": "cbbf602868a7327cdb37dee4a97842d6a3d9f290"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 246,
+     "blobSha": "729b33a53dcacc5bcee11d0061ced3dadaacddf3"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-transfer-acceleration-diagnosis",
+  "title": "OSS 传输加速诊断",
+  "titleEn": "OSS transfer acceleration diagnosis",
+  "summary": "诊断传输加速不生效、跨境访问慢与加速费用",
+  "summaryEn": "Diagnoses acceleration that does not take effect, slow cross-border access and acceleration charges",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 2,
+  "version": "0.0.1",
+  "scenes": [
+   "传输加速",
+   "加速不生效",
+   "oss-accelerate",
+   "跨境访问慢",
+   "海外上传慢",
+   "加速费用",
+   "跨境上传",
+   "访问慢",
+   "加速域名",
+   "传输慢",
+   "transfer acceleration not working",
+   "cross-border access slow",
+   "overseas upload slow"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-transfer-acceleration-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-transfer-acceleration-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-transfer-acceleration-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-transfer-acceleration-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 159939,
+   "packageDigest": "d0277f70536e4e563d1638c12c71acaca4bda42ef4b42f7c25ff91a7755d6415",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 28266,
+     "blobSha": "735450ee2db13dbfc74be1a25b4563606209c633"
+    },
+    {
+     "path": "references/accelerator-vs-transfer-acceleration.md",
+     "size": 8998,
+     "blobSha": "20b3340860cd0ae5447fb8e0549a18dfb71d6dee"
+    },
+    {
+     "path": "references/adoption-decision-tree.md",
+     "size": 6783,
+     "blobSha": "a2e692f08ad240e2b0eba518ae14909928ddebf3"
+    },
+    {
+     "path": "references/fee-facts.md",
+     "size": 4243,
+     "blobSha": "6046b115b6a2e8f8b1d4cd2068d9bf881ee6a5d3"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5020,
+     "blobSha": "fe9cf7228dfc0af4aa591c5f6477624edd3017c7"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 26978,
+     "blobSha": "e8f3f56a6ad87e184858c687a39a891df1fba05c"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 33757,
+     "blobSha": "a77e76d8cda960af3b3c42a067eb35330b231440"
+    },
+    {
+     "path": "scripts/oss_transfer_acceleration_diagnosis.py",
+     "size": 41167,
+     "blobSha": "81f56544bc83e343bd3081e278d978c639e18983"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4692,
+     "blobSha": "c04175b98560507001522dcf939269eb367016d7"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-quota-throttling-diagnosis",
+  "title": "OSS 限流限速诊断",
+  "titleEn": "OSS throttling diagnosis",
+  "summary": "诊断持续 503 SlowDown、QPS / 带宽超限与资源池 QoS 限制",
+  "summaryEn": "Diagnoses repeated 503 SlowDown responses, QPS or bandwidth limits and resource-pool QoS caps",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "503 slowdown",
+   "被限流",
+   "限速",
+   "qps 超限",
+   "带宽跑满",
+   "一直超时",
+   "totalqpslimit",
+   "配额提升",
+   "频繁 503",
+   "请求被限制",
+   "qps limit exceeded",
+   "bandwidth saturated",
+   "persistent slowdown",
+   "totalqpslimitexceeded",
+   "activerequestlimitexceeded",
+   "限流",
+   "流控",
+   "429",
+   "请求被限流",
+   "超出限制",
+   "超出配额",
+   "速率限制",
+   "带宽瓶颈"
+  ],
+  "excludes": [
+   "ecs",
+   "流量包",
+   "公网流量",
+   "函数计算",
+   "并发度",
+   "实例数",
+   "百炼",
+   "千问",
+   "大模型",
+   "token"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-quota-throttling-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-quota-throttling-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-quota-throttling-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-quota-throttling-diagnosis/",
+   "fileCount": 12,
+   "totalBytes": 138407,
+   "packageDigest": "6a1871b65b9bbb21eeee15fcb23ff47c8461019f4c18f06d0455590cdbc81817",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 25114,
+     "blobSha": "e2357532543dc874263dbab4a38326e40ab04a58"
+    },
+    {
+     "path": "references/diagnosis-tree.md",
+     "size": 4290,
+     "blobSha": "715674a3f1dda404ba21c4a9fef15b0c5e8dff63"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/performance-guide.md",
+     "size": 2670,
+     "blobSha": "b8dd2b25e955eddaccf8f96bda950dd2e195ea02"
+    },
+    {
+     "path": "references/quota-increase.md",
+     "size": 4079,
+     "blobSha": "81d6846eaa5abb7a163c3ec700fd894f518357e7"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4575,
+     "blobSha": "c4d711ea24ccbc15477eee07990f11d3eefd24e2"
+    },
+    {
+     "path": "references/throttling-rules.md",
+     "size": 9909,
+     "blobSha": "7e9dbdc81b05516bc2e73232505f3153de993e93"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14807,
+     "blobSha": "d28e02556d62707db0d1ccf8c09cc8d6707e7826"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 26359,
+     "blobSha": "3c58a4991c73c684a29e1c0ed610ce922ef056f1"
+    },
+    {
+     "path": "scripts/oss_quota_diagnosis.py",
+     "size": 41877,
+     "blobSha": "8bbd05b0ae2e9bade1773fc869547f8fd7368434"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4692,
+     "blobSha": "c9ff1b1f394a8c29ae45d46394843bb007af5292"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-ossfs-mount-diagnosis",
+  "title": "OSS 挂载诊断",
+  "titleEn": "OSS mount diagnosis",
+  "summary": "诊断 ossfs 挂载失败、挂载目录消失、ACK/ACS 存储卷挂载 403",
+  "summaryEn": "Diagnoses ossfs mount failures, vanished mount directories and ACK or ACS storage-volume 403s",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 2,
+  "version": "0.0.1",
+  "scenes": [
+   "ossfs",
+   "挂载失败",
+   "挂载目录",
+   "容器挂载oss",
+   "存储卷403",
+   "挂载报错",
+   "目录不见了",
+   "挂载不上",
+   "ack 挂载",
+   "挂载点",
+   "ossfs mount failed",
+   "mount directory disappeared",
+   "storage volume mount 403",
+   "ossfs archive read 403",
+   "ossfs 挂载",
+   "oss挂载",
+   "mounted"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-ossfs-mount-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-ossfs-mount-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-ossfs-mount-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-ossfs-mount-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 141479,
+   "packageDigest": "1c93e5bd27203b31c42d59c6e802c05422db825ee35e6495a9429b447650254d",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 24669,
+     "blobSha": "f46a5eef766bf2d41a297dad4ef43a0e33c3b162"
+    },
+    {
+     "path": "references/archive-direct-read.md",
+     "size": 4261,
+     "blobSha": "50f67e2601ea97e92d2fcb44d1c689534bc35897"
+    },
+    {
+     "path": "references/container-volume-403.md",
+     "size": 5256,
+     "blobSha": "99518c1f20b3d83eeabfc65a7569c26a63288b75"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ossfs-mount-knowledge.md",
+     "size": 15872,
+     "blobSha": "d49cffd4608f442433560d558cd9fda133c5a1b7"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4618,
+     "blobSha": "1a23a08108b863391e16142e0dbabe692b7f153e"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 15154,
+     "blobSha": "f4a1150bebd9cb3835f3b5837ca57d0e10013bdb"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 26396,
+     "blobSha": "18c47af4891c01e4b57a6d70ec6bc304ba0f9ce1"
+    },
+    {
+     "path": "scripts/ossfs_mount_diagnosis.py",
+     "size": 40585,
+     "blobSha": "90ea3be3befccf6d3c80328e0ddbd0f0af0c8fad"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4633,
+     "blobSha": "279518dc8cca9b0cd90d2f211780de9369dddbc4"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-lifecycle-runtime-diagnosis",
+  "title": "OSS 生命周期与归档诊断",
+  "titleEn": "OSS lifecycle and archive diagnosis",
+  "summary": "诊断生命周期规则不生效、归档对象不可读（解冻 / 恢复中 / InvalidObjectState）",
+  "summaryEn": "Diagnoses lifecycle rules that do not apply and unreadable archived objects (restore pending, InvalidObjectState)",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "生命周期不生效",
+   "归档不能下载",
+   "invalidobjectstate",
+   "恢复中",
+   "解冻",
+   "存储类型转换",
+   "冷归档恢复",
+   "恢复费用",
+   "转储不生效",
+   "归档取回",
+   "lifecycle rule not working",
+   "archive file cannot download",
+   "restorealreadyinprogress",
+   "storage class transition",
+   "生命周期"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-lifecycle-runtime-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-lifecycle-runtime-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-lifecycle-runtime-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-lifecycle-runtime-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 151289,
+   "packageDigest": "e6cee131db7c732468160fa5a538b15c8c939505c857fb421c15b2374a5c329b",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 25495,
+     "blobSha": "6d32bb044d0e27800d3a041801676da1703e2c2b"
+    },
+    {
+     "path": "references/lifecycle-playbook.md",
+     "size": 12472,
+     "blobSha": "65aa38a685e0c35eec19a2e3ba8a90f89ec1aa78"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5162,
+     "blobSha": "65076062acf6605bc4c57c83b2f5341546eb11f3"
+    },
+    {
+     "path": "references/restore-guide.md",
+     "size": 8149,
+     "blobSha": "04eb7ac5e9dd33eeb36ecbe9c341799a045ac0f6"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14692,
+     "blobSha": "2ce0d218ceef0f66d0cd2dde8a036c2e9005bef9"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 32224,
+     "blobSha": "7b165fe80d5cff4d70246980bd484f2458c5fd32"
+    },
+    {
+     "path": "scripts/oss_lifecycle_runtime_diagnosis.py",
+     "size": 48384,
+     "blobSha": "84f5e68dad5557953677372d3c2baba2b4ce0812"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4676,
+     "blobSha": "523a5460cd5728786482c2b93961219576ff7e24"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-endpoint-internal-diagnosis",
+  "title": "OSS 接入点诊断",
+  "titleEn": "OSS endpoint diagnosis",
+  "summary": "诊断 endpoint 选错：no such host、内网 / 公网接入点误用、地域不匹配",
+  "summaryEn": "Diagnoses wrong endpoint choice: no such host, internal versus public endpoint misuse, region mismatch",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "no such host",
+   "指定endpoint",
+   "内网endpoint",
+   "外网流量费",
+   "地域不对",
+   "endpoint 错误",
+   "endpoint 不匹配",
+   "接入点",
+   "endpoint 配置",
+   "内网接入点",
+   "must use specified endpoint",
+   "wrong region endpoint",
+   "endpoint region mismatch"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-endpoint-internal-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-endpoint-internal-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-endpoint-internal-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-endpoint-internal-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 196434,
+   "packageDigest": "17fd264d1ca60aac8fffd12bd3ce788b239c6fc3acde709822abd87af6bd2712",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 29613,
+     "blobSha": "8bb4b6f1806545415d3e37cb348249edcc3ba4fe"
+    },
+    {
+     "path": "references/diagnosis-tree.md",
+     "size": 10283,
+     "blobSha": "302b0ba51be9023c2142fbd3284c0de230275740"
+    },
+    {
+     "path": "references/dial-test-guidance.md",
+     "size": 8276,
+     "blobSha": "5784d4ccbd62564d8f249793c3e0912264ebcecb"
+    },
+    {
+     "path": "references/endpoint-rules.md",
+     "size": 18234,
+     "blobSha": "22b416e9dab29e9236a91001dcc6c307b66e0462"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5028,
+     "blobSha": "ac0da0227e2ca4c37cb2017152dac6e3880d26f3"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 19847,
+     "blobSha": "8fa62617793f81347d86f7a7d142dae6f5f23039"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 33080,
+     "blobSha": "7f54a1cb13ac013b2efd7a2125292392b15ba8f3"
+    },
+    {
+     "path": "scripts/oss_endpoint_diagnosis.py",
+     "size": 67469,
+     "blobSha": "460187bb5c8a3ad72073467bb7f877f9ad53989b"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4569,
+     "blobSha": "31ec285812c08f89acc92c544b4f8be307d3c501"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-security-incident-forensics",
+  "title": "OSS 安全事件取证",
+  "titleEn": "OSS security incident forensics",
+  "summary": "调查 OSS 流量异常 / 盗用 / 陌生文件与未授权下载，输出取证报告",
+  "summaryEn": "Investigates unusual OSS traffic, abuse, unexpected files and unauthorized downloads, with a forensic report",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 4,
+  "version": "0.0.2",
+  "scenes": [
+   "oss 流量暴涨",
+   "半夜流量",
+   "被盗刷",
+   "陌生文件",
+   "桶里多了文件",
+   "未授权下载",
+   "恶意下载",
+   "流量盗用",
+   "异常下载",
+   "突发流量",
+   "oss traffic spike",
+   "traffic abuse",
+   "strange files in my bucket",
+   "unauthorized downloads",
+   "hotlinking abuse",
+   "可疑文件",
+   "异常文件",
+   "多了文件",
+   "陌生目录",
+   "非本人上传",
+   "文件被替换",
+   "异常上传",
+   "未授权访问",
+   "被入侵",
+   "恶意文件",
+   "异常目录",
+   "系统被黑",
+   "被黑",
+   "流量消耗异常",
+   "消耗过快",
+   "下行流量"
+  ],
+  "excludes": [
+   "用完",
+   "重新购买"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-security-incident-forensics",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-security-incident-forensics",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-security-incident-forensics"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-security-incident-forensics/",
+   "fileCount": 12,
+   "totalBytes": 274341,
+   "packageDigest": "b79dfb62bb80b8a399016545b9dc93dcd940ae2372a06f4e282f8cd5f1b6a409",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 29539,
+     "blobSha": "fc577daab2f7e2c76c87e978528f8315b00cc050"
+    },
+    {
+     "path": "references/exposure-check.md",
+     "size": 5487,
+     "blobSha": "09276c2b6a29159f1ed4e2475328e1cfd396e5cd"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 7032,
+     "blobSha": "84b95ab10309dad15aebac4c6bdc821778ab4686"
+    },
+    {
+     "path": "references/traffic-abuse-playbook.md",
+     "size": 15851,
+     "blobSha": "20fcb3ee62e3d9b1ae97c74d0e9069aa2a90fda7"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 18723,
+     "blobSha": "d21a8aea8515ff5d8025361ec9078a41d24dca3a"
+    },
+    {
+     "path": "scripts/_log_evidence.py",
+     "size": 48382,
+     "blobSha": "6f24f53273030e1d9b8ec90081f16841cff66136"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 32328,
+     "blobSha": "11cd3d2ac12f12c680b9a1b6f1c0fe65f54e5928"
+    },
+    {
+     "path": "scripts/_sls_query.py",
+     "size": 23919,
+     "blobSha": "48e391ad87cb6f49c1688f133b6e62f624c80f74"
+    },
+    {
+     "path": "scripts/oss_traffic_forensics.py",
+     "size": 88206,
+     "blobSha": "9c07bee86016184ad454fc6c96600e570487f835"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4839,
+     "blobSha": "bbeb2f110c4ff61041b7acd8b7ad86f2873a18d4"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-direct-access-link-diagnosis",
+  "title": "OSS 直接访问链接诊断",
+  "titleEn": "OSS default link behaviour diagnosis",
+  "summary": "诊断默认域名打开变下载、不能预览、自定义域名绑定与 0003-00000005",
+  "summaryEn": "Diagnoses default-domain links that download instead of preview, custom domain binding and error 0003-00000005",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "打开变下载",
+   "不能预览",
+   "0003-00000005",
+   "自定义域名绑定失败",
+   "域名需要备案",
+   "防盗链误拦",
+   "默认域名",
+   "直接访问",
+   "域名绑定",
+   "访问链接",
+   "open turns into download",
+   "file cannot preview",
+   "custom domain binding failed",
+   "domain requires icp filing"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-direct-access-link-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-direct-access-link-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-direct-access-link-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-direct-access-link-diagnosis/",
+   "fileCount": 12,
+   "totalBytes": 206406,
+   "packageDigest": "d1937e82841d8c61ed6a16a9a16fac78a1d26e93115ce7067bd4030e33a1c6e4",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 30860,
+     "blobSha": "8495f9ce31925f85bde4694fee5e66cb74fdab88"
+    },
+    {
+     "path": "references/domain-binding-guide.md",
+     "size": 3455,
+     "blobSha": "7c6fa183f1e3a17b2a3733e5471d4a40003f35ef"
+    },
+    {
+     "path": "references/ec-0003-00000005-bisection.md",
+     "size": 8717,
+     "blobSha": "3f04016cebb0eab2daf3cbea5d31ed95ede965f1"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/preview-download-playbook.md",
+     "size": 7758,
+     "blobSha": "8bf05670ff336be010fc382ac92fb2363d258b5e"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 6285,
+     "blobSha": "87a84373e52ed908722031a4f24fcf1adbc8e38e"
+    },
+    {
+     "path": "references/referer-rules.md",
+     "size": 8505,
+     "blobSha": "c8eabe879cf2be4d3e9e35dc63a69a9575dbe606"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 16767,
+     "blobSha": "85e80b271325ed99ed769722dc8687b42f69b283"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 34201,
+     "blobSha": "eb02fd78f12a39b658c08991c176f72cb9b29bcc"
+    },
+    {
+     "path": "scripts/oss_direct_access_diagnosis.py",
+     "size": 85098,
+     "blobSha": "1293c6bacc8e67afc880528bba1dfd093c02111a"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4725,
+     "blobSha": "b64f6931209d2df74ce79d51a22d536581c77af0"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-crr-config-check",
+  "title": "OSS 跨区域复制诊断",
+  "titleEn": "OSS cross-region replication diagnosis",
+  "summary": "诊断跨区域复制不生效、复制规则配置错误与 AliyunOSSRole 授权",
+  "summaryEn": "Diagnoses replication that does not run, misconfigured replication rules and AliyunOSSRole grants",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 2,
+  "version": "0.0.1",
+  "scenes": [
+   "跨区域复制不生效",
+   "复制规则报错",
+   "aliyunossrole",
+   "复制删除标记",
+   "冷归档复制",
+   "跨区域复制失败",
+   "复制任务",
+   "数据复制",
+   "异地复制",
+   "复制配置",
+   "cross-region replication not starting",
+   "replication rule config error",
+   "delete marker sync"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-crr-config-check",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-crr-config-check",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-crr-config-check"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-crr-config-check/",
+   "fileCount": 10,
+   "totalBytes": 178383,
+   "packageDigest": "f4f813923c78f8f908f99a59c3de77306506d3a0d49de7b1c8d733ffade2091a",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 32513,
+     "blobSha": "de423dbaaabbf31bd086f278593e9d256f282f5e"
+    },
+    {
+     "path": "references/diagnosis-tree.md",
+     "size": 6799,
+     "blobSha": "7db99434f0b49bd5f2b09257c053a4245df7366c"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5832,
+     "blobSha": "1eef28118acc0d3fde5ad36b60fc074207cfc9d9"
+    },
+    {
+     "path": "references/replication-rules.md",
+     "size": 17503,
+     "blobSha": "30af4f4a2142e486e88848a997db8115c889aac7"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 15065,
+     "blobSha": "8bb75aeecdf4316775e449ce5471869897da3004"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 36637,
+     "blobSha": "efefc5cab06f78ed764e33e5ebd19ddd21c200a8"
+    },
+    {
+     "path": "scripts/crr_config_check.py",
+     "size": 59404,
+     "blobSha": "dae2ff014b32c45cb383adf4b5aacac55e755e5c"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 20,
+     "blobSha": "f5dd07b9747ca7b3f30f24efb516e89154e78c9b"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4591,
+     "blobSha": "f3e8e6f9b549b43f686db22c58afc1e98bd36d59"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-client-tools-diagnosis",
+  "title": "OSS 客户端工具诊断",
+  "titleEn": "OSS client tool diagnosis",
+  "summary": "诊断 ossbrowser / ossutil 登录失败、403、RequestTimeTooSkewed 与版本问题",
+  "summaryEn": "Diagnoses ossbrowser and ossutil login failures, 403s, RequestTimeTooSkewed and version issues",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "ossbrowser",
+   "ossbrowser 403",
+   "ossutil",
+   "ossutil 报错",
+   "客户端连不上",
+   "requesttimetooskewed",
+   "工具版本",
+   "登录失败",
+   "客户端工具",
+   "ossbrowser 登录",
+   "ossbrowser login failed",
+   "ossutil accessdenied",
+   "ossutil error"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-client-tools-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-client-tools-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-client-tools-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-client-tools-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 94433,
+   "packageDigest": "e6e7a08933322a70f27d42e192b220069d40cf5401206d12923c262523ea8cea",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 16590,
+     "blobSha": "b4b8f837e5ca813aa4cb65a1621e2d678e4c4993"
+    },
+    {
+     "path": "references/config-templates.md",
+     "size": 3053,
+     "blobSha": "a620fa2aefda7313ab2a5bcf643b276456088804"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1333,
+     "blobSha": "24c5aec6a5f51be3b15ccff266b3289ebb85ac56"
+    },
+    {
+     "path": "references/scope-and-limitations.md",
+     "size": 2451,
+     "blobSha": "dcfede300e7cd8b44596b3a46768a1b65e2b5fdf"
+    },
+    {
+     "path": "references/tool-troubleshooting.md",
+     "size": 10813,
+     "blobSha": "cc656575db0dbb8362d8ab83fa08b52a4435bd17"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14685,
+     "blobSha": "3fbe2ec851caabbed19a98a7973d9a487a825167"
+    },
+    {
+     "path": "scripts/_tools_catalog.py",
+     "size": 25205,
+     "blobSha": "d8028ca3b77c5d7c9a382bf6958cb3b3d8562930"
+    },
+    {
+     "path": "scripts/oss_client_tools_diagnosis.py",
+     "size": 20019,
+     "blobSha": "54605258b3fa64668c37e02629dd5c3653e16606"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 265,
+     "blobSha": "4d6fb62e371c034bcfe481a38c40c31d7e47c9a0"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-backup-integration-diagnosis",
+  "title": "OSS 备份集成诊断",
+  "titleEn": "OSS backup integration diagnosis",
+  "summary": "诊断 Veeam / 群晖 / rclone 等备份工具对接 OSS 的 S3 兼容与签名问题",
+  "summaryEn": "Diagnoses backup tools such as Veeam, Synology and rclone talking to OSS over the S3-compatible interface, including signature issues",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.2",
+  "scenes": [
+   "veeam",
+   "群晖备份",
+   "rclone",
+   "s3 兼容",
+   "备份取回费用",
+   "v1 签名被禁",
+   "备份工具",
+   "备份失败",
+   "nas 备份",
+   "备份到oss",
+   "veeam backup to oss",
+   "synology backup oss",
+   "rclone sync oss",
+   "s3 compatible interface",
+   "v1 signature forbidden",
+   "备份软件",
+   "备份任务",
+   "复制任务",
+   "恢复备份",
+   "备份到 oss"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-backup-integration-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-backup-integration-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-backup-integration-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-backup-integration-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 97656,
+   "packageDigest": "9935f837a3e4e093199d84a43219780ead669fb1423e25720e2d14371f1bccad",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 21338,
+     "blobSha": "09bb14ba1b706f1eee1bfbdac8afc0e9b16d009e"
+    },
+    {
+     "path": "references/integration-playbook.md",
+     "size": 4991,
+     "blobSha": "027d61e07032fecb6053fbc73d324907f7ab9762"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1641,
+     "blobSha": "db4dca94ff7cda9caec33b8e2a7016850f2d06d8"
+    },
+    {
+     "path": "references/retrieval-fee-guide.md",
+     "size": 3113,
+     "blobSha": "6588ef2d763f682cf06bde4e4fc46138f07a3822"
+    },
+    {
+     "path": "references/s3-compat-notes.md",
+     "size": 4207,
+     "blobSha": "7e75255e38e775d0e583295cd110d8bedd2028b4"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14850,
+     "blobSha": "2e49a142a9be17fb402fe43791004b989d8de3e0"
+    },
+    {
+     "path": "scripts/_integration_catalog.py",
+     "size": 23628,
+     "blobSha": "915b442c694ed5b8aef99a209d5ed07c57726d9e"
+    },
+    {
+     "path": "scripts/oss_backup_integration_diagnosis.py",
+     "size": 23620,
+     "blobSha": "ce06737d25fea235012c739636b468cabca1a8f8"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 249,
+     "blobSha": "0c8b5e10db8adde603c16758d62bb3c321c1932f"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-multipart-upload-diagnosis",
+  "title": "OSS 分片上传诊断",
+  "titleEn": "OSS multipart upload diagnosis",
+  "summary": "诊断分片上传卡住 / 中断、断点续传失败与碎片占用空间",
+  "summaryEn": "Diagnoses stalled or interrupted multipart uploads, broken resumable uploads and orphaned parts consuming space",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "分片上传卡住",
+   "上传卡在",
+   "断点续传",
+   "碎片占用空间",
+   "大文件上传失败",
+   "清理碎片",
+   "分片上传失败",
+   "上传中断",
+   "碎片清理",
+   "上传停滞",
+   "multipart upload stuck",
+   "upload stuck at 0%",
+   "resume interrupted upload",
+   "fragments occupy storage"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-multipart-upload-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-multipart-upload-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-multipart-upload-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-multipart-upload-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 138259,
+   "packageDigest": "27b1662cf367a548c1378b91aa08952076308428c2599861d7fdd5a6b6b09585",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 24177,
+     "blobSha": "2797428cef0fd057182080ac38f294cca1d38448"
+    },
+    {
+     "path": "references/fragment-cleanup-guide.md",
+     "size": 5921,
+     "blobSha": "63d07f648aefcfd20f331bf160762485145e5597"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/multipart-playbook.md",
+     "size": 12118,
+     "blobSha": "6adb5e153a6c7c19b1e69fb042abfc2087d8e326"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5169,
+     "blobSha": "43d47911d8085256f942b980749aa74c39446d62"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 17107,
+     "blobSha": "dafd362057e751783374e5f1de9fef600fc3d84c"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 30920,
+     "blobSha": "771988a8ee4b9e872a28a81b27213184a997e47f"
+    },
+    {
+     "path": "scripts/multipart_upload_diagnosis.py",
+     "size": 38094,
+     "blobSha": "a48b7d2bff08db6454ffafc98806991db8f356a0"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 55,
+     "blobSha": "72afed5fc3e6f3fbedf87acfa2823a7f8fdb2044"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4679,
+     "blobSha": "a908712fdbd24b81abb9d7849e08524b9d872e29"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-browser-upload-cors-diagnosis",
+  "title": "OSS 浏览器上传 CORS 诊断",
+  "titleEn": "OSS browser upload CORS diagnosis",
+  "summary": "诊断 CORS 跨域配置不生效、浏览器 / 小程序直传 403 与预检失败",
+  "summaryEn": "Diagnoses CORS rules that do not apply, browser or mini-program direct-upload 403s and preflight failures",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "cors 报错",
+   "跨域上传",
+   "cors 配置",
+   "浏览器直传403",
+   "小程序上传失败",
+   "预检失败",
+   "跨域失败",
+   "expose-headers",
+   "跨域配置",
+   "浏览器上传",
+   "cors error",
+   "cors config not working",
+   "browser direct upload 403",
+   "preflight options failed",
+   "access-control-allow-origin"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-browser-upload-cors-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-browser-upload-cors-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-browser-upload-cors-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-browser-upload-cors-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 135407,
+   "packageDigest": "803b9d672d59da8ec491743dfa5188bd6be9d78e5740dd6051286a00bf898745",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 24157,
+     "blobSha": "f2bde873cc2e109f681ae2b81bfa770fcd708a30"
+    },
+    {
+     "path": "references/cors-rules.md",
+     "size": 11854,
+     "blobSha": "717ce58dd55eca6d48d554101c0d5188c2226e99"
+    },
+    {
+     "path": "references/diagnosis-tree.md",
+     "size": 6521,
+     "blobSha": "9e8dbdc8298adb08c58cb848c3d7323059cf83e1"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5022,
+     "blobSha": "e2adb900d2f70927bec4310e0442970049ea4e84"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14654,
+     "blobSha": "f90d30fb955d156fbe11d10da18514cf99632760"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 28299,
+     "blobSha": "8c2b83c64135d1e123a4074180b39313a86b0589"
+    },
+    {
+     "path": "scripts/oss_cors_diagnosis.py",
+     "size": 40248,
+     "blobSha": "5f91e77e6f6d965392245c8d284ae4c9d413ebe8"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 4617,
+     "blobSha": "b73444cd9914b6263c962c2049432c96ee0796b5"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-deletion-recovery-diagnosis",
+  "title": "OSS 删除恢复诊断",
+  "titleEn": "OSS deletion and recovery diagnosis",
+  "summary": "诊断误删除恢复、DeleteMarker、BucketNotEmpty 与删除失败",
+  "summaryEn": "Diagnoses accidental deletion recovery, delete markers, BucketNotEmpty and deletion failures",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "误删除",
+   "恢复数据",
+   "删除标记",
+   "bucketnotempty",
+   "桶删不掉",
+   "删除后空间没减少",
+   "误删文件",
+   "恢复文件",
+   "删了怎么恢复",
+   "删除失败",
+   "accidentally deleted",
+   "delete marker",
+   "failed to delete bucket",
+   "误删",
+   "找回",
+   "回收站",
+   "版本控制",
+   "数据恢复",
+   "删除恢复",
+   "文件被删除",
+   "损坏",
+   "没有恢复"
+  ],
+  "excludes": [
+   "rds",
+   "数据库",
+   "mysql",
+   "快照",
+   "镜像",
+   "postgresql",
+   "nas",
+   "文件存储",
+   "nfs",
+   "cifs",
+   "表里面",
+   "一条数据"
+  ],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-deletion-recovery-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-deletion-recovery-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-deletion-recovery-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-deletion-recovery-diagnosis/",
+   "fileCount": 10,
+   "totalBytes": 125468,
+   "packageDigest": "95b06bdec19c24cd1b9c213b191117dd340aab7d26309d826b3db36c6a7a4071",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 23296,
+     "blobSha": "ad2666263dd853af404af9ce83e111e3781fc6ca"
+    },
+    {
+     "path": "references/deletion-residue-checklist.md",
+     "size": 6023,
+     "blobSha": "f7fdbb1dee76cf442bd1a89dcc4e10f3a299820c"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 5149,
+     "blobSha": "6cd9246a598eebb05ff01124e8899cb4de4fab97"
+    },
+    {
+     "path": "references/recovery-decision-tree.md",
+     "size": 7267,
+     "blobSha": "8ce0151a1ff525c4ceb992615f5bcd5be9235db8"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 17130,
+     "blobSha": "843d62fbb52272a008aa0397b4aa785de6b5fa75"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 30649,
+     "blobSha": "716e38cb65a401235114d8a85a4014c12d52994c"
+    },
+    {
+     "path": "scripts/oss_deletion_recovery_diagnosis.py",
+     "size": 30714,
+     "blobSha": "6916e3863ee70ecb14df6189bc8ca02aaf1b7324"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 5205,
+     "blobSha": "957aed195cb2176d9d999dbc28c80109a16d63f6"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-presigned-url-v4-diagnosis",
+  "title": "OSS 签名 URL 诊断",
+  "titleEn": "OSS signed URL diagnosis",
+  "summary": "诊断预签名链接过期 / 签名不匹配 / V1 签名被禁（建议 V4）",
+  "summaryEn": "Diagnoses expired presigned links, signature mismatch and V1 signature being forbidden (move to V4)",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 4,
+  "version": "0.0.1",
+  "scenes": [
+   "分享链接过期",
+   "签名不匹配",
+   "v1 签名被禁",
+   "x-oss-credential",
+   "签名url失效",
+   "签名报错",
+   "预签名",
+   "链接失效",
+   "签名错误",
+   "url 签名",
+   "share link expired",
+   "signaturedoesnotmatch on presigned url",
+   "v1 signature is forbidden",
+   "x-oss-credential error",
+   "signed url stops working",
+   "链接已失效",
+   "已失效",
+   "url 过期",
+   "签名不一致",
+   "签名直传",
+   "直传",
+   "presign",
+   "v4 签名",
+   "v4版本",
+   "签名失效",
+   "生成签名"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-presigned-url-v4-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-presigned-url-v4-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-presigned-url-v4-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-presigned-url-v4-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 147502,
+   "packageDigest": "c17bc4907d20b781f06628a52770c41396e14c8cde3abeb04c3f79588f876fca",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 19434,
+     "blobSha": "5fcaf63df03ebbc384c3977ac7ded3a1d41db123"
+    },
+    {
+     "path": "references/faq-advisory.md",
+     "size": 5384,
+     "blobSha": "14f13366e21053c92dd28d1c94b09af9ba07bf88"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/presigned-url-failure-catalog.md",
+     "size": 9864,
+     "blobSha": "42d09a9f8ed4ccb1c5b592bbce61722f5baebc03"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 1243,
+     "blobSha": "7e40f905b64042e36df7411704e0f3868a740ec4"
+    },
+    {
+     "path": "references/scope-and-limitations.md",
+     "size": 3090,
+     "blobSha": "7fdf1324d72dd4435d2600c29d38b7c2a8d3effc"
+    },
+    {
+     "path": "references/v4-upgrade-checklist.md",
+     "size": 2468,
+     "blobSha": "6f4c990c16d250fba535c3729bd04aae238ef916"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 23910,
+     "blobSha": "f728bbf7e78701a0654f93635c15e3a6f32bb6bb"
+    },
+    {
+     "path": "scripts/_url_catalog.py",
+     "size": 36103,
+     "blobSha": "a6860f3442630e6c4d10c6dc5f8dcfd9690abf2f"
+    },
+    {
+     "path": "scripts/oss_presigned_url_diagnosis.py",
+     "size": 45720,
+     "blobSha": "0a0e6870e76e51407e28565f39022da902b9442e"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 267,
+     "blobSha": "d9d2e8c0ec929eb3624b2de8e8b938c3340b316b"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "alibabacloud-oss-static-website-diagnosis",
+  "title": "OSS 静态网站诊断",
+  "titleEn": "OSS static website diagnosis",
+  "summary": "诊断静态网站托管配置、index/404 规则、域名备案与打开变下载",
+  "summaryEn": "Diagnoses static website hosting settings, index and 404 rules, ICP filing and links that download instead of open",
+  "product": "oss",
+  "product_terms": [
+   "oss",
+   "对象存储",
+   "bucket"
+  ],
+  "mode": "read-only",
+  "suite": "oss",
+  "weight": 3,
+  "version": "0.0.1",
+  "scenes": [
+   "静态网站",
+   "index.html 不渲染",
+   "网站托管配置",
+   "404 页面",
+   "网站域名备案",
+   "静态网站打不开",
+   "网站变成下载",
+   "托管配置",
+   "静态页面",
+   "网站配置",
+   "static website shows download",
+   "index.html not rendered",
+   "website hosting config",
+   "404 page rule",
+   "static site domain filing"
+  ],
+  "excludes": [],
+  "install": {
+   "clawhub": "sdk-team/alibabacloud-oss-static-website-diagnosis",
+   "github_path": "skills/others/cseskillshub/alibabacloud-oss-static-website-diagnosis",
+   "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-oss-static-website-diagnosis"
+  },
+  "integrity": {
+   "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+   "branch": "master",
+   "repo": "aliyun/alibabacloud-aiops-skills",
+   "prefix": "skills/others/cseskillshub/alibabacloud-oss-static-website-diagnosis/",
+   "fileCount": 11,
+   "totalBytes": 137678,
+   "packageDigest": "4e43211fce025895b3656d3446ee99603691222707593ed0528db3cbd9936d02",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "size": 25774,
+     "blobSha": "1c6e58bbe1eca2439dc8c173d01374afb94a5e1c"
+    },
+    {
+     "path": "references/filing-requirements.md",
+     "size": 4154,
+     "blobSha": "5240b00994f244232e1b0f2ced57e77e8b1a35b2"
+    },
+    {
+     "path": "references/hosting-config-playbook.md",
+     "size": 10730,
+     "blobSha": "32479d8741b4ae9bdcd94f2bec6afbdd2d27704f"
+    },
+    {
+     "path": "references/manifest.json",
+     "size": 19,
+     "blobSha": "8309af1189d9dfb8cc505fd8647eb4dea51c8242"
+    },
+    {
+     "path": "references/ram-policies.md",
+     "size": 4768,
+     "blobSha": "f1ce3aec123897d295cddd3af7bd6e50e6b1fad2"
+    },
+    {
+     "path": "references/render-vs-download.md",
+     "size": 6447,
+     "blobSha": "48fc45ddd8964049f095853c16cd482f7fbbc7ec"
+    },
+    {
+     "path": "scripts/_doc_lookup.py",
+     "size": 14664,
+     "blobSha": "73cd6aa90567fdeadae8b37bd45a532822a5a936"
+    },
+    {
+     "path": "scripts/_oss_client.py",
+     "size": 32913,
+     "blobSha": "b4be9a13b6754cd629e4edd98c7eec31b8b7b6d7"
+    },
+    {
+     "path": "scripts/requirements.txt",
+     "size": 16,
+     "blobSha": "8c1dd94fe88dc28127568aa45e832b53c88959d0"
+    },
+    {
+     "path": "scripts/static_website_diagnosis.py",
+     "size": 33098,
+     "blobSha": "40fb705674d23fa395d58a94ff1134ab5dbb11a0"
+    },
+    {
+     "path": "scripts/sts_token.py",
+     "size": 5095,
+     "blobSha": "fd33d911936ec8caa7d6178c07d135cb1f218ed2"
+    }
+   ]
+  }
+ }
+]

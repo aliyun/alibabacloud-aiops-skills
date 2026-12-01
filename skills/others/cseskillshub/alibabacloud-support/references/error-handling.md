@@ -49,15 +49,18 @@ An older ticket with the same title and body cannot match, because it lacks this
 
 `doctor.readiness.state` is one of `ready`, `cli_missing`, `cli_unusable`,
 `oauth_unsupported` or `workorder_access_unavailable`. Only `ready` allows ticket operations.
-`workorderAccess.reason` distinguishes `list_products_succeeded`, `api_probe_failed`,
-`cli_missing` and `skill_version_unavailable`. `api_probe_failed` must be narrowed down to an
-expired login, a network problem or a RAM permission gap from the redacted detail, and the client
-never switches credentials on its own. `skill_version_unavailable` means the User-Agent version
-cannot be read from the installed skill package: the installation is incomplete, ticket and catalog
-operations are blocked with `nextAction` `request_skill_reinstallation_consent`, no CLI call is
-made, and the installed version source must be restored by reinstalling the skill — never
-substituted with a guessed version.
-`rules_update`, `match` and `draft` stay available in every state.
+`api_probe_failed` must be narrowed down to an expired login, a network problem or a RAM
+permission gap from the redacted detail, and the client never switches credentials on its own.
+
+The User-Agent `skill-version` comes from `references/manifest.json` and must equal the script
+`VERSION` constant. An unreadable file, a value that is not a semantic version, or a value that
+disagrees with the script raises a `ClientError` **before** any CLI process is spawned: the
+command returns `success: false` with exit code 1 and zero cloud calls. There is no
+`nextAction` for this case and no reinstallation prompt: the version source is never guessed and
+never substituted, and the fix is a correctly installed package.
+
+`rules status`, `match --local-only`, `draft` and the `advisor` verbs make no cloud call, so
+they stay available in every readiness state.
 
 ## Capability probe outcomes
 
