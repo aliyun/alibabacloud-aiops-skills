@@ -5,7 +5,7 @@
 # with cms2 and sls commands. Shared helpers are sourced from common.sh.
 #
 # Usage: query_task.sh <taskId> [trace-project] [logstore-apm-logs] [minutes]
-# Project can also be set with LIVE_DEBUG_SLS_PROJECT. Set LIVE_DEBUG_SLS_REGION_ID
+# Without a project argument or LIVE_DEBUG_SLS_PROJECT, discover it via LIVE_DEBUG_WORKSPACE. Set LIVE_DEBUG_SLS_REGION_ID
 # to the trace project's region. The third argument is retained for existing callers.
 
 set -euo pipefail
@@ -38,13 +38,30 @@ if [[ ! "$MINUTES" =~ ^[1-9][0-9]*$ ]]; then
   exit 1
 fi
 
-if [ -z "$PROJECT" ]; then
-  echo "Error: supply the workspace trace project or set LIVE_DEBUG_SLS_PROJECT." >&2
-  exit 1
-fi
 if [ -n "${3:-}" ] && [ "$3" != "$LOGSTORE" ]; then
   echo "Error: Live Debug queries use the fixed logstore $LOGSTORE." >&2
   exit 1
+fi
+
+if [ -z "$PROJECT" ]; then
+  WORKSPACE="${LIVE_DEBUG_WORKSPACE:?Set LIVE_DEBUG_WORKSPACE to discover the trace project, or supply LIVE_DEBUG_SLS_PROJECT.}"
+  resolve_cms2_cli
+  # Filter the response in the pipeline because entryPointInfo also contains credentials.
+  PROJECT=$("${CMS2[@]}" apm configuration get --workspace "$WORKSPACE" "${CMS2_ARGS[@]}" -o json |
+    python3 -c '
+import json, sys
+try:
+    result = json.load(sys.stdin)
+    project = result["data"]["entryPointInfo"]["project"]
+    if result.get("success") is not True or not isinstance(project, str) or not project.strip():
+        raise ValueError
+    print(project.strip())
+except (ValueError, KeyError, TypeError):
+    sys.exit(1)
+') || {
+    echo "Error: could not resolve the trace project from workspace APM configuration. Check workspace, region and cms:GetServiceObservability access, or supply LIVE_DEBUG_SLS_PROJECT." >&2
+    exit 1
+  }
 fi
 
 if [ -z "$SLS_REGION_ID" ]; then

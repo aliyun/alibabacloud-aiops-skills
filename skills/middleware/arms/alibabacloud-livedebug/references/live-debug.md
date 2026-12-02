@@ -6,7 +6,7 @@
 
 ## Scope
 
-Construct and manage Live-Debug ServiceTask APIs for JVM and Python runtime diagnostics. Supports create/list/get/delete tasks, SLS result queries, Java commands (OGNL, decompile, thread, memory, search, inspect) and probes (LOG/SNAPSHOT); Python read-only commands and probes (LOG/SNAPSHOT/METRIC/SPAN/SPAN_TAG). Use when the user mentions live-debug, wants to disable/clear probes, build serviceTask calls, inspect a running JVM, or add dynamic logging/snapshots/metrics/spans.
+Construct and manage Live-Debug ServiceTask APIs for JVM and Python runtime diagnostics. Supports create/list/get/delete tasks, SLS result queries, Java commands (OGNL, decompile, thread, memory, search, inspect) and probes (LOG/SNAPSHOT); Python expression evaluation, read-only commands and probes (LOG/SNAPSHOT/METRIC/SPAN/SPAN_TAG). Use when the user mentions live-debug, wants to disable/clear probes, build serviceTask calls, inspect a running JVM, or add dynamic logging/snapshots/metrics/spans.
 
 ---
 
@@ -15,7 +15,7 @@ Construct and manage Live-Debug ServiceTask APIs for JVM and Python runtime diag
 Manage live-debug tasks on target instances via scripts (create / list / get / delete) and query the execution results.
 
 Two task categories are supported:
-- **Command (active probing)**: one-shot execution, results reported asynchronously. Java supports eight commands and Python supports six (see the task type table).
+- **Command (active probing)**: one-shot execution, results reported asynchronously. Java supports eight commands and Python supports seven (see the task type table).
 - **Probe (code enhancement)**: continuously effective bytecode instrumentation that captures and reports data when triggered. Java supports `LOG`/`SNAPSHOT`; Python supports `LOG`/`SNAPSHOT`/`METRIC`/`SPAN`/`SPAN_TAG`.
 
 > **Important: taskConfig uses a flat JSON structure.** Pass a single command/probe object directly; do **not** wrap it in a `commands` or `probes` array.
@@ -44,7 +44,7 @@ Confirm the following parameters before making a call:
    targetIp=10.0.0.1
    slsProject=proj-xtrace-xxxxxxxxxxxxxxxxxxxxxx-cn-hangzhou
    ```
-2. If `.arms-info` does not exist or is missing target parameters, ask the user for the missing values. If the user asks you to discover the workspace, run `aliyun cms2 workspace list` and pick an existing workspace that matches the naming the user requires (e.g. `agentloop-{32 hex chars}`); never invent a workspace ID. If `targetIp` is missing, use the default `*`. Use `slsProject` when it identifies the current workspace’s trace project.
+2. If `.arms-info` does not exist or is missing target parameters, ask the user for the missing values. If the user asks you to discover the workspace, run `aliyun cms2 workspace list` and pick an existing workspace that matches the naming the user requires (e.g. `agentloop-{32 hex chars}`); never invent a workspace ID. If `targetIp` is missing, use the default `*`. Use the supplied `slsProject` when present. When omitted, discover it during the capture query.
 
 Defaults can be overridden via environment variables:
 - `LIVE_DEBUG_REGION_ID` - CMS workspace region (from `regionId` in `.arms-info`). Used for ServiceTask calls.
@@ -53,7 +53,7 @@ Defaults can be overridden via environment variables:
 - `LIVE_DEBUG_SLS_PROJECT` and `LIVE_DEBUG_SLS_REGION_ID` identify the workspace trace project and its SLS region.
 - `LIVE_DEBUG_SESSION_ID` - the workflow's 32-character lowercase hex session ID; follow the [root Observability rules](../SKILL.md#observability). Scripts derive the versioned User-Agent from this ID and the manifest.
 
-> Export the workflow session before using scripts. For capture queries, supply the workspace trace project and its SLS region.
+> Export the workflow session before using scripts. For capture queries, export the workspace and CMS region. Set `LIVE_DEBUG_SLS_REGION_ID` if the SLS region differs.
 
 ## Workflow
 
@@ -180,13 +180,19 @@ Covers: `live_debug_log_probe` / `live_debug_snapshot_probe` / `live_debug_metri
 
 ### 5. Query capture results (SLS)
 
-Query installation status and captures in `logstore-apm-logs` in the current CloudMonitor workspace’s trace project. Use the trace project supplied by the caller or confirmed in workspace configuration. If it is unknown, ask for it before querying.
+Query installation status and captures in `logstore-apm-logs` in the current CloudMonitor workspace’s trace project. Use the caller’s trace project when supplied. Otherwise the script reads the workspace APM configuration and extracts only `data.entryPointInfo.project`. If discovery fails, report the failure and ask for the trace project or the missing read permission.
 
 ```bash
 LIVE_DEBUG_SLS_REGION_ID="$TRACE_REGION" scripts/live-debug/query_task.sh "$TASK_ID" "$TRACE_PROJECT" logstore-apm-logs 30
 ```
 
-The project argument defaults to `LIVE_DEBUG_SLS_PROJECT`. The logstore argument may be omitted or set to `logstore-apm-logs`. The look-back window defaults to five minutes.
+With the workflow session already exported, omit the project to discover it:
+
+```bash
+LIVE_DEBUG_WORKSPACE="$WORKSPACE" LIVE_DEBUG_REGION_ID="$REGION_ID" scripts/live-debug/query_task.sh "$TASK_ID"
+```
+
+The project argument takes precedence over `LIVE_DEBUG_SLS_PROJECT`. The logstore argument may be omitted or set to `logstore-apm-logs`. The look-back window defaults to five minutes.
 
 The script looks back N minutes from now as the query range and outputs two sections:
 - **Task Status** - probe/command installation status and funnel metrics (`livedebug.report_type = 'status'`).
@@ -205,7 +211,7 @@ The script looks back N minutes from now as the query range and outputs two sect
 | `live_debug_metric_probe` | Probe METRIC | **Python** |
 | `live_debug_span_probe` | Probe SPAN | **Python** |
 | `live_debug_span_tag_probe` | Probe SPAN_TAG | **Python** |
-| `live_debug_evaluate_expression` | Command EVALUATE_EXPRESSION | Java |
+| `live_debug_evaluate_expression` | Command EVALUATE_EXPRESSION | Java / Python |
 | `live_debug_decompile` | Command DECOMPILE | Java / Python |
 | `live_debug_get_memory_info` | Command GET_MEMORY_INFO | Java / Python |
 | `live_debug_get_thread_info` | Command GET_THREAD_INFO | Java / Python |
@@ -401,7 +407,7 @@ Captures a method snapshot (arguments, return value, this object, exception, cal
 
 ## II. Python Probe types (code enhancement)
 
-Python supports five probe types in addition to the read-only commands below. When creating a task via `send_command.sh`, still pass a flat single-probe taskConfig - no top-level `probes` array, and do not pass a `taskId` manually; the `{ "probes": [...] }` structure is only used by the underlying ConfigServer / local `DynamicInstrumentation.apply_config()`.
+Python supports five probe types in addition to the commands below. When creating a task via `send_command.sh`, still pass a flat single-probe taskConfig - no top-level `probes` array, and do not pass a `taskId` manually; the `{ "probes": [...] }` structure is only used by the underlying ConfigServer / local `DynamicInstrumentation.apply_config()`.
 
 Python `ttl` supports `30s`/`5m`/`2h`/`1d` or a plain number of seconds; do not use the `ms` unit. Default rate limits: `LOG`/`METRIC`/`SPAN`/`SPAN_TAG` are 5000/s, `SNAPSHOT` is 1/s, and line-level probes additionally have a global 100/s guard.
 
@@ -489,12 +495,13 @@ Appends attributes to the currently active Span; if no Span is being recorded, i
 A Command is a one-shot, asynchronously-executed operation that is destroyed once complete. taskConfig uses a flat structure: pass a single command object directly.
 
 > **Note:** the top level of a Command's taskConfig must include the `"instanceIds":["*"]` field, otherwise the API returns an `instanceIds is required` error.
-### Python read-only commands
+### Python commands
 
 Set `language` to `python` and place `instanceIds` at the top level. Look up the returned task ID in SLS with `livedebug.report_type=command_result`; task creation alone does not confirm execution.
 
 | Command | Example `params` | Result |
 |---|---|---|
+| EVALUATE_EXPRESSION | `{"expression":"40 + 2"}` | `result.value` is 42 |
 | SEARCH_TYPE | `{"classPattern":"app.Cart*"}` | Matching classes in an already loaded module |
 | SEARCH_METHOD | `{"classPattern":"app","methodPattern":"process_*"}` | Qualified function names, parameters and source locations |
 | DECOMPILE | `{"className":"app","methodName":"process_order"}` | Function source, or bytecode instructions when source is unavailable |
@@ -508,7 +515,9 @@ For example, use task type `live_debug_decompile` with this flat task configurat
 {"commandType":"DECOMPILE","language":"python","params":{"className":"app","methodName":"process_order"},"instanceIds":["*"]}
 ```
 
-Python searches require a known loaded module. GET_RUNTIME_INFO returns a module count. DECOMPILE targets one function or method per request. EVALUATE_EXPRESSION and INSPECT_OBJECT are Java-only.
+Python searches require a known loaded module. GET_RUNTIME_INFO returns a module count. DECOMPILE targets one function or method per request. INSPECT_OBJECT is Java-only.
+
+Python EVALUATE_EXPRESSION uses task type `live_debug_evaluate_expression`. Its only command parameter is `expression`, a non-empty string of Python code. A single expression returns its value directly in `result.value`; a block of statements must assign the value to `result`. Evaluation runs in the target process and can have side effects. Confirm the exact code and target instance scope before dispatch.
 
 ### Java command parameters and examples
 
@@ -750,7 +759,7 @@ Misplacing it causes the probe to have no effect, or the Command to fail creatio
 | Class conflict | Command | search_type | classPattern + detail=true |
 | Confirm a method signature | Command | search_method | detail=true |
 | Inspect AOP enhancement | Command | decompile | view runtime bytecode |
-| Dynamic diagnostics | Command | evaluate_expression | OGNL expression |
+| Dynamic diagnostics | Command | evaluate_expression | Python expression or Java OGNL expression |
 | JVM health overview | Command | get_runtime_info | all, or MEMORY+GC+THREAD |
 | List dispatched probes | List | list_tasks.sh | exact-list by taskType |
 | Disable/uninstall a single probe | Delete | delete_task.sh | needs taskId + taskType |

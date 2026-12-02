@@ -4,11 +4,11 @@
 > Derived solely from the OpenAPI calls this skill actually issues:
 > `aliyun cms2 apm service-task create/list/get/delete` (CMS `2024-03-30`,
 > `ServiceTaskController`), the discovery/resolution reads `aliyun cms2 workspace list`
-> and `aliyun cms2 apm service list`, the optional temporary-service lifecycle
+> and `aliyun cms2 apm service list`, the optional project lookup `aliyun cms2 apm configuration get`, the optional temporary-service lifecycle
 > `aliyun cms2 apm service create/delete`, and `aliyun sls get-logs-v2` (SLS log query).
 > API granularity only - **no `*` wildcard in Action lists**.
 >
-> Replace `<accountId>`, `<region>`, and the trace project `<project>` with your values.
+> Substitute the target account, region, workspace, service ID and trace project. Omit discovery grants when identifiers are supplied. Resource patterns follow the [CMS RAM action reference](https://help.aliyun.com/zh/cms/cloudmonitor-2-0/developer-reference/api-cms-2024-03-30-ram).
 
 ## Scope of This Skill
 
@@ -23,14 +23,16 @@ Actions are intentionally **not** requested here.
 | Cloud service | APIs used | Purpose |
 |---------------|-----------|---------|
 | CMS (2024-03-30) | `apm service-task create` / `list` / `get` / `delete` | Create, list, get, and delete Live-Debug tasks (probes & commands) |
-| CMS (2024-03-30) | `workspace list` | Discover an existing workspace when none is given |
+| CMS (2024-03-30) | `apm configuration get` | `cms:GetServiceObservability` | read (only when discovering the trace project) |
+| `workspace list` | Discover an existing workspace when none is given |
 | CMS (2024-03-30) | `apm service list` | Resolve `serviceId` by service name; verify cleanup |
 | CMS (2024-03-30) | `apm service create` / `delete` (optional) | Register / clean up a temporary service entity when the workflow requires one |
+| CMS (2024-03-30) | `apm configuration get` | Discover the workspace trace project when omitted |
 | SLS | `get-logs-v2` | Query task installation status and capture results |
 
-> The scripts under `scripts/live-debug/` call ServiceTask and SLS APIs; the
+> The scripts under `scripts/live-debug/` call ServiceTask, APM configuration and SLS APIs; the
 > workspace/service reads and the optional service lifecycle are issued directly via
-> `aliyun cms2` per SKILL.md. No STS, Container Service, `apm configuration`,
+> `aliyun cms2` per SKILL.md. No STS, Container Service,
 > `integration addon`, or `entity query` Actions are used by this skill.
 
 ---
@@ -43,6 +45,7 @@ Actions are intentionally **not** requested here.
 | `apm service-task list` | `cms:ListServiceTask` | read |
 | `apm service-task get` | `cms:GetServiceTask` | read |
 | `apm service-task delete` | `cms:DeleteServiceTask` | write |
+| `apm configuration get` | `cms:GetServiceObservability` | read (only when discovering the trace project) |
 | `workspace list` | `cms:ListWorkspaces` | read (workspace discovery) |
 | `apm service list` | `cms:ListServices` | read (serviceId resolution / cleanup verification) |
 | `apm service create` | `cms:CreateService` | write (**optional** - temporary service lifecycle only) |
@@ -80,12 +83,37 @@ used to locate the target.
     {
       "Effect": "Allow",
       "Action": [
-        "cms:ListWorkspaces",
-        "cms:ListServices",
-        "cms:ListServiceTask",
+        "cms:GetServiceObservability"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service-observability/apm"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListWorkspaces"
+      ],
+      "Resource": "acs:cms::<accountId>:workspace/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListServices"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListServiceTask"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:serviceTask/<workspace>/<serviceId>/tasks"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
         "cms:GetServiceTask"
       ],
-      "Resource": "acs:cms:<region>:<accountId>:*"
+      "Resource": "acs:cms:<region>:<accountId>:serviceTask/<workspace>/<serviceId>/task/*"
     },
     {
       "Effect": "Allow",
@@ -109,14 +137,45 @@ The complete Live-Debug workflow additionally needs create and delete on Service
     {
       "Effect": "Allow",
       "Action": [
-        "cms:ListWorkspaces",
-        "cms:ListServices",
-        "cms:CreateServiceTask",
-        "cms:ListServiceTask",
+        "cms:GetServiceObservability"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service-observability/apm"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListWorkspaces"
+      ],
+      "Resource": "acs:cms::<accountId>:workspace/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListServices"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:CreateServiceTask"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:serviceTask/<workspace>/<serviceId>/task"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "cms:ListServiceTask"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:serviceTask/<workspace>/<serviceId>/tasks"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
         "cms:GetServiceTask",
         "cms:DeleteServiceTask"
       ],
-      "Resource": "acs:cms:<region>:<accountId>:*"
+      "Resource": "acs:cms:<region>:<accountId>:serviceTask/<workspace>/<serviceId>/task/*"
     },
     {
       "Effect": "Allow",
@@ -147,10 +206,16 @@ omit it in that case.
     {
       "Effect": "Allow",
       "Action": [
-        "cms:CreateService",
+        "cms:CreateService"
+      ],
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
         "cms:DeleteService"
       ],
-      "Resource": "acs:cms:<region>:<accountId>:*"
+      "Resource": "acs:cms:<region>:<accountId>:workspace/<workspace>/service/<serviceId>"
     }
   ]
 }

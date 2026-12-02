@@ -1,6 +1,6 @@
 ---
 name: alibabacloud-livedebug
-description: "Live-Debug runtime diagnostics: dynamic logging, method snapshots, dynamic metrics, dynamic spans, and JVM inspection. Use for live-debug ServiceTask on Alibaba Cloud CMS (aliyun cms2 apm service-task): dynamic log/snapshot/metric/span probes, Java JVM commands (OGNL evaluate, decompile, thread info, memory info, inspect object, search type/method, runtime info), disable/clear probes, and query capture results via SLS. Java supports commands + LOG/SNAPSHOT probes; Python supports LOG/SNAPSHOT/METRIC/SPAN/SPAN_TAG probes and six read-only commands: SEARCH_TYPE, SEARCH_METHOD, DECOMPILE, GET_THREAD_INFO, GET_MEMORY_INFO, GET_RUNTIME_INFO. Synonyms: live debug, service task, probe, dynamic logging, method snapshot, take a snapshot, inspect running JVM, runtime diagnostics. Do NOT use for APM/agent onboarding, CMS alerts, RUM, Prometheus rules, or billing."
+description: "Live-Debug runtime diagnostics: dynamic logging, method snapshots, dynamic metrics, dynamic spans, and JVM inspection. Use for live-debug ServiceTask on Alibaba Cloud CMS (aliyun cms2 apm service-task): dynamic log/snapshot/metric/span probes, Java JVM commands (OGNL evaluate, decompile, thread info, memory info, inspect object, search type/method, runtime info), disable/clear probes, and query capture results via SLS. Java supports commands + LOG/SNAPSHOT probes; Python supports LOG/SNAPSHOT/METRIC/SPAN/SPAN_TAG probes, EVALUATE_EXPRESSION, and six read-only commands: SEARCH_TYPE, SEARCH_METHOD, DECOMPILE, GET_THREAD_INFO, GET_MEMORY_INFO, GET_RUNTIME_INFO. Synonyms: live debug, service task, probe, dynamic logging, method snapshot, take a snapshot, inspect running JVM, runtime diagnostics. Do NOT use for APM/agent onboarding, CMS alerts, RUM, Prometheus rules, or billing."
 license: Apache-2.0
 compatibility: "aliyun-cli>=3.3.15"
 metadata:
@@ -75,7 +75,15 @@ Substitute the manifest version and current session ID literally when generating
 > **Always run `aliyun cms2 apm service-task <subcommand> --help` first** to get the full flag list and examples.
 
 - **Read `.arms-info` first**: read workspace / serviceId / regionId / targetIp from the project-root file (`key=value`); ask only for missing target values. Export `LIVE_DEBUG_REGION_ID`, `LIVE_DEBUG_WORKSPACE`, and `LIVE_DEBUG_SERVICE_ID` for scripts. Do not rely on the CLI default region.
-- **Query Live Debug logs** in `logstore-apm-logs` in the current CloudMonitor workspace’s trace project. Use the caller-supplied trace project and its SLS region. If the project is missing, confirm it from the workspace configuration or ask the caller. See [the query workflow](references/live-debug.md).
+- **Query Live Debug logs** in `logstore-apm-logs` in the current CloudMonitor workspace’s trace project. Use the caller-supplied trace project and its SLS region. If no project is supplied, use the bundled query script. For direct CLI use, run the entire pipeline below in one Bash invocation so only the project reaches the transcript. Keep the configuration response out of files, debug logs and intermediate tool output. See [the query workflow](references/live-debug.md).
+
+  ```bash
+  set -o pipefail
+  aliyun cms2 apm configuration get --workspace "$LIVE_DEBUG_WORKSPACE" --region "$LIVE_DEBUG_REGION_ID" \
+    --user-agent "AlibabaCloud-Agent-Skills/alibabacloud-livedebug/skill-version/{version}/{session-id}" -o json | \
+    python3 -c 'import json,sys; r=json.load(sys.stdin); p=r.get("data",{}).get("entryPointInfo",{}).get("project"); sys.exit("Project unavailable") if r.get("success") is not True or not isinstance(p,str) or not p.strip() else print(p.strip())'
+  ```
+
 - **Workspace discovery**: when the user explicitly asks you to discover or select a workspace, run `aliyun cms2 workspace list` and pick an existing workspace that matches the naming the user requires (e.g. `agentloop-{32 hex chars}`). **Never invent a workspace ID**, and never pass a workspace format the user has explicitly forbidden to `--workspace`.
 - **Resolve serviceId by name when needed**: if the user only knows a service name / tag, run `aliyun cms2 apm service list` and filter by `serviceName` to resolve the `serviceId` first. If multiple candidates match, list them and ask the user to confirm - do not pick one silently.
 - **Prefer `-o json`** for ServiceTask calls (the scripts already do); CLI output is wrapped as `{"success":true,"data":{...}}`.
@@ -89,9 +97,9 @@ Destructive mutations (deleting tasks/probes) follow a Two-Phase Execution Proto
 1. **Phase A (Plan)**: output the exact delete commands, targets, and impact - then **stop and wait**.
 2. **Phase B (Execute)**: run the delete only after the user's **next** message contains explicit approval (`yes`, `confirm`, `proceed`, `go ahead`).
 
-Exception: when the user's **initial prompt** already explicitly requests deleting a probe/task created in the **same** workflow (common in eval cleanup), show a one-line delete plan inline and execute in the same turn. Never interpret silence as approval.
+Exception: when the user's **initial prompt** already explicitly requests deleting a probe/task created in the **same** workflow (common in eval cleanup), show a one-line delete plan inline and execute in the same turn. Never interpret silence as approval. When the user asks only for a review document or an intake form to share later, deliver it in the final response and end the turn. A separate request with explicit approval is required for execution.
 
-List, get and SLS queries are read-only. Creating a ServiceTask writes configuration to the target application. Before dispatch, establish the service, operation and instance scope. For a production probe, all-instance dispatch (including an omitted IP that defaults to `*`), or JVM expression evaluation, obtain explicit approval covering the target and scope, the probe and its lifetime or the exact expression. An initial request that explicitly authorizes those details is sufficient. Otherwise show the proposed operation and wait for confirmation.
+List, get and SLS queries are read-only. Creating a ServiceTask writes configuration to the target application. Before dispatch, establish the service, operation and instance scope. For a production probe, all-instance dispatch (including an omitted IP that defaults to `*`), or Java or Python expression evaluation, obtain explicit approval covering the target and scope, the probe and its lifetime or the exact expression. An initial request that explicitly authorizes those details is sufficient. Otherwise show the proposed operation and wait for confirmation.
 
 ## Error Handling & Retry
 
