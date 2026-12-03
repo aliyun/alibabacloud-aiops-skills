@@ -2,8 +2,8 @@
 name: alibabacloud-pai-rec-diagnosis
 description: |
   Alibaba Cloud PAI-Rec Engine Diagnostic and Configuration Validation Skill.
-  Use for diagnosing PAI-Rec engine interface issues and validating engine configurations.
-  Triggers: "PAI-Rec", "engine diagnosis", "engine config validation", "pairec", "recommendation engine".
+  Use for diagnosing PAI-Rec engine interface issues and validating engine configurations. Also use for analyzing service logs, module cost distributions, slow requests and ERROR logs in a time window.
+  Triggers: "PAI-Rec", "engine diagnosis", "engine config validation", "pairec", "recommendation engine", "engine service diagnosis", "引擎日志诊断", "TP99/P99 latency log analysis".
 ---
 
 # PAI-Rec Engine Diagnosis and Configuration Validation
@@ -17,6 +17,8 @@ PAI-Rec is Alibaba Cloud's programmable recommendation system that provides inte
 1. **Diagnose PAI-Rec Engine Interface Issues**: When engine API returns errors or unexpected results, trace the request through EAS service logs and engine configurations to identify root causes.
 
 2. **Validate Engine Configurations**: Analyze engine configuration files for potential issues, inconsistencies, or misconfigurations before deployment.
+
+3. **Diagnose Engine Service Latency**: Analyze module costs, high-cost request traces and ERROR logs in a specified time window.
 
 **Architecture**: PAI-EAS Service + PAI-Rec Engine + Engine Configuration Management
 
@@ -83,6 +85,8 @@ For detailed RAM policies required by this skill, see [references/ram-policies.m
 
 ### Required Parameters
 
+The following parameters apply to Workflows 1 and 2; Workflow 3 has its own parameter table in [references/service-log-diagnosis.md](references/service-log-diagnosis.md).
+
 | Parameter Name | Required/Optional | Description | Default Value |
 |----------------|-------------------|-------------|---------------|
 | `service-name` | Required | PAI-EAS service name | N/A |
@@ -98,21 +102,21 @@ For detailed RAM policies required by this skill, see [references/ram-policies.m
 
 ## Observability (MUST follow for every aliyun command)
 
-Upon loading this skill, generate a random session ID (32-char lowercase hex string) once for the entire session. Use it as `{session-id}` below.
+Upon loading this skill, generate a random session ID (32-char lowercase hex string) once for the entire session. Use it as `{session-id}` below. Read the non-empty string `version` from `references/manifest.json` as `{skill-version}`; stop cloud calls if the manifest or version is missing or invalid.
 
 **Rule: Every `aliyun` CLI command that calls a cloud API MUST include the `--user-agent` flag.**
 Local utility commands (e.g. `configure`, `plugin`, `version`) do not support this flag and should be excluded.
 
 ```
---user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/{session-id}
+--user-agent "AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/{session-id} skill-version/{skill-version}"
 ```
 
 Example (assuming session-id is `a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6`):
 ```bash
-aliyun eas describe-service --cluster-id cn-hangzhou --service-name my_service --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+aliyun eas describe-service --cluster-id cn-hangzhou --service-name my_service --user-agent "AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 skill-version/{skill-version}"
 ```
 
-Do not skip, alter the format, or omit `--user-agent` on any `aliyun` API command invocation.
+Do not skip, alter the format, or omit `--user-agent` on any `aliyun` API command invocation. For examples using `$SKILL_USER_AGENT`, set it to the complete resolved value above in the shell that runs the command.
 
 ---
 
@@ -224,11 +228,12 @@ aliyun pairecservice list-engine-configs \
   --instance-id <instance-id> \
   --environment <Prod|Pre> \
   --status Released \
-  --name <config-name> > "$WORKDIR/engine_configs_list.json" 2>&1
+  --name <config-name> \
+  --cli-query '{RequestId:RequestId,TotalCount:TotalCount,EngineConfigs:EngineConfigs[*].{EngineConfigId:EngineConfigId,Name:Name,Version:Version,Status:Status,Environment:Environment,GmtCreateTime:GmtCreateTime,GmtReleasedTime:GmtReleasedTime}}' > "$WORKDIR/engine_configs_list.json" 2>&1
 ```
 
 **[MUST] Always pass `--name <config-name>` for server-side filtering:**
-`<config-name>` is already known from Step 1 (`ServiceConfig.envs.CONFIG_NAME`); forward it as `--name`. Omitting it returns the entire instance's config inventory (often hundreds of unrelated entries), forces client-side filtering, wastes tokens, and risks hitting CLI default pagination so the target row is silently dropped. `--name` is an exact-match filter on the server; do NOT substitute with `grep` / `jq select` post-processing. The same rule applies to every `list-engine-configs` invocation in this skill (Workflow 2 Step 1 included).
+`<config-name>` is already known from Step 1 (`ServiceConfig.envs.CONFIG_NAME`); forward it as `--name`. Omitting it returns the entire instance's config inventory (often hundreds of unrelated entries), forces client-side filtering, wastes tokens, and risks hitting CLI default pagination so the target row is silently dropped. `--name` is an exact-match filter on the server; do NOT substitute with `grep` / `jq select` post-processing. The same rule applies to every `list-engine-configs` invocation in this skill (Workflow 2 Step 1 included). Use `--cli-query` to keep only version metadata in CLI output; list responses can contain credential-bearing `ConfigValue`.
 
 **What to extract:**
 - Find the configuration with `Status: Released`
@@ -344,7 +349,8 @@ If user doesn't provide `engine-config-id`, list available versions:
 aliyun pairecservice list-engine-configs \
   --instance-id <instance-id> \
   --environment <Prod|Pre> \
-  --name <config-name>
+  --name <config-name> \
+  --cli-query '{RequestId:RequestId,TotalCount:TotalCount,EngineConfigs:EngineConfigs[*].{EngineConfigId:EngineConfigId,Name:Name,Version:Version,Status:Status,Environment:Environment,GmtCreateTime:GmtCreateTime,GmtReleasedTime:GmtReleasedTime}}'
 ```
 
 **Display to user:**
@@ -353,7 +359,7 @@ aliyun pairecservice list-engine-configs \
 - `GmtCreateTime`: Creation timestamp
 - `EngineConfigId`: Version ID
 
-Ask user to select a version or provide the `engine-config-id`.
+Ask user to select a version or provide the `engine-config-id` only when the user has not already specified a version or authorized a version-selection policy.
 
 #### Step 2: Retrieve Configuration Details
 
@@ -391,28 +397,7 @@ rule-only validation without Schema checks.
 - If the script cannot run (missing Python, dependency issue, etc.), fix the environment and re-run — do NOT fall back to manual checking.
 - Inspections OUTSIDE the script's scope are still allowed (see Step 4).
 
-**What the script checks (summary):**
-
-1. **Structure** — JSON well-formedness, required fields, types (`RecallConfs`,
-   `FilterConfs`, `SortConfs`, `AlgoConfs`, `SceneConfs`, `RankConf`,
-   `FeatureConfs`, `UserFeatureConfs`, `DebugConfs`, `FeatureLogConfs`,
-   `CallBackConfs`, `PipelineConfs`, etc.)
-2. **Enum values** — `RecallType` / `FilterType` / `SortType` /
-   `DebugConfs.OutputType` / `GeneralRankConfs.ActionConfs[].ActionType`
-3. **Reference consistency** — `SceneConfs.RecallNames` → `RecallConfs`;
-   `FilterNames` → `FilterConfs`; `SortNames` → `SortConfs`;
-   `RankConf.RankAlgoList` → `AlgoConfs`; any `DaoConf.AdapterType` +
-   `*Name` → the corresponding `*Confs` (Hologres / Redis / MySQL / TableStore /
-   FeatureStore / …)
-4. **Business rules**
-   - `User2ItemExposureFilter` with `WriteLog=true` + FeatureStore adapter: must set
-     `TimeInterval > 0`
-   - `PriorityAdjustCountFilter` in `accumulator` mode: `Count` must be strictly
-     increasing (use `Type="fix"` for independent per-recall caps)
-   - `PipelineConfs.*.Name` must be globally unique
-   - `DebugConfs.Rate` must be an integer in `[0, 100]`
-5. **Duplicate name detection** within `RecallConfs`, `FilterConfs`, `SortConfs`,
-   `AlgoConfs`
+**What the script checks (summary):** Structure, enum values, reference consistency, business rules and duplicate names.
 
 Detailed usage, exit codes, example outputs and the full rule list live in
 [references/config-validation.md](references/config-validation.md).
@@ -444,9 +429,15 @@ only when the user explicitly asks for them.
 
 ---
 
+### Workflow 3: PAI-Rec Engine Log Diagnosis
+
+For explicitly requested time-window log/latency analysis and its request-trace follow-ups, follow [references/service-log-diagnosis.md](references/service-log-diagnosis.md) and use `scripts/service_logs.py`. Keep API response/request-ID diagnosis in Workflow 1 and configuration validation in Workflow 2; a mention of timeouts or "today" alone does not change the workflow. Load the log-diagnosis reference only for Workflow 3; do not apply its batch-scan rules to Workflow 1.
+
+---
+
 ## Success Verification Method
 
-For detailed verification steps, see [references/verification-method.md](references/verification-method.md).
+For detailed verification steps, see [references/verification-method.md](references/verification-method.md). For Workflow 3, use the [service-log verification checks](references/service-log-diagnosis.md#success-verification).
 
 **Quick Verification:**
 
@@ -497,3 +488,4 @@ sooner, manually run `rm -rf /tmp/pairec-diag-*` outside the workflow.
 | [Config Validation](references/config-validation.md) | `scripts/validate.py` usage, exit codes, rule catalogue |
 | [Troubleshooting Guide](references/troubleshooting-guide.md) | Common issues and solutions |
 | [Config Sanitization](scripts/sanitize_config.py) | Credential redaction before LLM analysis |
+| [Service Log Diagnosis](references/service-log-diagnosis.md) | Workflow 3 parameters, log queries, statistics and verification |

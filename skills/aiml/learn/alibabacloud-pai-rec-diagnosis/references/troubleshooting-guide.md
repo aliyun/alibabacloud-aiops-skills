@@ -160,7 +160,7 @@ CLI calls succeed but cannot be traced back to this skill session.
 **Solution:**
 Ensure a session-id (32-char lowercase hex string) was generated at session start and every `aliyun` API command includes:
 ```bash
---user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/{session-id}
+--user-agent "$SKILL_USER_AGENT"
 ```
 
 **Prevention:**

@@ -291,7 +291,7 @@ aliyun eas describe-service-log \
 aliyun eas describe-service \
   --cluster-id cn-hangzhou \
   --service-name embedding_recall \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 #### ❌ INCORRECT
@@ -304,9 +304,9 @@ aliyun eas describe-service --cluster-id cn-hangzhou --service-name test
 aliyun eas describe-service --cluster-id cn-hangzhou --service-name test \
   --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis
 
-# Using quoted user-agent value (should not be quoted)
+# Wrong user-agent format (missing skill-version)
 aliyun eas describe-service --cluster-id cn-hangzhou --service-name test \
-  --user-agent "AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4"
+  --user-agent "AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
 ```
 
 ---
@@ -347,7 +347,7 @@ aliyun update-plugins                   # Use plugin update
 aliyun eas describe-service \
   --cluster-id cn-hangzhou \
   --service-name embedding_recall \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 3. Query service logs by request_id
 aliyun eas describe-service-log \
@@ -355,25 +355,25 @@ aliyun eas describe-service-log \
   --service-name embedding_recall \
   --keyword "941b4e14-d1c5-489f-a184-b2b17f8b4fdb" \
   --page-size 500 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 4. List engine configs
 aliyun pairecservice list-engine-configs \
   --instance-id pairec-cn-xxxxx \
   --environment Prod \
   --status Released \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 5. Get specific config
 aliyun pairecservice get-engine-config \
   --instance-id pairec-cn-xxxxx \
   --engine-config-id config-12345 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 **Why correct:**
 - Session-id is a 32-char lowercase hex string generated once per session
-- Every API command includes --user-agent (without quotes) with session-id
+- Every API command passes the complete user agent as one quoted argument
 - Local utility commands (configure, plugin, version) excluded
 - Logical sequence of operations
 - Proper parameter usage
@@ -405,13 +405,13 @@ aliyun pairecservice list-engine-configs \
   --instance-id pairec-cn-xxxxx \
   --environment Prod \
   --name my_config \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 3. Get specific config for validation
 aliyun pairecservice get-engine-config \
   --instance-id pairec-cn-xxxxx \
   --engine-config-id config-12345 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 #### ❌ INCORRECT
@@ -502,7 +502,7 @@ aliyun eas describe-service \
 
 ```bash
 # Check if command succeeded
-if ! SERVICE_INFO=$(aliyun eas describe-service --cluster-id cn-hangzhou --service-name test --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 2>&1); then
+if ! SERVICE_INFO=$(aliyun eas describe-service --cluster-id cn-hangzhou --service-name test --user-agent "$SKILL_USER_AGENT" 2>&1); then
   echo "Error: Failed to retrieve service information"
   echo "Details: $SERVICE_INFO"
   exit 1

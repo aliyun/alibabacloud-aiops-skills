@@ -252,7 +252,7 @@ Local utility commands (e.g. `configure`, `plugin`, `version`) do not support th
 **Usage:**
 ```bash
 aliyun <service> <command> [options] \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/{session-id}
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 **Common Use Cases:**
@@ -288,7 +288,7 @@ aliyun plugin update
 aliyun eas describe-service \
   --cluster-id cn-hangzhou \
   --service-name embedding_recall \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 3. Query logs by request_id (keyword-only pattern — do NOT add --start-time / --end-time)
 aliyun eas describe-service-log \
@@ -296,7 +296,7 @@ aliyun eas describe-service-log \
   --service-name embedding_recall \
   --keyword "941b4e14-d1c5-489f-a184-b2b17f8b4fdb" \
   --page-size 500 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 4. List engine configs (always pass --name when the config name is known)
 aliyun pairecservice list-engine-configs \
@@ -304,13 +304,13 @@ aliyun pairecservice list-engine-configs \
   --environment Prod \
   --status Released \
   --name embedding_config \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 5. Get specific config
 aliyun pairecservice get-engine-config \
   --instance-id pairec-cn-xxxxx \
   --engine-config-id config-12345 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 ### Configuration Validation Flow
@@ -324,13 +324,13 @@ aliyun pairecservice list-engine-configs \
   --instance-id pairec-cn-xxxxx \
   --environment Prod \
   --name my_config \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 
 # 3. Get specific version for validation
 aliyun pairecservice get-engine-config \
   --instance-id pairec-cn-xxxxx \
   --engine-config-id config-67890 \
-  --user-agent AlibabaCloud-Agent-Skills/alibabacloud-pai-rec-diagnosis/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
+  --user-agent "$SKILL_USER_AGENT"
 ```
 
 ## Error Handling
