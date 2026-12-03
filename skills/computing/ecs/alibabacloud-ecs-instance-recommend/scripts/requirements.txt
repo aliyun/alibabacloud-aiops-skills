@@ -1,0 +1,2 @@
+# Install in the Python environment used by core_proxy.py.
+alibabacloud.mcp-proxy==0.2.17
