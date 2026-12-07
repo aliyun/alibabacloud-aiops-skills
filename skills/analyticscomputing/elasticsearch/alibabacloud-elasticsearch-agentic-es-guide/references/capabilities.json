@@ -1,0 +1,404 @@
+{
+  "authority": "agentic_es_documentation_baseline_not_live_support_proof",
+  "source_id": "DOC-CAP-POLICY",
+  "sections": [
+    {
+      "id": "DOC-CAP-QUOTAS",
+      "section": "Core Quotas and Guardrails Quick Reference",
+      "source_id": "DOC-CAP-QUOTAS",
+      "columns": [
+        "Limit Item",
+        "Default Quota / Rule",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "**Per-Slice query concurrency limit**",
+          "`16` in-flight query slots",
+          "Not QPS or client pool size; RRF and MSearch occupy multiple per-Slice slots, so keep headroom."
+        ],
+        [
+          "**Per-Slice write throughput limit**",
+          "`32 MiB/s`",
+          "Combined limit for index, update, and delete on a single Slice (a single write to one Slice also cannot exceed `32 MiB`); start Bulk batches at `2-5 MiB`."
+        ],
+        [
+          "**Single HTTP request body limit**",
+          "`100 MiB`",
+          "Requests exceeding the limit return `413`."
+        ],
+        [
+          "**Auto-created Slices per Bulk request**",
+          "`512`",
+          "Excess items return per-item `429`."
+        ],
+        [
+          "**Expensive-query protection**",
+          "`search.allow_expensive_queries = false`",
+          "Use `wildcard` fields for wildcard/regexp queries and `text` with `index_prefixes` (or `search_as_you_type` / `wildcard`) for prefix autocomplete; use `range` only on strongly typed numeric, `date`, or `ip` fields (`range` on `keyword`, `text`, or `flattened` returns `400`)."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-REST",
+      "section": "1. REST API Whitelist",
+      "source_id": "DOC-CAP-REST",
+      "columns": [
+        "Category",
+        "Supported HTTP Methods and Paths",
+        "Description"
+      ],
+      "rows": [
+        [
+          "**Collection management**",
+          "`PUT /_slice_collection/{collection}`<br>`GET /_slice_collection`<br>`GET /_slice_collection/{collection}`<br>`GET /{collection}`<br>`DELETE /_slice_collection/{collection}`",
+          "Create, inspect, list, and delete Collections in the current application (`GET /{collection}?include_defaults=true` also returns default settings)."
+        ],
+        [
+          "**Collection config update**",
+          "`POST /_slice_collection/{collection}/_update`",
+          "Supports one-time binding of `default_slice` (cannot be renamed or cleared once set) and updating `auto_create_slice`."
+        ],
+        [
+          "**Mapping and Settings**",
+          "`GET / PUT / POST /{collection}/_mapping`<br>`GET /{collection}/_mapping/field/{fields}`<br>`GET / PUT /{collection}/_settings`",
+          "Inspect and add Mapping fields; inspect and update supported Settings (`GET` with `?include_defaults=true` returns defaults; unsupported settings are ignored with a `Warning` header). Finalize static `index.analysis.*` at creation; post-creation updates require `?reopen=true`, briefly making the entire Collection unavailable for reads/writes, and legacy docs require rewriting to re-index (inline word lists capped at `500` entries per Collection)."
+        ],
+        [
+          "**Collection aliases**",
+          "`GET /_alias`<br>`GET /_alias/{name}`<br>`GET /_cat/aliases[/{alias}]`<br>`GET / PUT / POST / DELETE /{collection}/_alias[/{name}]`<br>`POST /_aliases`",
+          "Manage logical Collection aliases for smooth cutovers."
+        ],
+        [
+          "**Slice management**",
+          "`PUT /_slice_collection/{collection}/slices/{slice}`<br>`PUT /_slice_collection/{collection}/slices`<br>`GET /_slice_collection/{collection}/slices`<br>`GET /_slice_collection/{collection}/slices/{slice}`<br>`DELETE /_slice_collection/{collection}/slices/{slice}`",
+          "Register single or batch Slices, list with prefix/cursor pagination (`page_size`, `cursor`, `prefix`), inspect single-Slice details (supports `include_doc_count=true`), and delete Slices."
+        ],
+        [
+          "**Cache prewarming and Copy Slice**",
+          "`POST /{collection}/_warm_slice`<br>`POST /_slice_collection/{collection}/slices/{src}/_copy/{dst}`<br>`GET /_slice_collection/{collection}/_copy/{copy_id}`<br>`POST /_slice_collection/{collection}/_copy/{copy_id}/_cancel`",
+          "Prewarm query cache before traffic; copy Slices within the same Collection, poll progress (`state == \"SUCCEEDED\"` indicates success), and cancel copies."
+        ],
+        [
+          "**Single-document CRUD**",
+          "`PUT / POST /{collection}/_doc/{id}`<br>`POST /{collection}/_doc`<br>`PUT / POST /{collection}/_create/{id}`<br>`POST /{collection}/_update/{id}`<br>`GET / HEAD /{collection}/_doc/{id}`<br>`GET / HEAD /{collection}/_source/{id}`<br>`DELETE /{collection}/_doc/{id}`",
+          "Index with explicit or auto-generated ID, create-only without overwrite, partial update (`doc` / `upsert` / `doc_as_upsert`), get by ID, and delete."
+        ],
+        [
+          "**Batch CRUD (Bulk / MGet)**",
+          "`POST / PUT /_bulk`<br>`POST / PUT /{collection}/_bulk`<br>`GET / POST /_mget`<br>`GET / POST /{collection}/_mget`",
+          "Batch write and multi-get by ID; HTTP body cap is `100 MiB`, with recommended Bulk starting batch size `2-5 MiB`."
+        ],
+        [
+          "**Update/Delete by query and Reindex**",
+          "`POST /{collection}/_update_by_query`<br>`POST /{collection}/_delete_by_query`<br>`POST /_reindex`",
+          "Supports sync or `wait_for_completion=false` async execution. `_reindex` is cross-Collection only (use `_copy` within the same Collection): specify `source._slice`, and set `dest.routing` or `dest._slice` with a `=` prefix (`=<slice>`)."
+        ],
+        [
+          "**Search, Count, and MSearch**",
+          "`GET / POST /{collection}/_search`<br>`GET / POST /{collection}/_count`<br>`GET / POST /_msearch`<br>`GET / POST /{collection}/_msearch`",
+          "Full-text search, top-level `knn` vector search, hybrid `retriever` search, aggregations, and multi-search batching."
+        ],
+        [
+          "**Scroll full export**",
+          "`GET / POST /_search/scroll`<br>`DELETE /_search/scroll`<br>`DELETE /_search/scroll/{scroll_id}`",
+          "Paginated export paired with `_search?scroll=1m`; always release scroll contexts with `DELETE /_search/scroll` upon completion."
+        ],
+        [
+          "**Search templates (Mustache)**",
+          "`PUT / POST / GET / DELETE /_scripts/{id}`<br>`GET / POST /_search/template`<br>`GET / POST /{collection}/_search/template`<br>`GET / POST /_msearch/template`<br>`GET / POST /{collection}/_msearch/template`<br>`GET / POST /_render/template[/{id}]`",
+          "Create, read, delete, render, and execute declarative `mustache` search templates."
+        ],
+        [
+          "**Query diagnostics, analysis, and refresh**",
+          "`GET / POST /{collection}/_explain/{id}`<br>`GET / POST /{collection}/_validate/query`<br>`GET / POST /{collection}/_field_caps`<br>`GET / POST /_analyze`<br>`GET / POST /{collection}/_analyze`<br>`GET / POST /{collection}/_refresh`",
+          "Single-doc score explanation, query syntax validation, field capabilities, analyzer testing, and explicit refresh (rely on background auto-refresh for routine writes)."
+        ],
+        [
+          "**Background task inspection and cancel**",
+          "`GET /_tasks`<br>`GET /_tasks/{task_id}`<br>`POST /_tasks/{task_id}/_cancel`",
+          "Inspect or cancel async tasks submitted by the current application (cancellation does not roll back already written data)."
+        ],
+        [
+          "**CAT logical resource views**",
+          "`GET /_cat/slice_collection[/{name}]`<br>`GET /_cat/slice_collection/{name}/slices[/{slice}]`<br>`GET /_cat/count/{collection}`",
+          "Quickly inspect Collections (including `docs.count`) and Slice lists; `/_cat/count/{collection}` counts per Slice (pass `_slice`, or omit only when targeting configured `default_slice`)."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-MAPPING",
+      "section": "2. Mapping Field Types and Settings Whitelist",
+      "source_id": "DOC-CAP-MAPPING",
+      "columns": [
+        "Field Category",
+        "Supported `type` Values",
+        "Typical Use Cases"
+      ],
+      "rows": [
+        [
+          "**Text and full-text search**",
+          "`text`, `match_only_text`, `search_as_you_type`",
+          "Tokenized full-text search (`text`), space-efficient text matching (`match_only_text`), and search-as-you-type prefix completion (`search_as_you_type`)."
+        ],
+        [
+          "**Keyword and pattern matching**",
+          "`keyword`, `constant_keyword`, `wildcard`, `flattened`",
+          "Exact match/filter/aggregations (`keyword`), fixed constant (`constant_keyword`), **wildcard `*`/`?` and regex search (`wildcard`)**, and **tenant custom dynamic attributes (`flattened`)**."
+        ],
+        [
+          "**Identifiers and binary**",
+          "`ip`, `version`, `binary`",
+          "IPv4/IPv6 addresses, software semantic versions, and Base64 binary payloads."
+        ],
+        [
+          "**Integers and floating-point numbers**",
+          "`byte`, `short`, `integer`, `long`, `unsigned_long`, `half_float`, `float`, `double`, `scaled_float`",
+          "Exact numeric match, range filtering, sorting, and metric aggregations."
+        ],
+        [
+          "**Boolean and date/time**",
+          "`boolean`, `date`, `date_nanos`",
+          "Boolean status filtering, millisecond and nanosecond timestamps, and date histograms."
+        ],
+        [
+          "**Ranges**",
+          "`integer_range`, `long_range`, `float_range`, `double_range`, `date_range`, `ip_range`",
+          "Numeric intervals, start-end time ranges, and IP CIDR ranges."
+        ],
+        [
+          "**Vectors and ranking features**",
+          "`dense_vector`, `sparse_vector`, `rank_feature`, `rank_features`",
+          "Dense vectors (`bbq_disk`, default `default_visit_percentage: 0.0`, `rescore_vector.oversample: 10.0`, Mapping-level cap `10.0`), sparse vectors, and numeric ranking signals."
+        ],
+        [
+          "**Geo and spatial shapes**",
+          "`geo_point`, `geo_shape`, `point`, `shape`",
+          "Latitude/longitude points and geo polygons, plus Cartesian points and geometries."
+        ],
+        [
+          "**Composite objects and field aliases**",
+          "`object`, `alias`",
+          "Standard JSON objects (`object`) and aliases pointing to existing fields (`alias`)."
+        ]
+      ],
+      "notes": "- **Supported top-level Mapping properties**: `properties`, `dynamic` (`true`, `false`, `strict`; `\"strict\"` recommended in production), `dynamic_templates` (generated types must stay within the whitelist), `dynamic_date_formats`, `date_detection`, `numeric_detection`, `_source`, `_meta`.\n- **Custom analysis (`settings`)**: Supports basic custom analyzers (`index.analysis.*` is static—finalize at creation; post-creation updates require `?reopen=true`, briefly blocking reads/writes across the entire Collection during off-peak windows, and legacy docs must be rewritten to re-index; inline word lists such as `stem_exclusion` are capped at `500` entries per Collection)."
+    },
+    {
+      "id": "DOC-CAP-URL",
+      "section": "3.1 Common Search URL Parameters",
+      "source_id": "DOC-CAP-URL",
+      "columns": [],
+      "rows": [],
+      "notes": "- **Slice routing**: `_slice`, `routing` (choose one; comma-separated explicit list for multiple Slices), `ignore_missing_slice` (pass `true` on multi-Slice queries to skip missing Slices).\n- **Fault tolerance and performance**: `allow_partial_search_results` (`false` recommended in production), `timeout`, `terminate_after`, `_source_exclude_vectors`, `scroll`.\n- **URL parameters automatically ignored with a `Warning` header**: `wait_for_active_shards`, `master_timeout`, `ignore_throttled`, `refresh`, `preference` (the operation still runs normally; remove redundant params from client requests).\n- Standard pagination, field projection, sorting, and diagnostic parameters (`from`, `size`, `q`, `_source`, `sort`, `track_total_hits`, `explain`, `profile`, `pretty`, `filter_path`) follow standard Elasticsearch syntax."
+    },
+    {
+      "id": "DOC-CAP-BODY",
+      "section": "3.2 Search Request Body Top-Level Parameters Whitelist",
+      "source_id": "DOC-CAP-BODY",
+      "columns": [
+        "Top-Level Parameter",
+        "Description"
+      ],
+      "rows": [
+        [
+          "`query`",
+          "Primary query clause (see Section 4 for supported Query DSL types)."
+        ],
+        [
+          "`knn`",
+          "Approximate nearest-neighbor vector search: supports `k`, `num_candidates`, `filter`, plus DiskBBQ tuning params `visit_percentage` (`0`-`100`) and `rescore_vector.oversample` (default `10.0`, supported in top-level `knn`, `retriever.knn`, and `knn` sub-clauses inside `retriever.rrf`). Client supplies `query_vector`."
+        ],
+        [
+          "`retriever`",
+          "Multi-stage retrieval and reranking: supports `standard`, `knn`, `rrf`, `linear`, `rescorer`, `diversify`, `random_reranker`, and `pinned`."
+        ],
+        [
+          "`aggs` / `aggregations`",
+          "Aggregation analytics (see Section 5 for supported aggregation types)."
+        ],
+        [
+          "`post_filter`",
+          "Post-aggregation hit filtering (filters returned hits only without restricting aggregations)."
+        ],
+        [
+          "`from`, `size`, `timeout`, `terminate_after`",
+          "Pagination offset, page size, timeout, and max scanned hits."
+        ],
+        [
+          "`sort`, `search_after`, `collapse`",
+          "Sorting, deep pagination cursor, and field collapsing (append a unique business tie-breaker field for `search_after`)."
+        ],
+        [
+          "`_source`, `stored_fields`, `docvalue_fields`, `fields`",
+          "Control returned document fields."
+        ],
+        [
+          "`highlight`",
+          "Keyword highlighting in search results."
+        ],
+        [
+          "`rescore`",
+          "Second-phase query rescoring (query-based)."
+        ],
+        [
+          "`min_score`, `indices_boost`, `track_scores`, `track_total_hits`",
+          "Minimum score threshold, multi-collection boosts, score tracking, and total hit tracking."
+        ],
+        [
+          "`version`, `seq_no_primary_term`, `explain`, `profile`",
+          "Document versioning, concurrency metadata, score explanation, and query profiling."
+        ],
+        [
+          "`slice`",
+          "Parallel Scroll slicing configuration (unrelated to business partition `_slice`)."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-DSL",
+      "section": "4. Query DSL Whitelist (41 Types)",
+      "source_id": "DOC-CAP-DSL",
+      "columns": [
+        "Category",
+        "Supported Query Types",
+        "Description"
+      ],
+      "rows": [
+        [
+          "**Compound**",
+          "`bool`, `constant_score`, `function_score`, `dis_max`, `boosting`",
+          "Boolean composition, filtering, and scoring (`function_score` supports decay functions, weights, and random scoring)."
+        ],
+        [
+          "**Full Text**",
+          "`match`, `match_phrase`, `match_phrase_prefix`, `match_bool_prefix`, `multi_match`, `combined_fields`, `intervals`, `query_string`, `simple_query_string`",
+          "Analyzed full-text search, phrase/prefix search, multi-field search, and boolean query strings."
+        ],
+        [
+          "**Term-level**",
+          "`term`, `terms`, `range`, `exists`, `ids`, `prefix`, `wildcard`, `regexp`, `fuzzy`",
+          "Exact term matching, typed numeric/date ranges, plus efficient wildcard, regexp, and prefix queries paired with `wildcard` or `index_prefixes` fields."
+        ],
+        [
+          "**Vector**",
+          "`knn`, `sparse_vector`",
+          "Dense and sparse vector retrieval using client-computed vectors."
+        ],
+        [
+          "**Specialized and feature**",
+          "`distance_feature`, `rank_feature`, `pinned`",
+          "Date/geo proximity boosting, numeric rank-feature boosting, and pinning explicit `_id`s."
+        ],
+        [
+          "**Geo / Shape**",
+          "`geo_distance`, `shape`",
+          "Geo radius filtering (`geo_distance`) and Cartesian geometry relations (`shape`)."
+        ],
+        [
+          "**Match all / none**",
+          "`match_all`, `match_none`",
+          "Match every document in scope or zero documents."
+        ],
+        [
+          "**Span**",
+          "`span_term`, `span_first`, `span_near`, `span_or`, `span_not`, `span_containing`, `span_within`, `span_multi`, `span_gap`",
+          "Positional and proximity span queries."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-BUCKETS",
+      "section": "5.1 Bucket Aggregations (29 Types)",
+      "source_id": "DOC-CAP-BUCKETS",
+      "columns": [
+        "Category",
+        "Supported Aggregation Types",
+        "Description"
+      ],
+      "rows": [
+        [
+          "**Field value grouping**",
+          "`terms`, `multi_terms`, `rare_terms`",
+          "Group and count by single field, multi-field tuple, or long-tail rare terms."
+        ],
+        [
+          "**Numeric and time histograms**",
+          "`histogram`, `variable_width_histogram`, `date_histogram`, `auto_date_histogram`, `time_series`",
+          "Bucket by numeric interval, calendar/fixed time window, or target bucket count."
+        ],
+        [
+          "**Range bucketing**",
+          "`range`, `date_range`, `ip_range`, `ip_prefix`",
+          "Group by custom numeric, date, IP range, or CIDR prefix intervals."
+        ],
+        [
+          "**Filtering and sampling**",
+          "`filter`, `filters`, `missing`, `global`, `sampler`, `diversified_sampler`, `random_sampler`",
+          "Conditional filter buckets, missing-field buckets, global scope, and sampled aggregations."
+        ],
+        [
+          "**Composite pagination and association**",
+          "`composite`, `adjacency_matrix`, `frequent_item_sets`, `significant_terms`, `significant_text`, `categorize_text`",
+          "Paginated multi-dimensional buckets, intersection matrices, frequent itemsets, and significant term extraction."
+        ],
+        [
+          "**Geo spatial grids**",
+          "`geo_distance`, `geohash_grid`, `geotile_grid`, `geohex_grid`",
+          "Group by distance rings or Geohash, map tile, and H3 hexagonal grids."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-METRICS",
+      "section": "5.2 Metric Aggregations (24 Types)",
+      "source_id": "DOC-CAP-METRICS",
+      "columns": [
+        "Category",
+        "Supported Aggregation Types",
+        "Description"
+      ],
+      "rows": [
+        [
+          "**Basic statistics**",
+          "`avg`, `weighted_avg`, `sum`, `min`, `max`, `value_count`, `cardinality`",
+          "Average, weighted average, sum, min/max, non-null count, and approximate distinct count (such as UV)."
+        ],
+        [
+          "**Summary and distribution**",
+          "`stats`, `extended_stats`, `percentiles`, `percentile_ranks`, `median_absolute_deviation`, `boxplot`",
+          "Summary stats, percentiles (e.g., P50/P99), median absolute deviation, and boxplot quartiles."
+        ],
+        [
+          "**Top document extraction**",
+          "`top_hits`, `top_metrics`",
+          "Retrieve top-N documents or top-sorted metric values per bucket."
+        ],
+        [
+          "**Spatial bounds and centroids**",
+          "`geo_bounds`, `geo_centroid`, `geo_line`, `cartesian_bounds`, `cartesian_centroid`",
+          "Compute bounding boxes, centroids, or line paths for geo and Cartesian points."
+        ],
+        [
+          "**Advanced statistics**",
+          "`matrix_stats`, `rate`, `string_stats`, `t_test`",
+          "Multi-field covariance/correlation matrix, rate calculation, string length statistics, and T-tests."
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DOC-CAP-TEMPLATE",
+      "section": "5.3 Search Templates (Mustache)",
+      "source_id": "DOC-CAP-TEMPLATE",
+      "columns": [],
+      "rows": [],
+      "notes": "- Supports declarative `mustache` parameterized search templates via `/_scripts/{id}` and `/_search/template`."
+    }
+  ]
+}
