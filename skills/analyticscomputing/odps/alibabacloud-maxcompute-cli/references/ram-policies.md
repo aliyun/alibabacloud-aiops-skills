@@ -1,20 +1,35 @@
-# RAM policy boundary
+# RAM and MaxCompute permissions
 
-This Skill uses the Alibaba Cloud CLI as the caller. The surrounding account
-or runtime must provide least-privilege RAM permissions for the requested
-MaxCompute operation; the Skill does not grant, discover, or print credentials.
+Use an existing authorized Alibaba Cloud identity. MaxCompute project roles and ACLs authorize data-plane operations. RAM policies govern service-level management and discovery. [RAM permissions and policies](https://help.aliyun.com/en/maxcompute/user-guide/ram-permissions)
 
-Use read-only permissions for context, project/schema/table/partition metadata,
-SQL cost or explain, job inspection, and data reads. Add table- or project-
-scoped write permissions only when the user explicitly authorizes an upload,
-job submission, table mutation, or other write. Keep actions and resources
-scoped to the named project/table and deny wildcard escalation. `auth whoami`
-and local `agent context` report the effective identity but do not change RAM.
+## RAM scope
 
-For MaxCompute RAM policies, map those boundaries to concrete actions rather
-than granting a broad administrator policy. Typical read-only actions include
-`odps:DescribeTable`, `odps:ListTables`, `odps:Select`, `odps:GetTable`, and
-`odps:ReadData`; only the explicitly authorized write path may add narrowly
-scoped actions such as `odps:CreateTable`, `odps:UploadData`,
-`odps:UpdateTable`, or `odps:DeleteData`. Bind resources to the named project, schema, table, or
-partition and review any action that can create, overwrite, or delete data.
+For explicit RAM authorization to read a known project's control-plane metadata, ask the administrator to scope `odps:GetProject` to the intended project. Replace the placeholders using the confirmed region, owning account, and project.
+
+```json
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["odps:GetProject"],
+      "Resource": ["acs:odps:<region-id>:<account-id>:projects/<project-name>"]
+    }
+  ]
+}
+```
+
+When account-wide project discovery is required, `odps:ListProjects` uses the region and account scope `acs:odps:<region-id>:<account-id>:projects/*`. An explicit allow for project discovery can expose projects outside the principal's memberships. With neither an allow nor a deny, discovery returns joined projects under the documented RAM defaults. [Project discovery and RAM authorization](https://help.aliyun.com/en/maxcompute/user-guide/ram-permissions#project-management)
+
+## Data-plane scope
+
+| Workflow | Permission to verify |
+| --- | --- |
+| Metadata and partitions | Access to the project or schema plus `Describe` on the target table. |
+| SQL queries | `CreateInstance` on the execution project and `Select` on referenced tables. Check `Execute` for registered functions and the exact operation grants for authorized DDL or DML. |
+| Jobs and results | Access to the original instance. Cancellation requires authorization for the target job and the caller's job management permission. |
+| Tunnel files | Check the applicable table read or write grant, the exact partition, and any project-level Tunnel download restrictions. |
+| Remote semantic packages | Verify access to the main account's semantic namespace and the target package. Check the specific apply, publish, or delete permission before changing a package. |
+| Knowledge base and MCP | A MaxCompute identity that can obtain a CatalogAPI token and use the selected Gateway service. Each MCP data tool is also subject to the target operation's permissions. |
+
+For a denial, use the resolved identity, endpoint, project, object, and operation to identify the missing grant. Use `auth can-i` for a supported table permission check. Ask an administrator for the narrow grant when the task requires it. [MaxCompute project permissions](https://help.aliyun.com/en/maxcompute/user-guide/maxcompute-permissions)
