@@ -3,7 +3,7 @@ name: alibabacloud-ecs-disk-init-guide
 description: |
   Guides ECS cloud-disk re-initialization and system-disk reset: non-mutating cloud queries, confirmation-gated in-guest inspection and snapshot backup, and manual console steps for destructive actions.
   Triggers: use when the customer wants to "reset the server to its original state", "re-initialize or format the disk", or "replace the system disk"; the Re-initialize Disk button is greyed out; re-initialization fails with "the source snapshot used to create the disk was deleted"; a new data disk is not visible in the OS or shows offline; a data disk is not mounted after a reset.
-  Do NOT use: resize capacity the OS does not show (alibabacloud-ecs-disk-expand-diagnosis), rolling a disk back to a snapshot to recover data (alibabacloud-ecs-disaster-recovery-snapshot), an instance that will not boot (alibabacloud-ecs-instance-state-diagnosis), slow disk IO, disk-full or inode cleanup, or security incident handling.
+  Do NOT use: resize capacity the OS does not show (alibabacloud-ecs-high-frequency-issues), rolling a disk back to a snapshot to recover data (alibabacloud-ecs-disaster-recovery-snapshot), an instance that will not boot (alibabacloud-ecs-high-frequency-issues), slow disk IO, disk-full or inode cleanup, or security incident handling.
 ---
 
 # ECS Cloud Disk Re-initialization and System Disk Reset Guide

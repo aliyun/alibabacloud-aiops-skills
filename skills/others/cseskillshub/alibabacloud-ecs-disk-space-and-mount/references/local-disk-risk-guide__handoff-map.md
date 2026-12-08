@@ -21,12 +21,12 @@ until then route by the described scope.
 
 | Incoming symptom | This skill still answers | Hands off |
 |---|---|---|
-| Cloud disk expansion, extend-volume, partition/file-system resize, volume online/offline repair (diskpart surgery) | the cloud-side disk facts only | `alibabacloud-ecs-disk-expand-diagnosis` |
+| Cloud disk expansion, extend-volume, partition/file-system resize, volume online/offline repair (diskpart surgery) | the cloud-side disk facts only | `alibabacloud-ecs-high-frequency-issues` |
 | Disk initialization / re-initialization, system-disk reset | the "is it local?" fact and consequences | `alibabacloud-ecs-disk-init-guide` |
 | Instance expiry rules, renewal pricing, discounts, release timing | the local-vs-cloud retention contrast only (rule R5, with its label) | `alibabacloud-ecs-expiry-lifecycle-guide` |
-| Bill amounts, snapshot consumption, resource-package deduction, refund, image-export cost estimates | naming of fee categories (rule R13) | `alibabacloud-ecs-billing-attribution-diagnosis`, `alibabacloud-ecs-billing-mode-selection` (align) |
+| Bill amounts, snapshot consumption, resource-package deduction, refund, image-export cost estimates | naming of fee categories (rule R13) | `alibabacloud-ecs-billing-attribution-diagnosis`, `alibabacloud-ecs-account-and-service-process` (align) |
 | Custom image export/consumption chains, image billing | the "image = system disk only, local data disks are not in it" fact (rule R9) | image tiers (align) |
-| SSH / VNC unreachable, RDP failure, "user account locked", brute-force hardening | only "your data disk is a LOCAL disk, so snapshot-backup-before-fix is impossible" (rule R1) | `alibabacloud-ecs-login-credential-repair`, `alibabacloud-ecs-rdp-diagnosis` (align), `alibabacloud-ecs-bruteforce-defense-guide` (align), SSH diagnosis tier (align) |
+| SSH / VNC unreachable, RDP failure, "user account locked", brute-force hardening | only "your data disk is a LOCAL disk, so snapshot-backup-before-fix is impossible" (rule R1) | `alibabacloud-ecs-high-frequency-issues`, `alibabacloud-ecs-rdp-diagnosis` (align), `alibabacloud-ecs-bruteforce-defense-guide` (align), SSH diagnosis tier (align) |
 | NAS/SMB mount errors (`System.IO.IOException`, "unexpected network error"), port 445, VPC/permission-group checks | only the local-vs-NAS layering (rule R12) | network/storage tiers for NAS + access-interception layers (align) |
 | Disk IO slowness attribution, hitting IO limits, PL tuning | family/type classification (M2) | disk-performance tier (align) |
 | "Disk full", capacity cleanup, inode governance | nothing beyond "is the disk local" | disk-capacity tier (align) |

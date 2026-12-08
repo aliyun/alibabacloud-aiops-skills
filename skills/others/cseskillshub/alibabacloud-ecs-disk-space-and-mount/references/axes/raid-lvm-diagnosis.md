@@ -16,7 +16,7 @@ description: |
   - pvresize lvextend xfs_growfs did not grow the filesystem
   - raid array or mdadm member missing
   Do NOT use for non-LVM partition resizing with growpart (use
-  alibabacloud-ecs-disk-expand-diagnosis), snapshot rollback or data
+  alibabacloud-ecs-high-frequency-issues), snapshot rollback or data
   recovery, image or OS replacement, or website reachability problems.
 ---
 
@@ -190,7 +190,7 @@ masks credential values in any error text before it can reach a log or a report.
 
 | Signal in the symptom | Owner |
 |---|---|
-| Plain partition or growpart resizing on a non-LVM disk, missing toolchain on an old OS, swap reconfiguration | `alibabacloud-ecs-disk-expand-diagnosis` |
+| Plain partition or growpart resizing on a non-LVM disk, missing toolchain on an old OS, swap reconfiguration | `alibabacloud-ecs-high-frequency-issues` |
 | Actually rolling back a snapshot, cross-disk recovery, rescue instance work | snapshot rollback / system disk recovery (write class, human) |
 | Building, sharing or applying a custom image; replacing the operating system | image and OS replacement (write class, human) |
 | Data disk not attached or not initialised, no volume group involved | disk attach and in-system identification |

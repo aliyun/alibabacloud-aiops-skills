@@ -31,10 +31,10 @@ saw on screen, then re-run.
 
 | Symptom heard in the dialogue | Stop doing this | Say / do instead |
 |---|---|---|
-| Console shows the new capacity but the OS still reports the old size; "Extend Volume" is greyed out; asking to shrink a disk | do not diagnose the reset path | `alibabacloud-ecs-disk-expand-diagnosis`; mention that a disk cannot be shrunk, only replaced by a smaller one and migrated |
+| Console shows the new capacity but the OS still reports the old size; "Extend Volume" is greyed out; asking to shrink a disk | do not diagnose the reset path | `alibabacloud-ecs-high-frequency-issues`; mention that a disk cannot be shrunk, only replaced by a smaller one and migrated |
 | "Roll back the snapshot to get my files", "restore disk to a snapshot" | do not describe re-initialization | `alibabacloud-ecs-disaster-recovery-snapshot` |
-| Instance will not boot, stuck in `Starting`/`Stopping`, drops to `Give root password for maintenance` | do not keep querying disks | `alibabacloud-ecs-instance-state-diagnosis` (this skill only identifies the trigger cause in `post-reset-checklist.md`) |
-| Disk IO slow, IOPS or throughput below the purchased level | do not attribute it to the reset | `alibabacloud-ecs-disk-io-diagnosis` |
+| Instance will not boot, stuck in `Starting`/`Stopping`, drops to `Give root password for maintenance` | do not keep querying disks | `alibabacloud-ecs-high-frequency-issues` (this skill only identifies the trigger cause in `post-reset-checklist.md`) |
+| Disk IO slow, IOPS or throughput below the purchased level | do not attribute it to the reset | `alibabacloud-ecs-disk-io-and-data-protection` |
 | System disk full, inode exhausted, "keep some folders and clean the rest" | do not offer commands | disk capacity and inode tier |
 | Intrusion, ransomware, outbound TCP 22 blocked by the platform, "the virus is still there after I rolled back" | do not present a reset as a fix | Security Center, security-group port restriction, managed emergency response, or a human ticket |
 | Ansible playbooks, cloud-init user bootstrap data, application initial password, certificate bound to the old server | do not debug it | guest OS automation, database, or certificate support |

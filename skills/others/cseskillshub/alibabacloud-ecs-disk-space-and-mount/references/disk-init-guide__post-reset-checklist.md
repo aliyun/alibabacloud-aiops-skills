@@ -55,7 +55,7 @@ self-diagnosis code `1662001149` from the console diagnostic panel.
 - The root cause most often found in tickets of this tier is an fstab line that
   still references a data disk that was unmounted or detached; commenting that
   line restores the boot.
-- The boot failure itself belongs to `alibabacloud-ecs-instance-state-diagnosis`.
+- The boot failure itself belongs to `alibabacloud-ecs-high-frequency-issues`.
   This skill contributes the fstab cause and the "clean fstab before you detach"
   rule, and hands the boot problem over with that context attached.
 - Never propose formatting, a reset or a snapshot rollback as the fix for a boot

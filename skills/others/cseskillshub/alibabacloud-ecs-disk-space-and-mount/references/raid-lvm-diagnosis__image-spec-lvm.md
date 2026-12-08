@@ -20,7 +20,7 @@ Consequences worth stating explicitly, because customers discover them later:
 - **The new instance's disks still support online expansion with no restart**, but
   the in-guest work is now the non-LVM path: grow the partition, then grow the
   filesystem. `pvresize` and `lvextend` no longer apply, and looking for them is a
-  dead end. That chain belongs to `alibabacloud-ecs-disk-expand-diagnosis`.
+  dead end. That chain belongs to `alibabacloud-ecs-high-frequency-issues`.
 - **A swap volume that lived on LVM is not carried over.** The new instance needs
   swap reconfigured by hand, which is a change the customer performs.
 - Official reference for the partition requirement:

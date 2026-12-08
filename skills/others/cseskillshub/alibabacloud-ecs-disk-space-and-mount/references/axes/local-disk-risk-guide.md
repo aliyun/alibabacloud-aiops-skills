@@ -3,7 +3,7 @@ name: alibabacloud-ecs-local-disk-risk-guide
 description: |
   Read-only guide for ECS instances with local disks or special local storage (big-data, local SSD/HDD or persistent-memory families): checks disk facts, answers local-disk data-risk rules, and gives backup, redeploy and migration steps the customer runs manually.
   Use when customers say: "my local disk data is lost", "can an ECS local disk take a snapshot", "physical machine hardware exception risk notice", "will redeploying wipe my local disks", "migrate local disk instance to cloud disk", "System.IO.IOException on disk copy".
-  Do NOT use: disk expansion or volume repair -> alibabacloud-ecs-disk-expand-diagnosis; disk initialization -> alibabacloud-ecs-disk-init-guide; expiry lifecycle -> alibabacloud-ecs-expiry-lifecycle-guide; bill attribution -> alibabacloud-ecs-billing-attribution-diagnosis; SSH, RDP or locked account -> alibabacloud-ecs-login-credential-repair.
+  Do NOT use: disk expansion or volume repair -> alibabacloud-ecs-high-frequency-issues; disk initialization -> alibabacloud-ecs-disk-init-guide; expiry lifecycle -> alibabacloud-ecs-expiry-lifecycle-guide; bill attribution -> alibabacloud-ecs-billing-attribution-diagnosis; SSH, RDP or locked account -> alibabacloud-ecs-high-frequency-issues.
 ---
 
 # ECS Local-Disk Risk Guide

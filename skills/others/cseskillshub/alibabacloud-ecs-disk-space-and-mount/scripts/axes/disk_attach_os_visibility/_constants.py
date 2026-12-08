@@ -648,7 +648,7 @@ DISK_RULE_TOPICS = (
         "console, inside the instance, or the netdisk client.",
         "Have the customer route a netdisk problem to that product's own support: the in-app "
         "or PC client 'submit a problem' entry, service hours 09:00-18:00, mailbox "
-        "adrive@service.alibaba.com.",
+        "submit a ticket via the official console.",
         "Have the customer keep ECS cloud-disk symptoms here: attach state, device "
         "enumeration and mount are what this diagnosis reads.",
     )),

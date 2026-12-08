@@ -9,8 +9,8 @@ never runs commands inside the guest on the customer's behalf.
 
 Usage examples
     python3 scripts/disk_capacity_diagnose.py --region-id cn-hangzhou \
-        --instance-id i-2zed1xj9ifq1xvzzlxxx --error-string "No space left on device"
-    python3 scripts/disk_capacity_diagnose.py --region-id cn-beijing --disk-id d-2zed1xj9ifq1abcde
+        --instance-id i-bp1xxxxxxxxxxxxxxxxx --error-string "No space left on device"
+    python3 scripts/disk_capacity_diagnose.py --region-id cn-beijing --disk-id d-example0000000000
     python3 scripts/disk_capacity_diagnose.py --region-id cn-shanghai --scope region --output json
 """
 
@@ -86,13 +86,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--instance-id",
         dest="instance_id",
         default=None,
-        help="ECS instance id whose attached disks should be inspected, e.g. i-2zed1xj9ifq1....",
+        help="ECS instance id whose attached disks should be inspected, e.g. i-bp1xxxxxxxxxxxxxxxxx....",
     )
     parser.add_argument(
         "--disk-id",
         dest="disk_id",
         default=None,
-        help="Single cloud disk id to inspect, e.g. d-2zed1xj9ifq1....",
+        help="Single cloud disk id to inspect, e.g. d-example0000000000....",
     )
     parser.add_argument(
         "--scope",

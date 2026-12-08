@@ -51,7 +51,7 @@ the volume and choose **Extend Volume**.
 
 That is a **different symptom axis** from initialization. When the customer's
 problem is "I added capacity and it is not visible", hand the case to
-`alibabacloud-ecs-disk-expand-diagnosis` instead of mixing it into a reset
+`alibabacloud-ecs-high-frequency-issues` instead of mixing it into a reset
 procedure; several tickets contained both issues in one conversation, and the two
 need different evidence.
 

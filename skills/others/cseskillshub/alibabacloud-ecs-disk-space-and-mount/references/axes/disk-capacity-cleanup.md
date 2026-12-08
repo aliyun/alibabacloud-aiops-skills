@@ -103,11 +103,11 @@ remediation this skill mentions.
 
 ```bash
 python3 scripts/axes/disk_capacity_cleanup/disk_capacity_diagnose.py --region-id cn-hangzhou \
-  --instance-id i-2zed1xj9ifq1xvzzlxxx \
+  --instance-id i-bp1xxxxxxxxxxxxxxxxx \
   --error-string "No space left on device" --symptom capacity
 
 python3 scripts/axes/disk_capacity_cleanup/disk_capacity_diagnose.py --region-id cn-beijing \
-  --disk-id d-2zed1xj9ifq1abcde
+  --disk-id d-example0000000000
 
 python3 scripts/axes/disk_capacity_cleanup/disk_capacity_diagnose.py --region-id cn-shanghai \
   --scope region --output json

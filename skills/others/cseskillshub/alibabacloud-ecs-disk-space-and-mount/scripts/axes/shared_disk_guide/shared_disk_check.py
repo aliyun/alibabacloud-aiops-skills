@@ -112,7 +112,7 @@ for _bad in ("", "CN-HANGZHOU", "cn hangzhou", "x" * 80):
         raise AssertionError("region validation accepted a bad value")
     except ValueError:
         pass
-assert validate_instance_id("i-bp1abc123def") == "i-bp1abc123def"
+assert validate_instance_id("i-bp1xxxxxxxxxxxxxxxxx") == "i-bp1xxxxxxxxxxxxxxxxx"
 try:
     validate_instance_id("i-!")
     raise AssertionError("instance-id validation accepted a bad value")

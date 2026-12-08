@@ -69,9 +69,9 @@ whatever is on the target device, so the snapshot from
 
 | Observation | Belongs to |
 |---|---|
-| The console shows 500 GiB, the guest still shows the old size | post-resize partition and file system growth: `alibabacloud-ecs-disk-expand-diagnosis` |
+| The console shows 500 GiB, the guest still shows the old size | post-resize partition and file system growth: `alibabacloud-ecs-high-frequency-issues` |
 | The disk cannot be shrunk back to a smaller size | the same expansion axis, plus a commercial boundary: a cloud disk never shrinks |
-| The instance will not boot because of a bad fstab entry | `alibabacloud-ecs-instance-state-diagnosis`; this skill contributes only the fstab cause |
+| The instance will not boot because of a bad fstab entry | `alibabacloud-ecs-high-frequency-issues`; this skill contributes only the fstab cause |
 | The disk is full and the customer wants to keep some folders | export the files first, then decide; capacity cleanup is another tier |
 
 Reference for the reset side of a data disk:
