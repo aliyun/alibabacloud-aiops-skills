@@ -1,0 +1,1035 @@
+{
+  "version": "2026-11-30",
+  "products": [
+    {
+      "code": "ecs",
+      "name": "云服务器 ECS",
+      "category": "计算",
+      "llms_txt": "https://help.aliyun.com/zh/ecs/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/ecs/release-note",
+        "https://help.aliyun.com/zh/ecs/release-notes",
+        "https://help.aliyun.com/zh/ecs/release-notes-2",
+        "https://help.aliyun.com/zh/ecs/anolis-os",
+        "https://help.aliyun.com/zh/ecs/centos",
+        "https://help.aliyun.com/zh/ecs/windows-server",
+        "https://help.aliyun.com/zh/ecs/suse-linux-enterprise-server",
+        "https://help.aliyun.com/zh/ecs/ubuntu-image",
+        "https://help.aliyun.com/zh/ecs/debian",
+        "https://help.aliyun.com/zh/ecs/fedora",
+        "https://help.aliyun.com/zh/ecs/opensuse",
+        "https://help.aliyun.com/zh/ecs/rocky-linux"
+      ],
+      "aliases": [
+        "ECS",
+        "云服务器"
+      ]
+    },
+    {
+      "code": "ess",
+      "name": "弹性伸缩",
+      "category": "迁移与运维管理",
+      "llms_txt": "https://help.aliyun.com/zh/auto-scaling/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/auto-scaling/product-overview/release-notes",
+        "https://help.aliyun.com/zh/auto-scaling/user-guide/app-release"
+      ],
+      "aliases": [
+        "ESS",
+        "弹性伸缩"
+      ]
+    },
+    {
+      "code": "swas",
+      "name": "轻量应用服务器",
+      "category": "计算",
+      "llms_txt": "https://help.aliyun.com/zh/simple-application-server/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/simple-application-server/product-overview/release-notes",
+        "https://help.aliyun.com/zh/simple-application-server/user-guide/release-a-simple-application-server",
+        "https://help.aliyun.com/zh/simple-application-server/use-cases/update-log-of-openclaw-image",
+        "https://help.aliyun.com/zh/simple-application-server/use-cases/zeroclaw-image-changelog",
+        "https://help.aliyun.com/zh/simple-application-server/developer-reference/api-swas-open-2020-06-01-releasepublicconnection",
+        "https://help.aliyun.com/zh/simple-application-server/support/release-the-reserved-memory-of-a-linux-instance"
+      ],
+      "aliases": [
+        "SWAS",
+        "轻量服务器"
+      ]
+    },
+    {
+      "code": "fc",
+      "name": "函数计算",
+      "category": "计算",
+      "llms_txt": "https://help.aliyun.com/zh/functioncompute/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/functioncompute/feature-release-log-for-fc-agent-sandbox-2026",
+        "https://help.aliyun.com/zh/functioncompute/product-update-function-compute-now-fully-supports-the-delayed-release-feature-for-gpu-accelerated-instances",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-1",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-2026",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-2025",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-2024",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2023-1",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2022",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2021-1",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2020-1",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2019-1",
+        "https://help.aliyun.com/zh/functioncompute/release-notes-in-2018-1"
+      ],
+      "aliases": [
+        "FC",
+        "函数计算"
+      ]
+    },
+    {
+      "code": "sae",
+      "name": "Serverless 应用引擎",
+      "category": "计算",
+      "llms_txt": "https://help.aliyun.com/zh/sae/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/sae/product-overview/function-release-record",
+        "https://help.aliyun.com/zh/sae/product-overview/release-notes-2025",
+        "https://help.aliyun.com/zh/sae/product-overview/release-notes",
+        "https://help.aliyun.com/zh/sae/product-overview/release-notes-from-2018-to-2022",
+        "https://help.aliyun.com/zh/sae/manage-canary-release-rules",
+        "https://help.aliyun.com/zh/sae/release-notes-for-the-java-agent",
+        "https://help.aliyun.com/zh/sae/release-notes-for-the-go-agent",
+        "https://help.aliyun.com/zh/sae/implement-an-end-to-end-canary-release-based-on-cloud-native-api-gateway",
+        "https://help.aliyun.com/zh/sae/kubernetes-service-based-end-to-end-release",
+        "https://help.aliyun.com/zh/sae/use-mse-cloud-native-gateway-to-implement-an-end-to-end-canary-release-by-using-kubernetes-services-invite-side",
+        "https://help.aliyun.com/zh/sae/single-batch-release-for-an-application",
+        "https://help.aliyun.com/zh/sae/perform-a-phased-release-for-an-application"
+      ],
+      "aliases": [
+        "SAE"
+      ]
+    },
+    {
+      "code": "eci",
+      "name": "弹性容器实例",
+      "category": "计算",
+      "llms_txt": "https://help.aliyun.com/zh/eci/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/eci/product-overview/function-release-record",
+        "https://help.aliyun.com/zh/eci/product-overview/function-release-online-data-cache-function"
+      ],
+      "aliases": [
+        "ECI"
+      ]
+    },
+    {
+      "code": "csk",
+      "name": "容器服务 Kubernetes 版 ACK",
+      "category": "容器",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/126295.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-37-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-35-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-34-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-33-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-32-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-31-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-30-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-28-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-26-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-24-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-22-release-notes",
+        "https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/kubernetes-1-20-release-notes"
+      ],
+      "aliases": [
+        "ACK",
+        "容器服务",
+        "CSK"
+      ]
+    },
+    {
+      "code": "acr",
+      "name": "容器镜像服务",
+      "category": "容器",
+      "llms_txt": "https://help.aliyun.com/zh/acr/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/acr/product-overview/release-notes",
+        "https://help.aliyun.com/zh/acr/user-guide/release-the-storage-space-of-oss",
+        "https://help.aliyun.com/zh/acr/developer-reference/api-cr-2018-12-01-deletechartrelease",
+        "https://help.aliyun.com/zh/acr/developer-reference/api-cr-2018-12-01-listchartrelease"
+      ],
+      "aliases": [
+        "ACR"
+      ]
+    },
+    {
+      "code": "oss",
+      "name": "对象存储",
+      "category": "存储",
+      "llms_txt": "https://help.aliyun.com/zh/oss/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/oss/release-note",
+        "https://help.aliyun.com/zh/oss/release-notes"
+      ],
+      "aliases": [
+        "OSS"
+      ]
+    },
+    {
+      "code": "nas",
+      "name": "文件存储NAS",
+      "category": "存储",
+      "llms_txt": "https://help.aliyun.com/zh/nas/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/nas/product-overview/release-notes"
+      ],
+      "aliases": [
+        "NAS"
+      ]
+    },
+    {
+      "code": "ots",
+      "name": "表格存储服务",
+      "category": "存储",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/3063719.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/tablestore/table-store-service/product-overview/release-notes",
+        "https://help.aliyun.com/zh/tablestore/table-store-service/release-an-instance-that-is-in-on-demand-mode",
+        "https://help.aliyun.com/zh/tablestore/table-store-service/developer-reference/tablestore-sdk-release-history-for-java",
+        "https://help.aliyun.com/zh/tablestore/table-store-service/developer-reference/tablestore-sdk-release-history-for-go"
+      ],
+      "aliases": [
+        "Tablestore",
+        "OTS"
+      ]
+    },
+    {
+      "code": "hbr",
+      "name": "云备份",
+      "category": "存储",
+      "llms_txt": "https://help.aliyun.com/zh/cloud-backup/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/cloud-backup/product-overview/release-notes"
+      ],
+      "aliases": [
+        "HBR",
+        "备份"
+      ]
+    },
+    {
+      "code": "slb",
+      "name": "负载均衡 SLB（CLB/ALB/NLB）",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/196881.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/slb/application-load-balancer/use-alb-to-implement-canary-releases"
+      ],
+      "aliases": [
+        "SLB",
+        "CLB",
+        "ALB",
+        "NLB",
+        "负载均衡"
+      ]
+    },
+    {
+      "code": "vpc",
+      "name": "专有网络VPC",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/vpc/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/vpc/release-note",
+        "https://help.aliyun.com/zh/vpc/release-notes"
+      ],
+      "aliases": [
+        "VPC"
+      ]
+    },
+    {
+      "code": "eip",
+      "name": "弹性公网IP",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/eip/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/eip/product-overview/release-notes",
+        "https://help.aliyun.com/zh/eip/developer-reference/api-vpc-2016-04-28-releaseeipaddress-eips",
+        "https://help.aliyun.com/zh/eip/developer-reference/api-vpc-2016-04-28-releaseeipsegmentaddress-eips",
+        "https://help.aliyun.com/zh/anycast-eip/product-overview/release-notes",
+        "https://help.aliyun.com/zh/anycast-eip/developer-reference/api-eipanycast-2020-03-09-releaseanycasteipaddress"
+      ],
+      "aliases": [
+        "EIP",
+        "弹性公网IP"
+      ]
+    },
+    {
+      "code": "nat",
+      "name": "NAT网关",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/nat-gateway/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/nat-gateway/product-overview/release-notes",
+        "https://help.aliyun.com/zh/nat-gateway/product-overview/release-notes-singleaz-nat-gateway",
+        "https://help.aliyun.com/zh/nat-gateway/product-overview/release-notes-nat-gateway-rate-limit",
+        "https://help.aliyun.com/zh/nat-gateway/product-overview/release-notes-of-vpc-nat-gateways"
+      ],
+      "aliases": [
+        "NAT",
+        "NAT网关"
+      ]
+    },
+    {
+      "code": "cbn",
+      "name": "云企业网",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/cen/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/cen/product-overview/release-notes"
+      ],
+      "aliases": [
+        "CEN",
+        "云企业网",
+        "CBN"
+      ]
+    },
+    {
+      "code": "ga",
+      "name": "全球加速",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/ga/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/ga/product-overview/release-notes"
+      ],
+      "aliases": [
+        "GA",
+        "全球加速"
+      ]
+    },
+    {
+      "code": "privatelink",
+      "name": "私网连接",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/privatelink/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/privatelink/new-feature-release-notes"
+      ],
+      "aliases": [
+        "PrivateLink",
+        "PRIVATELINK"
+      ]
+    },
+    {
+      "code": "cdn",
+      "name": "CDN",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/cdn/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/cdn/product-overview/release-notes",
+        "https://help.aliyun.com/zh/cdn/use-cases/help-enterprises-migrate-services-to-the-cloud-in-the-canary-release-environment",
+        "https://help.aliyun.com/zh/edge-security-acceleration/dcdn/product-overview/release-notes",
+        "https://help.aliyun.com/zh/edge-security-acceleration/dcdn/user-guide/canary-release-environment",
+        "https://help.aliyun.com/zh/edge-security-acceleration/dcdn/use-cases/dcdn-help-enterprises-migrate-services-to-the-cloud-in-the-canary-release-environment"
+      ],
+      "aliases": [
+        "CDN"
+      ]
+    },
+    {
+      "code": "dcdn",
+      "name": "边缘安全加速 ESA（全新一代）",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2854685.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/product-overview/release-notes-and-announcements",
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/product-overview/release-notes",
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/user-guide/release-search-engine-crawler",
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/user-guide/percentage-release",
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/api-esa-2024-09-10-releaseinstance",
+        "https://help.aliyun.com/zh/edge-security-acceleration/esa/api-esa-2024-09-10-getreleasetime"
+      ],
+      "aliases": [
+        "ESA",
+        "DCDN"
+      ]
+    },
+    {
+      "code": "vpn",
+      "name": "IPsec-VPN",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2786991.html/llms.txt",
+      "release_notes_urls": [],
+      "aliases": [
+        "VPN",
+        "VPN网关"
+      ]
+    },
+    {
+      "code": "dns",
+      "name": "云解析DNS",
+      "category": "域名与网站",
+      "llms_txt": "https://help.aliyun.com/zh/dns/llms.txt",
+      "release_notes_urls": [],
+      "aliases": [
+        "DNS",
+        "云解析"
+      ]
+    },
+    {
+      "code": "expressconnect",
+      "name": "高速通道",
+      "category": "网络与CDN",
+      "llms_txt": "https://help.aliyun.com/zh/express-connect/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/express-connect/product-overview/release-notes"
+      ],
+      "aliases": [
+        "高速通道",
+        "专线",
+        "EXPRESSCONNECT"
+      ]
+    },
+    {
+      "code": "mysql",
+      "name": "RDS MySQL数据库",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/95798.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/rds-mysql",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/notice-commercial-release-of-rds-contextdb",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/apsaradb-releases-rds-ai-assistant",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/duckdb-based-analytical-instances-are-released-for-apsaradb-rds-for-mysql",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/new-features-new-specifications-apsaradb-rds-releases-the-pricing-details-feature",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/release-of-global-active-databases-in-apsaradb-rds-for-mysql",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/rds-mysql-newly-purchased-instances-will-be-opened-by-default-and-the-last-backup-will-be-retained-after-the-instance-is-released",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/commercial-release-of-restoration-for-individual-databases-and-tables-for-apsaradb-rds-for-mysql-instances-using-cloud-disks-from-20231201",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/manual-storage-reduction-is-released-for-apsaradb-rds-instances-that-run-mysql-or-postgresql-and-use-essds-on-april-21-2023",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/release-notes-for-alisql",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/release-or-unsubscribe-from-an-instance",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/release-or-unsubscribe-from-a-duckdb-based-analytical-primary-instance"
+      ],
+      "aliases": [
+        "RDS",
+        "RDS MySQL",
+        "MYSQL"
+      ]
+    },
+    {
+      "code": "postgresql",
+      "name": "RDS PostgreSQL数据库",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/95626.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/rds-pg",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/manual-storage-reduction-is-released-for-apsaradb-rds-instances-that-run-mysql-or-postgresql-and-use-essds-on-april-21-2023",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/upgrade-and-commercial-release-of-the-backup-download-feature",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/apply-for-or-release-a-public-endpoint-on-an-apsaradb-rds-for-postgresql-instance-4",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/alipg-kernel-iteration-release-record",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/release-notes-for-alipg",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/release-notes-for-alipg-postgresql-9-4-13",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/release-notes-for-ganos",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/release-or-unsubscribe-from-an-apsaradb-rds-for-postgresql-instance",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/enable-or-disable-the-release-protection-feature-for-an-apsaradb-rds-for-postgresql-instance",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/apply-for-or-release-a-public-endpoint-on-an-apsaradb-rds-for-postgresql-instance",
+        "https://help.aliyun.com/zh/rds/apsaradb-rds-for-postgresql/database-agent-kernel-release-record"
+      ],
+      "aliases": [
+        "RDS PostgreSQL",
+        "PG",
+        "POSTGRESQL"
+      ]
+    },
+    {
+      "code": "polardb",
+      "name": "云原生数据库PolarDB MySQL版",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/58609.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/product-updates",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/release-notes",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/engine-release-notes",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/polardb-mysql-8-0-2-release-notes",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/polardb-mysql-5-7-release-notes",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/engine-parameters",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/multi-master-cluster-limitless-kernel-release-note",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/multi-master-cluster-limitless-8-0-1-release-log",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/multi-master-cluster-limitless-8-0-2-release-log",
+        "https://help.aliyun.com/zh/polardb/polardb-for-mysql/polarproxy-release-notes-1"
+      ],
+      "aliases": [
+        "PolarDB",
+        "POLARDB"
+      ]
+    },
+    {
+      "code": "kvstore",
+      "name": "云数据库 Tair（兼容 Redis®）",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/redis/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/redis/product-overview/release-notes",
+        "https://help.aliyun.com/zh/redis/user-guide/release-pay-as-you-go-instances",
+        "https://help.aliyun.com/zh/redis/user-guide/enable-the-release-protection-feature",
+        "https://help.aliyun.com/zh/redis/user-guide/release-a-distributed-instance",
+        "https://help.aliyun.com/zh/redis/developer-reference/api-r-kvstore-2015-01-01-releaseinstancepublicconnection-redis",
+        "https://help.aliyun.com/zh/redis/developer-reference/api-r-kvstore-2015-01-01-releasedirectconnection-redis"
+      ],
+      "aliases": [
+        "Redis",
+        "Tair",
+        "KVSTORE"
+      ]
+    },
+    {
+      "code": "mongodb",
+      "name": "云数据库 MongoDB 版",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/mongodb/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/mongodb/product-overview/release-notes-1",
+        "https://help.aliyun.com/zh/mongodb/product-overview/release-notes-for-minor-versions",
+        "https://help.aliyun.com/zh/mongodb/product-overview/release-notes",
+        "https://help.aliyun.com/zh/mongodb/product-overview/engine-release-notes",
+        "https://help.aliyun.com/zh/mongodb/product-overview/mongodb-community-edition-release-notes",
+        "https://help.aliyun.com/zh/mongodb/user-guide/release-a-mongos-or-shard-node",
+        "https://help.aliyun.com/zh/mongodb/user-guide/enable-or-disable-the-release-protection-feature-for-instances",
+        "https://help.aliyun.com/zh/mongodb/user-guide/release-an-instance",
+        "https://help.aliyun.com/zh/mongodb/user-guide/release-the-endpoint-of-a-shard-or-configserver-node",
+        "https://help.aliyun.com/zh/mongodb/developer-reference/api-dds-2015-12-01-describekernelreleasenotes",
+        "https://help.aliyun.com/zh/mongodb/developer-reference/api-dds-2015-12-01-releasepublicnetworkaddress",
+        "https://help.aliyun.com/zh/mongodb/developer-reference/api-dds-2015-12-01-releasenodeprivatenetworkaddress"
+      ],
+      "aliases": [
+        "MongoDB",
+        "MONGODB"
+      ]
+    },
+    {
+      "code": "dts",
+      "name": "数据传输服务",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/dts/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/dts/product-overview/release-notes",
+        "https://help.aliyun.com/zh/dts/product-overview/before-2019",
+        "https://help.aliyun.com/zh/dts/user-guide/release-dts-instances-1",
+        "https://help.aliyun.com/zh/dts/user-guide/release-dts-instances",
+        "https://help.aliyun.com/zh/dts/developer-reference/api-release-a-cluster",
+        "https://help.aliyun.com/zh/dts/product-overview/2025",
+        "https://help.aliyun.com/zh/dts/product-overview/2024",
+        "https://help.aliyun.com/zh/dts/product-overview/2023",
+        "https://help.aliyun.com/zh/dts/product-overview/2022",
+        "https://help.aliyun.com/zh/dts/product-overview/2021",
+        "https://help.aliyun.com/zh/dts/product-overview/2020",
+        "https://help.aliyun.com/zh/dts/product-overview/2019"
+      ],
+      "aliases": [
+        "DTS"
+      ]
+    },
+    {
+      "code": "dms",
+      "name": "数据管理 DMS",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/dms/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/dms/product-overview/release-notes-2",
+        "https://help.aliyun.com/zh/dms/product-overview/notice-on-official-release-of-the-sensitive-data-protection-feature",
+        "https://help.aliyun.com/zh/dms/release-the-resources-of-a-dify-instance",
+        "https://help.aliyun.com/zh/dms/release-backup-plan",
+        "https://help.aliyun.com/zh/dms/developer-reference/api-dms-enterprise-2018-11-01-listddlpublishrecords",
+        "https://help.aliyun.com/zh/dms/developer-reference/api-dbs-2019-03-06-releasebackupplan"
+      ],
+      "aliases": [
+        "DMS"
+      ]
+    },
+    {
+      "code": "ads",
+      "name": "云原生数据仓库AnalyticDB MySQL版",
+      "category": "数据库",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2850096.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/release-notes1",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/untitled-document-1700636410292",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/untitled-document-1700636441779",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/user-guide/apply-for-or-release-a-public-endpoint",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-releaseclusterpublicconnection",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/developer-reference/api-adb-2021-12-01-releaseclusterpublicconnection",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/2026",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/2025",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/2024",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/2022",
+        "https://help.aliyun.com/zh/analyticdb/analyticdb-for-mysql/product-overview/2020-and-earlier"
+      ],
+      "aliases": [
+        "ADB",
+        "AnalyticDB",
+        "ADS"
+      ]
+    },
+    {
+      "code": "sas",
+      "name": "云安全中心",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/security-center/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/security-center/feature-release-notes-2",
+        "https://help.aliyun.com/zh/security-center/data-release-rule-description",
+        "https://help.aliyun.com/zh/security-center/developer-reference/api-sophonsoar-2022-07-28-describedistinctreleases",
+        "https://help.aliyun.com/zh/security-center/developer-reference/api-sophonsoar-2022-07-28-describeplaybookreleases",
+        "https://help.aliyun.com/zh/security-center/developer-reference/api-sophonsoar-2022-07-28-revertplaybookrelease",
+        "https://help.aliyun.com/zh/security-center/user-guide/agentic-soc-release-note-sas-asoc-20260630-v1-0-0"
+      ],
+      "aliases": [
+        "SAS",
+        "云安全中心"
+      ]
+    },
+    {
+      "code": "waf",
+      "name": "Web应用防火墙3.0",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2402328.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/product-overview/function-release-record",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/product-overview/waf-agentic-waf-release-notice",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/product-overview/waf-3-0-released-and-waf-2-0-end-of-sale",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/release-notes-for-the-anti-bot-sdk",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/developer-reference/api-waf-openapi-2021-10-01-releaseinstance",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-2-0/product-overview/announcement-waf-3-0-release-and-waf-2-0-stop-new-purchase",
+        "https://help.aliyun.com/zh/waf/web-application-firewall-2-0/release-notes-v2"
+      ],
+      "aliases": [
+        "WAF"
+      ]
+    },
+    {
+      "code": "cfw",
+      "name": "云防火墙CFW",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2856759.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/cloud-firewall/cloudfirewall/product-overview/release-cloud-firewall",
+        "https://help.aliyun.com/zh/cloud-firewall/cloudfirewall/product-overview/feature-release-notes-1"
+      ],
+      "aliases": [
+        "CFW",
+        "云防火墙"
+      ]
+    },
+    {
+      "code": "ddos",
+      "name": "DDoS高防",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/44519.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/anti-ddos/anti-ddos-pro-and-premium/step-2-source-station-release-and-local-verification",
+        "https://help.aliyun.com/zh/anti-ddos/anti-ddos-pro-and-premium/developer-reference/api-ddoscoo-2020-01-01-releaseinstance"
+      ],
+      "aliases": [
+        "DDoS",
+        "DDOS"
+      ]
+    },
+    {
+      "code": "cas",
+      "name": "数字证书管理服务（原SSL证书）",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/ssl-certificate/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/ssl-certificate/product-overview/release-notes",
+        "https://help.aliyun.com/zh/ssl-certificate/product-overview/server-deployment-feature-release-announcement",
+        "https://help.aliyun.com/zh/ssl-certificate/product-overview/announcement-ssl-certificate-v2-0-api-interface-release-notes"
+      ],
+      "aliases": [
+        "SSL证书",
+        "CAS"
+      ]
+    },
+    {
+      "code": "kms",
+      "name": "密钥管理服务KMS",
+      "category": "安全",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2844056.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/kms/key-management-service/product-overview/release-notes",
+        "https://help.aliyun.com/zh/kms/key-management-service/developer-reference/api-kms-2016-01-20-releasekmsinstance"
+      ],
+      "aliases": [
+        "KMS"
+      ]
+    },
+    {
+      "code": "sls",
+      "name": "日志服务",
+      "category": "存储",
+      "llms_txt": "https://help.aliyun.com/zh/sls/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/sls/release-notes",
+        "https://help.aliyun.com/zh/sls/loongcollector-release-history",
+        "https://help.aliyun.com/zh/sls/sls-release-notes"
+      ],
+      "aliases": [
+        "SLS",
+        "日志服务"
+      ]
+    },
+    {
+      "code": "cms",
+      "name": "云监控2.0",
+      "category": "迁移与运维管理",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2871542.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/feature-release-notes",
+        "https://help.aliyun.com/zh/cms/release-notes-for-the-prometheus-agent-loongcollector-edition",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/the-loongsuite-pilot-release-notes",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/android-sdk-release-notes",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/unity-sdk-release-notes",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/release-notes-of-the-rum-sdk-for-harmonyos",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/flutter-sdk-release-notes",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/sdk-release-notes-of-react-native",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/sdk-release-notes-of-electron",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/agent-release-note",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/developer-reference/api-cms-2024-03-30-updateaddonrelease",
+        "https://help.aliyun.com/zh/cms/cloudmonitor-2-0/developer-reference/api-cms-2024-03-30-listaddonreleases"
+      ],
+      "aliases": [
+        "CloudMonitor",
+        "云监控",
+        "CMS"
+      ]
+    },
+    {
+      "code": "arms",
+      "name": "应用监控",
+      "category": "中间件",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/63793.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/arms/application-monitoring/user-guide/java-agent-release-note",
+        "https://help.aliyun.com/zh/arms/application-monitoring/user-guide/go-agent-release-notes",
+        "https://help.aliyun.com/zh/arms/application-monitoring/user-guide/nodejs-agent-release-notes",
+        "https://help.aliyun.com/zh/arms/application-monitoring/user-guide/agent-release-note",
+        "https://help.aliyun.com/zh/arms/application-monitoring/developer-reference/api-arms-2019-08-08-queryreleasemetric-apps"
+      ],
+      "aliases": [
+        "ARMS"
+      ]
+    },
+    {
+      "code": "rocketmq",
+      "name": "云消息队列 RocketMQ 5.x系列",
+      "category": "中间件",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2391411.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/release-notes-for-apsaramq-for-rocketmq-5-x",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/release-notes-15",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-10",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-12",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-8",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-13",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-14",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-9",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/release-notes-2",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-4-x-series/product-overview/release-notes-15",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-4-x-series/developer-reference/release-notes-11",
+        "https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-4-x-series/developer-reference/release-notes-16"
+      ],
+      "aliases": [
+        "RocketMQ",
+        "消息队列",
+        "ROCKETMQ"
+      ]
+    },
+    {
+      "code": "alikafka",
+      "name": "云消息队列 Kafka 版",
+      "category": "中间件",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2703610.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/product-overview/kafka-release-notes",
+        "https://help.aliyun.com/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/product-overview/release-notes",
+        "https://help.aliyun.com/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-releaseinstance",
+        "https://help.aliyun.com/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/support/how-to-release-an-instance"
+      ],
+      "aliases": [
+        "Kafka",
+        "ALIKAFKA"
+      ]
+    },
+    {
+      "code": "mse",
+      "name": "微服务引擎",
+      "category": "中间件",
+      "llms_txt": "https://help.aliyun.com/zh/mse/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/mse/product-overview/feature-release-record",
+        "https://help.aliyun.com/zh/mse/product-overview/historical-feature-release-record",
+        "https://help.aliyun.com/zh/mse/product-overview/mse-microservice-governance-canary-release-function-offline-announcement",
+        "https://help.aliyun.com/zh/mse/product-overview/mse-microservice-governance-released-for-professional-edition",
+        "https://help.aliyun.com/zh/mse/product-overview/mse-governance-enterprise-edition-release-notice",
+        "https://help.aliyun.com/zh/mse/product-overview/release-notes-for-distributed-task-scheduling",
+        "https://help.aliyun.com/zh/mse/product-overview/client-side-release-notes",
+        "https://help.aliyun.com/zh/mse/product-overview/java-sdk",
+        "https://help.aliyun.com/zh/mse/product-overview/schedulerx-go-sdk",
+        "https://help.aliyun.com/zh/mse/product-overview/schedulerx-server-release-notes",
+        "https://help.aliyun.com/zh/mse/product-overview/cloud-native-gateway-release-notes",
+        "https://help.aliyun.com/zh/mse/product-overview/service-governance-probe-release-notes"
+      ],
+      "aliases": [
+        "MSE"
+      ]
+    },
+    {
+      "code": "apigateway",
+      "name": "云原生API网关",
+      "category": "中间件",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2796665.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/product-overview/new-feature-release-record",
+        "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/product-overview/engine-version-description",
+        "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/user-guide/release-cloud-native-api-gateway-instance",
+        "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/use-cases/service-release-strategies",
+        "https://help.aliyun.com/zh/api-gateway/cloud-native-api-gateway/use-cases/blue-green-deployment-a-b-testing-and-canary-release-through-cloud-native-api-gateway",
+        "https://help.aliyun.com/zh/api-gateway/traditional-api-gateway/product-overview/release-notes",
+        "https://help.aliyun.com/zh/api-gateway/traditional-api-gateway/use-cases/best-practices-for-implementing-a-canary-release-in-api-gateway",
+        "https://help.aliyun.com/zh/api-gateway/traditional-api-gateway/developer-reference/api-release-information-items"
+      ],
+      "aliases": [
+        "API网关",
+        "APIGATEWAY"
+      ]
+    },
+    {
+      "code": "learn",
+      "name": "人工智能平台 PAI",
+      "category": "人工智能与机器学习",
+      "llms_txt": "https://help.aliyun.com/zh/pai/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/pai/product-overview/feature-release-notes",
+        "https://help.aliyun.com/zh/pai/chatllm-webui-release-details",
+        "https://help.aliyun.com/zh/pai/release-management",
+        "https://help.aliyun.com/zh/pai/pai-rec-engine-base-image-release-notes",
+        "https://help.aliyun.com/zh/pai/version-management-and-release",
+        "https://help.aliyun.com/zh/pai/case-traffic-regulation-within-6-hours-when-the-item-is-released",
+        "https://help.aliyun.com/zh/pai/release-notes-of-pai-pg1-official-images",
+        "https://help.aliyun.com/zh/pai/use-cases/rag-release-notes",
+        "https://help.aliyun.com/zh/pai/developer-reference/api-eas-2021-07-01-releaseservice",
+        "https://help.aliyun.com/zh/pai/developer-reference/api-eas-2021-07-01-artifactrelease",
+        "https://help.aliyun.com/zh/pai/developer-reference/api-pairecservice-2022-12-13-releasetrafficcontroltask",
+        "https://help.aliyun.com/zh/pai/pai-ppu-v2-1-0-official-image-release-note"
+      ],
+      "aliases": [
+        "PAI",
+        "LEARN"
+      ]
+    },
+    {
+      "code": "sfm",
+      "name": "大模型服务平台百炼",
+      "category": "人工智能与机器学习",
+      "llms_txt": "https://help.aliyun.com/zh/model-studio/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/model-studio/cli/changelog-group",
+        "https://help.aliyun.com/zh/model-studio/release-notes",
+        "https://help.aliyun.com/zh/model-studio/newly-released-models",
+        "https://help.aliyun.com/zh/model-studio/model-release-notes",
+        "https://help.aliyun.com/zh/model-studio/application-release-notes"
+      ],
+      "aliases": [
+        "百炼",
+        "Model Studio",
+        "SFM"
+      ]
+    },
+    {
+      "code": "odps",
+      "name": "云原生大数据计算服务 MaxCompute",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/maxcompute/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/maxcompute/release-notes-of-key-features",
+        "https://help.aliyun.com/zh/maxcompute/product-release-notes"
+      ],
+      "aliases": [
+        "MaxCompute",
+        "ODPS"
+      ]
+    },
+    {
+      "code": "dide",
+      "name": "大数据开发治理平台 DataWorks",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/dataworks/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/dataworks/release-history",
+        "https://help.aliyun.com/zh/dataworks/function-release-record"
+      ],
+      "aliases": [
+        "DataWorks",
+        "DIDE"
+      ]
+    },
+    {
+      "code": "emapreduce",
+      "name": "EMR on ECS",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2391408.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/release-version-14",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/emr-on-ecs-release-version",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/release-notes-for-emr-v5-x-series",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/release-notes-for-emr-v3-x-series",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/release-notes-for-emr-v4-x-series",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/release-notes-for-emr-on-ecs",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/user-guide/enable-and-disable-release-protection",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/user-guide/release-a-cluster",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/user-guide/jindodata-release-notes",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/user-guide/release-notes-for-emr-workflow",
+        "https://help.aliyun.com/zh/emr/emr-on-ecs/developer-reference/api-emr-2021-03-20-listreleaseversions"
+      ],
+      "aliases": [
+        "EMR",
+        "EMAPREDUCE"
+      ]
+    },
+    {
+      "code": "sc",
+      "name": "流计算Flink",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/document_detail/2950362.html/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/flink/realtime-flink/product-overview/announcements-and-updates",
+        "https://help.aliyun.com/zh/flink/realtime-flink/product-overview/release-notes",
+        "https://help.aliyun.com/zh/flink/realtime-flink/product-overview/platform-release-notes"
+      ],
+      "aliases": [
+        "Flink",
+        "实时计算",
+        "SC"
+      ]
+    },
+    {
+      "code": "hologram",
+      "name": "实时数仓 Hologres",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/hologres/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/hologres/product-overview/hologres-release-notes",
+        "https://help.aliyun.com/zh/hologres/product-overview/release-notes",
+        "https://help.aliyun.com/zh/hologres/product-overview/function-release-notes",
+        "https://help.aliyun.com/zh/hologres/user-guide/serverless-computing-release-notes",
+        "https://help.aliyun.com/zh/hologres/developer-reference/api-hologram-2022-06-01-listupgradereleaseversions",
+        "https://help.aliyun.com/zh/hologres/product-overview/v5-0-release-notes",
+        "https://help.aliyun.com/zh/hologres/product-overview/v5-0-4-release-note",
+        "https://help.aliyun.com/zh/hologres/product-overview/v5-0-3-release-note",
+        "https://help.aliyun.com/zh/hologres/product-overview/v5-0-1-release-note",
+        "https://help.aliyun.com/zh/hologres/product-overview/v5-0-0-release-note",
+        "https://help.aliyun.com/zh/hologres/product-overview/v4-2-x-release-notes",
+        "https://help.aliyun.com/zh/hologres/product-overview/v4-2-release-notes"
+      ],
+      "aliases": [
+        "Hologres",
+        "HOLOGRAM"
+      ]
+    },
+    {
+      "code": "elasticsearch",
+      "name": "检索分析服务 Elasticsearch版",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/es/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/es/product-overview/release-notes",
+        "https://help.aliyun.com/zh/es/product-overview/alies-release-notes",
+        "https://help.aliyun.com/zh/es/user-guide/release-a-cluster-1",
+        "https://help.aliyun.com/zh/es/user-guide/release-a-cluster"
+      ],
+      "aliases": [
+        "ES",
+        "Elasticsearch",
+        "ELASTICSEARCH"
+      ]
+    },
+    {
+      "code": "quickbi",
+      "name": "智能商业分析 Quick BI",
+      "category": "大数据计算",
+      "llms_txt": "https://help.aliyun.com/zh/quick-bi/llms.txt",
+      "release_notes_urls": [
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quickbi-aipro-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-version-6-2-1-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/videos/topic-9-ling-hang-college-officially-releases-quick-bi-efficiency-improvement",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-2-4-release-note",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-2-3-release-note",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-2-2-release-note",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-2-1-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-1-1-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-1-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quick-bi-v7-0-0-4-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quickbi-v7-0-0-3-release-notes",
+        "https://help.aliyun.com/zh/quick-bi/product-overview/quickbi-v7-0-0-2-release-notes"
+      ],
+      "aliases": [
+        "QuickBI",
+        "QUICKBI"
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "name": "network",
+      "label": "网络产品全家桶",
+      "codes": [
+        "slb",
+        "vpc",
+        "eip",
+        "nat",
+        "cbn",
+        "ga",
+        "privatelink",
+        "cdn",
+        "dcdn",
+        "vpn",
+        "dns",
+        "expressconnect"
+      ]
+    },
+    {
+      "name": "database",
+      "label": "数据库全家桶",
+      "codes": [
+        "mysql",
+        "postgresql",
+        "polardb",
+        "kvstore",
+        "mongodb",
+        "dts",
+        "dms",
+        "ads"
+      ]
+    },
+    {
+      "name": "ai",
+      "label": "AI 产品全家桶",
+      "codes": [
+        "learn",
+        "sfm"
+      ]
+    },
+    {
+      "name": "observability",
+      "label": "可观测全家桶",
+      "codes": [
+        "sls",
+        "cms",
+        "arms"
+      ]
+    },
+    {
+      "name": "security",
+      "label": "安全全家桶",
+      "codes": [
+        "sas",
+        "waf",
+        "cfw",
+        "ddos",
+        "cas",
+        "kms"
+      ]
+    }
+  ]
+}
