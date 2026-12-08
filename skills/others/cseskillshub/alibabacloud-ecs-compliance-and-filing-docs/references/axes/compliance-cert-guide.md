@@ -4,7 +4,7 @@ description: |
   Read-only guide for ECS compliance and security-qualification evidence: maps MLPS 2.0 (Dengbao) control areas to official ECS capability docs, separates platform and customer duties for certificates, and builds a cross-region read-only self-audit inventory.
   Use when a customer prepares a classified-protection assessment or asks for compliance certificates and proof documents.
   Triggers: "Dengbao requirements", "MLPS 2.0 assessment", "level 3 protection compliance", "security qualification materials", "compliance certificate", "proof documents", "cryptographic assessment", "NoPermission", "ImplicitDeny".
-  Do NOT use: disk or inode full -> alibabacloud-ecs-diagnose; expansion not applied -> alibabacloud-ecs-disk-expand-diagnosis; start/stop stuck -> alibabacloud-ecs-instance-state-diagnosis; slow disk IO -> alibabacloud-ecs-disk-io-diagnosis; remediation -> console guidance.
+  Do NOT use: disk or inode full -> alibabacloud-ecs-diagnose; expansion not applied -> alibabacloud-ecs-high-frequency-issues; start/stop stuck -> alibabacloud-ecs-high-frequency-issues; slow disk IO -> alibabacloud-ecs-disk-io-and-data-protection; remediation -> console guidance.
 metadata:
   openclaw:
     requires:

@@ -32,7 +32,7 @@ single source mirrored by `scripts/axes/idc_address_query/_constants.py` (`HANDO
 
 | Adjacent request | Route to | Why not handled here |
 |---|---|---|
-| ICP filing process, filing blocked/status | `alibabacloud-ecs-icp-filing-guide` | The filing workflow is a different vertical; this skill only supplies the location evidence to attach. |
+| ICP filing process, filing blocked/status | `alibabacloud-ecs-high-frequency-issues` | The filing workflow is a different vertical; this skill only supplies the location evidence to attach. |
 | Recovering a released/expired instance or its data; retention windows | the instance lifecycle / data-retention skill in the catalog | Location of released instances is not queryable; recovery is a lifecycle topic. |
 | Stamped location certificate, lease contract, official paper document | offline human support (senior engineer via the ticket channel) | Such documents must be issued officially; a read-only tool cannot produce them. |
 | Physical location of RDS / Redis / SLB / any non-ECS resource | that product's console / support channel | Scope is ECS instances only. |

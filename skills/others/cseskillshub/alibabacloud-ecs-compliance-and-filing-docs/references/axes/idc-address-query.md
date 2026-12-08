@@ -10,7 +10,7 @@ description: |
   center address; physical location of instance i-...; which city or zone hosts
   this public IP; proof of server location for compliance; NoPermission or
   ImplicitDeny on a location query. Do NOT use for the ICP filing workflow
-  itself (use alibabacloud-ecs-icp-filing-guide), for recovering an expired or
+  itself (use alibabacloud-ecs-high-frequency-issues), for recovering an expired or
   already-gone instance or its data, or for RDS / Redis / SLB resources.
 ---
 
