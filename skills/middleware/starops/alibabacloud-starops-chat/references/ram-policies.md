@@ -1,6 +1,6 @@
 # STAROps RAM Policy Notes
 
-This skill does not use STAROps-specific AccessKey environment variables. It relies on Alibaba Cloud Credentials default-chain behavior, so credentials should be configured through standard Alibaba Cloud mechanisms.
+This document describes the RAM permissions required by this Skill, the recommended credential sources, and the handling rules for permission failures. This skill does not use STAROps-specific AccessKey environment variables. It relies on Alibaba Cloud Credentials default-chain behavior, so credentials should be configured through standard Alibaba Cloud mechanisms.
 
 ## Required Access
 

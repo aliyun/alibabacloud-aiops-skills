@@ -1,0 +1,5 @@
+[project]
+name = "alibabacloud-starops-chat"
+description = "Alibaba Cloud STAROps Agent AIOps diagnostic skill scripts"
+requires-python = ">=3.9"
+dependencies = []

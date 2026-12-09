@@ -1,2 +1,9 @@
-alibabacloud-credentials==1.0.8
-requests==2.32.4
+# alibabacloud-starops-chat runtime dependencies
+#
+# All helper scripts under scripts/ only use modules from the Python standard
+# library. No third-party packages are required at runtime.
+#
+# Required Python interpreter: >=3.9
+#
+# Standard library modules imported by the scripts:
+#   argparse, enum, json, os, pathlib, re, sys, typing, urllib.parse
