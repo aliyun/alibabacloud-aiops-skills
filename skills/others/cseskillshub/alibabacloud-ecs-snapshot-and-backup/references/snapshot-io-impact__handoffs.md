@@ -13,10 +13,10 @@ the report and this file cannot drift apart.
 
 | Symptom that is *not* this tier's | Route to | Why it belongs there |
 |---|---|---|
-| Disk full, inode exhaustion, cleanup or space release | `alibabacloud-ecs-disk-capacity-cleanup` | Capacity axis. This tier never proposes deleting anything. |
-| Slow disk I/O with no snapshot overlap, performance below spec | `alibabacloud-ecs-disk-io-diagnosis` | General performance axis. This tier only decides whether snapshots are a contributor. |
-| A resize that never took effect, partition or file-system growth | `alibabacloud-ecs-disk-expand-diagnosis` | Expansion axis. |
-| Instance stuck starting, stopping or rebooting | `alibabacloud-ecs-instance-state-diagnosis` | Instance lifecycle axis; recovery there involves actions this tier must not touch. |
+| Disk full, inode exhaustion, cleanup or space release | `alibabacloud-ecs-disk-space-and-mount` | Capacity axis. This tier never proposes deleting anything. |
+| Slow disk I/O with no snapshot overlap, performance below spec | `alibabacloud-ecs-disk-io-and-data-protection` | General performance axis. This tier only decides whether snapshots are a contributor. |
+| A resize that never took effect, partition or file-system growth | `alibabacloud-ecs-high-frequency-issues` | Expansion axis. |
+| Instance stuck starting, stopping or rebooting | `alibabacloud-ecs-high-frequency-issues` | Instance lifecycle axis; recovery there involves actions this tier must not touch. |
 | Snapshot creation failure, stuck progress, policy configuration | `alibabacloud-ecs-snapshot-policy-check` | The snapshot's own health. This tier's subject is a *successful or running* snapshot's effect on the business. |
 | Snapshot fees, quota, deletion or cleanup | `alibabacloud-ecs-snapshot-billing-cleanup` | Billing and retention axis. |
 | Restoring a disk or rolling the system back to a snapshot | `alibabacloud-ecs-disaster-recovery-snapshot` | Recovery axis, and an irreversible write. |
@@ -30,9 +30,9 @@ before routing, or one ticket gets three conflicting reports.
 stop: it looks for snapshot overlap, and with no snapshot running it will return
 B3 and hand off anyway. Ask one question - *does the slowdown follow a schedule,
 a backup window, or a snapshot you just started?* A yes makes this tier correct.
-A no, or "it is always slow", goes to `alibabacloud-ecs-disk-io-diagnosis`.
+A no, or "it is always slow", goes to `alibabacloud-ecs-disk-io-and-data-protection`.
 
-**"Slow disk I/O."** Both this tier and `alibabacloud-ecs-disk-io-diagnosis`
+**"Slow disk I/O."** Both this tier and `alibabacloud-ecs-disk-io-and-data-protection`
 read disk metrics. The discriminator is the overlap table, and it is objective:
 
 | `DescribeSnapshots` result inside the symptom window | Owner |

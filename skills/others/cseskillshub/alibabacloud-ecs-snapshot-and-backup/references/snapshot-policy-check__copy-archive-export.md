@@ -10,19 +10,19 @@ Entry point: `python3 scripts/snapshot_policy_check.py lifecycle-inventory --reg
 
 - Copy is triggered **per snapshot**, once each. Two snapshots in a city copied
   individually produce two copies; an automatic policy that creates N snapshots a day
-  produces N copies a day (evidence: ticket 0001ZS3DD6, where the customer's 40 CNY a
+  produces N copies a day (evidence: a past case, where the customer's 40 CNY a
   day was exactly this: two automatic snapshots per day, each copied).
 - A copy bills in two places: traffic for the copy itself, plus standard snapshot
   storage in the **destination** region. The source snapshot keeps billing as well.
   State this before the customer clicks copy.
 - Archived snapshots cannot be copied. If the plan is "archive then replicate", the
-  plan does not work (evidence: ticket 0001ZS3DD6).
+  plan does not work (evidence: a past case).
 - Duration has no committed figure: it depends on shared cross-region capacity, the
   data volume and queue depth. Do not promise a completion time. Asynchronous
   replication time control is the product mechanism for latency commitments on disk
   replication, not on snapshot copy, so it does not answer this either.
 - Task state can lag reality: an "archived for 8 days, nothing happened" report
-  resolved on a page refresh (evidence: ticket 000BSRFHBW summary). Re-read state
+  resolved on a page refresh (evidence: a past case summary). Re-read state
   before concluding a task is stuck.
 - Copy lineage is not derivable from the actions this version calls, so
   `lifecycle-inventory` lists what exists in each region supplied and says plainly
@@ -41,8 +41,7 @@ Pre-check every archive request before the customer performs it:
 | Archive and standard chains bill separately | - | the customer sees two lines where they expected one |
 | Archived snapshots cannot be copied cross-region | - | the disaster-recovery plan silently breaks |
 
-Evidence for all five: ticket 00094RC1SX (the agent's own numbers) and ticket
-0001ZS3DD6 (copy limitation).
+Evidence for all five: a past case (the agent's own numbers) and a past case (copy limitation).
 
 ## Export and download: what is and is not possible
 
@@ -52,18 +51,18 @@ A snapshot cannot be downloaded directly. The only supported path is:
 snapshot -> custom image -> export the image to OSS -> download from OSS
 ```
 
-(evidence: ticket 0005PR939W, where this exact chain was given)
+(evidence: a past case, where this exact chain was given)
 
 Boundary conditions that decide whether the path exists at all:
 
 - A custom image can be built from a **system disk** snapshot chain; a data-disk
-  snapshot alone cannot produce a custom image (evidence: tickets 00021RTH5D,
-  0005PR939W summaries).
+  snapshot alone cannot produce a custom image (evidence: tickets case-redacted,
+  case-redacted summaries).
 - Image export is limited: Linux images only, and encrypted images, marketplace
-  images and Windows images are excluded (evidence: ticket 0009LRB5RD summary).
+  images and Windows images are excluded (evidence: a past case summary).
 - `ExportSnapshot` sits behind a whitelist that **is not opened on request**. The
   error `InvalidUser.NotInWhiteList` means a hard product limit, not a form to fill.
-  Manage the expectation and move to the image path (evidence: ticket 000CARSFMA,
+  Manage the expectation and move to the image path (evidence: a past case,
   where support confirmed the whitelist cannot be applied for).
 - To get at files rather than a whole disk, an alternative is to create a temporary
   disk from the snapshot, attach it to another instance, mount it and copy what is

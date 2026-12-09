@@ -13,7 +13,7 @@ description: |
   Do NOT use: snapshot management, deletion or billing ->
   alibabacloud-ebs-disk-snapshot-management; disaster recovery ->
   alibabacloud-ecs-disaster-recovery-snapshot; instance stuck stopping/starting ->
-  alibabacloud-ecs-instance-state-diagnosis.
+  alibabacloud-ecs-high-frequency-issues.
 metadata:
   openclaw:
     requires:

@@ -55,8 +55,8 @@ never enumerates regions itself: a customer who says "my server" without a regio
 not supplied enough to conclude anything, and the wrong region silently returns an
 empty list that reads like "no snapshots exist". Optional: `--instance-id`,
 `--disk-id`, `--snapshot-id`, `--policy-id`, `--hours`. Multi-region requests are
-answered by passing every region that holds disks (the pattern in tickets 0001FRZPLN
-and 0004PRZM16, where one policy per region across three regions was the finding).
+answered by passing every region that holds disks (the pattern in tickets case-redacted
+and case-redacted, where one policy per region across three regions was the finding).
 
 ## Permissions and confirmation gates
 
@@ -97,8 +97,8 @@ given to the customer and their pasted output becomes the evidence
 (`references/limitations.md`).
 
 A backup is taken before any cleanup, rollback or resize conversation, because that
-ordering is what the ticket record shows support insisting on (tickets 000ACRF8K2,
-0002HRW3LX, 0008MRX2NY, 000F4RWWW8, 000BSRFJZW).
+ordering is what the ticket record shows support insisting on (tickets case-redacted,
+case-redacted, case-redacted, case-redacted, case-redacted).
 
 ## Workflow
 

@@ -38,17 +38,17 @@ Facts sourced from a summary rather than a dialogue are marked "(summary only)" 
 they appear, and carry less weight. Three classes of gap were recorded upstream:
 
 - Threads whose dialogue was never retrieved, so only the summary exists.
-- Threads truncated mid-conversation. Notably ticket 000BSRFJZW (the application-
+- Threads truncated mid-conversation. Notably a past case (the application-
   consistent case) ends in "checking" - the claimed success after a reboot is **not**
   in the log, so section 4 of `references/snapshot-lifecycle.md` presents the repair
-  ladder as hypotheses to test, not as a proven fix. Tickets 0002HRW3LX and
-  0008MRX2NY are truncated the same way.
+  ladder as hypotheses to test, not as a proven fix. Tickets case-redacted and
+  case-redacted are truncated the same way.
 - Phone-only tickets with no transcript, where the agent's steps cannot be reviewed at
   all.
 
 One contradiction inside a retrieved thread was resolved rather than repeated: the
-snapshot-size statements in ticket 0001FRZPLN conflict with each other, and the chain
-formula from ticket 00094RC1SX is used because the console view and the bill both
+snapshot-size statements in a past case conflict with each other, and the chain
+formula from a past case is used because the console view and the bill both
 follow it. See `references/snapshot-billing-facts.md`.
 
 ## Method limits
@@ -58,7 +58,7 @@ follow it. See `references/snapshot-billing-facts.md`.
 - Reports describe the account returned by `sts:GetCallerIdentity`. Multi-account or
   cross-account questions, and "who created this" attribution beyond the API fields, are
   outside what these queries can see; operation audit trails remain a manual
-  service-side investigation, which is the pattern in ticket 0001ZS4R16 where support
+  service-side investigation, which is the pattern in a past case where support
   itself could not resolve the source from the console.
 - Estimates use one reference unit price for mainland standard snapshots. Regional
   pricing, packages and promotional rates are not modelled; the Billing and Cost

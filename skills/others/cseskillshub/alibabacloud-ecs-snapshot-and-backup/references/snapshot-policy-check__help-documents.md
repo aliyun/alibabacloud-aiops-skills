@@ -34,17 +34,17 @@ tickets on every claim.
 
 | Topic | Document | Seen in |
 |---|---|---|
-| create a snapshot | `https://help.aliyun.com/document_detail/25455.html` | 0001ZS6NA6, 0008MRX2NY |
-| snapshot billing | `https://help.aliyun.com/document_detail/56159.html`, `https://help.aliyun.com/zh/ecs/snapshots-1` | 0001ZS6NA6, 000ACRF8K2, 00069RU80Y |
-| create an automatic snapshot policy | `https://help.aliyun.com/document_detail/127767.html`, `https://help.aliyun.com/zh/ecs/user-guide/automatic-snapshot-policy` | 0001FRZPLN, 00021RX22D |
-| apply or unapply a policy (the binding step) | `https://help.aliyun.com/zh/ecs/user-guide/enable-or-disable-an-automatic-snapshot-policy` | 00021RX22D, 000F4RNG48 |
-| delete an automatic snapshot policy | `https://help.aliyun.com/zh/ecs/user-guide/delete-an-automatic-snapshot-policy` | 000GJRTG60 |
-| roll a disk back with a snapshot | `https://help.aliyun.com/zh/ecs/user-guide/roll-back-a-disk-by-using-a-snapshot-1`, `https://help.aliyun.com/document_detail/32317.html` | 000GJRTG60 |
-| extend the retention of a snapshot | `https://help.aliyun.com/zh/ecs/user-guide/extend-the-snapshot-retention-period` | 00094RC1SX |
-| view snapshot capacity and chains | `https://help.aliyun.com/document_detail/54789.html`, `https://help.aliyun.com/document_detail/25392.html` | 00094RC1SX |
-| SQL Server application-consistent snapshots on Windows | `https://help.aliyun.com/document_detail/294429.html`, `https://help.aliyun.com/zh/ecs/user-guide/best-practice-for-creating-application-consistent-snapshots-for-a-windows-instance-on-which-sql-server-is-deployed` | 000BSRFJZW |
-| export a custom image | `https://help.aliyun.com/zh/ecs/user-guide/export-a-custom-image` | 0005PR939W, 000CARSFMA |
-| stop Cloud Backup billing, whole-instance backup comparison | `https://help.aliyun.com/zh/cloud-backup/product-overview/how-do-i-stop-being-billed-for-cloud-backup`, `https://help.aliyun.com/document_detail/89062.html` | 0008MRPHYY, 000GJRTG60 |
+| create a snapshot | `https://help.aliyun.com/document_detail/25455.html` | case-redacted, case-redacted |
+| snapshot billing | `https://help.aliyun.com/document_detail/56159.html`, `https://help.aliyun.com/zh/ecs/snapshots-1` | case-redacted, case-redacted, case-redacted |
+| create an automatic snapshot policy | `https://help.aliyun.com/document_detail/127767.html`, `https://help.aliyun.com/zh/ecs/user-guide/automatic-snapshot-policy` | case-redacted, case-redacted |
+| apply or unapply a policy (the binding step) | `https://help.aliyun.com/zh/ecs/user-guide/enable-or-disable-an-automatic-snapshot-policy` | case-redacted, case-redacted |
+| delete an automatic snapshot policy | `https://help.aliyun.com/zh/ecs/user-guide/delete-an-automatic-snapshot-policy` | case-redacted |
+| roll a disk back with a snapshot | `https://help.aliyun.com/zh/ecs/user-guide/roll-back-a-disk-by-using-a-snapshot-1`, `https://help.aliyun.com/document_detail/32317.html` | case-redacted |
+| extend the retention of a snapshot | `https://help.aliyun.com/zh/ecs/user-guide/extend-the-snapshot-retention-period` | case-redacted |
+| view snapshot capacity and chains | `https://help.aliyun.com/document_detail/54789.html`, `https://help.aliyun.com/document_detail/25392.html` | case-redacted |
+| SQL Server application-consistent snapshots on Windows | `https://help.aliyun.com/document_detail/294429.html`, `https://help.aliyun.com/zh/ecs/user-guide/best-practice-for-creating-application-consistent-snapshots-for-a-windows-instance-on-which-sql-server-is-deployed` | case-redacted |
+| export a custom image | `https://help.aliyun.com/zh/ecs/user-guide/export-a-custom-image` | case-redacted, case-redacted |
+| stop Cloud Backup billing, whole-instance backup comparison | `https://help.aliyun.com/zh/cloud-backup/product-overview/how-do-i-stop-being-billed-for-cloud-backup`, `https://help.aliyun.com/document_detail/89062.html` | case-redacted, case-redacted |
 
 ## Console entry points
 
@@ -58,4 +58,4 @@ https://ecs.console.aliyun.com/disk/region/<regionId>
 ```
 
 The block storage page is the one used to see, per region, which disks carry a policy
-and to export that list for an audit (evidence: ticket 000ACRK142).
+and to export that list for an audit (evidence: a past case).

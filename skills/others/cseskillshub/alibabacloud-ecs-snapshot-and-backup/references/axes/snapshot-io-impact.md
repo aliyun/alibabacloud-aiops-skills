@@ -10,8 +10,8 @@ description: |
   window stalls the database, disk IOPS maxed out while snapshotting, this slowdown began
   after a snapshot, MaxTransferRateExceeded, InstancePerformanceReachLimit.
   Do NOT use for snapshot creation failure (alibabacloud-ecs-snapshot-policy-check),
-  non-snapshot I/O slowness (alibabacloud-ecs-disk-io-diagnosis), disk full
-  (alibabacloud-ecs-disk-capacity-cleanup), rollback
+  non-snapshot I/O slowness (alibabacloud-ecs-disk-io-and-data-protection), disk full
+  (alibabacloud-ecs-disk-space-and-mount), rollback
   (alibabacloud-ecs-disaster-recovery-snapshot); other boundaries:
   see references/handoffs.md.
 ---

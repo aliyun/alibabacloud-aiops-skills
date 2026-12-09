@@ -83,7 +83,7 @@ recognising:
 
 - A RAM sub-account asking about image export can be denied on actions this policy
   does not cover at all; that is a different permission set, owned by the customer
-  (evidence: ticket 0005PR939W).
+  (evidence: a past case).
 - An account in arrears sees the snapshot service greyed out with a billing-state
   message, not a RAM denial. Route to the Billing and Cost Center; do not report it
   as a permission problem.

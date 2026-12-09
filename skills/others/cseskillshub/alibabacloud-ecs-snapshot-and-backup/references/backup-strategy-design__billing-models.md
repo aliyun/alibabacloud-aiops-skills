@@ -84,3 +84,7 @@ Every cost answer MUST contain, verbatim in spirit:
 3. the sentence: "Backup charges depend on the real changed-data volume and
    retention execution; a fixed amount cannot be committed in advance.";
 4. the doc references with the verification-date note.
+
+
+## Verified backup frequency facts (anchor before concluding)
+- Cloud Backup (HBR) supports flexible schedules (hourly/weekly/custom); ECS auto-snapshot policies are daily-fixed at most. Do not claim cloud backup is limited to daily fixed when the customer asks about finer frequency; distinguish HBR from auto-snapshot policy.

@@ -29,24 +29,24 @@ Ground rules taken from the ticket record:
 
 - Support could not raise the throughput of a region-wide peak either; the honest
   answer was that regional capacity was saturated and the only lever is an
-  off-peak hour (evidence: ticket 000ACRF8K2, 40+ min at 0-5% during a peak).
+  off-peak hour (evidence: a past case, 40+ min at 0-5% during a peak).
 - A percentage that looks frozen was in fact advancing (59% then 69% on a later
   check) - which is why this skill samples twice before using the word "stuck"
-  (evidence: ticket 000DGRP989).
+  (evidence: a past case).
 - "Delete it and create again" was tried and did not help, and deletion is
   irreversible; the skill presents it as a customer decision only, never as an
-  automated step (evidence: tickets 000DGRP989, 000ACRF8K2).
+  automated step (evidence: tickets case-redacted, case-redacted).
 
 ## 3. Preconditions to rule out before blaming the task
 
 | Check | How | Evidence |
 |---|---|---|
-| Account arrears or frozen state | console billing state; there is no query for it in this version - see `references/limitations.md` | ticket 000GJRTG60 (balance blocked creation), 0009LR8YJD (arrears shown on the policy page) |
-| Real-name subject change freezing operations | account appeal, not a snapshot problem | ticket 00073S02FZ |
+| Account arrears or frozen state | console billing state; there is no query for it in this version - see `references/limitations.md` | a past case (balance blocked creation), case-redacted (arrears shown on the policy page) |
+| Real-name subject change freezing operations | account appeal, not a snapshot problem | a past case |
 | Snapshot quota or name collision in the region | count snapshots in `lifecycle-inventory`, compare with the console limit | standard quota behaviour |
 | Disk state | `ecs:DescribeDisks` status; a disk that is creating or released cannot be snapshotted | - |
-| Whole-instance backup plan conflicting with an automatic policy | route to Cloud Backup (HBR); the plan owns the schedule | ticket 0003YRW0UP |
-| Heavy write activity inside the guest | guided, side-effect-free commands in `references/guest-inspection.md` | ticket 0001FS004N (memory pressure and load coincided with slow creation) |
+| Whole-instance backup plan conflicting with an automatic policy | route to Cloud Backup (HBR); the plan owns the schedule | a past case |
+| Heavy write activity inside the guest | guided, side-effect-free commands in `references/guest-inspection.md` | a past case (memory pressure and load coincided with slow creation) |
 
 ## 4. Application-consistent snapshots (Windows / SQL Server)
 
@@ -57,7 +57,7 @@ Prerequisites, all verifiable with the query actions:
    guest and its history stays in `ecs:DescribeInvocations`.
 3. The RAM role the flow requires must exist and be attached to the instance.
 
-Layered triage from the recorded case (evidence: ticket 000BSRFJZW, whose log is
+Layered triage from the recorded case (evidence: a past case, whose log is
 truncated, so the closing step is unconfirmed):
 
 | Signal | Layer | Human step |

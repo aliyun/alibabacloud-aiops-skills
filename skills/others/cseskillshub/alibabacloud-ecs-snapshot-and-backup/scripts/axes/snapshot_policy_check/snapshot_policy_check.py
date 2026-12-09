@@ -390,7 +390,7 @@ def cmd_snapshot_status(args):
             [
                 "  A percentage that climbs slowly is queueing, not a stuck task: creation "
                 "time scales with the data written since the last snapshot and with shared "
-                "capacity in the region (evidence: tickets 000ACRF8K2, 000DGRP989).",
+                "capacity in the region (evidence: tickets case-redacted, case-redacted).",
                 "  Nobody - support included - can accelerate a queued snapshot; the only "
                 "lever is creating at an off-peak hour.",
                 "  Do not delete a progressing snapshot to 'restart' it: deletion is "
@@ -604,11 +604,11 @@ def cmd_policy_coverage(args):
         "Interpretation",
         [
             "  A policy that is created but never applied to a disk triggers nothing "
-            "(evidence: tickets 000F4RNG48, 0001FRZPLN).",
+            "(evidence: tickets case-redacted, case-redacted).",
             "  Policies generated with the instance, commonly named default_policy, sit "
             "unbound by design and cost nothing until a disk is attached.",
             "  First creation for a disk happens on the policy's next scheduled hour, not "
-            "at binding time (evidence: ticket 000GJRTG60).",
+            "at binding time (evidence: a past case).",
         ],
     )
     return report
@@ -729,7 +729,7 @@ def cmd_lifecycle_inventory(args):
                 [
                     args.regions[0],
                     C.CONSOLE_DISK_LIST.format(region_id=args.regions[0]),
-                    "block storage page shows which disks carry a policy (ticket 000ACRK142)",
+                    "block storage page shows which disks carry a policy ",
                 ]
             )
         ],
@@ -743,22 +743,22 @@ def cmd_lifecycle_inventory(args):
             "  3. Delete manually created snapshots; a policy deletion never removes them.",
             "  4. Delete custom images that reference the remaining snapshots.",
             "  5. Remember that snapshots created before an arrears stop continue to bill.",
-            "  Evidence: tickets 000AWRLY1J, 000G2RJ8LG, 00069RU80Y, 00094RC1SX.",
+            "  Evidence: tickets case-redacted, case-redacted, case-redacted, case-redacted.",
         ],
     )
     report.section(
         "Copy, archive and export boundaries",
         [
             "  Copying is triggered per snapshot: two snapshots copied twice, and an automatic",
-            "  policy that creates N snapshots per day copies N per day (ticket 0001ZS3DD6).",
+            "  policy that creates N snapshots per day copies N per day .",
             "  A copy bills twice: copy traffic plus standard storage in the destination region.",
             "  Archive pre-check: >= {0} d retained as standard, then >= {1} d at the archive layer".format(
                 C.ARCHIVE_MIN_STANDARD_DAYS, C.ARCHIVE_MIN_RETENTION_HOURS // 24),
             "  Snapshots cannot be downloaded directly. Path: snapshot -> custom image ->",
             "  export the image to OSS -> download from OSS. Only some Linux images export;",
-            "  encrypted, marketplace and Windows images do not (tickets 0005PR939W, 0009LRB5RD).",
+            "  encrypted, marketplace and Windows images do not (tickets case-redacted, case-redacted).",
             "  The ExportSnapshot whitelist is closed; InvalidUser.NotInWhiteList is a product",
-            "  limit and cannot be opened on request (ticket 000CARSFMA).",
+            "  limit and cannot be opened on request .",
             "  Full detail: references/copy-archive-export.md.",
         ],
     )
@@ -852,7 +852,7 @@ def cmd_invocation_history(args):
             "     reboot. Re-registration and reboot are outside the allowed command set.",
             "  4. If Security Center quarantined the script, add an exclusion before retrying.",
             "  5. Verify afterwards by re-running: check-all for the new snapshot records.",
-            "  Evidence: ticket 000BSRFJZW (truncated log; final closure unconfirmed).",
+            "  Evidence: a past case (truncated log; final closure unconfirmed).",
         ],
     )
     return report

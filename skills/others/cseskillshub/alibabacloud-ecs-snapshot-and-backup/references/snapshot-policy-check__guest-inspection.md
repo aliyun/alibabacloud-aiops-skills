@@ -65,7 +65,7 @@ confidence, rather than substituting a Linux-shaped answer.
 | Observation in the guest | Bearing on the snapshot question |
 |---|---|
 | heavy writes in the creation window | larger increment, longer creation - explains a slow percentage |
-| volume near full | a full file system often coincides with an unresponsive instance (ticket 0001FS004N) |
+| volume near full | a full file system often coincides with an unresponsive instance  |
 | `lsof +L1` showing held deleted files | space the customer believes is free; context for cleanup requests, which route out |
 | application quiescing unavailable | application-consistent flow will fail even when the platform side is healthy |
 
