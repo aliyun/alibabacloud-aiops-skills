@@ -12,13 +12,13 @@ the authority and require human re-verification before release.
   credits and then the **advanced credits** are spent, the instance keeps
   running above baseline by consuming **excess credits**. Excess credits are
   billed **pay-as-you-go** even on a subscription instance — the bill item
-  is the "excess credits" postpaid line (tickets T-2F07C4BD, T-E42721B9).
+  is the "excess credits" postpaid line (tickets case-redacted, case-redacted).
 - Spending order above baseline: accrued credits -> advanced credits ->
   excess credits (billed). When usage drops, new credits repay the advanced
   portion first, so the balance looks frozen while the bill keeps growing
-  retroactively (T-E42721B9).
+  retroactively .
 - Rate in this tier's ticket evidence: **0.005 CNY per credit**
-  (ticket T-5664EC80). Quote it only with the official fee page and the
+  . Quote it only with the official fee page and the
   "verify against the current price" note. The monthly total depends on real
   usage above baseline and its duration — it **cannot** be pre-computed
   exactly (support could not either).
@@ -41,7 +41,7 @@ the authority and require human re-verification before release.
 
 - The **account cost/balance alert** and the **CloudMonitor CPU-credit
   threshold alarm** are two independent features (root cause of tickets
-  T-6F237607, T-0495147E). There is no default real-time notice for each
+  case-redacted, case-redacted). There is no default real-time notice for each
   excess-credit accrual; the credit alarm must be configured (see
   monitoring-setup.md (in alibabacloud-ecs-performance-and-crash-diagnosis)) and the cost alert separately
   (https://help.aliyun.com/zh/user-center/cost-alert — daily SMS/email/
@@ -50,7 +50,7 @@ the authority and require human re-verification before release.
   pins the instance at baseline — always emit the consequence warning first
   (mode-switch-guide.md (in alibabacloud-ecs-performance-and-crash-diagnosis)); a workload above baseline
   will slow down or look unreachable (real lesson: site down after switch
-  off, ticket T-2F07C4BD).
+  off, a past case).
 
 ## Cost-reducing routes (customer-executed only)
 
@@ -66,7 +66,7 @@ the authority and require human re-verification before release.
 
 - Fee review, refunds, waivers, vouchers/coupons and compensation are
   **human commercial processes**. Support precedent (30- and 50-CNY experience
-  vouchers, tickets T-6F237607 / T-0495147E) proves the outcome is a human
+  vouchers, tickets case-redacted / case-redacted) proves the outcome is a human
   decision; this skill only explains the rule and hands off:
   "Bill review and fee handling require a human billing ticket — please
   submit one selecting the billing issue category."

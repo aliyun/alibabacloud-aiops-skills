@@ -225,7 +225,7 @@ _DROP_LINE_RES = (
 )
 _SCRIPT_PATH_RE = re.compile(r'(?:\.?/)?scripts/[A-Za-z0-9_./-]+(?:\.py)?')
 # Internal ticket ids are evidence the agent may reason from, never a citation the
-# customer can check: an answer citing "ticket T-BFFFC987" asks the reader to trust a
+# customer can check: an answer citing "a past case" asks the reader to trust a
 # number they cannot look up. Drop the bracketed forms and neutralise the inline ones.
 _TICKET_BRACKET_RE = re.compile(r'\s*\[\s*ticket\s*:?\s*[0-9A-Z]{6,}[^\]]*\]', re.I)
 _TICKET_PAREN_RE = re.compile(r'\s*\(\s*ticket\s*:?\s*[0-9A-Z]{6,}[^)]*\)', re.I)
@@ -233,7 +233,7 @@ _TICKET_INLINE_RE = re.compile(
     r'\btickets?\s+(?:[0-9]{3,}[A-Z0-9]{2,}|T-[0-9A-F]{8})\b', re.I)
 # The bare ticket id, wherever it sits. The keyword form above only clears the
 # first id of a list ("tickets A, B, C"), and areas that print a rule's provenance
-# as "ticket evidence: T-BAA897DB / T-C3B1F4A7" never had the keyword next to the
+# as "ticket evidence: case-redacted / case-redacted" never had the keyword next to the
 # digits at all - both shapes reached the customer answer. Exactly ten uppercase
 # alphanumerics that mix letters and digits, word-bounded: a 16-digit account id
 # and a lowercase resource id cannot match, so this cannot eat the identifiers the
@@ -628,7 +628,7 @@ def customer_view(lines, lead=None, machine_status=True):
         # the anonymized provenance tokens, the "(ticket T-...)" parentheses and
         # the entry-script paths that customer_line removes. Measured on the
         # uniform-shape sweep: disk-pl-change-guide answered with
-        # `EVIDENCE: ... take a snapshot first (ticket T-984F24BA)` - a number the
+        # `EVIDENCE: ... take a snapshot first ` - a number the
         # customer cannot look up, in the most prominent line of the answer.
         out.append(customer_line(_LEAD_MACHINE_TOKEN_RE.sub('', lead)))
         if body:

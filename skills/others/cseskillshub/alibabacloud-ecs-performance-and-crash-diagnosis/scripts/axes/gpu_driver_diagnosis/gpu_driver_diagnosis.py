@@ -130,7 +130,7 @@ assert triage_error("totally unrelated text") == []
 assert triage_error(None) == []
 assert match_handoff("my instance is stuck in operating system starting")
 assert _REGION_RE.match("cn-hangzhou") and not _REGION_RE.match("CN_HANG")
-assert _INSTANCE_ID_RE.match("i-bp1f9q3m4wrr898eofyl")
+assert _INSTANCE_ID_RE.match("i-bp1xxxxxxxxxxxxxxxxx")
 assert not _INSTANCE_ID_RE.match("i-; rm -rf /")
 assert _INSTANCE_TYPE_RE.match("ecs.gn6v-c10g1.20xlarge")
 assert not _INSTANCE_TYPE_RE.match("gn6v")
@@ -778,9 +778,9 @@ def _ns(**kw):
     return argparse.Namespace(**base)
 
 
-assert validate(_ns(instance_id=["i-bp1f9q3m4wrr898eofyl"],
+assert validate(_ns(instance_id=["i-bp1xxxxxxxxxxxxxxxxx"],
                     region="cn-hangzhou")) is None
-assert validate(_ns(instance_id=["i-bp1f9q3m4wrr898eofyl"])) == "missing --region"
+assert validate(_ns(instance_id=["i-bp1xxxxxxxxxxxxxxxxx"])) == "missing --region"
 assert "invalid instance id" in validate(
     _ns(instance_id=["i-; rm -rf /"], region="cn-hangzhou"))
 assert "too many" in validate(

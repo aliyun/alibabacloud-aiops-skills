@@ -480,7 +480,7 @@ HANDOFF_ROUTING = [
         "skill": "alibabacloud-ecs-high-frequency-issues: disk-expand-diagnosis",
         "note": ("Disk expansion / partition axis; a GPU-typed instance id "
                  "does NOT make it a GPU symptom (literal-substring tier "
-                 "pollution was proven by ticket 00057REAEC)."),
+                 "pollution was proven by a past case)."),
     },
     {
         "patterns": ["disk io", "io slow", "iops", "throughput slow"],

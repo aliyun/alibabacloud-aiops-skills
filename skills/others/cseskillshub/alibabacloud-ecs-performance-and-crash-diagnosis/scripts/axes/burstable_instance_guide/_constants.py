@@ -65,7 +65,7 @@ BURSTABLE_FAMILIES_EXPLICIT = {"ecs.t5", "ecs.t6"}
 
 # Non-burstable families named in this tier's ticket evidence as the
 # upgrade destination ("c5 has no CPU credits and no baseline limit",
-# ticket T-BDB55096; c6/c7, g6/g7 recommended there). Any family NOT listed
+# a past case; c6/c7, g6/g7 recommended there). Any family NOT listed
 # as burstable is reported as "not burstable by this rule" with the official
 # instance-family document cited for verification.
 NON_BURSTABLE_FAMILIES_EVIDENCED = {"ecs.c5", "ecs.c6", "ecs.c7", "ecs.g6", "ecs.g7"}
@@ -78,7 +78,7 @@ NON_BURSTABLE_FAMILIES_EVIDENCED = {"ecs.c5", "ecs.c6", "ecs.c7", "ecs.g6", "ecs
 # the console instance detail / official overview document.
 BASELINE_PCT_EVIDENCED = {
     # "ecs.t5-c1m2.xlarge": baseline 25% (stated verbatim in tickets
-    # T-408C886A and T-BEE1DF3D for that exact type)
+    # case-redacted and case-redacted for that exact type)
     "ecs.t5-c1m2.xlarge": 25.0,
 }
 
@@ -87,7 +87,7 @@ BASELINE_PCT_EVIDENCED = {
 # ---------------------------------------------------------------------------
 # The namespace/metric pair below is the basic hypervisor-reported CPU usage
 # metric for ECS instances; it is used ONLY to re-check whether a queried
-# metric carries datapoints (monitoring-visibility symptom, ticket T-094911FC).
+# metric carries datapoints (monitoring-visibility symptom, a past case).
 # Credit-specific metric identities (exact per-instance credit curves) were
 # NOT confirmed by this tier's injected contract: the report therefore tells
 # the customer to read credit curves in the console and never fabricates
@@ -143,7 +143,7 @@ KNOWLEDGE_TOPICS = {
             "I/O (formatting a newly attached data disk, mkfs, large copy, "
             "image deployment) above the instance's baseline disk throughput "
             "is converted into IOPS credits and billed even with the vCPU "
-            "idle (ticket T-96728BB0: 1T disk format, ~500 MB/s vs 350 MB/s "
+            "idle (a past case: 1T disk format, ~500 MB/s vs 350 MB/s "
             "baseline for ~30 s, ~350k IOPS credits at 0.02 CNY/10k = ~0.5 "
             "CNY). Check the charge timestamp against disk operations before "
             "attributing it to CPU.",
@@ -152,11 +152,11 @@ KNOWLEDGE_TOPICS = {
             "while above. When credits reach zero in the standard (performance-"
             "constrained) mode the instance is pinned to its baseline "
             "performance. The restriction is triggered by exhaustion, not by "
-            "crossing some warning threshold (ticket T-3612BE31).",
+            "crossing some warning threshold .",
             "The 'burstable instance performance constrained' system "
             "notification is about CPU credits only - it does NOT mean memory "
             "or disk is exhausted and it is NOT evidence of an attack "
-            "(ticket T-584B88C6). This alert semantics does not apply to the "
+            ". This alert semantics does not apply to the "
             "separate disk-side burst charge described above.",
             "How long the instance stays at baseline depends on the workload "
             "and the credit accrual rate of the specific instance type: while "
@@ -165,10 +165,10 @@ KNOWLEDGE_TOPICS = {
             "examples.",
             "Baseline is a percentage of the instance's own vCPU capacity: "
             "e.g. a 4-vCPU instance with a 25% baseline can use about the "
-            "equivalent of 1 core sustained (ticket T-BEE1DF3D).",
+            "equivalent of 1 core sustained .",
             "In unlimited mode, newly accrued credits are first spent "
             "repaying any advanced (borrowed) credits, so the visible balance "
-            "may stay flat even though usage is low (ticket T-E42721B9).",
+            "may stay flat even though usage is low .",
         ],
         "docs": ["burst-what-is", "credit-examples", "constrained-event", "standard-mode"],
         "verification": "Credit rules are versioned; re-verify against the current official document before quoting numbers to the customer.",
@@ -181,9 +181,9 @@ KNOWLEDGE_TOPICS = {
             "mode ON, after accrued and advanced credits are spent the "
             "instance keeps running above baseline and every extra credit is "
             "billed as an 'excess credits' postpaid charge (tickets "
-            "T-2F07C4BD, T-E42721B9).",
+            "case-redacted, case-redacted).",
             "Rate seen in this tier's ticket evidence: 0.005 CNY per credit "
-            "(ticket T-5664EC80). The official excess-credit fee page is the "
+            ". The official excess-credit fee page is the "
             "authority - verify before quoting; the monthly cost depends on "
             "actual CPU usage and duration and CANNOT be computed exactly in "
             "advance.",
@@ -193,7 +193,7 @@ KNOWLEDGE_TOPICS = {
             "There is no default real-time alert for excess-credit charges: "
             "the account cost/balance alert and the CloudMonitor credit-"
             "threshold alarm are TWO different features (root cause of tickets "
-            "T-6F237607 and T-0495147E). Configure the credit-threshold alarm "
+            "case-redacted and case-redacted). Configure the credit-threshold alarm "
             "for early warning and the cost alert for bill-level warnings.",
             "Bill disputes, refunds, waivers and compensation vouchers are "
             "commercial processes: this read-only skill explains the rules "
@@ -207,14 +207,14 @@ KNOWLEDGE_TOPICS = {
         "key_points": [
             "Console path stated in ticket evidence: ECS console > Instances "
             "> select the instance > More > Instance Attributes > turn on/off "
-            "the no-performance-constraint mode (tickets T-E42721B9, "
-            "T-AECC16D7). Always also cite the official switch-mode document; "
+            "the no-performance-constraint mode (tickets case-redacted, "
+            "case-redacted). Always also cite the official switch-mode document; "
             "console menus change with versions.",
             "MANDATORY WARNING BEFORE the customer turns the mode OFF: with "
             "no credits in hand, performance drops to the baseline "
             "immediately; workloads that were running above baseline (web "
             "sites, browsers on the server) become slow or look unreachable "
-            "(real lesson of tickets T-2F07C4BD and T-BEE1DF3D).",
+            "(real lesson of tickets case-redacted and case-redacted).",
             "MANDATORY WARNING BEFORE turning it ON: unlimited mode can "
             "generate excess-credit charges continuously while the load stays "
             "above baseline; keep the credit-threshold alarm and cost alert "
@@ -232,7 +232,7 @@ KNOWLEDGE_TOPICS = {
             "monitoring tab or CloudMonitor for the instance, and a "
             "credit-threshold alarm gives advance warning instead of the "
             "'only noticed when the site was down' pattern of ticket "
-            "T-584B88C6. Follow the official monitor-burstable-instances "
+            "case-redacted. Follow the official monitor-burstable-instances "
             "document for the current metric list and alarm setup.",
             "The performance-constrained system notification itself is "
             "documented under ECS instance system events.",
@@ -243,7 +243,7 @@ KNOWLEDGE_TOPICS = {
             "Hypervisor-reported basic CPU keeps working without the agent.",
             "Historical in-guest process attribution is NOT available "
             "cloud-side: the OS performance tools store no history (ticket "
-            "T-584B88C6). The customer either inspects the process list AT "
+            "case-redacted). The customer either inspects the process list AT "
             "the spike moment or deploys their own collector (e.g. atop on "
             "Linux, suggested in tickets). This skill explains, not "
             "executes.",
@@ -256,15 +256,15 @@ KNOWLEDGE_TOPICS = {
         "key_points": [
             "Upgrading to another instance type INSIDE the t-series does not "
             "remove the credit mechanism - the target still has a baseline "
-            "and can be constrained (ticket T-BDB55096: t5 -> t5 stays "
+            "and can be constrained (a past case: t5 -> t5 stays "
             "limited).",
             "To remove the limitation entirely, change to a non-burstable "
             "family (e.g. compute-optimized c5/c6/c7 or general-purpose "
             "g6/g7): those have no CPU credits and no baseline restriction "
-            "(c5 explicitly confirmed in ticket T-BDB55096). The official "
+            "(c5 explicitly confirmed in a past case). The official "
             "instance-family catalog is the authority for any family name.",
             "A spec change requires a restart and takes roughly 3-5 minutes "
-            "(11+ if abnormal, ticket T-408C886A): operate in a low-traffic "
+            "(11+ if abnormal, a past case): operate in a low-traffic "
             "window, stop the applications first, and create a snapshot "
             "backup before the change. Restart, snapshot and spec change are "
             "all executed by the customer (or via the commercial change "
@@ -294,7 +294,7 @@ KNOWLEDGE_TOPICS = {
             "support); the skill only explains the rule behind the charge.",
             "Website or port unreachable AFTER the credit explanation: "
             "usually not caused by baseline throttling alone (ticket "
-            "T-DCC05ABE); route to the website/connectivity troubleshooting "
+            "case-redacted); route to the website/connectivity troubleshooting "
             "track.",
             "Suspected host-level contention (CPU steal, live migration "
             "impact): out of scope; human ticket.",
@@ -315,7 +315,7 @@ TOPIC_ORDER = ["credit-rules", "billing", "mode-switch", "monitoring", "sizing",
 # Charge-item recognition (customer-visible bill vocabulary)
 # ---------------------------------------------------------------------------
 # The postpaid line a prepaid burstable instance grows is the "excess
-# credits" charge (named in tickets T-2F07C4BD / T-6F237607). Detection is a
+# credits" charge (named in tickets case-redacted / case-redacted). Detection is a
 # normalized substring match so the customer can paste whatever the bill
 # export says; anything credit-related but unmatched asks for the exact
 # billing-item label instead of guessing.

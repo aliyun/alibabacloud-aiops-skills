@@ -13,7 +13,7 @@ consequence warning **before** any step.
 - Mode FAQ: https://help.aliyun.com/document_detail/90634.html#related-links-atz-8da-bw4
 - Mode concepts: https://help.aliyun.com/zh/ecs/user-guide/burst-performance-instance-overview.md
 
-## Console path (as stated in ticket evidence T-E42721B9 / T-AECC16D7)
+## Console path (as stated in ticket evidence case-redacted / case-redacted)
 
 1. Log on to the **ECS console** and open the **Instances** list for the
    instance's region.
@@ -32,9 +32,9 @@ consequence warning **before** any step.
   CPU performance immediately**. Anything that had been running above the
   baseline slows down at once.
 - Real-ticket lesson: a customer switched the mode off to stop the excess
-  charges and the website became unreachable right after (T-2F07C4BD);
+  charges and the website became unreachable right after ;
   another could not even open a browser on a 4-vCPU 25%-baseline box at
-  baseline (T-BEE1DF3D — baseline capacity is about 1 core).
+  baseline (case-redacted — baseline capacity is about 1 core).
 - If the workload genuinely needs sustained CPU above baseline, switching
   off is only safe after confirming the baseline covers normal load — that
   comparison is the customer's, using the baseline math in
@@ -49,12 +49,12 @@ consequence warning **before** any step.
 - There is no default per-charge realtime alert: configure the CloudMonitor
   credit-threshold alarm (and the account cost alert) together with the mode
   switch, or the bill arrives first — exactly the complaint pattern of
-  tickets T-6F237607 / T-0495147E.
+  tickets case-redacted / case-redacted.
 
 ## Hand-off note
 
 - Spec change / reboot / snapshot around a mode decision are separate
   customer operations with their own prerequisites (restart ~3-5 min, stop
-  applications first, snapshot recommended — ticket T-408C886A guidance);
+  applications first, snapshot recommended — a past case guidance);
   this skill explains prerequisites and re-verifies facts read-only
   afterwards, it never executes them.

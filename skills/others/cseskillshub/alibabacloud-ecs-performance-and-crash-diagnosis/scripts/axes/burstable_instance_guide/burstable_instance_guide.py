@@ -117,7 +117,7 @@ def is_burstable_family(family: str) -> bool:
 def baseline_effective_cores(vcpu: Optional[int], baseline_pct: Optional[float]) -> Optional[float]:
     """Effective sustained cores at baseline = vCPU x baseline percent / 100.
 
-    Evidence: ticket T-BEE1DF3D - a 4-vCPU instance with a 25% baseline can
+    Evidence: a past case - a 4-vCPU instance with a 25% baseline can
     use about 1 core sustained. Returns None when either input is unknown;
     never fabricates a baseline.
     """
@@ -154,7 +154,7 @@ assert is_burstable_family("ecs.t5-ecst5-lc1m2") is True     # boundary: dashed 
 assert is_burstable_family("ecs.t7") is True                 # boundary: future t<d>
 assert is_burstable_family("ecs.c6") is False
 assert is_burstable_family("ecs.ta") is False                # 't' + non-digit
-assert baseline_effective_cores(4, 25.0) == 1.0             # ticket T-BEE1DF3D
+assert baseline_effective_cores(4, 25.0) == 1.0             # a past case
 assert baseline_effective_cores(None, 25.0) is None          # no fabrication
 assert baseline_effective_cores(4, None) is None
 assert charge_item_is_excess_credit("Excess Credits Fee (postpaid)") is True
@@ -252,7 +252,7 @@ def alert_explanation() -> list[str]:
         "What the 'performance constrained' notification means: CPU credits "
         "hit zero and the instance is now pinned to its baseline CPU "
         "performance. It is NOT an attack and NOT memory/disk exhaustion "
-        "(ticket T-584B88C6 wording).",
+        "(a past case wording).",
         "Which process caused the spend cannot be replayed cloud-side: OS "
         "performance tools keep no history. Inspect the process list AT the "
         "moment of the spike, or deploy your own collector (e.g. atop on "
@@ -267,9 +267,9 @@ def mode_switch_guidance() -> list[str]:
         "MANDATORY WARNING FIRST - turning the unlimited mode OFF: with zero "
         "credits the instance drops to baseline immediately; workloads that "
         "were running above baseline slow down or look unreachable (real "
-        "lessons of tickets T-2F07C4BD / T-BEE1DF3D). Turning it ON keeps "
+        "lessons of tickets case-redacted / case-redacted). Turning it ON keeps "
         "performance but accrues the excess-credits pay-as-you-go charge.",
-        "Customer console path (from ticket evidence T-E42721B9): ECS "
+        "Customer console path (from ticket evidence case-redacted): ECS "
         "console > Instances > select the instance > More > Instance "
         "Attributes > turn on/off the no-performance-constraint mode. This "
         "skill never performs the switch; verify the current path in the "
@@ -291,7 +291,7 @@ def monitoring_guidance() -> list[str]:
         "the agent.",
         "The account cost/balance alert and the CloudMonitor credit alarm "
         "are two separate features - configure both (root cause of tickets "
-        "T-6F237607 / T-0495147E).",
+        "case-redacted / case-redacted).",
         f"Monitor burstable instances: {_doc('monitor-burstable')}",
         f"Install the CloudMonitor agent: {_doc('cms-agent-install')}",
         f"Cost alert: {_doc('cost-alert')}",
@@ -303,14 +303,14 @@ def billing_explanation() -> list[str]:
         "Why a prepaid (subscription) instance carries a postpaid line: with "
         "unlimited mode ON, once accrued and advanced credits are spent, the "
         "instance keeps bursting and every additional credit is billed as "
-        "the 'excess credits' pay-as-you-go item (tickets T-2F07C4BD / "
-        "T-E42721B9).",
-        "Rate seen in ticket evidence: 0.005 CNY per credit (T-5664EC80); "
+        "the 'excess credits' pay-as-you-go item (tickets case-redacted / "
+        "case-redacted).",
+        "Rate seen in ticket evidence: 0.005 CNY per credit ; "
         "the official fee page is the authority - verify before quoting. "
         "The total cannot be predicted exactly in advance: it follows real "
         "CPU usage above baseline and its duration.",
         "New credits repay advanced credits first, so the balance can look "
-        "flat even at low usage (T-E42721B9).",
+        "flat even at low usage .",
         "Refunds, waivers and compensation vouchers are commercial "
         "processes: submit a human billing ticket; this skill only explains "
         "the rule.",
@@ -327,9 +327,9 @@ def recovery_options() -> list[str]:
         "type's accrual rate; (2) turn ON unlimited mode for immediate "
         "capacity but billable excess credits (keep the credit alarm on); "
         "(3) change the spec to a non-burstable family (c5/c6/c7, g6/g7 "
-        "per ticket T-BDB55096) - restart required (~3-5 min, 11+ if "
+        "per a past case) - restart required (~3-5 min, 11+ if "
         "abnormal), stop applications first, snapshot recommended "
-        "(tickets T-408C886A / T-BDB55096).",
+        "(tickets case-redacted / case-redacted).",
         f"Instance families: {_doc('instance-families')}",
         f"Switch mode: {_doc('switch-mode')}",
         f"Snapshot creation: {_doc('snapshot-create')}",
@@ -343,14 +343,14 @@ def target_type_verdict(target_type: str) -> list[str]:
         lines.append(
             "VERDICT: the target is STILL a burstable t-series type - the "
             "CPU credit mechanism and baseline restriction remain after the "
-            "change (exactly the trap of ticket T-BDB55096: t5 -> t5 does "
+            "change (exactly the trap of a past case: t5 -> t5 does "
             "not fix it)."
         )
     elif fam in NON_BURSTABLE_FAMILIES_EVIDENCED:
         lines.append(
             "VERDICT: the target family is non-burstable - no CPU credits, "
             "no baseline restriction (c5 explicitly confirmed in ticket "
-            "T-BDB55096)."
+            "case-redacted)."
         )
     else:
         lines.append(

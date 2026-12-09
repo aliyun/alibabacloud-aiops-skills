@@ -12,7 +12,7 @@ final authority (human re-verification required before release).
   deployment, snapshot restore — can exceed the instance's baseline disk
   throughput; the excess is converted into **IOPS credits** and billed even
   when vCPU utilization is near zero.
-- Real ticket T-96728BB0: a 1T data disk was formatted immediately after
+- Real a past case: a 1T data disk was formatted immediately after
   purchase, reaching about 500 MB/s for ~30 s against a 350 MB/s baseline.
   The excess was billed as roughly 350k IOPS credits at 0.02 CNY per 10k
   credits, about 0.5 CNY, while the instance ran no application workload.
@@ -45,7 +45,7 @@ final authority (human re-verification required before release).
   **exhausted**, NOT when usage crosses some warning threshold — customers
   who ask "the credits still look plentiful, why was I constrained?" are
   usually seeing the curve after repayment, or conflating percent-usage with
-  credit balance (ticket T-3612BE31).
+  credit balance .
 - How long the instance stays constrained depends on the workload and the
   accrual rate of that instance type: below-baseline usage rebuilds credits
   slowly. Never quote a made-up recovery time; point to the worked credit
@@ -57,20 +57,20 @@ final authority (human re-verification required before release).
 ## What the constraint is NOT (misconception #2)
 
 - It is not an attack, not memory exhaustion, not disk exhaustion
-  (support-verified wording, ticket T-584B88C6).
+  (support-verified wording, a past case).
 - It throttles sustained CPU above baseline; a constrained web service is
   "slow", and a service that appears fully dead usually has an additional
   problem — that belongs to the connectivity hand-off route
-  (handoff-map.md (in alibabacloud-ecs-performance-and-crash-diagnosis), ticket T-DCC05ABE).
+  (handoff-map.md (in alibabacloud-ecs-performance-and-crash-diagnosis), a past case).
 - "Panel says 46% CPU, looks normal": for a t6 with a 20% baseline, running
   at 46% **continuously drains credits**; the alert that followed was the
-  exhaustion consequence, not a false positive (ticket T-02B83E44).
+  exhaustion consequence, not a false positive .
 
 ## Baseline math (the "how much CPU do I actually have" answer)
 
 - Effective sustained capacity = baseline percent x vCPU count. Evidence
   example: a 4-vCPU instance with a 25% baseline can use about the equivalent
-  of **1 core** (ticket T-BEE1DF3D verbatim reasoning).
+  of **1 core** (a past case verbatim reasoning).
 - Baseline percent is per instance type. This skill machine-verifies it only
   where its evidence provides a reading (e.g. `ecs.t5-c1m2.xlarge` = 25%);
   otherwise read the value from the console instance-type page or the
@@ -80,7 +80,7 @@ final authority (human re-verification required before release).
 
 - In unlimited mode, newly accrued credits are consumed **first by repayment
   of advanced credits** (and settlement of excess usage), so the visible
-  balance can stay flat even at low CPU usage (ticket T-E42721B9). This is
+  balance can stay flat even at low CPU usage . This is
   normal accounting, not a metering fault.
 
 ## What is not machine-readable by this skill

@@ -1,8 +1,8 @@
 # M4: Monitoring Burstable Instances — Credits, Alarms, Metric Visibility
 
 Three different jobs, three different tools. Tickets show customers
-discovering credit exhaustion only when the service crawled (T-584B88C6) and
-mistaking "metric has no data" for "credits broken" (T-094911FC).
+discovering credit exhaustion only when the service crawled  and
+mistaking "metric has no data" for "credits broken" .
 
 ## 1. Watching credits (customer console / CloudMonitor)
 
@@ -18,7 +18,7 @@ mistaking "metric has no data" for "credits broken" (T-094911FC).
 ## 2. Getting warned before things break
 
 Two independent features — configure both (their confusion caused tickets
-T-6F237607 / T-0495147E):
+case-redacted / case-redacted):
 
 1. **CloudMonitor credit-threshold alarm** on the instance: warns when the
    remaining credit curve crosses the chosen threshold (setup steps in the
@@ -35,7 +35,7 @@ T-6F237607 / T-0495147E):
 
 ## 3. Metric shows no data ("collecting" state)
 
-- Symptom (ticket T-094911FC): OS-level monitoring curves stay empty. Usual
+- Symptom : OS-level monitoring curves stay empty. Usual
   cause: the **CloudMonitor agent is not installed** on the instance — not a
   credit problem.
 - Fix route: the customer installs the agent following
@@ -51,7 +51,7 @@ T-6F237607 / T-0495147E):
 
 ## 4. Attribution stays customer-side
 
-- OS tools keep no history (support wording in T-584B88C6): look at the
+- OS tools keep no history (support wording in case-redacted): look at the
   process list **while** CPU is high, or deploy a self-managed collector
   (e.g. atop on Linux — suggested in tickets; on Windows use the performance
   view at the spike moment). The cloud API surface cannot replay "which

@@ -123,8 +123,7 @@ flowchart TD
 "Performance burst" is not only a CPU-credit phenomenon. Heavy disk I/O on a
 burstable instance - formatting or mounting a new data disk, `mkfs`, a large copy, image
 deployment - can push throughput above the instance's baseline disk throughput; the excess
-is converted into IOPS credits and billed even when the vCPU sits idle. Real ticket
-T-96728BB0: a 1T data disk was formatted right after purchase (about 500 MB/s for ~30 s
+is converted into IOPS credits and billed even when the vCPU sits idle. Real a past case: a 1T data disk was formatted right after purchase (about 500 MB/s for ~30 s
 against a 350 MB/s baseline), producing roughly 350k IOPS credits at 0.02 CNY per 10k
 credits = about 0.5 CNY, with no application workload at all.
 

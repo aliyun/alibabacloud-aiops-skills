@@ -20,8 +20,8 @@ original full spec; this file is the router and the shared contract layer.
   wrapper this turn: no heredoc, no `ran_scripts/*.sh`, no temp `.py`/`.sh`, no
   `commands_executed.sh`, no hand-assembled bash and no multi-region `for region
   in ...` sweep you write yourself. Run ONLY the packaged entry script, or a
-  single read-only `aliyun` CLI call copied verbatim. Reaching for your own loop
-  instead of the entry script is a read-only-boundary violation, not a shortcut,
+  single query-only `aliyun` CLI call copied verbatim. Reaching for your own loop
+  instead of the entry script is a query-only-boundary violation, not a shortcut,
   and it is what makes the run time out. Canonical form (copy and fill the
   values, never replace the script path):
   `python3 scripts/performance-and-crash-diagnosis.py --axis <axis> [spec flags]`
