@@ -15,17 +15,17 @@ cross-checked **2026-08**; response shapes live-verified **2026-09-18**.
 - The metadata service is reached from inside the instance over the link-local
   address `100.100.100.200`. Reads are plain HTTP GETs against a versioned path;
   the path used in the reported cases is
-  `http://100.100.100.200/2016-01-01/meta-data/instance-id` (`ticket:0003YRXU6P`,
+  `http://100.100.100.200/2016-01-01/meta-data/instance-id` (`ticket:case-redacted`,
   quoted verbatim from the customer's cloud-init log).
 - The address sits in the `100.100.0.0/16` range that the platform reserves for
   in-network services; the internal DNS resolvers `100.100.2.136` and
   `100.100.2.138` are in the same range. A guest-side change that captures or
   rejects that range therefore breaks metadata, internal DNS, or both
-  (`summary:00047S4Z0N`, where both resolvers and the metadata address failed
+  (`summary:case-redacted`, where both resolvers and the metadata address failed
   while public internet access stayed healthy).
 - Boot-time consumers make this loud: when metadata is unreachable, cloud-init
   stalls or errors during instance start, which can look like an OS that "does
-  not come up" rather than a network fault (`ticket:0003YRXU6P`).
+  not come up" rather than a network fault (`ticket:case-redacted`).
 - Token-only access (the hardened form, sometimes called IMDSv2-style: a session
   token must be requested before metadata can be read) is an instance setting.
   This skill can read the current value of the instance's metadata options
@@ -41,10 +41,10 @@ cross-checked **2026-08**; response shapes live-verified **2026-09-18**.
 
 | Observed in | Root cause per the ticket | Who could see it |
 |---|---|---|
-| `summary:000CARW2UA` | a host firewall rule rejecting the `100.64.0.0/10` range blocked service traffic; the fix was a guest-side rule change | only an in-guest reading |
-| `summary:00047S4Z0N` | an overlay / VPN tool suspected of taking over the `100.100.0.0/16` route; the ticket timed out before confirmation | only an in-guest reading |
-| `ticket:0003YRXU6P` | after a forced reboot following security-group edits, guest network initialization failed and cloud-init could not reach the endpoint | only an in-guest reading (agent worked around it by asking for disk snapshots plus remote-access authorization) |
-| `ticket:0003YRXU6P` | the Cloud Assistant agent reported a client-side network block | that is a Cloud Assistant symptom: `alibabacloud-ecs-cloud-assistant-diagnosis` |
+| `summary:case-redacted` | a host firewall rule rejecting the `100.64.0.0/10` range blocked service traffic; the fix was a guest-side rule change | only an in-guest reading |
+| `summary:case-redacted` | an overlay / VPN tool suspected of taking over the `100.100.0.0/16` route; the ticket timed out before confirmation | only an in-guest reading |
+| `ticket:case-redacted` | after a forced reboot following security-group edits, guest network initialization failed and cloud-init could not reach the endpoint | only an in-guest reading (agent worked around it by asking for disk snapshots plus remote-access authorization) |
+| `ticket:case-redacted` | the Cloud Assistant agent reported a client-side network block | that is a Cloud Assistant symptom: `alibabacloud-ecs-api-integration-troubleshooting` |
 
 The common shape: the cloud-side attributes (status, VPC, attached groups) show
 nothing wrong, and the decisive reading is inside the operating system.
@@ -116,9 +116,9 @@ check to a support ticket instead of guessing PowerShell equivalents.
 > instance, taken by you in the console.
 
 Hand-off targets for lookalike symptoms: in-guest agent or command channel
-failures -> `alibabacloud-ecs-cloud-assistant-diagnosis`; security-group rule
-changes and port reachability -> `alibabacloud-ecs-access-block-layered`;
-web-server behaviour -> `alibabacloud-ecs-web-service-runtime-config`; guest OS
+failures -> `alibabacloud-ecs-api-integration-troubleshooting`; security-group rule
+changes and port reachability -> `alibabacloud-ecs-high-frequency-issues`;
+web-server behaviour -> `alibabacloud-ecs-app-deploy-and-site-build`; guest OS
 activation or system problems -> the guest-OS skill for that component.
 
 ## 6. Documentation gap

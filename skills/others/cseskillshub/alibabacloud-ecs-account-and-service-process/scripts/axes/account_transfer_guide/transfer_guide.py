@@ -365,7 +365,7 @@ def cmd_precheck(args) -> dict:
         except _cli.CliError as e:
             errors.append(f"DescribeInstanceStatus degraded: {e}")
 
-    # Destination-zone sellability pre-check (the 0002HRZLAX blocker class).
+    # Destination-zone sellability pre-check (the case-redacted blocker class).
     if args.target_zone:
         if not ZONE_RE.match(args.target_zone):
             errors.append(f"--target-zone '{args.target_zone}' invalid; "

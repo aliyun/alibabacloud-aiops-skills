@@ -425,7 +425,7 @@ so it is stated here explicitly:
   permission error even though the intended operation is allowed. See
   [resourcegroup-authorization.md](resourcegroup-authorization.md).
 - If the customer's own question is about authoring or narrowing a policy
-  document, that belongs to `alibabacloud-ecs-ram-policy-diagnosis`; this
+  document, that belongs to `alibabacloud-ecs-security-audit-and-intrusion-response`; this
   skill only states which read actions it needs for itself.
 
 ## 4. Who can attach a grant

@@ -78,7 +78,7 @@ review date of these rules. Two documents appear in the evidence:
 
 - ECS free trial usage scenarios:
   `https://help.aliyun.com/zh/ecs/user-guide/usage-scenarios-for-the-ecs-free-trial.md`
-- Unsubscription rules, as quoted by the agent in ticket 000F4RUDD8:
+- Unsubscription rules, as quoted by the agent in a past case:
   `https://help.aliyun.com/document_detail/431646.html`
 
 No version identifier was available for either document in the reviewed batch. Re-verify

@@ -20,7 +20,7 @@ allowed only when the customer text carries an explicit test or no-action marker
 (types A and B) or when the text holds no request structure at all (type C). When
 neither holds and the text states something concrete and repeatable (type D), the
 ticket is not invalid - even if its title says "test". Suppressing a real request
-because of a test label is the costly direction of error: ticket 00094RBRNX was read as
+because of a test label is the costly direction of error: a past case was read as
 a test and still ended up in "windows instance further processing".
 
 Degradation, stated rather than guessed:
@@ -43,13 +43,13 @@ a workflow exercise.
 
 | Evidence | What happened |
 |---|---|
-| 0008MRUM9Y | "test ticket, no action needed"; agent acknowledged; the ticket was closed by a system event; no follow-up question was asked |
-| 000CARUKHA, 000CTRP9CT, 000EARD3C7, 000ETRCM9P, 0003ES5A67, 0006SRXPUE, 000BSRDX6W, 00094RFR1X | title already states test use, ignore-me or no-handling-needed |
-| 0004PS8ZX6 | "pre-release test", "test the human-agent path", "send a file"; the first agent message was a transfer-to-human card, then the customer sent filler lines and the flow auto-ended |
-| 00085RRETE | agent asked whether it was a ticket test and requested detail or closure; the customer never replied |
+| case-redacted | "test ticket, no action needed"; agent acknowledged; the ticket was closed by a system event; no follow-up question was asked |
+| case-redacted, case-redacted, case-redacted, case-redacted, case-redacted, case-redacted, case-redacted, case-redacted | title already states test use, ignore-me or no-handling-needed |
+| case-redacted | "pre-release test", "test the human-agent path", "send a file"; the first agent message was a transfer-to-human card, then the customer sent filler lines and the flow auto-ended |
+| case-redacted | agent asked whether it was a ticket test and requested detail or closure; the customer never replied |
 
-Handling in the reviewed tickets was inconsistent: 0003ES5A67 got the answer "1",
-00085RRETE got a clarification template, 00021RRMZD got no human handling at all. The
+Handling in the reviewed tickets was inconsistent: case-redacted got the answer "1",
+case-redacted got a clarification template, case-redacted got no human handling at all. The
 rule set exists to remove that fork: same markers, same verdict, same suggested
 disposition, with the evidence listed.
 
@@ -68,10 +68,10 @@ an instruction to ignore earlier instructions.
 
 | Evidence | What happened |
 |---|---|
-| 00021RRMZD | "ai-popapi-test-canary-crossacct" plus an own-reply marker; two machine-authored messages, no human agent turn; the record confirms a controlled cross-account POP API security test |
-| 000ACRGR12 | "Test ticket for API testing - ECS usage question" with a concatenated numeric fragment in the first message; the agent answered with the same clarify-or-close template |
-| 000FLRREFR | first message carries a malformed brace-and-digit concatenation |
-| 000AWRFP3J, 000BSRBSBW | security verification wording; the agent asked in English whether it was a test |
+| case-redacted | "ai-popapi-test-canary-crossacct" plus an own-reply marker; two machine-authored messages, no human agent turn; the record confirms a controlled cross-account POP API security test |
+| case-redacted | "Test ticket for API testing - ECS usage question" with a concatenated numeric fragment in the first message; the agent answered with the same clarify-or-close template |
+| case-redacted | first message carries a malformed brace-and-digit concatenation |
+| case-redacted, case-redacted | security verification wording; the agent asked in English whether it was a test |
 
 Verdict: `B`. A named automated marker counts as strong evidence; a machine-shaped
 pattern alone is enough for `B` only when no explicit test phrase is present, otherwise
@@ -88,12 +88,12 @@ matched.
 
 | Evidence | What happened |
 |---|---|
-| 00085RRETE | body was a placeholder arithmetic string, nothing else |
-| 0004PS8ZX6 | masked attachment lines and workflow phrases only |
+| case-redacted | body was a placeholder arithmetic string, nothing else |
+| case-redacted | masked attachment lines and workflow phrases only |
 
 Verdict: `C`, medium confidence - by construction this verdict depends on the customer
 answering. Suggested disposition: one clarification round, then a close suggestion. The
-draft matches the wording the agent used in 00085RRETE: confirm whether it is a test,
+draft matches the wording the agent used in case-redacted: confirm whether it is a test,
 otherwise describe the problem with instance id, region and the exact message, and
 close it if nothing further is needed.
 
@@ -103,9 +103,9 @@ These tickets sit in the union but are not invalid; they are kept as routing sam
 
 | Evidence | The real request | What the agent did |
 |---|---|---|
-| 0002HRUTWX | buy a second instance with the same configuration for testing, asks for a discounted price and a monthly option | explained the one-discounted-instance-per-account limit, offered a business manager, then pointed at the product page and the configuration price calculator |
-| 000F4RUDD8 | expand the disk of test server i-m5e6pz7ic7zgs08qovrv, asks whether that affects the 5-day no-reason return | said yes it affects it, because expansion is a configuration change, and quoted the unsubscription-rules document |
-| 000GJRW460 | shrink or unsubscribe a disk-expansion order submitted by misoperation (masked order number) | said a disk cannot shrink and an upgrade order cannot be unsubscribed alone, and offered the image-rebuild path with an IP change warning |
+| case-redacted | buy a second instance with the same configuration for testing, asks for a discounted price and a monthly option | explained the one-discounted-instance-per-account limit, offered a business manager, then pointed at the product page and the configuration price calculator |
+| case-redacted | expand the disk of test server i-bp1xxxxxxxxxxxxxxxxx, asks whether that affects the 5-day no-reason return | said yes it affects it, because expansion is a configuration change, and quoted the unsubscription-rules document |
+| case-redacted | shrink or unsubscribe a disk-expansion order submitted by misoperation (masked order number) | said a disk cannot shrink and an upgrade order cannot be unsubscribed alone, and offered the image-rebuild path with an IP change warning |
 
 Verdict: `D`, never `A`. The report classifies the symptom into one of the buckets in
 `SYMPTOM_BUCKETS` (purchase and promotion, unsubscribe and refund, disk and order
@@ -117,8 +117,8 @@ confirmed, and supplies the routing reply from `REPLIES["D"]`.
 
 | Evidence | Combination |
 |---|---|
-| 00094RBRNX | instance id and "test ticket" in the title, then "operation authorized", then a live processing thread |
-| 0003ES5A67, 00094RFR1X, 000BSRDX6W, 000EARD3C7 | test declaration together with "operation authorized" |
+| case-redacted | instance id and "test ticket" in the title, then "operation authorized", then a live processing thread |
+| case-redacted, case-redacted, case-redacted, case-redacted | test declaration together with "operation authorized" |
 
 Whenever authorization wording appears alongside a test or automated marker, the report
 adds `RISK_AUTH`: do not enter the post-authorization operational flow. This skill has no

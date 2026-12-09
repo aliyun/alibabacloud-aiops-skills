@@ -13,7 +13,7 @@ description: |
   - remote desktop cannot connect; file-transfer function unavailable
   - promo price gone after refund; overseas site slow from mainland China
   Do NOT use for disk IO slowness, resize not applied, instance state or
-  in-guest usage (alibabacloud-ecs-disk-io-diagnosis, alibabacloud-ecs-diagnose).
+  in-guest usage (alibabacloud-ecs-disk-io-and-data-protection, alibabacloud-ecs-diagnose).
 ---
 
 # Simple Application Server (SWAS) Product-Boundary Guide
@@ -109,7 +109,7 @@ spawned, so a mistake upstream cannot turn this skill into a mutating one.
 Run the entry script; do not assemble CLI calls yourself.
 
 ```bash
-python3 scripts/axes/swas_boundary_guide/swas_boundary_guide.py --identify --instance-id i-bp12abcd34efgh67ab --region cn-hangzhou
+python3 scripts/axes/swas_boundary_guide/swas_boundary_guide.py --identify --instance-id i-bp1xxxxxxxxxxxxxxxxx --region cn-hangzhou
 ```
 
 Read the printed `STATUS:` and `NEXT_ACTION:` lines and relay them faithfully.
@@ -212,9 +212,9 @@ masking applied to all error text before it can reach a log line or report.
 
 | Symptom family | Handoff target |
 |---|---|
-| Disk resized but the capacity or partition did not take effect | `alibabacloud-ecs-disk-expand-diagnosis` |
-| Instance stuck in a lifecycle transition or will not boot | `alibabacloud-ecs-instance-state-diagnosis` |
-| Disk IO at the ceiling, performance below the quoted spec | `alibabacloud-ecs-disk-io-diagnosis` |
+| Disk resized but the capacity or partition did not take effect | `alibabacloud-ecs-high-frequency-issues` |
+| Instance stuck in a lifecycle transition or will not boot | `alibabacloud-ecs-high-frequency-issues` |
+| Disk IO at the ceiling, performance below the quoted spec | `alibabacloud-ecs-disk-io-and-data-protection` |
 | In-guest memory, disk or inode consumption | `alibabacloud-ecs-diagnose` (resource-usage diagnosis) |
 | Suspected intrusion or cryptomining | security handling channel, with the detection source cited |
 | Refund, eligibility restoration, negotiation, removal on the customer's behalf | human sales / support ticket channel |

@@ -57,7 +57,7 @@ ECS_READ_WHITELIST = {
 # Resource-id shape recognition (evidence-backed, see boundary rule cards)
 # ---------------------------------------------------------------------------
 # ECS instance ids start with "i-"; Simple Application Server instance ids
-# are 32-character lowercase hex strings (e.g. seen in ticket 0001FS19PN).
+# are 32-character lowercase hex strings (e.g. seen in a past case).
 ECS_ID_PREFIX = "i-"
 SWAS_ID_HEX_LENGTH = 32
 
@@ -80,7 +80,7 @@ KNOWN_PLANS = {
             "an image-based replacement"
         ),
         "docs": ["ACT99"],
-        "evidence": "ticket 0001FS19PN",
+        "evidence": "a past case",
     },
 }
 
@@ -127,7 +127,7 @@ BOUNDARY_TOPICS = {
                     "Simple Application Server instances are cloud virtual "
                     "machines, not physical machines."
                 ),
-                "evidence": ["000ACRDNT2"],
+                "evidence": ["case-redacted"],
                 "docs": ["WHAT_IS_SWAS"],
             },
             {
@@ -136,7 +136,7 @@ BOUNDARY_TOPICS = {
                     "products: there is no in-place conversion or plan "
                     "swap between a SWAS instance and an ECS instance."
                 ),
-                "evidence": ["0001FS19PN"],
+                "evidence": ["case-redacted"],
                 "docs": ["WHAT_IS_SWAS"],
             },
             {
@@ -146,7 +146,7 @@ BOUNDARY_TOPICS = {
                     "ids are 32-character hex strings; the ECS OpenAPI "
                     "surface cannot see SWAS resources."
                 ),
-                "evidence": ["000EARHWU7", "0005PRAZHW", "000B9RJ2PC"],
+                "evidence": ["case-redacted", "case-redacted", "case-redacted"],
                 "docs": ["CLIENT_MANAGE_SWAS"],
             },
             {
@@ -156,7 +156,7 @@ BOUNDARY_TOPICS = {
                     "higher than ordinary cloud servers); quoting is a "
                     "commercial conversation, not a technical one."
                 ),
-                "evidence": ["000ACRDNT2"],
+                "evidence": ["case-redacted"],
                 "docs": ["EBM_OVERVIEW"],
             },
         ],
@@ -169,7 +169,7 @@ BOUNDARY_TOPICS = {
                     "'2-core 2G' means 2 vCPU and 2 GiB memory. The memory "
                     "figure in a plan name is the instance memory size."
                 ),
-                "evidence": ["000GJRX0P0"],
+                "evidence": ["case-redacted"],
                 "docs": ["SWAS_SPEC_FAMILIES"],
             },
             {
@@ -179,7 +179,7 @@ BOUNDARY_TOPICS = {
                     "0.5 GiB and top out at 16 GiB; agent-dedicated and "
                     "CPU-optimized families reach up to 64 GiB."
                 ),
-                "evidence": ["000GJRX0P0"],
+                "evidence": ["case-redacted"],
                 "docs": ["SWAS_SPEC_FAMILIES"],
             },
             {
@@ -188,7 +188,7 @@ BOUNDARY_TOPICS = {
                     "instance behind the 99 CNY activity) are shared-CPU "
                     "families; compare families before judging performance."
                 ),
-                "evidence": ["0001FS19PN", "00085RZ8GE"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "docs": ["SHARED_INSTANCE_FAMILIES"],
             },
         ],
@@ -202,7 +202,7 @@ BOUNDARY_TOPICS = {
                     "existing instance. A region move means purchasing a "
                     "new instance in the target region and migrating data."
                 ),
-                "evidence": ["00094RH5HX"],
+                "evidence": ["case-redacted"],
                 "docs": ["MIGRATE_SERVERS"],
             },
             {
@@ -212,7 +212,7 @@ BOUNDARY_TOPICS = {
                     "image to the target region, (3) create a new server "
                     "from the copied image."
                 ),
-                "evidence": ["00094RH5HX"],
+                "evidence": ["case-redacted"],
                 "docs": ["MIGRATE_SERVERS"],
             },
             {
@@ -224,7 +224,7 @@ BOUNDARY_TOPICS = {
                     "(ecs.sn1.medium was observed in a ticket), which "
                     "explains price and configuration differences."
                 ),
-                "evidence": ["000DGRCMD9", "00085RZ8GE"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "evidence_quality": "summary",
                 "docs": ["MIGRATE_SERVERS"],
             },
@@ -236,7 +236,7 @@ BOUNDARY_TOPICS = {
                     "receive a 50 GB source disk, so an image move onto a "
                     "99 CNY activity plan fails this check."
                 ),
-                "evidence": ["0001FS19PN"],
+                "evidence": ["case-redacted"],
                 "docs": ["MIGRATE_SERVERS"],
             },
             {
@@ -246,7 +246,7 @@ BOUNDARY_TOPICS = {
                     "is cost-sensitive, manual migration is the fallback "
                     "path."
                 ),
-                "evidence": ["0001FS19PN"],
+                "evidence": ["case-redacted"],
                 "docs": [],
             },
             {
@@ -254,7 +254,7 @@ BOUNDARY_TOPICS = {
                     "Public websites hosted in mainland-China regions need "
                     "ICP filing before serving mainland visitors."
                 ),
-                "evidence": ["00094RH5HX"],
+                "evidence": ["case-redacted"],
                 "docs": [],
             },
         ],
@@ -270,7 +270,7 @@ BOUNDARY_TOPICS = {
                     "cannot work: the OS must be changed to Windows if a "
                     "desktop session is required."
                 ),
-                "evidence": ["0003YS837P", "000EARHWU7"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "docs": ["RESET_SWAS"],
             },
             {
@@ -281,7 +281,7 @@ BOUNDARY_TOPICS = {
                     "platform; back up first. The public IP address stays "
                     "unchanged."
                 ),
-                "evidence": ["0003YS837P", "000EARHWU7"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "docs": ["RESET_SWAS", "REPLACE_ECS_OS"],
             },
             {
@@ -290,7 +290,7 @@ BOUNDARY_TOPICS = {
                     "5-10 minutes before RDP accepts connections; wait "
                     "before concluding the change failed."
                 ),
-                "evidence": ["000EARHWU7"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": [],
             },
@@ -303,7 +303,7 @@ BOUNDARY_TOPICS = {
                     "client-side or local-network limits, not cloud-side "
                     "configuration."
                 ),
-                "evidence": ["0004PS4R06"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": [],
             },
@@ -320,7 +320,7 @@ BOUNDARY_TOPICS = {
                     "instance load. Collect evidence with the public "
                     "multi-node ping probe before drawing conclusions."
                 ),
-                "evidence": ["00094RH5HX", "0006SRSDLE"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "docs": ["PING_PROBE"],
             },
             {
@@ -331,7 +331,7 @@ BOUNDARY_TOPICS = {
                     "the dispute is resolved through a support ticket with "
                     "probe evidence attached, not by online assertion."
                 ),
-                "evidence": ["0005PRAZHW"],
+                "evidence": ["case-redacted"],
                 "docs": ["PING_PROBE"],
             },
             {
@@ -343,7 +343,7 @@ BOUNDARY_TOPICS = {
                     "is not positioned for workloads that need strong "
                     "public-network quality guarantees."
                 ),
-                "evidence": ["000AWRHMSJ"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": [],
             },
@@ -360,7 +360,7 @@ BOUNDARY_TOPICS = {
                     "record remains and re-purchase at the promotion price "
                     "is no longer possible."
                 ),
-                "evidence": ["000BSRL35W"],
+                "evidence": ["case-redacted"],
                 "docs": [],
             },
             {
@@ -371,7 +371,7 @@ BOUNDARY_TOPICS = {
                     "image-based replacement; check the activity page for "
                     "the authoritative current terms."
                 ),
-                "evidence": ["0001FS19PN"],
+                "evidence": ["case-redacted"],
                 "docs": ["ACT99"],
             },
             {
@@ -380,7 +380,7 @@ BOUNDARY_TOPICS = {
                     "one use per year per product per account; using it "
                     "on SWAS excludes reusing it on ECS in the same year."
                 ),
-                "evidence": ["0001ZSAG86"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": [],
             },
@@ -391,7 +391,7 @@ BOUNDARY_TOPICS = {
                     "are never executed by tooling, only escalated to "
                     "human sales/support channels."
                 ),
-                "evidence": ["000BSRL35W", "000B9RJ2PC"],
+                "evidence": ["case-redacted", "case-redacted"],
                 "docs": [],
             },
         ],
@@ -405,7 +405,7 @@ BOUNDARY_TOPICS = {
                     "the console (instance list / order center) without "
                     "calling support; guide self-service first."
                 ),
-                "evidence": ["00073S1MFZ"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": ["CLIENT_MANAGE_SWAS"],
             },
@@ -415,7 +415,7 @@ BOUNDARY_TOPICS = {
                     "left unrenewed; proactive manual release is not "
                     "required."
                 ),
-                "evidence": ["000B9RJ2PC"],
+                "evidence": ["case-redacted"],
                 "evidence_quality": "summary",
                 "docs": [],
             },
@@ -489,7 +489,7 @@ HANDOFF_ROUTES = {
             "antivirus and tightening the firewall/security group, never "
             "executed by this skill."
         ),
-        "evidence": ["000G2RTD1G"],
+        "evidence": ["case-redacted"],
     },
     "commercial": {
         "keywords": ["refund", "restore discount", "negotiate price", "release for me", "unsubscribe"],
@@ -503,7 +503,7 @@ HANDOFF_ROUTES = {
             "Online checks can only show the provider side is normal; the "
             "dispute itself is resolved offline with probe evidence attached."
         ),
-        "evidence": ["0005PRAZHW"],
+        "evidence": ["case-redacted"],
     },
 }
 

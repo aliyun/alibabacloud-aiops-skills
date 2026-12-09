@@ -32,7 +32,7 @@ Every run ends with the contract lines:
   NEXT_ACTION: <what the agent must do next>
 
 Usage examples:
-  python3 swas_boundary_guide.py --identify --instance-id i-bp12abcd34efgh67ab --region cn-hangzhou
+  python3 swas_boundary_guide.py --identify --instance-id i-bp1xxxxxxxxxxxxxxxxx --region cn-hangzhou
   python3 swas_boundary_guide.py --identify --ip 203.0.113.10 --region cn-hangzhou
   python3 swas_boundary_guide.py --rules --topic migration
   python3 swas_boundary_guide.py --migration-check --source-disk-gb 50 --target-plan 99yuan-ecs-economy-e --target-region cn-hangzhou

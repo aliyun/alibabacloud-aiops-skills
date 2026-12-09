@@ -4,7 +4,7 @@ description: |
   Guides cross-account ECS instance transfer and verified-entity change: eligibility verdict, condition checklist, image-share fallback (snapshot-first), post-transfer checks, blocker triage. The only write action is a confirmation-gated snapshot backup.
   Use when a customer wants to move ECS to another account, change the verified entity, merge accounts, or asks what happens to IPs, snapshots, or domains after transfer.
   Triggers: "transfer ECS to another account", "bought the server in the wrong account", "change the verified company entity", "merge two Alibaba Cloud accounts", "ECS account transfer failed", "real-name authentication type is inconsistent", "share custom image with another account".
-  Do NOT use: disk expansion -> alibabacloud-ecs-disk-expand-diagnosis; stuck start/stop -> alibabacloud-ecs-instance-state-diagnosis; disk IO -> alibabacloud-ecs-disk-io-diagnosis; refunds -> human support.
+  Do NOT use: disk expansion -> alibabacloud-ecs-high-frequency-issues; stuck start/stop -> alibabacloud-ecs-high-frequency-issues; disk IO -> alibabacloud-ecs-disk-io-and-data-protection; refunds -> human support.
 metadata:
   openclaw:
     requires:

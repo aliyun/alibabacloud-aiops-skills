@@ -90,3 +90,7 @@ inputs happen here). Guide with the flow anchor
 and hand over the M3 post-transfer list at the end. The snapshot backup
 before any image-rebuild step is the only action this skill may run, and
 only behind the confirmation gate (M2).
+
+
+## Verified transfer facts (anchor before concluding)
+- An unsettled bill does NOT by itself block an account/resource transfer; do not make unpaid bills the leading root cause. Verify balance, then the transfer prerequisites; a stopped instance may need re-initiation of the transfer. Capture the console error (F12 network trace) when the transfer button fails rather than guessing billing causes.

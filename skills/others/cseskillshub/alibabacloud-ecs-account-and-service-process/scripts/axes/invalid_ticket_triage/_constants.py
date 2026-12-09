@@ -275,8 +275,8 @@ RISK_AUTH = (
     "The ticket declares itself a test while also stating that authorization has already "
     "been granted. Do NOT enter the post-authorization operational flow (disk detach, OS "
     "or system repair, in-instance commands). Confirm the customer intent first. "
-    "Evidence: 00094RBRNX reached 'windows instance further processing' after being read "
-    "as a test, and 0003ES5A67 / 00094RFR1X / 000BSRDX6W / 000EARD3C7 repeated the same "
+    "Evidence: case-redacted reached 'windows instance further processing' after being read "
+    "as a test, and case-redacted / case-redacted / case-redacted / case-redacted repeated the same "
     "combination."
 )
 RISK_UNTRUSTED = (
@@ -294,6 +294,6 @@ EVIDENCE_REVIEW_DATE = "2026-09-19"
 HELP_REFS = (
     ("ECS free trial usage scenarios",
      "https://help.aliyun.com/zh/ecs/user-guide/usage-scenarios-for-the-ecs-free-trial.md"),
-    ("Unsubscribe rules, quoted by the agent in ticket 000F4RUDD8; re-verify before use",
+    ("Unsubscribe rules, quoted by the agent in a past case; re-verify before use",
      "https://help.aliyun.com/document_detail/431646.html"),
 )

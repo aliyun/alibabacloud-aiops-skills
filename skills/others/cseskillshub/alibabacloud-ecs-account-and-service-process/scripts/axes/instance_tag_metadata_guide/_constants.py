@@ -220,7 +220,7 @@ AUTH_ERROR_RULES = (
             "Re-run this read-only check afterwards to confirm the instance "
             "really is inside the intended resource group.",
         ),
-        "source": "ticket:000FLRZSHR (agent's written conclusion)",
+        "source": "ticket:case-redacted (agent's written conclusion)",
     },
     {
         "id": "list-tag-resources-no-group-scope",
@@ -243,7 +243,7 @@ AUTH_ERROR_RULES = (
             "at account (global) scope, and keep the rest of the grants at "
             "resource-group scope.",
         ),
-        "source": "ticket:000CTRT3JT (agent's conclusion, conversation pulled)",
+        "source": "ticket:case-redacted (agent's conclusion, conversation pulled)",
     },
     {
         "id": "condition-key-deny",
@@ -263,7 +263,7 @@ AUTH_ERROR_RULES = (
             "Remove the Condition or express the intended restriction "
             "explicitly, then retry.",
         ),
-        "source": "summary:000BSRMYZW (conversation not re-pulled)",
+        "source": "summary:case-redacted (conversation not re-pulled)",
     },
     {
         "id": "cross-group-association",
@@ -285,7 +285,7 @@ AUTH_ERROR_RULES = (
             "to be moved into the same group, or the operation run where the "
             "referenced resource is visible.",
         ),
-        "source": "ticket:0001ZS57G6 (online stage unresolved)",
+        "source": "ticket:case-redacted (online stage unresolved)",
     },
 )
 
@@ -329,8 +329,8 @@ KNOWLEDGE_TOPICS = (
             "in.",
         ),
         "docs": ("ram-ecs-in-one-group", "ram-resource-group-grant"),
-        "source": "ticket:000DGRKP59 (closed), summary:000ACRDL92, "
-                  "summary:0001FS10GN, api:DescribeInstances",
+        "source": "ticket:case-redacted (closed), summary:case-redacted, "
+                  "summary:case-redacted, api:DescribeInstances",
     },
     {
         "id": "ram-resource-group-authz",
@@ -365,7 +365,7 @@ KNOWLEDGE_TOPICS = (
         ),
         "docs": ("ram-resource-group-grant", "ram-ecs-in-one-group",
                  "ram-duty-separation"),
-        "source": "ticket:000FLRZSHR, ticket:000CTRT3JT, ticket:00085RWLDE",
+        "source": "ticket:case-redacted, ticket:case-redacted, ticket:case-redacted",
     },
     {
         "id": "metadata-service",
@@ -414,7 +414,7 @@ KNOWLEDGE_TOPICS = (
             "one.",
         ),
         "docs": (),
-        "source": "ticket:0003YRXU6P, summary:000CARW2UA, summary:00047S4Z0N, "
+        "source": "ticket:case-redacted, summary:case-redacted, summary:case-redacted, "
                   "api:DescribeInstances",
     },
     {
@@ -450,7 +450,7 @@ KNOWLEDGE_TOPICS = (
             "than encoding several dimensions in one value.",
         ),
         "docs": ("tag-auto-snapshot", "ssh-key-pair"),
-        "source": "ticket:0005PR5NGW, ticket:000CTRT3JT, api:DescribeInstances",
+        "source": "ticket:case-redacted, ticket:case-redacted, api:DescribeInstances",
     },
     {
         "id": "instance-division-and-ownership",
@@ -478,7 +478,7 @@ KNOWLEDGE_TOPICS = (
             "intended group and tags.",
         ),
         "docs": ("ram-ecs-in-one-group", "ecs-feature-list"),
-        "source": "ticket:000DGRKP59, ticket:00094RD4DX, api:DescribeInstances",
+        "source": "ticket:case-redacted, ticket:case-redacted, api:DescribeInstances",
     },
 )
 

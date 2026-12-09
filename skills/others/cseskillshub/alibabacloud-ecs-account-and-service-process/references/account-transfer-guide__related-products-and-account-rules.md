@@ -61,9 +61,9 @@ Checked in this exact order — the first match wins:
 | database / RDS / PolarDB / MongoDB / Redis | database product line (human ticket) |
 | refund / unsubscribe / invoice / waiver | Billing Center human support |
 | mentions transfer / account / entity / merge context | STAYS IN SCOPE here |
-| disk expansion or partition "not taking effect" after resize | `alibabacloud-ecs-disk-expand-diagnosis` |
-| instance stuck starting / stopping / rebooting | `alibabacloud-ecs-instance-state-diagnosis` |
-| slow disk IO / IOPS / latency | `alibabacloud-ecs-disk-io-diagnosis` |
+| disk expansion or partition "not taking effect" after resize | `alibabacloud-ecs-high-frequency-issues` |
+| instance stuck starting / stopping / rebooting | `alibabacloud-ecs-high-frequency-issues` |
+| slow disk IO / IOPS / latency | `alibabacloud-ecs-disk-io-and-data-protection` |
 | none of the above | stay in scope; continue with `--assess` |
 
 Hand-off wording template: "That symptom belongs to <target>; I am routing

@@ -36,7 +36,7 @@ versions -- re-check the linked page before quoting a rule.
   server-side would collapse "exists elsewhere" and "does not exist" into the
   same empty answer.
 - Cross-region is a real failure mode: an instance created in another region
-  never appears in the region being listed (`summary:0001FS10GN`). Query the
+  never appears in the region being listed (`summary:case-redacted`). Query the
   candidate regions with repeated `--region`.
 
 ## 3. Decision tree: "instance not visible in the group I authorized"
@@ -48,7 +48,7 @@ versions -- re-check the linked page before quoting a rule.
      remaining cause is console-side: the resource-group selector in the top-left
      of the console must be switched to the authorized group, and a
      `ResourceGroupId` parameter left in the address bar keeps re-applying an old
-     filter (`ticket:000DGRKP59` closed exactly here; `summary:000ACRDL92`
+     filter (`ticket:case-redacted` closed exactly here; `summary:case-redacted`
      reports the URL-parameter variant).
    - group id differs -> the instance was never moved; state the actual group and
      let the customer regroup it themselves.
@@ -62,10 +62,10 @@ versions -- re-check the linked page before quoting a rule.
 
 | Reported wording | Reading | Next step for the customer |
 |---|---|---|
-| `NoPermissionType: ImplicitDeny` + `PolicyType: ResourceGroupLevelIdentityBasedPolicy` | the identity has no allow for that action **inside that resource group**; an account-level Allow on the same identity does not rescue a group-scoped call (`ticket:000FLRZSHR`, agent's written conclusion) | attach the action at that group's scope; for instance creation, keep the VPC, vSwitch and security group in the same group; cost-related actions are account-scope only |
-| A named missing permission point for a console listing call, e.g. `ecs:ListTagResources` | some console calls are issued WITHOUT a group, so a group-scoped grant cannot satisfy them; the error does not mean the intended operation is blocked. Security Center and CloudMonitor console calls behave the same way (`ticket:000CTRT3JT`) | two documented options: ignore the message and verify the operation itself, or grant exactly that action at account scope in its own policy |
-| Denial while the policy contains a Condition such as `ecs:NotSpecifySecurityGroupId` | a Condition the request does not satisfy produces an implicit deny even when the action is allowed (`summary:000BSRMYZW`) | review or remove the Condition block; this skill does not edit policies |
-| A create that references another resource (a security group inside a VPC) fails, and the referenced resource is not in the selected group | cross-resource association is bounded by the group; the reported case was NOT closed online, so this is a hand-off candidate rather than a rule (`ticket:0001ZS57G6`) | confirm which group holds the referenced resource; escalate if the group is correct and the call still fails |
+| `NoPermissionType: ImplicitDeny` + `PolicyType: ResourceGroupLevelIdentityBasedPolicy` | the identity has no allow for that action **inside that resource group**; an account-level Allow on the same identity does not rescue a group-scoped call (`ticket:case-redacted`, agent's written conclusion) | attach the action at that group's scope; for instance creation, keep the VPC, vSwitch and security group in the same group; cost-related actions are account-scope only |
+| A named missing permission point for a console listing call, e.g. `ecs:ListTagResources` | some console calls are issued WITHOUT a group, so a group-scoped grant cannot satisfy them; the error does not mean the intended operation is blocked. Security Center and CloudMonitor console calls behave the same way (`ticket:case-redacted`) | two documented options: ignore the message and verify the operation itself, or grant exactly that action at account scope in its own policy |
+| Denial while the policy contains a Condition such as `ecs:NotSpecifySecurityGroupId` | a Condition the request does not satisfy produces an implicit deny even when the action is allowed (`summary:case-redacted`) | review or remove the Condition block; this skill does not edit policies |
+| A create that references another resource (a security group inside a VPC) fails, and the referenced resource is not in the selected group | cross-resource association is bounded by the group; the reported case was NOT closed online, so this is a hand-off candidate rather than a rule (`ticket:case-redacted`) | confirm which group holds the referenced resource; escalate if the group is correct and the call still fails |
 
 Never diagnose from a screenshot alone: ask for the action name, the request id
 and the policy attachment scope (account or which group). Those three facts are

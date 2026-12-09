@@ -79,7 +79,7 @@ Basic judgement from ticket text only (no cloud calls, no credentials needed):
 
 ```bash
 python3 scripts/axes/invalid_ticket_triage/triage_invalid_ticket.py \
-  --biz-id 0008MRUM9Y \
+  --biz-id case-redacted \
   --title "test ticket, no action needed" \
   --content "test ticket, no action needed"
 ```
@@ -89,10 +89,10 @@ region the customer states, or the one their account uses):
 
 ```bash
 python3 scripts/axes/invalid_ticket_triage/triage_invalid_ticket.py \
-  --biz-id 00094RBRNX \
+  --biz-id case-redacted \
   --ticket-file ./ticket.json \
   --verify-instances --region-id cn-<region> \
-  --instance-id i-2vc64wk2zthm641j5gla
+  --instance-id i-bp1xxxxxxxxxxxxxxxxx
 ```
 
 `--ticket-file` takes a JSON object with `biz_id`, `title`, `content` and

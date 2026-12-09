@@ -11,9 +11,9 @@ the batch's skill inventory.
 
 | Symptom group | Recognition in customer text | Evidence | Destination direction | Facts this skill can attach |
 |---|---|---|---|---|
-| `purchase-and-promotion` | asks about buying another instance, a discounted price, a monthly term, a coupon, or which type to pick | 0002HRUTWX | Sales / promotion consultation, or a business manager through a human | nothing cloud-side; the one-discounted-instance limit is a rule statement, not an API fact |
-| `unsubscribe-and-refund` | asks about refund, unsubscription, the 5-day no-reason return, or whether an action breaks eligibility | 000F4RUDD8 | Unsubscribe and refund rules | `DescribeInstances` presence and charge type of the instance named |
-| `disk-and-order-change` | asks to expand, shrink or correct a disk or an order, often quoting an order number | 000GJRW460 | Disk and order change handling | disk or instance ids found in the text; a masked order number is reported as unresolvable here |
+| `purchase-and-promotion` | asks about buying another instance, a discounted price, a monthly term, a coupon, or which type to pick | case-redacted | Sales / promotion consultation, or a business manager through a human | nothing cloud-side; the one-discounted-instance limit is a rule statement, not an API fact |
+| `unsubscribe-and-refund` | asks about refund, unsubscription, the 5-day no-reason return, or whether an action breaks eligibility | case-redacted | Unsubscribe and refund rules | `DescribeInstances` presence and charge type of the instance named |
+| `disk-and-order-change` | asks to expand, shrink or correct a disk or an order, often quoting an order number | case-redacted | Disk and order change handling | disk or instance ids found in the text; a masked order number is reported as unresolvable here |
 | `instance-fault` | describes something reproducible: cannot connect, an error message, a hang, a timeout | none in the reviewed 20 | ECS instance fault diagnosis | instance visibility and running state |
 
 ## What is handed over and what is not
@@ -43,5 +43,5 @@ routing as settled.
   to their own tier.
 - The fixed notification route for a confirmed security or interface probe: archival is
   suggested, but the reviewed evidence shows no owner.
-- Re-pull of two first messages that arrived concatenated or truncated (000ACRGR12,
-  000FLRREFR) before their payload wording is treated as exact.
+- Re-pull of two first messages that arrived concatenated or truncated (case-redacted,
+  case-redacted) before their payload wording is treated as exact.

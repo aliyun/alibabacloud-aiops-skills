@@ -41,10 +41,10 @@ The recurring intake question is a form field, not an API problem: "what is a ta
 key, and do I have to fill it in?" The answer given in the source conversation:
 
 - the field may be left empty -- a name alone is enough to proceed
-  (`ticket:0005PR5NGW`);
+  (`ticket:case-redacted`);
 - a name of **2 to 128 characters**, starting with a letter (either case) or a
   Chinese character, and **not** starting with an `http://` or `https://` prefix
-  (`ticket:0005PR5NGW`, quoted from the agent's reply);
+  (`ticket:case-redacted`, quoted from the agent's reply);
 - the same conversation's unrelated warning that a key-pair private key file can
   be downloaded only once belongs to the key-pair flow, not to tags; it is
   reproduced here only because customers ask both in one breath. Login and
@@ -96,7 +96,7 @@ Interpretation rules:
   <https://help.aliyun.com/zh/ecs/user-guide/apply-an-automatic-snapshot-policy-to-the-instance.md>
   Read it as a rule statement: this skill neither creates nor attaches a
   snapshot policy, and coverage review of snapshot policies belongs to
-  `alibabacloud-ecs-snapshot-policy-check`.
+  `alibabacloud-ecs-snapshot-and-backup`.
 - Whether a feature exists at resource-group scope at all is answered by the
   feature catalogue:
   <https://help.aliyun.com/zh/ecs/user-guide/product-function-custom-node-ecs-normal.md>

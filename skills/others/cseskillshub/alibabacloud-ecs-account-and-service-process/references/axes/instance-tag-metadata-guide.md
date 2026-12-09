@@ -4,7 +4,7 @@ description: |
   Read-only Alibaba Cloud ECS guide for instance tags, resource-group ownership and the metadata service: reports the resource group and tags an instance actually carries, decodes resource-group authorization denials, and answers 100.100.100.200 / IMDS rule questions.
   Use when the real resource group or tags of an instance are needed, a denial appears only at resource-group scope, or the metadata endpoint is unreachable from inside the instance.
   Triggers: "which resource group does this instance belong to", "tags on my ECS instances", "ImplicitDeny", "ecs:ListTagResources permission error", "100.100.100.200 metadata timeout", "cloud-init cannot reach the metadata service".
-  Do NOT use: console resource lookup -> alibabacloud-ecs-console-resource-lookup; RAM policy authoring -> alibabacloud-ecs-ram-policy-diagnosis; in-guest agent faults -> alibabacloud-ecs-cloud-assistant-diagnosis.
+  Do NOT use: console resource lookup -> alibabacloud-ecs-account-and-service-process; RAM policy authoring -> alibabacloud-ecs-security-audit-and-intrusion-response; in-guest agent faults -> alibabacloud-ecs-api-integration-troubleshooting.
 ---
 
 # ECS Instance Tag, Metadata and Resource Group Guide
