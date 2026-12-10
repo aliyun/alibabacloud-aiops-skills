@@ -1,0 +1,5 @@
+.qoder/
+.tmp-report/
+.tmp-tests/
+scripts/
+.DS_Store
