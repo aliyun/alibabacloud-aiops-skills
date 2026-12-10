@@ -1,0 +1,1081 @@
+{
+  "schema_version": 1,
+  "index_name": "server_troubleshooting_exact_code",
+  "migration_category": "server",
+  "job_type": 0,
+  "entries": {
+    "client.block.abnormaltermination": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.9c7f9d97e251"
+      ],
+      "canonical_codes": [
+        "Client.Block.AbnormalTermination"
+      ]
+    },
+    "client.block.syncstuck": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.c4a106e91de2"
+      ],
+      "canonical_codes": [
+        "Client.Block.SyncStuck"
+      ]
+    },
+    "client.initpartition.insufficientspace": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.8aea99eb038f"
+      ],
+      "canonical_codes": [
+        "Client.InitPartition.InsufficientSpace"
+      ]
+    },
+    "client.rsync.syncstuck": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.f03e7ba71d3a"
+      ],
+      "canonical_codes": [
+        "Client.Rsync.SyncStuck"
+      ]
+    },
+    "client.snapshot.accessfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.1bae0f4606a7"
+      ],
+      "canonical_codes": [
+        "Client.Snapshot.AccessFailed"
+      ]
+    },
+    "client.snapshot.createfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.54fcc69f0444"
+      ],
+      "canonical_codes": [
+        "Client.Snapshot.CreateFailed"
+      ]
+    },
+    "client.systemconfigure.bootnotfound": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.f63a0d3c5d63"
+      ],
+      "canonical_codes": [
+        "Client.SystemConfigure.BootNotFound"
+      ]
+    },
+    "client.systemconfigure.grub2installfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.609bd2b509b3"
+      ],
+      "canonical_codes": [
+        "Client.SystemConfigure.Grub2InstallFailed"
+      ]
+    },
+    "client.systemconfigure.rootnotfound": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.87068ea40409"
+      ],
+      "canonical_codes": [
+        "Client.SystemConfigure.RootNotFound"
+      ]
+    },
+    "customer.client.network.connectfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e1bb8dc0ea61"
+      ],
+      "canonical_codes": [
+        "Customer.Client.Network.ConnectFailed"
+      ]
+    },
+    "customer.client.network.resolvehostfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.98c50827881e"
+      ],
+      "canonical_codes": [
+        "Customer.Client.Network.ResolveHostFailed"
+      ]
+    },
+    "customer.client.network.syncconnectfailed": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.c4ff1e61d01d"
+      ],
+      "canonical_codes": [
+        "Customer.Client.Network.SyncConnectFailed"
+      ]
+    },
+    "customer.client.network.syncinterrupted": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.d4e5a8e40c0d"
+      ],
+      "canonical_codes": [
+        "Customer.Client.Network.SyncInterrupted"
+      ]
+    },
+    "customer.client.rsync.insufficientspace": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.a374b2b6457c"
+      ],
+      "canonical_codes": [
+        "Customer.Client.Rsync.InsufficientSpace"
+      ]
+    },
+    "s0": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0"
+      ]
+    },
+    "s0_u28": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U28"
+      ]
+    },
+    "s0_u35": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U35"
+      ]
+    },
+    "s0_u52": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U52"
+      ]
+    },
+    "s0_u56": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U56"
+      ]
+    },
+    "s0_u6": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U6"
+      ]
+    },
+    "s0_u7": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U7"
+      ]
+    },
+    "s0u28": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U28"
+      ]
+    },
+    "s0u35": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U35"
+      ]
+    },
+    "s0u52": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U52"
+      ]
+    },
+    "s0u56": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U56"
+      ]
+    },
+    "s0u6": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U6"
+      ]
+    },
+    "s0u7": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2c0c07b155bc"
+      ],
+      "canonical_codes": [
+        "S0_U7"
+      ]
+    },
+    "s10": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.b268612e0868"
+      ],
+      "canonical_codes": [
+        "S10"
+      ]
+    },
+    "s10_r1": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.b268612e0868"
+      ],
+      "canonical_codes": [
+        "S10_R1"
+      ]
+    },
+    "s10_r255": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.b268612e0868"
+      ],
+      "canonical_codes": [
+        "S10_R255"
+      ]
+    },
+    "s10r1": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.b268612e0868"
+      ],
+      "canonical_codes": [
+        "S10_R1"
+      ]
+    },
+    "s10r255": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.b268612e0868"
+      ],
+      "canonical_codes": [
+        "S10_R255"
+      ]
+    },
+    "s11": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11"
+      ]
+    },
+    "s11_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U28"
+      ]
+    },
+    "s11_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U56"
+      ]
+    },
+    "s11_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U6"
+      ]
+    },
+    "s11_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U7"
+      ]
+    },
+    "s11u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U28"
+      ]
+    },
+    "s11u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U56"
+      ]
+    },
+    "s11u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U6"
+      ]
+    },
+    "s11u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4445a37f7371"
+      ],
+      "canonical_codes": [
+        "S11_U7"
+      ]
+    },
+    "s12": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12"
+      ]
+    },
+    "s12_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U28"
+      ]
+    },
+    "s12_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U56"
+      ]
+    },
+    "s12_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U6"
+      ]
+    },
+    "s12_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U7"
+      ]
+    },
+    "s12u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U28"
+      ]
+    },
+    "s12u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U56"
+      ]
+    },
+    "s12u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U6"
+      ]
+    },
+    "s12u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.12f7c3cfe2c6"
+      ],
+      "canonical_codes": [
+        "S12_U7"
+      ]
+    },
+    "s2": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2"
+      ]
+    },
+    "s2_r1": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R1"
+      ]
+    },
+    "s2_r11": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R11"
+      ]
+    },
+    "s2_r12": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R12"
+      ]
+    },
+    "s2_r255": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R255"
+      ]
+    },
+    "s2_r70": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R70"
+      ]
+    },
+    "s2r1": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R1"
+      ]
+    },
+    "s2r11": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R11"
+      ]
+    },
+    "s2r12": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R12"
+      ]
+    },
+    "s2r255": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R255"
+      ]
+    },
+    "s2r70": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.3c454f06f09a"
+      ],
+      "canonical_codes": [
+        "S2_R70"
+      ]
+    },
+    "s3": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3"
+      ]
+    },
+    "s3_f30": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F30"
+      ]
+    },
+    "s3_f32": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F32"
+      ]
+    },
+    "s3_f4": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F4"
+      ]
+    },
+    "s3_f40": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F40"
+      ]
+    },
+    "s3_f6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F6"
+      ]
+    },
+    "s3_f70": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F70"
+      ]
+    },
+    "s3f30": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F30"
+      ]
+    },
+    "s3f32": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F32"
+      ]
+    },
+    "s3f4": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F4"
+      ]
+    },
+    "s3f40": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F40"
+      ]
+    },
+    "s3f6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F6"
+      ]
+    },
+    "s3f70": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7fb50c30fdc2"
+      ],
+      "canonical_codes": [
+        "S3_F70"
+      ]
+    },
+    "s4": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4"
+      ]
+    },
+    "s4105": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_105"
+      ]
+    },
+    "s4_105": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_105"
+      ]
+    },
+    "s4_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U28"
+      ]
+    },
+    "s4_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U56"
+      ]
+    },
+    "s4_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U6"
+      ]
+    },
+    "s4_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U7"
+      ]
+    },
+    "s4u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U28"
+      ]
+    },
+    "s4u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U56"
+      ]
+    },
+    "s4u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U6"
+      ]
+    },
+    "s4u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.4d2cffd213af"
+      ],
+      "canonical_codes": [
+        "S4_U7"
+      ]
+    },
+    "s5": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5"
+      ]
+    },
+    "s5204": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_204"
+      ]
+    },
+    "s5205": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_205"
+      ]
+    },
+    "s5206": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_206"
+      ]
+    },
+    "s5207": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_207"
+      ]
+    },
+    "s5_204": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_204"
+      ]
+    },
+    "s5_205": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_205"
+      ]
+    },
+    "s5_206": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_206"
+      ]
+    },
+    "s5_207": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_207"
+      ]
+    },
+    "s5_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U28"
+      ]
+    },
+    "s5_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U56"
+      ]
+    },
+    "s5_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U6"
+      ]
+    },
+    "s5_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U7"
+      ]
+    },
+    "s5u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U28"
+      ]
+    },
+    "s5u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U56"
+      ]
+    },
+    "s5u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U6"
+      ]
+    },
+    "s5u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.7af27505aee8"
+      ],
+      "canonical_codes": [
+        "S5_U7"
+      ]
+    },
+    "s6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.0bee2f0ab18b"
+      ],
+      "canonical_codes": [
+        "S6"
+      ]
+    },
+    "s61": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.0bee2f0ab18b"
+      ],
+      "canonical_codes": [
+        "S6_1"
+      ]
+    },
+    "s68": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.0bee2f0ab18b"
+      ],
+      "canonical_codes": [
+        "S6_8"
+      ]
+    },
+    "s6_1": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.0bee2f0ab18b"
+      ],
+      "canonical_codes": [
+        "S6_1"
+      ]
+    },
+    "s6_8": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.0bee2f0ab18b"
+      ],
+      "canonical_codes": [
+        "S6_8"
+      ]
+    },
+    "s7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7"
+      ]
+    },
+    "s7_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U28"
+      ]
+    },
+    "s7_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U56"
+      ]
+    },
+    "s7_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U6"
+      ]
+    },
+    "s7_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U7"
+      ]
+    },
+    "s7u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U28"
+      ]
+    },
+    "s7u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U56"
+      ]
+    },
+    "s7u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U6"
+      ]
+    },
+    "s7u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.2b366565b247"
+      ],
+      "canonical_codes": [
+        "S7_U7"
+      ]
+    },
+    "s8": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8"
+      ]
+    },
+    "s8_u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U28"
+      ]
+    },
+    "s8_u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U56"
+      ]
+    },
+    "s8_u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U6"
+      ]
+    },
+    "s8_u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U7"
+      ]
+    },
+    "s8u28": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U28"
+      ]
+    },
+    "s8u56": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U56"
+      ]
+    },
+    "s8u6": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U6"
+      ]
+    },
+    "s8u7": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.e62fa41fc405"
+      ],
+      "canonical_codes": [
+        "S8_U7"
+      ]
+    },
+    "s9": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.049ae9a70012"
+      ],
+      "canonical_codes": [
+        "S9"
+      ]
+    },
+    "s9_f4": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.049ae9a70012"
+      ],
+      "canonical_codes": [
+        "S9_F4"
+      ]
+    },
+    "s9_f40": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.049ae9a70012"
+      ],
+      "canonical_codes": [
+        "S9_F40"
+      ]
+    },
+    "s9f4": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.049ae9a70012"
+      ],
+      "canonical_codes": [
+        "S9_F4"
+      ]
+    },
+    "s9f40": {
+      "knowledge_ids": [
+        "ki.shared.troubleshooting.049ae9a70012"
+      ],
+      "canonical_codes": [
+        "S9_F40"
+      ]
+    },
+    "sourceserver.error": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.2d10fdfb1679"
+      ],
+      "canonical_codes": [
+        "SourceServer.Error"
+      ]
+    },
+    "sourceserver.importerror": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.8335302308ad"
+      ],
+      "canonical_codes": [
+        "SourceServer.ImportError"
+      ]
+    },
+    "sourceserver.offline": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.a6276c934d48"
+      ],
+      "canonical_codes": [
+        "SourceServer.Offline"
+      ]
+    },
+    "syncdata.notreport": {
+      "knowledge_ids": [
+        "ki.global.troubleshooting.bf2d26e91d98"
+      ],
+      "canonical_codes": [
+        "SyncData.NotReport"
+      ]
+    }
+  },
+  "payload_sha256": "9eca097a1a180213971541155cc79520fb81d909b186ba911b675e6637d9c1f4"
+}

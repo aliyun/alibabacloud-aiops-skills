@@ -1,0 +1,1118 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "constraints",
+  "action_policy": "evidence_only",
+  "item_count": 16,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.11537c096a72",
+      "knowledge_sha256": "f3a24d5725e139afe27f5ec0f83cb3af3136c1ab7f3d922930dcb4ebae147823",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f3a24d5725e139afe27f5ec0f83cb3af3136c1ab7f3d922930dcb4ebae147823",
+        "zh-CN": {
+          "text": "关于服务器迁移的限制，请参见使用限制。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-server-guide",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/server-migration-guidelines",
+          "source_path": null,
+          "source_updated_at": "2026-08-19T09:44:29+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "0604e5f399e1bcaa1e37a4308625900e15a940c6d3c8102c6a2b5126badc6e75",
+          "normalized_sha256": "5b7e51def7b4f784c573664be01d5c90c7e4be004db4dc9e077158e3a17841c9",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.1bfe8c80fddf",
+      "knowledge_sha256": "36ab07689a90ef7fc398a7597514a448892ddad10305eb8a441946faa0d4d4b0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "SMC是否支持增量迁移数据？",
+      "kind": "constraint",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC是否支持增量迁移数据？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "36ab07689a90ef7fc398a7597514a448892ddad10305eb8a441946faa0d4d4b0",
+        "zh-CN": {
+          "text": "支持。增量迁移可以按设定周期同步源服务器后续变化，正式切换前应结合当前迁移方案和最新官网指引配置。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Yes. Incremental migration can synchronize subsequent source-server changes at a configured interval. Configure it according to the current migration plan and the latest official guidance before cutover.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC是否支持增量迁移数据？"
+          ],
+          "section_ordinal": 12
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.2be852923a8a",
+      "knowledge_sha256": "c83aa6bb1126909e10686570aafdd0a626bee8b299c192332e9c60f8473fc1bb",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "前提条件",
+      "kind": "constraint",
+      "topics": [
+        "client",
+        "permission"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "前提条件"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "c83aa6bb1126909e10686570aafdd0a626bee8b299c192332e9c60f8473fc1bb",
+        "zh-CN": {
+          "text": "迁移腾讯云服务器\n已在腾讯云访问管理控制台创建并获取SecretId和SecretKey。具体操作，请参见访问密钥。\n腾讯云云服务器已安装自动化助手客户端且状态为运行中。如果没安装，请参见安装自动化助手客户端。\n如果您使用腾讯云子账号，则需要使用腾讯云主账号授予子账号以下权限，授权的具体操作，请参见授权管理。\n授予子账号QcloudTATFullAccess权限。\n如果迁移腾讯云云服务器CVM，则授予子账号QcloudCVMReadOnlyAccess或QcloudCVMFullAccess权限。\n如果迁移腾讯云轻量应用服务器，则授予子账号QcloudLighthouseReadOnlyAccess或QcloudLighthouseFullAccess权限。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-cloud-platform-one-click-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/use-cases/one-click-cloud-platform-migration",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T03:08:52+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c4027500fb01850850887169797fa6abaccd6855daa0661e0f01ff98c9994834",
+          "normalized_sha256": "8bad3a9b36b6fc511bc25c9896b4821c9a13285200dbc42ab870dd2e8f6f142f",
+          "section_path": [
+            "前提条件"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.2c4793bae0f8",
+      "knowledge_sha256": "f1f4efd7c5796c1dc5e9705271189fe0ab8f765e5c71fbc851fa49508cfef7b7",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "迁移前须知",
+      "kind": "constraint",
+      "topics": [
+        "billing",
+        "boot",
+        "disk",
+        "snapshot",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration",
+        "pre_migration",
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移前须知"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f1f4efd7c5796c1dc5e9705271189fe0ab8f765e5c71fbc851fa49508cfef7b7",
+        "zh-CN": {
+          "text": "如果源服务器迁移为云服务器镜像时，需注意：\n每次迁移时，SMC会在您的阿里云目标账号下创建一台名为NoDeleteSMCTransitionInstance的临时中转实例，用于辅助迁移。为避免迁移失败，迁移过程中请勿停止、启动、重启、释放中转实例或者更改中转实例的计费方式。迁移完成后，该中转实例会自动释放。\n如果源服务器迁移至云服务器实例和轻量应用服务器时，需注意：\n为避免迁移失败，迁移过程中请勿停止、启动、重启或者释放目标实例。\n迁移前建议您备份目标阿里云云服务器实例，避免数据丢失。由于创建迁移任务后，目标阿里云云服务器实例中的数据将会被清除。因此，如果作为目标实例的ECS实例或者轻量应用服务器中存在重要数据，SMC不推荐您使用该方式。推荐您在迁移时，目标类型选择云服务器镜像，再通过镜像创建ECS实例。\n迁移至目标实例时会创建一块临时的按量付费云盘作为数据中转使用，迁移完中转云盘会被自动释放。\n迁移至目标实例会先对目标实例进行更换操作系统，系统盘的自动快照会被清理，且无法恢复。您可以手动取消自动快照随云盘释放。具体操作，请参见设置自动快照随云盘释放。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-cloud-platform-one-click-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/use-cases/one-click-cloud-platform-migration",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T03:08:52+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c4027500fb01850850887169797fa6abaccd6855daa0661e0f01ff98c9994834",
+          "normalized_sha256": "8bad3a9b36b6fc511bc25c9896b4821c9a13285200dbc42ab870dd2e8f6f142f",
+          "section_path": [
+            "迁移前须知"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.504b3391adc2",
+      "knowledge_sha256": "1273e59015c207dedb9590b0298aae99d923de76d7a7073c3a5edadb7fbab604",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "前提条件",
+      "kind": "constraint",
+      "topics": [
+        "billing",
+        "disk",
+        "network"
+      ],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "前提条件"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1273e59015c207dedb9590b0298aae99d923de76d7a7073c3a5edadb7fbab604",
+        "zh-CN": {
+          "text": "网络连接：请确保待迁移服务器具备公网访问能力。\n目标环境：需提前准备好阿里云轻量应用服务器作为接收端，且已了解迁移影响。\n系统要求：目标阿里云轻量应用服务器的系统类型需与待迁移服务器类型一致（即Windows系统只能迁移到Windows系统，Linux系统只能迁移到Linux系统。不支持相互迁移）。\n存储容量：目标阿里云轻量应用服务器的磁盘空间须大于或等于待迁移服务器的磁盘总量。\n账户状态：请确认阿里云账号可用余额不低于 100 元，以确保相关服务的正常调用。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-openclaw-one-click-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/use-cases/migrate-openclaw-server-to-alibaba-cloud-lightweight-application-server-with-one-click",
+          "source_path": null,
+          "source_updated_at": "2026-05-27T06:08:39+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "bdaf560f287a1cd8c5497517e8b54d89fa2a9f89d004b1368aa01d394b19edeb",
+          "normalized_sha256": "51cb3c9f83c1cd1801f2163ba28984187c42c913e4d7106eb0af63012a5e0a8e",
+          "section_path": [
+            "前提条件"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.5bbfa6daa938",
+      "knowledge_sha256": "ce6cf63426abf50e05a8ff52dc53044656ce1e77a28faf5a0a3984f4a6ceac06",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "关于中转实例，我需要注意什么？",
+      "kind": "constraint",
+      "topics": [
+        "boot",
+        "network",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "关于中转实例，我需要注意什么？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "ce6cf63426abf50e05a8ff52dc53044656ce1e77a28faf5a0a3984f4a6ceac06",
+        "zh-CN": {
+          "text": "SMC会自动创建、启动、停止和释放中转实例No_Delete_SMC_Transition_Instance。迁移期间不要干预其实例状态，也不要修改或删除SMC管理的安全组规则；其中8080和8703端口用于迁移服务。迁移失败时应根据当前资源状态确认是否需要清理，而不能仅凭任务状态推断。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SMC automatically creates, starts, stops, and releases the No_Delete_SMC_Transition_Instance transit instance. Do not interfere with its state or modify SMC-managed security-group rules during migration; ports 8080 and 8703 are used by the migration service. If migration fails, determine cleanup from the current resource state rather than inferring it only from the job state.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "关于中转实例，我需要注意什么？"
+          ],
+          "section_ordinal": 26
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.93a47d071514",
+      "knowledge_sha256": "8263ab7da6300eaeb0a11810b3810eaf9a4cd4bd4a14276d95cb61296b5cd59c",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [
+        "network"
+      ],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "8263ab7da6300eaeb0a11810b3810eaf9a4cd4bd4a14276d95cb61296b5cd59c",
+        "zh-CN": {
+          "text": "目前仅支持将Windows和Linux腾讯云云服务器（包括云服务器CVM和轻量应用服务器）一键迁移至阿里云，其他云平台暂不支持。如不满足您的需求，推荐您使用服务器迁移至云服务器ECS。\n如果迁移腾讯云云服务器，则必须具备公网访问能力且使用VPC网络，不支持基础网络。\n如果源服务器迁移至阿里云云服务器实例：\n只支持VPC网络，不支持经典网络。\n不支持跨操作系统架构迁移，例如：x86架构只能迁移至x86架构。\n源服务器和阿里云云服务器实例的操作系统类型必须一致。\n不支持迁移至已挂载本地盘的实例。\n不支持迁移至已休眠的实例。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-cloud-platform-one-click-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/use-cases/one-click-cloud-platform-migration",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T03:08:52+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c4027500fb01850850887169797fa6abaccd6855daa0661e0f01ff98c9994834",
+          "normalized_sha256": "8bad3a9b36b6fc511bc25c9896b4821c9a13285200dbc42ab870dd2e8f6f142f",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.988600d42f48",
+      "knowledge_sha256": "ce2f66dd8d4048f4befd9e78ac269ed7fb52c56fbec818639967236ec84fc9f2",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "SMC是否支持断点续传？",
+      "kind": "constraint",
+      "topics": [
+        "boot",
+        "client",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC是否支持断点续传？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "ce2f66dd8d4048f4befd9e78ac269ed7fb52c56fbec818639967236ec84fc9f2",
+        "zh-CN": {
+          "text": "支持。数据传输中断后，在任务状态允许时重新运行SMC客户端并重新启动现有迁移任务，即可继续迁移。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Yes. After data transfer is interrupted, rerun the SMC client and restart the existing migration job when its state permits to continue the migration.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC是否支持断点续传？"
+          ],
+          "section_ordinal": 11
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.a54b2df69bba",
+      "knowledge_sha256": "a4b35a85d9bacf4e2733420510aaa7728e3021d9bd6fae7e6f230648e108fdc0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "a4b35a85d9bacf4e2733420510aaa7728e3021d9bd6fae7e6f230648e108fdc0",
+        "zh-CN": {
+          "text": "目前仅支持设置服务器迁移模板。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-migration-templates",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/set-up-migration-templates",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T03:32:32+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "52b2181105a2e15fb2bfcae78d558f57db5a1a1f52d2e73c00970fa1b290c9af",
+          "normalized_sha256": "cfbc7f8669bf9cbe2e1d1451763f7ef4a4950f62ba9ea4de928b9cd25eac9b0e",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.d5ecc8636e12",
+      "knowledge_sha256": "cb4e5519bb54dd9ccf86d9eee129931ab5077e9d41d61278155737aa7a5a22c3",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "SMC是否支持自带许可证迁移上云？",
+      "kind": "constraint",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC是否支持自带许可证迁移上云？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "cb4e5519bb54dd9ccf86d9eee129931ab5077e9d41d61278155737aa7a5a22c3",
+        "zh-CN": {
+          "text": "支持。SMC支持符合条件的Microsoft、Red Hat Enterprise Linux和SUSE Linux Enterprise Server工作负载采用自带许可（BYOL）迁移上云。用户仍需确认原许可证条款允许迁移和云上使用。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Yes. SMC supports BYOL migration for eligible Microsoft, Red Hat Enterprise Linux, and SUSE Linux Enterprise Server workloads. You remain responsible for confirming that the original license terms allow migration and cloud use.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC是否支持自带许可证迁移上云？"
+          ],
+          "section_ordinal": 10
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.constraints.e4fce4e13d76",
+      "knowledge_sha256": "1c555ab304546de12143977f4375b41212a84ea6c715224302229fdbf2a9cca9",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "开启块复制需要注意哪些？",
+      "kind": "constraint",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "speed",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "开启块复制需要注意哪些？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1c555ab304546de12143977f4375b41212a84ea6c715224302229fdbf2a9cca9",
+        "zh-CN": {
+          "text": "块复制注意事项如下：\n建议开启块复制，开启块复制后，可获取更高的传输速度和更完整一致的分区数据。\n块复制不支持过滤、排除不需要迁移的文件或目录，文件排除会不生效。\n迁移Windows服务器默认开启块复制，要求系统自带VSS服务正常，仅支持1GB以上10TB以下的磁盘分区容量。\n迁移Linux服务器默认开启块复制，如果提示不支持块复制，可能原因：\nSMC客户端在运行时会安装块复制组件，如果安装失败将不支持块复制，该过程需要访问公网(p2v-tools.oss-cn-hangzhou.aliyuncs.com)443端口，对应的ip为：118.31.232.152\n磁盘分区实际数据量超过500GB将不支持块复制。\n内核版本不支持块复制（常见于厂商的定制内核）。\nLinux支持块复制的常见内核列表如下：\n系统版本\n|\n内核版本范围\nCentOS/RedHat 5.x\n|\n2.6.18-53至2.6.18-398\nCentOS/RedHat 6.x\n|\n2.6.32-71至2.6.32-754\nCentOS/RedHat 7.x\n|\n3.10.0-123至3.10.0-1160\nCentOS/RedHat 8.x\n|\n4.18.0-80至4.18.0-348\nUbuntu12.04/14.04/16.04/18.04/20.04\n|\n4.4.0至5.4.0（部分）\nDebian 8.11/9.13\n|\n3.16.0至4.19.0（部分）\nOpenSUSE 42.3/15.1/15.2\n|\n4.4.76-1-default\n4.12.14-lp151.27-default\n4.12.14-lp151.28.52-default\n5.3.18-lp152.x（部分）\nSUSE 11/12/15\n|\n3.0.101（部分）\n4.12.14（部分）",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "开启块复制需要注意哪些？"
+          ],
+          "section_ordinal": 28
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.constraints.00ab94074619",
+      "knowledge_sha256": "04eb7f2bcb47891a6f5b0f481b7ad03938990f1f490a2b3488f86634169cec76",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "04eb7f2bcb47891a6f5b0f481b7ad03938990f1f490a2b3488f86634169cec76",
+        "zh-CN": {
+          "text": "目前部分操作系统不支持镜像检测功能。不支持镜像检测功能的Linux和Windows操作系统，请参见镜像检测不支持操作系统列表。\n若您迁移的操作系统在不支持列表中，在迁移配置页面，您可能无法看到镜像检测选项，属于正常情况。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-configuration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/configure-image-check",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T12:51:52+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "1d3457c761a3f1bb8472ec2184ad68945f5fd64fde21cfcaa147448610e671e7",
+          "normalized_sha256": "5ff75c82f328fad3b3fd9f99300205f6f2cf2733df5c359bd8e1f16a538de45e",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.constraints.29bbeae42278",
+      "knowledge_sha256": "9ae0deef7e8fb739e1f3ec57f19734c3096e9898c435d9550ca88ac1a724a12b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "不支持SMC守护服务的系统应如何启动和停止SMC客户端？",
+      "kind": "constraint",
+      "topics": [
+        "boot",
+        "client"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "不支持SMC守护服务的系统应如何启动和停止SMC客户端？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "9ae0deef7e8fb739e1f3ec57f19734c3096e9898c435d9550ca88ac1a724a12b",
+        "zh-CN": {
+          "text": "Windows 32位系统不支持SMC守护服务，需要依照以下指令实现SMC客户端的启动和停止。 需要根据实际情况替换。\n启动SMC客户端程序：执行命令C:\\smc\\ \\go2aliyunclient.exe即可。\n> 以安装目录名go2aliyunclient3.1.0windowsx8664为例，需运行C:\\smc\\go2aliyunclient3.1.0windowsx8664\\go2aliyunclient.exe。\n停止SMC客户端程序：执行命令受控操作已省略即可。\n> 以安装目录名go2aliyunclient3.1.0windowsx8664为例，需运行受控操作已省略。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-client-management",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/view-and-run-the-smc-client",
+          "source_path": null,
+          "source_updated_at": "2026-05-20T16:36:41+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "93c630ae94793ecf0ce55a7cde9e5248caa18db6bc9cc0012fbcae1982fb7912",
+          "normalized_sha256": "a0a1cbc54406ab158b923d1f6a613612ee04a3e996a4f663fb38284e5a66c689",
+          "section_path": [
+            "常见问题",
+            "不支持SMC守护服务的系统应如何启动和停止SMC客户端？"
+          ],
+          "section_ordinal": 5
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.constraints.6e91a0b8d887",
+      "knowledge_sha256": "1ff413d08b6e45dc0e708ff8d1ecc40513b783bdf3ce218a8b057f84a0559d7f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "os"
+        ],
+        "families": [
+          "agent_based",
+          "os_migration"
+        ],
+        "job_types": [
+          0,
+          1
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [
+        "os_migration",
+        "test_run"
+      ],
+      "lifecycle_stages": [
+        "procedure",
+        "test_run"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1ff413d08b6e45dc0e708ff8d1ecc40513b783bdf3ce218a8b057f84a0559d7f",
+        "zh-CN": {
+          "text": "仅以下迁移场景支持迁移演练：\n服务器迁移为云服务器镜像或云服务器实例。\nLinux操作系统迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-test-run-configuration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/configuration-migration-walkthrough",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T02:47:13+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "8e6db3df0c92858f4e08105d2faae14ec2512cb74fa31cf959dcc62adfa21085",
+          "normalized_sha256": "1013c62cb5ace8db0a6ec9e51d0c7eb6ba97a6cd3acc01a4fd94ca47779d4f38",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.constraints.bb14f7374023",
+      "knowledge_sha256": "f28fe96e907bd36539c267b71d64f9b7d08815c32a04b94aa4dfb20d81654549",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "前提条件",
+      "kind": "constraint",
+      "topics": [
+        "network",
+        "source_import",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "前提条件"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f28fe96e907bd36539c267b71d64f9b7d08815c32a04b94aa4dfb20d81654549",
+        "zh-CN": {
+          "text": "已通过VPN网关、高速通道物理专线、智能接入网关将本地数据中心和阿里云VPC打通。更多信息，请参见VPC连接本地数据中心/其他云。\n本地数据中心的防火墙已放行8703、8080端口，用于保证迁移源与中转实例数据传输畅通。\n源服务器和代理服务器的网络必须能够正常连通，且代理服务器可以连通公网。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-private-network-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/use-cases/migrate-servers-over-a-vpc",
+          "source_path": null,
+          "source_updated_at": "2026-08-20T18:02:54+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "1617668f63abf71aaa1571ff751e9f1d3045a8e66d90a25ed69b177e1ed5ef2f",
+          "normalized_sha256": "0555efdd22fd3586e3e500f600f6e5f533f56199d1413fe2251919cc5e968dcb",
+          "section_path": [
+            "前提条件"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.constraints.bcc824a3bce8",
+      "knowledge_sha256": "2b6665aba9455637e4370cb466c0d30ba2fecd63893306a425492da23f516b5e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "constraints",
+      "title": "使用限制",
+      "kind": "constraint",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "network",
+        "snapshot",
+        "source_import",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "post_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "使用限制"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "2b6665aba9455637e4370cb466c0d30ba2fecd63893306a425492da23f516b5e",
+        "zh-CN": {
+          "text": "操作系统限制\n支持迁移服务器的操作系统如下表所示。\nWindows\n|\nLinux\nWindows Server 2003\nWindows Server 2008\nWindows Server 2012\nWindows Server 2016\nWindows Server 2019\nWindows Server 2022\n重要\n不支持Windows Server 2003、Windows Server 2008迁移后的激活。您可在迁移后升级操作系统版本，更多信息，请参见Windows Server操作系统。\n|\nCentOS 5/6/7/8\nRed Hat 5/6/7/8\nUbuntu 10/12/14/16/17/18/20/22/24\nDebian 7/8/9/10/11\nOpenSUSE 13/42/15\nSUSE 11/12/15\nGentoo 13.0\nAlibaba Cloud Linux 2/3\nOracle Linux 5/6/7/8\nAmazon Linux 2014及更高版本\n迁移数据限制\n待迁移服务器操作系统\n|\n迁移数据限制说明\nWindows系统\n|\n不支持复制部分磁盘分区结构，如动态磁盘分区、扩展磁盘分区。不支持的磁盘分区结构会被重建为普通分区。\n不支持迁移系统卷影副本备份（Volume Shadow Snapshots）。\nLinux系统\n|\n不支持复制部分磁盘分区结构，如LVM分区、扩展磁盘分区。不支持的磁盘分区结构会被重建为普通分区。\n不支持复制SWAP分区，迁移后需要重新配置。\n不支持复制部分非主流文件系统格式，不支持的文件系统会被重建为主流的ext2/3/4格式。\n不支持块复制时，默认不迁移虚拟内存、缓存、系统快照文件，部分软件配置如cloud-init、网络服务，以及docker目录数据，具体请参考SMC客户端目录下的过滤配置文件rsyncexcludeslinux.txt。\n说明\nSMC客户端安装目录不同，默认过滤配置文件的路径不同。\n如果您通过控制台自动导入迁移源或者通过命令行一键导入迁移源，则过滤配置文件的路径为/smc/go2aliyunclient2.X.Xlinuxx8664/Excludes/rsyncexcludeslinux.txt。\n如果您通过SMC客户端导入迁移源，则过滤配置文件的路径以具体安装路径为准。\n迁移源和迁移任务数量限制\n限制项\n|\n普通用户限制\n|\n例外申请方式（例外上限）\n一个阿里云账号总共可注册的迁移源数量\n|\n1000\n|\n提交工单\n一个阿里云账号总共可创建的迁移任务数量\n|\n1000\n|\n提交工单\n一个阿里云账号可并发执行的迁移任务数量\n|\n50\n|\n提交工单\n磁盘大小限制\nSMC对源端可迁移磁盘大小存在限制，单盘容量大于支持上限时，SMC无法进行服务器迁移。超过支持上限容量时，您需要使用数据迁移（如cp/sftp）等方式完成数据转移。\nWindows服务器\n系统盘：最大容量支持2 TiB。\n数据盘：最大容量支持10 TiB。\nLinux服务器：\n系统盘：最大容量支持2 TiB。\n数据盘：最大容量支持32 TiB\n数据盘的数据量超过500 GiB时，不支持块复制方式迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "使用限制"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "aca798568658a565f31bd94a99868880d0864251f5242ef083e8997e3dc00b4b"
+}

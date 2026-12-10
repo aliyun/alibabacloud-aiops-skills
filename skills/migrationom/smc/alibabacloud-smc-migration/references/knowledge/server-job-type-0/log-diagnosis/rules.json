@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "log_diagnosis",
+  "action_policy": "evidence_only",
+  "item_count": 12,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.009eda7bbbf2",
+      "knowledge_sha256": "6acc2e845e1f60ea76a4aecd58a4a1967573c7c8774432234f43db94994a07d4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Log inventory and priority",
+      "kind": "log_rule",
+      "topics": [
+        "boot",
+        "client",
+        "container",
+        "os_migration",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Log inventory and priority"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "6acc2e845e1f60ea76a4aecd58a4a1967573c7c8774432234f43db94994a07d4",
+        "zh-CN": {
+          "text": "| File | Role | When to use |\n|---|---|---|\n| go2aliyunclientYYYY-MM-DD.log / go2aliyunclientYYYYMMDD.log | Client lifecycle main log | Always first |\n| go2aliyunclientcrash .log | Signal, backtrace, maps, build ID | Any crash file exists |\n| clientcheck.log | OS, SELinux, virtio, rsync, SSH, GRUB checks | Environment-check failure |\n| sync.log.error.log | Sync tool stderr | Sync error first |\n| sync.log | Sync tool stdout | Sync context and progress |\n| FSBClientYYYY-MM-DD.log | FSBC client data channel | FSB/block copy |\n| FSBServerYYYY-MM-DD.log | FSBC Server data channel | Pair with FSBClient by time |\n| FSBitmap.log | Incremental bitmap state | FSB incremental anomaly |\n| smcss.log | Snapshot module | Snapshot creation/release |\n| OSMProgress.json | OSM progress | OS migration |\n| osm.log / osmerr.log | Linux OSM tool output | OS conversion/upgrade |\n| var/log/leapp/leapp-report.json | leapp inhibitors | OSM error 138-141 |\n| a2c.log / a2cerr.log | A2C script output | Container analysis |\n| p2vstoolerr.log | Transit tool stderr | Disk init/update/GRUB first |\n| p2vstool.log | Transit tool stdout | Disk init/update/GRUB context |\n| p2vsnodemodule.log | Native disk I/O module | Low-level target disk issue |\n| p2vsnode.log | Transit scheduling/process | Connect and orchestration |\n| p2vscrimage.log / app2container.log | Container image stage | A2C build failure |",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Log inventory and priority"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.06911170595d",
+      "knowledge_sha256": "d784a47622f088a1eb125f054c738d1965948922f294e9aba6abdfa9ad763b49",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Controlled command flow",
+      "kind": "log_rule",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Controlled command flow"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d784a47622f088a1eb125f054c738d1965948922f294e9aba6abdfa9ad763b49",
+        "zh-CN": {
+          "text": "Linux/macOS launcher:\nWindows launcher: write a uniquely named JSON args file in the trusted workspace, then call the wrapper by its absolute installed path. A relative scripts\\smc.cmd is allowed only when the exec tool explicitly sets cwd to the skill root.\nExample args-file content for a local Windows source:\nExample args-file content after a remote source's Logs directory is delivered into the workspace:\nThe command performs four bounded operations: discover approved locations, select the latest main run, extract Error / Fatal evidence and error codes, then return the auxiliary-log chain needed for that stage.\nviewclientlogs is a bounded raw-log follow-up: each file contributes at most 12 KiB and the complete logs field at most 64 KiB. It returns truncated, outputbytes, outputbudgetbytes, perfilebudgetbytes, truncatedfiles, and omittedfiles. These presentation limits are applied only after structured diagnosis; they must not discard internal evidence before correlation and classification.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Controlled command flow"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.12810545efc3",
+      "knowledge_sha256": "d27ea5b7995f4c1d4efcb6ab85ae1af058bd37d49260f3de34ab816f0fbbbeff",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Table of contents",
+      "kind": "log_rule",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Table of contents"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d27ea5b7995f4c1d4efcb6ab85ae1af058bd37d49260f3de34ab816f0fbbbeff",
+        "zh-CN": {
+          "text": "Non-negotiable rules\nEvidence-insufficiency entry gate\nAccess scenario routing\nControlled command flow\nAuthoritative location order\nLog inventory and priority\nLifecycle decision tree\nCurrent-run correlation contract\nStage 5 auxiliary routing\nEvidence precedence and conflicts\nCode-owned client log output",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Table of contents"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.18a9c8dba1ad",
+      "knowledge_sha256": "c5509d42949611c60e23b9f0f9da4e72162b98f648060646b8d534064335e97e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Code-owned client log output",
+      "kind": "log_rule",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Code-owned client log output"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "c5509d42949611c60e23b9f0f9da4e72162b98f648060646b8d534064335e97e",
+        "zh-CN": {
+          "text": "Pass literal lockedlanguage to diagnoseclientlogs. The command renders the complete localized\nmessage for both the diagnosis report and the manualuserexecution boundary. Render that field\nverbatim and stop when assistantturnterminal:true; do not rebuild, translate, summarize, or fill\nany report field in model prose.\nThe code-owned report contains access scenario, source and log locations, current-run window,\nlifecycle stage, diagnosis status, error codes, transfer sample, configured limit, bandwidth\nconsistency, evidence-supported conclusion, duration risk, correlated and uncorrelated evidence,\nand the next boundary. Missing values and language selection are code decisions.\nThe code-owned manual boundary contains the original and current access scenario, automatic-read\nfailure classification, execution location, platform launcher, required JSON including\nlockedlanguage, default Logs locations, complete-JSON return requirement, and complete-directory\nfallback. The model only routes the user's returned JSON or delivered directory into the next\ncontrolled call.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Code-owned client log output"
+          ],
+          "section_ordinal": 11
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.1fcadac896c7",
+      "knowledge_sha256": "f076d80545dfdf6e15983a874c886111bc8eb8302b5e22950b1b05e03838e40f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Lifecycle decision tree",
+      "kind": "log_rule",
+      "topics": [
+        "boot",
+        "client",
+        "os_migration",
+        "sync"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Lifecycle decision tree"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f076d80545dfdf6e15983a874c886111bc8eb8302b5e22950b1b05e03838e40f",
+        "zh-CN": {
+          "text": "diagnoseclientlogs determines the last marker reached in the final run:\n| Stage | Markers | Primary branch |\n|---|---|---|\n| 0 startup | version / background-mode marker | startup or crash |\n| 1 configuration | Load Client Data, Load User Config | config parse/write |\n| 2 authentication | Verify User Account | token/account/time/API |\n| 3 environment check | Check Source Server, import-success marker | clientcheck.log |\n| 4 task polling | Goto Aliyun Begin, Replication Job | API status/error code |\n| 5 synchronization | Do P2V Work, DoOSMSync, disk/GRUB markers | auxiliary log chain |\n| 6 completion | Goto Aliyun Finished | completed |\nBranch order:\nIf a crash log is timestamp-correlated with the final main-log run, diagnose it first. A historical or timestamp-less crash file is uncorrelated evidence and must not trigger clientcrash.\nOtherwise use the first Error / Fatal after the final version marker and the last lifecycle marker before it.\nIf there is no Error / Fatal, check the completion marker, then Warn lines and abrupt end.\nNever claim a root cause from a generic client-side “operation failed” line when the operation ran on the transit Server.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Lifecycle decision tree"
+          ],
+          "section_ordinal": 7
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.74e0c4a7a664",
+      "knowledge_sha256": "3f11e43169bd78247e7200be37667c490b0168525d7779b31fd95125409a727a",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Access scenario routing",
+      "kind": "log_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Access scenario routing"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "3f11e43169bd78247e7200be37667c490b0168525d7779b31fd95125409a727a",
+        "zh-CN": {
+          "text": "Choose exactly one access scenario before collecting logs. mode:\"local\" means the launcher is running on the SMC migration source itself; it must not be used merely because the Skill is local to the Agent.\n| Access scenario | When it applies | Invocation | Required result field |\n|---|---|---|---|\n| localdirect | The trusted launcher runs directly on the migration source | mode:\"local\", without logspath | accessscenario: localdirect |\n| sshremote | The Linux/macOS Agent can reach a Linux source through a saved SSH connection | connectionid; the Registry resolves SSH | accessscenario: sshremote |\n| manualuserexecution | The connection is manual, SSH is unsupported/failed, or the user delivered Logs | User runs the trusted launcher on the source; otherwise use mode:\"local\" + logspath for the delivered directory | accessscenario: manualuserexecution |\nRouting order: direct local when the launcher is already on the source; otherwise try saved SSH once; when automatic retrieval is unavailable, stop probing and switch to manualuserexecution. That result must set manualexecutionrequired:true, manualdeliveryrequired:false, and deliveryfallbackavailable:true. First ask the user to run the trusted launcher on the source and return its complete JSON. Request the entire Logs directory only when the launcher is unavailable there.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Access scenario routing"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.75d74a4d0d37",
+      "knowledge_sha256": "cd7012f209748f9e732b3fadb9cbc64e82ba2c200d150dd865aa8642b82b2bb3",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Evidence-insufficiency entry gate",
+      "kind": "log_rule",
+      "topics": [
+        "boot",
+        "client",
+        "quota",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Evidence-insufficiency entry gate"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "cd7012f209748f9e732b3fadb9cbc64e82ba2c200d150dd865aa8642b82b2bb3",
+        "zh-CN": {
+          "text": "Stage 6 must query exact job evidence first and obtain the relevant test report when required.\nLoad this entire file only when one of these conditions remains:\nAPI/report evidence cannot establish the error category or required root cause;\nevidence points to client lifecycle, sync engine, snapshot, partition, GRUB, crash, or transit\nbehavior that the API does not explain;\nthe source is offline and client reachability/lifecycle evidence is required;\nStage 6 needs current-run evidence before selecting a controlled repair.\nDo not load client logs for a complete quota, permission, account, naming, or other cloud-side\nerror that already identifies its supported next action. Return the resulting diagnosis to Stage 6;\nthis workflow never advances or completes a migration stage itself.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Evidence-insufficiency entry gate"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.aa4e04aeadd4",
+      "knowledge_sha256": "561850739d0c4ffa7e849d2b4b6b3e3b78860f3619f1190d655cad001a02f5cd",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Evidence precedence and conflicts",
+      "kind": "log_rule",
+      "topics": [
+        "client",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S10_R255",
+        "S2_R255"
+      ],
+      "aliases": [
+        "Evidence precedence and conflicts",
+        "S10_R255",
+        "S2_R255"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "561850739d0c4ffa7e849d2b4b6b3e3b78860f3619f1190d655cad001a02f5cd",
+        "zh-CN": {
+          "text": "Use this precedence when existing error documentation differs:\nCurrent-run raw log evidence with timestamp and filename.\nqueryjob and querytestrunreports for the same job/run.\nThe routing and file meanings in this workflow.\nGeneric ERR knowledge-base suggestions.\nDo not use old documentation that treats every sync failure as rsync, treats go2aliyunclient.out as the main log, or tells the user to search an unverified path. Do not treat S2_R255 / S10_R255 as a proven rsync cause until sync.log.error.log or sync.log confirms it.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Evidence precedence and conflicts"
+          ],
+          "section_ordinal": 10
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.cab2cb3f3dc9",
+      "knowledge_sha256": "1c8acb074af9f13da8e7eb37c0ec23c6f3129af56f5a1ddf18a4724f073e7f80",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Stage 5 auxiliary routing",
+      "kind": "log_rule",
+      "topics": [
+        "boot",
+        "client",
+        "container",
+        "os_migration",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Stage 5 auxiliary routing"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1c8acb074af9f13da8e7eb37c0ec23c6f3129af56f5a1ddf18a4724f073e7f80",
+        "zh-CN": {
+          "text": "| Main-log evidence | Required follow-up order |\n|---|---|\n| Do Connect Test | p2vsnode.log |\n| InitDiskPart / PrepareSyncDiskPart | p2vstoolerr.log → p2vstool.log → p2vsnodemodule.log → p2vsnode.log |\n| FSB / FSBC | sync.log.error.log → sync.log → FSBClient ↔ FSBServer |\n| rsync / S2 / S10 | sync.log.error.log → sync.log |\n| OSM / DoOSMSync | osmerr.log → osm.log → OSMProgress.json; leapp report when applicable |\n| update disk/partition | p2vstoolerr.log → p2vstool.log → p2vsnodemodule.log |\n| snapshot / smcss | smcss.log |\n| DoGrub | p2vstoolerr.log → p2vstool.log → p2vsnode.log |\n| A2C / DoAnalyze | sync.log.error.log → a2cerr.log → app2container.log → p2vscrimage.log |\nCore interpretation: the client main log identifies which step failed; transit p2vs / FSBServer logs often identify why a synchronization step failed.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Stage 5 auxiliary routing"
+          ],
+          "section_ordinal": 9
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.ce22050cfb6a",
+      "knowledge_sha256": "a1d303307502908a5c55768e0d40211870cd58c00533b24c9b82ceb7646091ee",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Authoritative location order",
+      "kind": "log_rule",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Authoritative location order"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "a1d303307502908a5c55768e0d40211870cd58c00533b24c9b82ceb7646091ee",
+        "zh-CN": {
+          "text": "| Platform | Search order |\n|---|---|\n| Windows | C:\\smc\\go2aliyunclient\\Logs |\n| Linux | /smc/go2aliyunclient/Logs → /root/go2aliyunclient/Logs |\nIf none exists, stop automatic diagnosis. Ask for the directory where the user originally ran the SMC client. Do not broaden the path search by guessing.\nWhen the source cannot be reached remotely, first return the manualuserexecution contract and ask the user to run the trusted launcher on the source. If the launcher is unavailable there, ask the user to open the locations above in order and deliver the entire Logs directory with original filenames. Once delivered, call diagnoseclientlogs with mode:\"local\" and logspath; this is still manualuserexecution, not localdirect. Do not ask for a hand-selected tail.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Authoritative location order"
+          ],
+          "section_ordinal": 5
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.d9127e1a417d",
+      "knowledge_sha256": "850e86285e9849a3657cd5894ab774fadf8a4c5dd2bbe6dc689154d764f0634f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Non-negotiable rules",
+      "kind": "log_rule",
+      "topics": [
+        "client",
+        "network",
+        "permission"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Non-negotiable rules"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "850e86285e9849a3657cd5894ab774fadf8a4c5dd2bbe6dc689154d764f0634f",
+        "zh-CN": {
+          "text": "Query queryjob first and querytestrunreports for a failed test run. Client logs complement API evidence; they do not replace it.\nUse diagnoseclientlogs as the first log command. viewclientlogs is only for a targeted follow-up file view. Never read client logs through general exec, raw 受控操作已省略, 受控操作已省略, 受控操作已省略, pipes, or redirection; an approval request for such a command is not log evidence and must not be replaced by stale output.\nNever invent a client path, ask the user to run an ad-hoc search command, or request an arbitrary “last 100 lines.”\nThe main log is go2aliyunclientYYYY-MM-DD.log or go2aliyunclientYYYYMMDD.log, not go2aliyunclient.out. The .out file is only a Linux background-mode fallback.\nDiagnose only the last client run: start at the final go2aliyunclient marker and ignore errors from earlier runs.\nPreserve timestamps and filenames. Auxiliary and crash evidence may affect the diagnosis only after its log-line timestamp is correlated with the final main-log run.\nA currently healthy queryjob result does not erase a recent transient client error. For a user report such as “刚才网络不稳定”, query the exact job and then call diagnoseclientlogs; report errorevidence together with latesterrorat, latestactivityat, and posterroractivityevidence. Treat later activity as recovery only when the current job/source state is also healthy. Never use a clean viewclientlogs tail as proof that no recent error occurred.\nFor a speed or stalled-progress question, call diagnoseclientlogs with the exact jobid, regionid, and connection in one invocation. The command queries ReplicationParameters and derives bandwidthmbps before reading logs; queryjob alone is terminally insufficient, so do not answer or estimate from it, an earlier raw log, or a test-run report. Report jobevidence, transferprogress, and bandwidthconsistency. A configured limit is an upper bound, not guaranteed or expected throughput, so low speed alone proves nothing. When the command returns unitmismatchsuspected, call it only an unconfirmed external client/driver candidate: never state that the client has a confirmed bug, that normal speed should equal the limit, or that changing/removing the limit will fix it. Use the observed sample for duration risk, preserve the user's requested limit, and do not recommend a parameter change unless the user separately asks for one.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Non-negotiable rules"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.log_diagnosis.e511a093a9dd",
+      "knowledge_sha256": "33e1db333e0971f1fc1abc973250c5121d6123485c9b197fb8a6ddb86ceaab7e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "log_diagnosis",
+      "title": "Current-run correlation contract",
+      "kind": "log_rule",
+      "topics": [
+        "boot",
+        "client",
+        "os_migration",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Current-run correlation contract"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "33e1db333e0971f1fc1abc973250c5121d6123485c9b197fb8a6ddb86ceaab7e",
+        "zh-CN": {
+          "text": "Parse runstartat from the timestamp on the final go2aliyunclient marker. The final timestamp in that run is runendat; auxiliary evidence is eligible through runendat + 5 minutes to tolerate short flush or crash delays.\nOnly timestamped auxiliary lines inside that window may contribute to errorcodes, matchedpatterns, crash classification, auxiliary error evidence, or recommended-log routing.\nPut historical files, timestamp-less files, and lines outside the window into uncorrelatedevidence with filename, observed time bounds, and reason. Do not copy their content into the current-run classification input.\nFile modification time may help order collection but is not proof of correlation because copied Logs directories may have changed metadata.\nIf the final version marker has no parseable timestamp, set correlationstatus: unavailable; keep main-log lifecycle analysis, but do not derive a root cause from auxiliary files.\nBranch interpretation\n| Branch evidence | Interpretation / next evidence |\n|---|---|\n| crash SIGSEGV | Invalid memory access; preserve faultaddr, buildid, backtrace, and matching main-log timestamp |\n| crash SIGABRT | Active abort/assert; prioritize the final main-log errors before the crash |\n| crash SIGBUS | Alignment or storage-pressure candidate; verify source resources through analyzesource before concluding |\n| crash SIGFPE | Arithmetic failure; use the operation immediately preceding the crash as context |\n| config parse/write failure | Validate the config structure and directory writability |\n| authentication failure | Separate invalid/expired activation token, account authorization, system-time, and temporary service errors by exact code |\n| environment-check failure | Read clientcheck.log; codes 100-108 map to unsupported OS, SELinux, virtio, rsync, SSH, GRUB binary/config/module checks |\n| job Stopped / Expired | Treat as job-state evidence, not a client root cause |\n| heartbeat retry exhaustion | Network continuity candidate; require timestamp-correlated evidence before recommending a network change |\n| no Error/Fatal + completion marker | Completed current run |\n| no Error/Fatal + abrupt end | Process termination, resource pressure, or reboot remain candidates; do not choose one without system evidence |\nTransient 8080/8703 recovery gate\nWhen the current run shows Connection refused, code=255, or an active sync retry but the exact\ncloud job remains Running without an error code, report only that the end-to-end path failed. This\ndoes not prove whether the source egress, an intermediate policy, or the transit service caused it.\nObey networkrecoveryguidance: wait for the bounded client retry, then call the controlled\ndiagnosis again. Do not suggest stopping, recreating, or replacing the job, and never promise that a\njob mutation will allocate a different transit instance. Only after current-run retries are\nexhausted and the exact job reports InError may Stage 6 recovery be considered.\nThis gate also applies when the user directly asks whether stopping/recreating would obtain another\ntransit instance. Do not present it as a choice, benefit, likely outcome, or fallback while the exact\njob is healthy or retrying. The fixed answer is to keep the current job and observe bounded retries.\nOSM error routing: 120 indicates image-repository reachability; 121-122 resource shortage; 123 security-agent conflict; 131-132 package acquisition; 133 unsupported source/target combination; 134-137 migration-tool conversion; 138-141 leapp/upgrade blockers. For 138-141, read var/log/leapp/leapp-report.json and report its inhibitor evidence.",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "client_source_logic",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "smc-client-log-diagnosis",
+          "authority": "client_source_logic",
+          "source_url": null,
+          "source_path": "../alibabacloud-smc-migration/references/workflows/client-log-diagnosis.md",
+          "source_updated_at": null,
+          "source_revision": "8b4d2d14559b6820a25215f7d4052bd70b133218",
+          "snapshot_sha256": "cb9d2bc07c882d7e7ab985545f7f24ace7c16f2cff2571419048f6cca7671ddd",
+          "normalized_sha256": "268964a007152c1941d35e87002aef707adec448cadbfcfc87c1f5950c4c9bda",
+          "section_path": [
+            "SMC Client Log Diagnosis",
+            "Current-run correlation contract"
+          ],
+          "section_ordinal": 8
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "d8840dde4f9a7013764e3249d5c3751057cbfff6bfaf2f704a699c9e07322a43"
+}

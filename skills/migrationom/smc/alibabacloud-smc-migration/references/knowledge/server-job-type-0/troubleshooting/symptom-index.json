@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "index_name": "server_troubleshooting_symptom",
+  "migration_category": "server",
+  "job_type": 0,
+  "normalization": "unicode_nfkc_casefold_alphanumeric",
+  "fallback_only_without_exact_code": true,
+  "entries": {
+    "clientblockabnormaltermination": [
+      "ki.shared.troubleshooting.9c7f9d97e251"
+    ],
+    "clientblocksyncstuck": [
+      "ki.shared.troubleshooting.c4a106e91de2"
+    ],
+    "clientinitpartitioninsufficientspace": [
+      "ki.shared.troubleshooting.8aea99eb038f"
+    ],
+    "clientrsyncsyncstuck": [
+      "ki.shared.troubleshooting.f03e7ba71d3a"
+    ],
+    "clientsnapshotaccessfailed": [
+      "ki.shared.troubleshooting.1bae0f4606a7"
+    ],
+    "clientsnapshotcreatefailed": [
+      "ki.shared.troubleshooting.54fcc69f0444"
+    ],
+    "clientsystemconfigurebootnotfound": [
+      "ki.shared.troubleshooting.f63a0d3c5d63"
+    ],
+    "clientsystemconfiguregrub2installfailed": [
+      "ki.shared.troubleshooting.609bd2b509b3"
+    ],
+    "clientsystemconfigurerootnotfound": [
+      "ki.shared.troubleshooting.87068ea40409"
+    ],
+    "customerclientnetworkconnectfailed": [
+      "ki.shared.troubleshooting.e1bb8dc0ea61"
+    ],
+    "customerclientnetworkresolvehostfailed": [
+      "ki.shared.troubleshooting.98c50827881e"
+    ],
+    "customerclientnetworksyncconnectfailed": [
+      "ki.shared.troubleshooting.c4ff1e61d01d"
+    ],
+    "customerclientnetworksyncinterrupted": [
+      "ki.shared.troubleshooting.d4e5a8e40c0d"
+    ],
+    "customerclientrsyncinsufficientspace": [
+      "ki.shared.troubleshooting.a374b2b6457c"
+    ],
+    "s0": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u28": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u35": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u52": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u56": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u6": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0u7": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s0客户端调用smc服务出错": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "s10": [
+      "ki.shared.troubleshooting.b268612e0868"
+    ],
+    "s10r1": [
+      "ki.shared.troubleshooting.b268612e0868"
+    ],
+    "s10r255": [
+      "ki.shared.troubleshooting.b268612e0868"
+    ],
+    "s10磁盘分区文件数据同步测试出错": [
+      "ki.shared.troubleshooting.b268612e0868"
+    ],
+    "s11": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s11u28": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s11u56": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s11u6": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s11u7": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s11目标实例中转服务网络连接出错": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "s12": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s12u28": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s12u56": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s12u6": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s12u7": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s12数据同步密钥获取出错": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "s2": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2r1": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2r11": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2r12": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2r255": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2r70": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s2磁盘分区文件数据同步出错": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "s3": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f30": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f32": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f4": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f40": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f6": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3f70": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s3磁盘分区数据同步出错": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "s4": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4105": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4u28": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4u56": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4u6": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4u7": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s4目标磁盘分区初始化出错": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "s5": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5204": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5205": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5206": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5207": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5u28": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5u56": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5u6": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5u7": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s5目标磁盘系统配置出错": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "s6": [
+      "ki.shared.troubleshooting.0bee2f0ab18b"
+    ],
+    "s61": [
+      "ki.shared.troubleshooting.0bee2f0ab18b"
+    ],
+    "s68": [
+      "ki.shared.troubleshooting.0bee2f0ab18b"
+    ],
+    "s6磁盘分区创建快照出错": [
+      "ki.shared.troubleshooting.0bee2f0ab18b"
+    ],
+    "s7": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s7u28": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s7u56": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s7u6": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s7u7": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s7磁盘分区头数据同步准备出错": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "s8": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s8u28": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s8u56": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s8u6": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s8u7": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s8磁盘分区数据同步准备出错": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "s9": [
+      "ki.shared.troubleshooting.049ae9a70012"
+    ],
+    "s9f4": [
+      "ki.shared.troubleshooting.049ae9a70012"
+    ],
+    "s9f40": [
+      "ki.shared.troubleshooting.049ae9a70012"
+    ],
+    "s9磁盘分区头数据同步出错": [
+      "ki.shared.troubleshooting.049ae9a70012"
+    ],
+    "smc服务器迁移出错提示clientblockabnormaltermination": [
+      "ki.shared.troubleshooting.9c7f9d97e251"
+    ],
+    "smc服务器迁移出错提示clientsnapshotaccessfailed": [
+      "ki.shared.troubleshooting.1bae0f4606a7"
+    ],
+    "sourceservererror": [
+      "ki.global.troubleshooting.2d10fdfb1679"
+    ],
+    "sourceservererror导入异常": [
+      "ki.global.troubleshooting.2d10fdfb1679"
+    ],
+    "sourceserverimporterror": [
+      "ki.global.troubleshooting.8335302308ad"
+    ],
+    "sourceserverimporterror导入超时": [
+      "ki.global.troubleshooting.8335302308ad"
+    ],
+    "sourceserveroffline": [
+      "ki.global.troubleshooting.a6276c934d48"
+    ],
+    "sourceserveroffline迁移源已离线": [
+      "ki.global.troubleshooting.a6276c934d48"
+    ],
+    "syncdatanotreport": [
+      "ki.global.troubleshooting.bf2d26e91d98"
+    ],
+    "syncdatanotreport迁移源长时间未上报进度": [
+      "ki.global.troubleshooting.bf2d26e91d98"
+    ],
+    "windows服务器迁移完成使用镜像创建ecs实例后为什么多出几个磁盘": [
+      "ki.server.troubleshooting.cc21e1bae9f8"
+    ],
+    "为什么无法删除迁移源": [
+      "ki.server.troubleshooting.ba5e13f7888e"
+    ],
+    "出错提示clientsystemconfigurerootnotfound": [
+      "ki.shared.troubleshooting.87068ea40409"
+    ],
+    "出错提示s0客户端调用smc服务出错": [
+      "ki.global.troubleshooting.2c0c07b155bc"
+    ],
+    "出错提示s10磁盘分区文件数据同步测试出错": [
+      "ki.shared.troubleshooting.b268612e0868"
+    ],
+    "出错提示s11目标实例中转服务网络连接出错": [
+      "ki.shared.troubleshooting.4445a37f7371"
+    ],
+    "出错提示s12数据同步密钥获取出错": [
+      "ki.shared.troubleshooting.12f7c3cfe2c6"
+    ],
+    "出错提示s2磁盘分区文件数据同步出错": [
+      "ki.shared.troubleshooting.3c454f06f09a"
+    ],
+    "出错提示s3磁盘分区数据同步出错": [
+      "ki.shared.troubleshooting.7fb50c30fdc2"
+    ],
+    "出错提示s4目标磁盘分区初始化出错": [
+      "ki.shared.troubleshooting.4d2cffd213af"
+    ],
+    "出错提示s5目标磁盘系统配置出错": [
+      "ki.shared.troubleshooting.7af27505aee8"
+    ],
+    "出错提示s6磁盘分区创建快照出错": [
+      "ki.shared.troubleshooting.0bee2f0ab18b"
+    ],
+    "出错提示s7磁盘分区头数据同步准备出错": [
+      "ki.shared.troubleshooting.2b366565b247"
+    ],
+    "出错提示s8磁盘分区数据同步准备出错": [
+      "ki.shared.troubleshooting.e62fa41fc405"
+    ],
+    "出错提示s9磁盘分区头数据同步出错": [
+      "ki.shared.troubleshooting.049ae9a70012"
+    ],
+    "出错提示sourceservererror导入异常": [
+      "ki.global.troubleshooting.2d10fdfb1679"
+    ],
+    "出错提示sourceserverimporterror导入超时": [
+      "ki.global.troubleshooting.8335302308ad"
+    ],
+    "出错提示sourceserveroffline迁移源已离线": [
+      "ki.global.troubleshooting.a6276c934d48"
+    ],
+    "创建迁移任务时无法选择目标实例怎么办": [
+      "ki.server.troubleshooting.8555a96aa2e2"
+    ],
+    "启动otherslinux实例后网络服务不正常": [
+      "ki.shared.troubleshooting.70cb1eeb614c"
+    ],
+    "文件权限异常或部分系统菜单目录显示语言不统一": [
+      "ki.shared.troubleshooting.90777d6adc71"
+    ],
+    "服务器迁移出错提示clientblocksyncstuck": [
+      "ki.shared.troubleshooting.c4a106e91de2"
+    ],
+    "服务器迁移出错提示clientinitpartitioninsufficientspace": [
+      "ki.shared.troubleshooting.8aea99eb038f"
+    ],
+    "服务器迁移出错提示clientrsyncsyncstuck": [
+      "ki.shared.troubleshooting.f03e7ba71d3a"
+    ],
+    "服务器迁移出错提示clientsnapshotcreatefailed": [
+      "ki.shared.troubleshooting.54fcc69f0444"
+    ],
+    "服务器迁移出错提示clientsystemconfigurebootnotfound": [
+      "ki.shared.troubleshooting.f63a0d3c5d63"
+    ],
+    "服务器迁移出错提示clientsystemconfiguregrub2installfailed": [
+      "ki.shared.troubleshooting.609bd2b509b3"
+    ],
+    "服务器迁移出错提示customerclientnetworkconnectfailed": [
+      "ki.shared.troubleshooting.e1bb8dc0ea61"
+    ],
+    "服务器迁移出错提示customerclientnetworkresolvehostfailed": [
+      "ki.shared.troubleshooting.98c50827881e"
+    ],
+    "服务器迁移出错提示customerclientnetworksyncconnectfailed": [
+      "ki.shared.troubleshooting.c4ff1e61d01d"
+    ],
+    "服务器迁移出错提示customerclientnetworksyncinterrupted": [
+      "ki.shared.troubleshooting.d4e5a8e40c0d"
+    ],
+    "服务器迁移出错提示customerclientrsyncinsufficientspace": [
+      "ki.shared.troubleshooting.a374b2b6457c"
+    ],
+    "服务器迁移失败或者中断后为什么源服务器的磁盘空间使用率不断增长": [
+      "ki.server.troubleshooting.95e2f38be511"
+    ],
+    "清理注册表残留驱动": [
+      "ki.shared.troubleshooting.ce673425f7f6"
+    ],
+    "误释放了中转实例怎么办": [
+      "ki.server.troubleshooting.5b27c6dff923"
+    ],
+    "迁移linux服务器hostname依旧保留了其他云平台的名称": [
+      "ki.shared.troubleshooting.eff80bcd6a1c"
+    ],
+    "迁移linux服务器后启动实例后发现原数据盘目录下没有数据": [
+      "ki.shared.troubleshooting.9e0ba1d51544"
+    ],
+    "迁移windows服务器后启动实例后发现数据盘缺失或者盘符错乱": [
+      "ki.shared.troubleshooting.092c83cf66ff"
+    ],
+    "迁移windows服务器后启动实例被提示需要激活windows": [
+      "ki.shared.troubleshooting.ab5a7611f7c1"
+    ],
+    "迁移中断或提示失败时如何处理": [
+      "ki.server.troubleshooting.3a398d660ec8"
+    ],
+    "迁移后数据一致性问题": [
+      "ki.shared.troubleshooting.c16ccc6abcf2"
+    ],
+    "迁移服务器后生成的镜像创建的实例为何不能启动": [
+      "ki.shared.troubleshooting.40445f6ea29a"
+    ],
+    "迁移源为非在线状态时无法创建迁移任务怎么办": [
+      "ki.server.troubleshooting.e88ae64981e1"
+    ],
+    "迁移进行中或迁移报错时是否可以为迁移源新建迁移任务": [
+      "ki.server.troubleshooting.94c5db18c25e"
+    ],
+    "通过命令行导入windows迁移源命令执行失败": [
+      "ki.shared.troubleshooting.410a2ef363ce"
+    ],
+    "配置xen驱动不生效": [
+      "ki.shared.troubleshooting.b547df9c0e85"
+    ],
+    "配置驱动可安装": [
+      "ki.shared.troubleshooting.298f7f2097b5"
+    ],
+    "错误提示syncdatanotreport迁移源长时间未上报进度": [
+      "ki.global.troubleshooting.bf2d26e91d98"
+    ]
+  },
+  "payload_sha256": "2c54be8697250776b83ca2bf347c8f28f35e1264c9a81259747bfcf73a40008f"
+}

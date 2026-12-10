@@ -1,0 +1,2276 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "diagnosis_reference",
+  "action_policy": "evidence_only",
+  "item_count": 32,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.diagnosis_reference.499b2508b3f0",
+      "knowledge_sha256": "38550e9c9def02eb719f28034676935136e160bf143c8818a41eb7b038da536d",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "目标环境检查",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "billing",
+        "client",
+        "data_consistency",
+        "disk",
+        "network",
+        "permission",
+        "quota",
+        "snapshot",
+        "source_import",
+        "target_instance",
+        "test_run"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "pre_migration",
+        "test_run"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "QuotaExceeded.Vpc"
+      ],
+      "aliases": [
+        "目标环境检查",
+        "QuotaExceeded.Vpc"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "38550e9c9def02eb719f28034676935136e160bf143c8818a41eb7b038da536d",
+        "zh-CN": {
+          "text": "检查当前阿里云账号是否具备迁移所需的基本条件，如阿里云账号余额、权限、创建ECS的环境等。\n迁移到云服务器镜像\n迁移演练项\n|\n等级\n|\n演练项说明\n|\n修复建议\n准备VPC\n|\n严重\n|\n创建VPC失败。\n|\n联系我们。\n若异常详情为QuotaExceeded.Vpc:VPC quota exceeded.，请检查当前地域VPC的数量是否超过配额\n准备vSwitch\n|\n严重\n|\n创建vSwitch失败。\n|\n联系我们。\n准备安全组\n|\n严重\n|\n创建安全组失败。\n|\n请参考异常详情和CreateSecurityGroup接口文档。\n创建中转实例\n|\n严重\n|\n创建中转实例失败。\n|\n请参考异常详情和CreateInstance接口文档。\n释放中转实例\n|\n严重\n|\n释放中转实例失败。\n|\n请检查中转实例状态。\n释放网络资源\n|\n严重\n|\n释放网络资源失败。\n|\n请检查网络资源（VPC、vSwitch、安全组）状态。\n检查客户端状态\n|\n严重\n|\n迁移源中SMC客户端长时间未上报状态，当前演练报告可能不完整。\n|\n请检查迁移源中SMC客户端的运行状态。若已停止运行，请删除当前迁移任务后重新运行客户端，再次创建开启迁移演练选项的迁移任务，进行演练。\n迁移到云服务器实例\n迁移演练项\n|\n等级\n|\n演练项说明\n|\n修复建议\n备份快照\n|\n严重\n|\n备份快照失败。\n|\n请检查目标实例磁盘是否正在创建快照，若存在，请等待当前快照创建完成后，在任务列表页执行重试演练。\n创建安全组\n|\n严重\n|\n创建安全组失败。\n|\n请参考异常详情和CreateInstance。\n加入安全组\n|\n严重\n|\n加入安全组失败。\n|\n请检查目标实例能否正常加入安全组。\n中转镜像替换系统盘\n|\n严重\n|\n中转镜像替换系统盘失败。\n|\n请检查目标实例能否正常更换操作系统。\n创建并挂载磁盘\n|\n严重\n|\n创建并挂载磁盘失败。\n|\n请检查当前账号余额是否大于等于100元。若账号余额已满足条件，请参考异常详情和创建数据盘。\n检查客户端状态\n|\n严重\n|\n迁移源中SMC客户端长时间未上报状态，当前演练报告可能不完整。\n|\n请参考管理SMC客户端，检查迁移源中SMC客户端的运行状态。若已停止运行，请重新运行SMC客户端，在任务列表页执行重新演练。\n卸载并删除磁盘\n|\n严重\n|\n卸载并删除磁盘失败。\n|\n请检查目标实例能否正常卸载磁盘。\n回滚目标实例\n|\n严重\n|\n回滚目标实例失败。\n|\n请检查目标实例能否正常更换操作系统和回滚云盘。\n删除安全组\n|\n严重\n|\n删除安全组失败。\n|\n请参考异常详情和删除安全组。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-test-run-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/migration-walkthrough-item-description",
+          "source_path": null,
+          "source_updated_at": "2026-04-21T08:35:30+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "ee9c6cfa402adb9cd4ea79f7fa1573d7c6fa7d4a07110a75472717a328ec696a",
+          "normalized_sha256": "f2add0f87f6e5545522801a722d66f98e01139ee7cffa6b64463ab6d4600473e",
+          "section_path": [
+            "服务器迁移演练项",
+            "目标环境检查"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.diagnosis_reference.c25d5044c110",
+      "knowledge_sha256": "96187b4fde710e19768311295ead3f40a7bf51b28a3f47229c314598570a2b66",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "源环境检查",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot",
+        "client",
+        "disk",
+        "network",
+        "permission",
+        "snapshot",
+        "source_import",
+        "sync",
+        "test_run"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "post_migration",
+        "pre_migration",
+        "test_run"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "源环境检查"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "96187b4fde710e19768311295ead3f40a7bf51b28a3f47229c314598570a2b66",
+        "zh-CN": {
+          "text": "对迁移源系统的CPU使用率、内存使用率、防火墙等检查。\nLinux\n迁移演练项\n|\n等级\n|\n演练项说明\n|\n修复建议\nCPU使用率\n|\n警告\n|\nCPU使用率超过90%，可能影响SMC客户端正常运行。\n|\n根据需要关闭不需要的服务或进程。\n内存使用率\n|\n警告\n|\n内存使用率超过95%，可能影响SMC客户端正常运行。\n|\n根据需要关闭不需要的服务或进程。\n文件系统类型\n|\n警告\n|\n存在不支持的文件系统类型。\n|\n无需手动修复，对应分区迁移时将自动重建为ext2/3/4格式。\n文件系统inode使用率\n|\n警告\n|\n文件系统Inode使用率超过99%，可能导致迁移失败。\n|\n根据需要删除文件，释放已使用的inode。\n文件系统空间使用率\n|\n警告/严重\n|\n文件系统空间使用率超过99%，可能导致迁移失败。\n|\n根据需要删除文件，释放空间。\n防火墙状态\n|\n警告\n|\n启用了防火墙，可能导致网络连通失败。\n|\n检查迁移源网络状态，具体操作，请参见我的待迁移服务器需要在出方向访问哪些公网地址和端口？。\n网络代理状态\n|\n警告\n|\n启用了代理，可能导致网络连通失败。\n|\n检查迁移源网络状态，具体操作，请参见我的待迁移服务器需要在出方向访问哪些公网地址和端口？。\ninitramfs文件\n|\n警告\n|\n/boot目录下缺少initramfs文件可能导致迁移后启动失败。\n|\n重建initramfs文件。\nvmlinuz文件\n|\n警告\n|\n/boot目录下缺少vmlinuz文件，可能导致迁移后启动失败。\n|\n重建vmlinuz文件。\nGrub配置文件重建\n|\n警告\n|\ngrub-mkconfig重建Grub配置文件失败。\n|\n联系我们。\nGrub模块\n|\n警告/严重\n|\n缺少对应的Grub模块。\n|\n安装所需Grub模块或联系我们。\ndocker目录数据\n|\n警告\n|\n文件复制不支持迁移docker目录数据。\n|\n若docker目录数据所在挂载点未开启块复制，迁移时会自动排除docker目录数据。请检查迁移任务参数，若当前任务不支持块复制，您可以选择在迁移完成后，通过docker镜像仓库手动推送和拉取原docker镜像。\nWindows\n迁移演练项\n|\n等级\n|\n演练项说明\n|\n修复建议\nPowershell版本\n|\n警告\n|\nPowershell版本低于3.0，无法执行源环境检查。\n|\n如需重新执行源环境检查，请根据需要安装Powershell3.0及以上版本并重建任务。\nCPU使用率\n|\n警告\n|\nCPU使用率超过90%，可能影响SMC客户端正常运行。\n|\n根据需要关闭不需要的服务或进程。\n内存使用率\n|\n警告\n|\n内存使用率超过95%，可能影响SMC客户端正常运行。\n|\n根据需要关闭不需要的服务或进程。\nVSS服务状态\n|\n警告\n|\nVSS快照服务被禁用，无法创建VSS快照。\n|\n检查并修改VSS服务状态。\nVSS最小存储空间\n|\n警告\n|\n卷可用空间不足300MB，无法创建VSS快照。\n|\n根据需要释放卷空间或配置VSS快照的存储位置为可用空间充足的卷。\nVSS可用空间限制\n|\n警告\n|\nVSS快照设置了存储空间上限，若迁移时存在较多数据落盘，VSS快照的存储空间可能不足。\n|\n根据需要取消或增大卷影副本使用空间限制。\nVSS可用存储空间\n|\n警告\n|\n卷可用空间低于5%，若迁移时存在较多数据落盘，VSS快照的存储空间可能不足。\n|\n根据需要释放卷空间或配置VSS快照的存储位置为可用空间充足的卷。\n杀毒软件\n|\n警告\n|\n杀毒软件正在运行中，可能导致迁移异常。\n|\n根据需要关闭或卸载杀毒软件。\n网络代理状态\n|\n警告\n|\n启用了代理，可能导致网络连通失败。\n|\n检查网络代理状态，具体操作，请参见我的待迁移服务器需要在出方向访问哪些公网地址和端口？。\n防火墙状态\n|\n警告\n|\n启用了防火墙，可能导致网络连通失败。\n|\n检查防火墙状态，具体操作，请参见我的待迁移服务器需要在出方向访问哪些公网地址和端口？。\n驱动注册表状态\n|\n警告\n|\n注册表配置了禁止驱动安装，可能导致迁移后启动失败。\n|\n配置驱动可安装。\nVirtio驱动\n|\n警告\n|\nVirtio驱动未安装，可能导致迁移后启动失败。\n|\n安装virtio驱动。\n重要\n此操作存在安装后无法启动的风险。因此，在执行安装前，需先备份数据。否则不建议安装。\nXen驱动\n|\n警告\n|\nXen驱动残留，可能导致迁移后启动失败。\n|\n配置Xen驱动不生效。\n重要\n此操作存在安装后无法启动的风险。因此，在执行安装前，需先备份数据。否则不建议安装。\n系统文件\n|\n警告\n|\n关键系统文件缺失，可能影响系统正常运行。\n|\n根据需要恢复该系统文件。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-test-run-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/migration-walkthrough-item-description",
+          "source_path": null,
+          "source_updated_at": "2026-04-21T08:35:30+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "ee9c6cfa402adb9cd4ea79f7fa1573d7c6fa7d4a07110a75472717a328ec696a",
+          "normalized_sha256": "f2add0f87f6e5545522801a722d66f98e01139ee7cffa6b64463ab6d4600473e",
+          "section_path": [
+            "服务器迁移演练项",
+            "源环境检查"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.diagnosis_reference.f8488d2ae3d3",
+      "knowledge_sha256": "3a9db5beb9d997d2b798409d0215c537bf5be500c86f8c441c20ee1838659da2",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "数据同步测试",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "disk",
+        "network",
+        "os_migration",
+        "snapshot",
+        "source_import",
+        "speed",
+        "sync",
+        "target_instance",
+        "test_run"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "test_run"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S10",
+        "S11",
+        "S12",
+        "S3",
+        "S4",
+        "S6",
+        "S9"
+      ],
+      "aliases": [
+        "数据同步测试",
+        "S10",
+        "S11",
+        "S12",
+        "S3",
+        "S4",
+        "S6",
+        "S9"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "3a9db5beb9d997d2b798409d0215c537bf5be500c86f8c441c20ee1838659da2",
+        "zh-CN": {
+          "text": "对网络连通性、创建快照、同步数据等迁移基本流程测试。\n迁移演练项\n|\n等级\n|\n演练项说明\n|\n修复建议\n网络连通性检查（中转服务）\n|\n严重\n|\n连接中转实例的中转服务端口（8080）失败。\n|\n请检查迁移源网络状态，确保迁移源出方向能够访问中转实例公网IP的8080端口（使用VPC内网迁移方案时，需访问私有IP地址）。具体操作，请参见出错提示S11目标实例中转服务网络连接出错。\n网络连通性检查（数据同步）\n|\n严重\n|\n连接中转实例数据同步端口（8703）失败。\n|\n请检查迁移源网络状态，确保迁移源出方向能够访问中转实例公网IP的8703端口（使用VPC内网迁移方案时，需访问私有IP地址）。\n初始化磁盘分区\n|\n严重\n|\n初始化磁盘分区失败。\n|\n具体操作，请参见出错提示S4目标磁盘分区初始化出错。\n获取块复制传输密钥\n|\n警告\n|\n获取块复制传输密钥失败。\n|\n具体操作，请参见出错提示S12数据同步密钥获取出错。\n同步磁盘分区头\n|\n严重\n|\n同步磁盘分区头失败。\n|\n具体操作，请参见出错提示S9磁盘分区头数据同步出错。\n创建分区快照\n|\n严重\n|\n创建分区快照失败。\n|\n具体操作，请参见出错提示S6磁盘分区创建快照出错。\n块复制测试\n|\n严重\n|\n块复制同步分区失败。\n|\n具体操作，请参见出错提示S3磁盘分区数据同步出错。\n文件复制测试\n|\n严重\n|\n文件复制同步分区失败。\n|\n具体操作，请参见出错提示S10磁盘分区文件数据同步测试出错。\n网络性能测试\n|\n警告\n|\nlperf测试工具执行失败。\n|\n请您自行评估迁移时间与测试传输速度。具体操作，请参见评估迁移时间与测试传输速度。\n磁盘IO性能测试\n|\n警告\n|\n磁盘IO测试工具执行失败。\n|\n联系我们。\n操作系统迁移演练项\n您可以根据迁移演练报告，查看对应的迁移演练项，并根据修复建议修复问题。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-test-run-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/migration-walkthrough-item-description",
+          "source_path": null,
+          "source_updated_at": "2026-04-21T08:35:30+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "ee9c6cfa402adb9cd4ea79f7fa1573d7c6fa7d4a07110a75472717a328ec696a",
+          "normalized_sha256": "f2add0f87f6e5545522801a722d66f98e01139ee7cffa6b64463ab6d4600473e",
+          "section_path": [
+            "服务器迁移演练项",
+            "数据同步测试"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.08b3d4242db8",
+      "knowledge_sha256": "9b11795adaa72ed068ad85a8baf4ad6fea441025ccaa28a41c25f474c8b981d1",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.BootMgr（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.BootMgr"
+      ],
+      "aliases": [
+        "GUESTOS.BootMgr（Windows）",
+        "GUESTOS.BootMgr"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "9b11795adaa72ed068ad85a8baf4ad6fea441025ccaa28a41c25f474c8b981d1",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.BootMgr\n检测说明：\n检测系统引导管理器（BootMgr）是否缺失。如果缺失会导致系统无法启动。\n修复建议：\n请配置正确的BootMgr。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.BootMgr"
+          ],
+          "section_ordinal": 28
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.09e7bf6a8321",
+      "knowledge_sha256": "70400c5bb4a8775591bc61d2f042b9770f3a9399ba0e54959a55e09a6b8ca910",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.BCD（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.BCD"
+      ],
+      "aliases": [
+        "GUESTOS.BCD（Windows）",
+        "GUESTOS.BCD"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "70400c5bb4a8775591bc61d2f042b9770f3a9399ba0e54959a55e09a6b8ca910",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.BCD\n检测说明：\n镜像中的BCD文件是否正确。BCD文件丢失或者损坏会导致实例无法启动。\n修复建议：\n请使用正确的BCD文件。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.BCD"
+          ],
+          "section_ordinal": 19
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.0de8c8871a42",
+      "knowledge_sha256": "fa3b855346cb0d36783b3a610b75605d8e9f4327debea01b9638550380b06c85",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.BootMode（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.BootMode"
+      ],
+      "aliases": [
+        "GUESTOS.BootMode（Linux）",
+        "GUESTOS.BootMode"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "fa3b855346cb0d36783b3a610b75605d8e9f4327debea01b9638550380b06c85",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.BootMode\n检测说明：\n镜像启动模式，包括LEGACY和UEFI。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.BootMode"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.15ed887220db",
+      "knowledge_sha256": "de43f5d1c586112767e9bf29675adf37adee0d45995a76708387e9e839f320c6",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.OSVersion（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.OSVersion"
+      ],
+      "aliases": [
+        "GUESTOS.OSVersion（Windows）",
+        "GUESTOS.OSVersion"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "de43f5d1c586112767e9bf29675adf37adee0d45995a76708387e9e839f320c6",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.OSVersion\n检测说明：\n系统版本。例如：Windows Server 2016 Datacenter。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.OSVersion"
+          ],
+          "section_ordinal": 16
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.1c2d922cd9cc",
+      "knowledge_sha256": "a923306b4e9bbb38b87b54480267e3451fa35e3e8a904e40b0e358116798fd13",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Sysprep（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Sysprep"
+      ],
+      "aliases": [
+        "GUESTOS.Sysprep（Windows）",
+        "GUESTOS.Sysprep"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "a923306b4e9bbb38b87b54480267e3451fa35e3e8a904e40b0e358116798fd13",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Sysprep\n检测说明：\n检测迁移时Sysprep进程是否完成。如果迁移时，Sysprep进程未完成，可能会导致系统无法正常启动。\n修复建议：\n请勿在Sysprep进程未完成时迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Sysprep"
+          ],
+          "section_ordinal": 23
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.2134ae0a7e7e",
+      "knowledge_sha256": "54b56062aa9cad390bab03f7037f41ce1fa7eb498f3e2817152673a556df250e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Architecture（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Architecture"
+      ],
+      "aliases": [
+        "GUESTOS.Architecture（Windows）",
+        "GUESTOS.Architecture"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "54b56062aa9cad390bab03f7037f41ce1fa7eb498f3e2817152673a556df250e",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Architecture\n检测说明：\n系统架构。例如：amd64。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Architecture"
+          ],
+          "section_ordinal": 17
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.29327b5109e8",
+      "knowledge_sha256": "341757a18a9e16c5c97bf19cd1afb966c230785873f3272942681c1b8c5d7c2a",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Server（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Server"
+      ],
+      "aliases": [
+        "GUESTOS.Server（Windows）",
+        "GUESTOS.Server"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "341757a18a9e16c5c97bf19cd1afb966c230785873f3272942681c1b8c5d7c2a",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Server\n检测说明：\n镜像中的服务配置是否正确。如果配置了不允许安装驱动，会导致实例更新驱动失败。\n修复建议：\n配置驱动可安装",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Server"
+          ],
+          "section_ordinal": 26
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.382ab8251bc1",
+      "knowledge_sha256": "fb9233e2ab2100d0bfcb817f90504effdd495a47bbaf9ce20d0311c729572b04",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Hotfix（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Hotfix"
+      ],
+      "aliases": [
+        "GUESTOS.Hotfix（Windows）",
+        "GUESTOS.Hotfix"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "fb9233e2ab2100d0bfcb817f90504effdd495a47bbaf9ce20d0311c729572b04",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Hotfix\n检测说明：\n镜像中的补丁是否正确。缺少必要的补丁或者安装了有问题的补丁，会导致实例启动异常。\n修复建议：\n卸载错误补丁。错误补丁集合：KB5009624、KB5009595、KB5009546、KB5009557、KB5009555、KB5014738、KB5014702、KB5014692、KB5014678。\nMicrosoft Windows Server 2008 R2 64位操作系统：还需要安装KB3033929补丁。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Hotfix"
+          ],
+          "section_ordinal": 21
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.3ba431d0bf86",
+      "knowledge_sha256": "733e67d521f57fe65f11db88663cc459762e90dbcdb59d8d25894856b1292fe4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Fstab（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot",
+        "data_consistency",
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Fstab"
+      ],
+      "aliases": [
+        "GUESTOS.Fstab（Linux）",
+        "GUESTOS.Fstab"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "733e67d521f57fe65f11db88663cc459762e90dbcdb59d8d25894856b1292fe4",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Fstab\n检测说明：\n镜像中/etc/fstab文件配置了系统磁盘设备挂载信息，错误的配置会导致系统启动异常，例如配置的挂载设备信息不存在、设备UUID错误等。\n修复建议：\n如何配置正确的/etc/fstab，请参见在fstab文件中配置UUID方式自动挂载数据盘。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Fstab"
+          ],
+          "section_ordinal": 8
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.42a5345bf8c9",
+      "knowledge_sha256": "b3bb16bf8cfdbda0ed04c40a8b401cec215a1753f7e05635a3784a2fbab12a71",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Virtio（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Virtio"
+      ],
+      "aliases": [
+        "GUESTOS.Virtio（Linux）",
+        "GUESTOS.Virtio"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b3bb16bf8cfdbda0ed04c40a8b401cec215a1753f7e05635a3784a2fbab12a71",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Virtio\n检测说明：\n镜像中virtio驱动是否安装。ECS实例运行依赖相关虚拟化设备驱动，未安装该驱动会导致实例启动异常。\n修复建议：\n如何为镜像安装virtio驱动，请参见安装virtio驱动。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Virtio"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.443e4a1ae3c4",
+      "knowledge_sha256": "6fbb1c22402be9cbf4c9307f2e5ac629fa9aec9fb31188dc4cdcf8cc9e06044b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Xen（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Xen"
+      ],
+      "aliases": [
+        "GUESTOS.Xen（Windows）",
+        "GUESTOS.Xen"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "6fbb1c22402be9cbf4c9307f2e5ac629fa9aec9fb31188dc4cdcf8cc9e06044b",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Xen\n检测说明：\n存在残留的Xen驱动，可能会导致系统无法正常启动。\n修复建议：\n配置Xen驱动不生效",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Xen"
+          ],
+          "section_ordinal": 25
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.566533cef158",
+      "knowledge_sha256": "b62a7d0dea718cd26fee0473c97656e344864336e7281c66cc3f3392887f2e2f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Architecture（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Architecture"
+      ],
+      "aliases": [
+        "GUESTOS.Architecture（Linux）",
+        "GUESTOS.Architecture"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b62a7d0dea718cd26fee0473c97656e344864336e7281c66cc3f3392887f2e2f",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Architecture\n检测说明：\n系统架构。\n例如：x8664、arm64、i386。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Architecture"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.5819cf7dcfbd",
+      "knowledge_sha256": "b25da27546c1f59bffe099f5455a28b8c7e4408483706667820c26ababa0eedb",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Platform（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Platform"
+      ],
+      "aliases": [
+        "GUESTOS.Platform（Windows）",
+        "GUESTOS.Platform"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b25da27546c1f59bffe099f5455a28b8c7e4408483706667820c26ababa0eedb",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Platform\n检测说明：\n系统平台，只能是Windows操作系统。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Platform"
+          ],
+          "section_ordinal": 15
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.6095b737a607",
+      "knowledge_sha256": "61b3d653338016de4771d13f00b3b52b8871928366fb65172341c9dfdef96afa",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Grub（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot",
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Grub"
+      ],
+      "aliases": [
+        "GUESTOS.Grub（Linux）",
+        "GUESTOS.Grub"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "61b3d653338016de4771d13f00b3b52b8871928366fb65172341c9dfdef96afa",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Grub\n检测说明：\n镜像中grub引导文件是否正常。例如device设备配置异常、相关设备不存在、UUID错误等，会导致系统启动异常。\n修复建议：\n如何为镜像生成正确地配置grub文件，请参见修改GRUB配置文件中的磁盘分区标识方式为UUID。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Grub"
+          ],
+          "section_ordinal": 9
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.6255864a1eaf",
+      "knowledge_sha256": "13986e0b7043d492ecf03eaab6933c3e2e7de7b45e730847ef3fb6d0373b0b81",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.DesktopConfig（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.DesktopConfig"
+      ],
+      "aliases": [
+        "GUESTOS.DesktopConfig（Windows）",
+        "GUESTOS.DesktopConfig"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "13986e0b7043d492ecf03eaab6933c3e2e7de7b45e730847ef3fb6d0373b0b81",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.DesktopConfig\n检测说明：\n检测桌面配置文件（desktop.ini）是否缺失。如果缺失会导致桌面配置失效。\n修复建议：\n请配置正确的desktop.ini。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.DesktopConfig"
+          ],
+          "section_ordinal": 27
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.687f9f84c47f",
+      "knowledge_sha256": "fc43ce5c7764cb9f3625ea3629106d4c071aeeada5f3a13a5437324e0ef39754",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.CloudInit（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.CloudInit"
+      ],
+      "aliases": [
+        "GUESTOS.CloudInit（Linux）",
+        "GUESTOS.CloudInit"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "fc43ce5c7764cb9f3625ea3629106d4c071aeeada5f3a13a5437324e0ef39754",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.CloudInit\n检测说明：\n镜像中是否安装cloud-init。cloud-init是标准的云服务器初始化配置服务，用于为实例配置主机名、密钥、根分区扩容等。\n修复建议：\n如何为镜像安装cloud-init，请参见安装cloud-init。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.CloudInit"
+          ],
+          "section_ordinal": 13
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.6dbf88ec99c4",
+      "knowledge_sha256": "706bb4ddb1416d3481e5c791f77396c3da0b3b545d2363d64071f4510f568c34",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Registry（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Registry"
+      ],
+      "aliases": [
+        "GUESTOS.Registry（Windows）",
+        "GUESTOS.Registry"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "706bb4ddb1416d3481e5c791f77396c3da0b3b545d2363d64071f4510f568c34",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Registry\n检测说明：\n镜像中的注册表文件是否正确。注册表文件丢失或者损坏会导致实例启动异常。\n修复建议：\n请使用正确的注册表文件。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Registry"
+          ],
+          "section_ordinal": 20
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.83d23c82650f",
+      "knowledge_sha256": "4d12e0ee51a2b8e03c3d04751db14a1c1ac96efa2662e11434e0f9c3ff4378a3",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.KernelVersion（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.KernelVersion"
+      ],
+      "aliases": [
+        "GUESTOS.KernelVersion（Windows）",
+        "GUESTOS.KernelVersion"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4d12e0ee51a2b8e03c3d04751db14a1c1ac96efa2662e11434e0f9c3ff4378a3",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.KernelVersion\n检测说明：\n内核版本。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.KernelVersion"
+          ],
+          "section_ordinal": 18
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.83ff6482a089",
+      "knowledge_sha256": "736d2d0d0126305998ff46a82f7671b98efc790bf1dc04a3ccbcaf3c3d9451bf",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.RtcTimeMode（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.RtcTimeMode"
+      ],
+      "aliases": [
+        "GUESTOS.RtcTimeMode（Linux）",
+        "GUESTOS.RtcTimeMode"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "736d2d0d0126305998ff46a82f7671b98efc790bf1dc04a3ccbcaf3c3d9451bf",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.RtcTimeMode\n检测说明：\n系统硬件时钟时区RTC (Real Time Clock) ，包括UTC和local。建议设置为标准的UTC模式。\n修复建议：\n如何设置硬件时钟的时间标准为UTC，请参见Linux时间和时区说明。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.RtcTimeMode"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.92a2f042c92a",
+      "knowledge_sha256": "9be8772548be4fc6417062916eb5ee979fac14d3c660669362aeacc6db243000",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Selinux（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Selinux"
+      ],
+      "aliases": [
+        "GUESTOS.Selinux（Linux）",
+        "GUESTOS.Selinux"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "9be8772548be4fc6417062916eb5ee979fac14d3c660669362aeacc6db243000",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Selinux\n检测说明：\n镜像是否关闭SELinux。云上镜像不建议开启SELinux，有可能会导致系统启动异常。\n修复建议：\n如何关闭SELinux，请参见开启或关闭SELinux。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Selinux"
+          ],
+          "section_ordinal": 10
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.9c2e2e7978cb",
+      "knowledge_sha256": "9e31831bf0053dcd9017b80fb1da91cdc05749213df5b8bb042b41739f5f1680",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Disk（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot",
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Disk"
+      ],
+      "aliases": [
+        "GUESTOS.Disk（Windows）",
+        "GUESTOS.Disk"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "9e31831bf0053dcd9017b80fb1da91cdc05749213df5b8bb042b41739f5f1680",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Disk\n检测说明：\n镜像中的磁盘设置是否正确。如果在磁盘上有残留的驱动项，可能会导致实例启动异常。\n修复建议：\n清理注册表残留驱动",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Disk"
+          ],
+          "section_ordinal": 22
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.a1fc4528de15",
+      "knowledge_sha256": "6586ac4008f8f67422ea1af3809c701593b0aee66c9da0b60460ad7b7a0b9538",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Update（Windows）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "GUESTOS.Update"
+      ],
+      "aliases": [
+        "GUESTOS.Update（Windows）",
+        "GUESTOS.Update"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "6586ac4008f8f67422ea1af3809c701593b0aee66c9da0b60460ad7b7a0b9538",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Update\n检测说明：\n检测迁移时Update进程是否完成。如果迁移时，Update进程未完成，可能会导致系统无法正常启动。\n修复建议：\n请勿在Update进程未完成时迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Windows检测项",
+            "GUESTOS.Update"
+          ],
+          "section_ordinal": 24
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.c5b11e6cdae7",
+      "knowledge_sha256": "5efd0dde7a4f9db7f62e8dab916b2c9678c678044ec192c3f68f81d37e25de53",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Platform（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Platform"
+      ],
+      "aliases": [
+        "GUESTOS.Platform（Linux）",
+        "GUESTOS.Platform"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "5efd0dde7a4f9db7f62e8dab916b2c9678c678044ec192c3f68f81d37e25de53",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Platform\n检测说明：\n系统平台，只能是Linux操作系统。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Platform"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.c77134a1d666",
+      "knowledge_sha256": "d1da3b64267df42dbff1691510a128bb229d738d9663886b0cbc2ffe8d733310",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.SystemImage（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.SystemImage"
+      ],
+      "aliases": [
+        "GUESTOS.SystemImage（Linux）",
+        "GUESTOS.SystemImage"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d1da3b64267df42dbff1691510a128bb229d738d9663886b0cbc2ffe8d733310",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.SystemImage\n检测说明：\n镜像是否是有效的系统盘镜像，请不要导入ISO镜像、空镜像等无效镜像。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.SystemImage"
+          ],
+          "section_ordinal": 12
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.cd0d43c45060",
+      "knowledge_sha256": "a15b2bec052bc9d65624e2a735af4965e59ce954df6aa68c8d8b790f93106f70",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.OnlineResizeFS（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.OnlineResizeFS"
+      ],
+      "aliases": [
+        "GUESTOS.OnlineResizeFS（Linux）",
+        "GUESTOS.OnlineResizeFS"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "a15b2bec052bc9d65624e2a735af4965e59ce954df6aa68c8d8b790f93106f70",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.OnlineResizeFS\n检测说明：\n镜像是否支持根分区自动扩容。镜像中安装有cloud-init、growpart命令等，使用镜像创建实例后，根分区会自动扩容。例如您的镜像空间大小是20 GB，创建实例时系统盘大小为100 GB，则实例创建后，根分区会自动扩容至100 GB。\n修复建议：\n如何配置镜像支持自动扩容，请参见安装cloud-init。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.OnlineResizeFS"
+          ],
+          "section_ordinal": 11
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.d127eb7b11d6",
+      "knowledge_sha256": "00895053e5c0a1b3dc0b98af215af00a5f1ae4313c21452d444af41f1837d6ce",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.OSVersion（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.OSVersion"
+      ],
+      "aliases": [
+        "GUESTOS.OSVersion（Linux）",
+        "GUESTOS.OSVersion"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "00895053e5c0a1b3dc0b98af215af00a5f1ae4313c21452d444af41f1837d6ce",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.OSVersion\n检测说明：\n系统版本。例如：CentOS 7.9。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.OSVersion"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.ecec446b6808",
+      "knowledge_sha256": "4b3e0e8673b009793adfefca6781794b1d9d8c3fe0525538e33a6bbdd4f231e8",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.Nvme（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "disk",
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.Nvme"
+      ],
+      "aliases": [
+        "GUESTOS.Nvme（Linux）",
+        "GUESTOS.Nvme"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4b3e0e8673b009793adfefca6781794b1d9d8c3fe0525538e33a6bbdd4f231e8",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.Nvme\n检测说明：\n镜像中NVMe驱动是否安装。部分ECS规格，例如ecs.g7se使用基于NVMe协议挂载的云盘，镜像中需要安装有相关驱动。\n修复建议：\n如何为镜像安装nvme驱动，请参见如何为已有自定义镜像安装NVMe驱动？。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.Nvme"
+          ],
+          "section_ordinal": 7
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.efc275d7a24a",
+      "knowledge_sha256": "8f106f90ddb4a3d3d9967364a5d9eb928eadab348f1d22d3b2ffa483c3e20c71",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.SupportMocInstanceTypes（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.SupportMocInstanceTypes"
+      ],
+      "aliases": [
+        "GUESTOS.SupportMocInstanceTypes（Linux）",
+        "GUESTOS.SupportMocInstanceTypes"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "8f106f90ddb4a3d3d9967364a5d9eb928eadab348f1d22d3b2ffa483c3e20c71",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.SupportMocInstanceTypes\n检测说明：\n检测镜像是否支持阿里云ECS神龙规格。\n阿里云最新的ECS实例通常为神龙规格，例如ecs.g6、ecs.g7等，镜像的系统和内核版本如果过低，在相关规格上启动会有异常。具体的实例规格信息，请参见实例规格族。\n修复建议：\n如果您使用的是CentOS 5系统，建议您升级到最新的CentOS 5.11。更多信息，请参见如何解决实例迁移后的宕机问题？。\n不支持神龙规格的系统通常是已经EOL不再维护的低版本系统，阿里云建议您尽早更新升级，使用各发行厂商正在维护更新的操作系统版本。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.SupportMocInstanceTypes"
+          ],
+          "section_ordinal": 14
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.diagnosis_reference.fcc8411a6f6b",
+      "knowledge_sha256": "2fec57f008080ac0239101f6fab2f7bef88069b0eb53585c5fc33b3993d2bce4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "diagnosis_reference",
+      "title": "GUESTOS.KernelVersion（Linux）",
+      "kind": "diagnostic_rule",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "GUESTOS.KernelVersion"
+      ],
+      "aliases": [
+        "GUESTOS.KernelVersion（Linux）",
+        "GUESTOS.KernelVersion"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "2fec57f008080ac0239101f6fab2f7bef88069b0eb53585c5fc33b3993d2bce4",
+        "zh-CN": {
+          "text": "检测项：GUESTOS.KernelVersion\n检测说明：\n内核版本。例如：3.10.0-1160.21.1.el7.x8664。\n修复建议：\n不涉及",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-items",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/image-check-items",
+          "source_path": null,
+          "source_updated_at": "2026-04-14T02:30:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7d63dc6b6cda03927a12f1bc371af943460d406e0cf79e9a6b2c3f60002df3c8",
+          "normalized_sha256": "b419d999a0a652a2c63aaa8e257b204f5c9e8fc1755b9c03453ea2d2912db59e",
+          "section_path": [
+            "Linux检测项",
+            "GUESTOS.KernelVersion"
+          ],
+          "section_ordinal": 5
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "d253d9a75a1d4a3f57dfa9a8e663e00eae80d7584b84722302210de33fb64560"
+}

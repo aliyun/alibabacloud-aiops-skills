@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "migration_family": "agent_based",
+  "action_policy": "evidence_only",
+  "knowledge_repository": {
+    "commit": "f8a586934ecd10f8ff30a5a6069df065d8a1309a",
+    "commit_time": "2026-08-23T02:23:18+08:00"
+  },
+  "input_manifest_sha256": "5bf623248975f149bf4262f64b9b36fae823bd183eaf074cd6ad91da30efc55f",
+  "knowledge_catalog_sha256": "d09664c13414dc5478d86d5e7d14242d9912ac7df47f3c34d3606e51bc71c495",
+  "selected_knowledge_manifest_sha256": "dc81a4e044d329765bb6a20f9951f83dcfb60bc70b4a7c7a8e00685028dbaef4",
+  "source_snapshot_manifest_sha256": "7a7b80dc980883d3863bb01726eb9bd2f9a7828939162abf7ba140f53c7fd054",
+  "consumer_command_registry_sha256": "09c893265e7c0f898c6bd717c8551adb4797a1bcc9eac97fd354aa74c1654e21",
+  "item_count": 155,
+  "item_counts_by_knowledge_type": {
+    "billing": 4,
+    "constraints": 16,
+    "diagnosis_reference": 32,
+    "faq": 30,
+    "log_diagnosis": 12,
+    "overview": 11,
+    "troubleshooting": 50
+  },
+  "item_counts_by_authority": {
+    "client_source_logic": 12,
+    "official": 143
+  },
+  "excluded_item_counts_by_reason": {
+    "global_not_approved": 7,
+    "job_type_out_of_scope": 110,
+    "knowledge_type_not_published": 191,
+    "not_answerable": 1,
+    "not_bundle_eligible": 15,
+    "supplemental_body_not_reviewed": 123
+  },
+  "unresolved_conflict_count": 0,
+  "translation_coverage": {
+    "eligible_item_count": 155,
+    "reviewed_en_us_item_count": 43,
+    "missing_en_us_item_count": 112,
+    "coverage_ratio": 0.277419,
+    "reviewed_translation_manifest_sha256": "77d9999702fefd2b3e5111ca65b90cf16b7f2435d7c2d0003a234dcbc52b5c1a"
+  },
+  "artifacts": [
+    {
+      "path": "billing/items.json",
+      "payload_sha256": "48e04af1bc39ec18d744262b87ebb6d08edc9d5934aea1ffabcf88ef0cdb63d4"
+    },
+    {
+      "path": "constraints/items.json",
+      "payload_sha256": "aca798568658a565f31bd94a99868880d0864251f5242ef083e8997e3dc00b4b"
+    },
+    {
+      "path": "diagnosis-reference/items.json",
+      "payload_sha256": "d253d9a75a1d4a3f57dfa9a8e663e00eae80d7584b84722302210de33fb64560"
+    },
+    {
+      "path": "faq/intent-index.json",
+      "payload_sha256": "db2d02c5ddd96942a99b03cf4412eb40be7bcecead6a4de6a25a333b6617bf77"
+    },
+    {
+      "path": "faq/items.json",
+      "payload_sha256": "659de64323c9948ea6f6575b5a5aa9278cd7c707e064a47f20979525b154300e"
+    },
+    {
+      "path": "log-diagnosis/rules.json",
+      "payload_sha256": "d8840dde4f9a7013764e3249d5c3751057cbfff6bfaf2f704a699c9e07322a43"
+    },
+    {
+      "path": "overview/items.json",
+      "payload_sha256": "e5265b1625ad604a9e831ca874d2b6f646a271afe02c2233d333c4a77bc2108d"
+    },
+    {
+      "path": "troubleshooting/exact-code-index.json",
+      "payload_sha256": "9eca097a1a180213971541155cc79520fb81d909b186ba911b675e6637d9c1f4"
+    },
+    {
+      "path": "troubleshooting/items.json",
+      "payload_sha256": "6090ec25a0b285dc1576e5f5b1ead82dc11281cc0401bc9fc5f33ea9596e9137"
+    },
+    {
+      "path": "troubleshooting/symptom-index.json",
+      "payload_sha256": "2c54be8697250776b83ca2bf347c8f28f35e1264c9a81259747bfcf73a40008f"
+    }
+  ],
+  "bundle_content_sha256": "04dd0fd262e32e1d8595c7f958c6bb4d7c419c54e19516f1e63220d915e1c351",
+  "manifest_sha256": "29516f1d2ac79d46b7605cb3c4219cf9b663c19f23b1264e43dbd4167124e2bd"
+}

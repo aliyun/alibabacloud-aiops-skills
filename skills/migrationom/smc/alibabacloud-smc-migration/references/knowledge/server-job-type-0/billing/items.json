@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "billing",
+  "action_policy": "evidence_only",
+  "item_count": 4,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.billing.3407727e5110",
+      "knowledge_sha256": "8c1bb1086cbc6b79c0aa6884df3ff29ab8fcdf94afbdceea3072d8ae41776fb6",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_product_fact",
+      "knowledge_type": "billing",
+      "title": "产品计费",
+      "kind": "billing_fact",
+      "topics": [
+        "billing",
+        "disk",
+        "network",
+        "snapshot",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "产品计费"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "8c1bb1086cbc6b79c0aa6884df3ff29ab8fcdf94afbdceea3072d8ae41776fb6",
+        "zh-CN": {
+          "text": "服务器迁移中心SMC（Server Migration Center）为免费服务，但是在迁移过程中会涉及到阿里云ECS资源的计费。本文为您介绍SMC相关资源的计费项和计费方式。\n在迁移服务器的过程中，涉及的计费项和计费方式如下表所示。\n计费项\n|\n说明\n|\n计费方式\n|\n相关文档\nECS实例（即中转实例）\n|\n在迁移的过程中，系统会自动创建一个中转实例，迁移完成后自动释放。\n重要\n迁移任务未完成（出错或暂停）且未过期时，中转实例会随任务继续保留一段时间并产生一定的费用。如果您已确认不再进行该任务，可通过删除任务来自动清理中转实例，避免不必要的扣费。\n|\n按量付费\n说明\n为避免中转实例创建失败，您的账号余额不能小于100元。\n|\n按量付费\n云盘\n|\n在迁移的过程中，系统需要将中转云盘挂载到中转实例上，迁移完成后中转云盘随中转实例同时释放。\n说明\n中转云盘随中转实例释放，不会对源系统产生影响。\n|\n按量付费\n|\n按量付费\n快照\n|\n在迁移的过程中，系统会对中转实例创建中转快照，以便创建镜像。\n|\n按量付费\n说明\n快照按快照容量和存储时长收取存储费用，默认采用按量付费。\n|\n快照计费\n公网带宽\n|\n创建迁移任务时，如果您使用公网传输，则会通过公网带宽将源服务器的数据迁移到中转实例或者目标ECS实例。对中转实例或者目标ECS实例而言，迁移产生的主要流量属于入方向流量，入方向流量是免费的。\n|\n免费\n|\n无\n自定义镜像\n|\n在迁移的过程中，通过创建快照生成自定义镜像。\n|\n免费\n|\n无",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-pricing",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/pricing",
+          "source_path": null,
+          "source_updated_at": "2026-08-12T06:02:40+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "5824502f25f61461dde18eaef05d553ec31a3b8e518f232dcaf2fb34aacdb4c8",
+          "normalized_sha256": "0610da2843b453f72d3d1613f7d7eeb94d7be133fee60c2f8bd2c2df508c70af",
+          "section_path": [
+            "产品计费"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.billing.7daebc573515",
+      "knowledge_sha256": "74028d6164a6310e3899c35d3fc1c20334c7c2ad1ffa4a91b69cffde97c64c58",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_product_fact",
+      "knowledge_type": "billing",
+      "title": "SMC是如何收费的？",
+      "kind": "billing_fact",
+      "topics": [
+        "billing",
+        "data_consistency",
+        "disk",
+        "snapshot",
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC是如何收费的？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "74028d6164a6310e3899c35d3fc1c20334c7c2ad1ffa4a91b69cffde97c64c58",
+        "zh-CN": {
+          "text": "SMC服务本身免费，但迁移过程中可能产生少量阿里云ECS资源费用，包括中转实例、快照以及挂载到中转实例的系统盘和数据盘费用。具体费用以最新产品计费文档和实际资源使用为准。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SMC itself is free of charge, but a migration may incur Alibaba Cloud ECS resource charges, including transit instances, snapshots, and system or data disks attached to transit instances. Refer to the latest pricing documentation and actual resource usage for the final cost.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC是如何收费的？"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.billing.a73424ac4f92",
+      "knowledge_sha256": "adf354d966a429d862d9062d30858d5195b1d0320b4e6407b55f5660fe8c2c1d",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "billing",
+      "title": "迁移计费",
+      "kind": "billing_fact",
+      "topics": [
+        "billing"
+      ],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移计费"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "adf354d966a429d862d9062d30858d5195b1d0320b4e6407b55f5660fe8c2c1d",
+        "zh-CN": {
+          "text": "SMC为免费服务，但是迁移过程中使用阿里云ECS资源会产生少量费用。关于费用详情信息，请参见产品计费。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-server-guide",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/server-migration-guidelines",
+          "source_path": null,
+          "source_updated_at": "2026-08-19T09:44:29+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "0604e5f399e1bcaa1e37a4308625900e15a940c6d3c8102c6a2b5126badc6e75",
+          "normalized_sha256": "5b7e51def7b4f784c573664be01d5c90c7e4be004db4dc9e077158e3a17841c9",
+          "section_path": [
+            "迁移计费"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.billing.57df1e70cf29",
+      "knowledge_sha256": "1731f464426c5982348fc8fa7625f42267c8f9a971755220128198b2e6cdcc49",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "billing",
+      "title": "计费",
+      "kind": "billing_fact",
+      "topics": [
+        "billing"
+      ],
+      "lifecycle_stages": [
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "计费"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1731f464426c5982348fc8fa7625f42267c8f9a971755220128198b2e6cdcc49",
+        "zh-CN": {
+          "text": "镜像检测功能本身不会收取任何费用。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-image-check-configuration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/configure-image-check",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T12:51:52+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "1d3457c761a3f1bb8472ec2184ad68945f5fd64fde21cfcaa147448610e671e7",
+          "normalized_sha256": "5ff75c82f328fad3b3fd9f99300205f6f2cf2733df5c359bd8e1f16a538de45e",
+          "section_path": [
+            "计费"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "48e04af1bc39ec18d744262b87ebb6d08edc9d5934aea1ffabcf88ef0cdb63d4"
+}

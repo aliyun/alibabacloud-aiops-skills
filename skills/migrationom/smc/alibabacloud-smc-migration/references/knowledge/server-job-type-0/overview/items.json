@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "overview",
+  "action_policy": "evidence_only",
+  "item_count": 11,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.overview.755b71557b19",
+      "knowledge_sha256": "4f0ed3c63c6189cc5a8bc53be25155a23c644962f6b4d16213c40850e36f337e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_product_fact",
+      "knowledge_type": "overview",
+      "title": "基本概念",
+      "kind": "concept",
+      "topics": [
+        "client",
+        "container",
+        "source_import",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "post_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "基本概念"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4f0ed3c63c6189cc5a8bc53be25155a23c644962f6b4d16213c40850e36f337e",
+        "zh-CN": {
+          "text": "概念\n|\n说明\nSMC客户端\n|\n阿里云自主研发的迁移客户端代理程序，用于在源服务器内运行进行迁移工作。\n迁移源\n|\nSMC客户端运行后，会上报源服务器信息，据此在阿里云SMC控制台注册一个迁移源（导入迁移源）。一个迁移源对应一台源服务器。\n迁移任务\n|\n导入迁移源后，您需要在阿里云SMC控制台为迁移源创建迁移任务，此任务创建后会自动运行，以开始迁移。\n目标实例\n|\n创建迁移任务时，可选择一个ECS实例作为目标实例，迁移后，源服务器的数据会覆盖目标实例中的数据。\n中转实例\n|\n迁移目标为云服务器镜像和容器镜像时，SMC会在您的阿里云目标账号下创建一台名为NoDeleteSMCTransitionInstance的临时中转实例，用于辅助迁移。\n云服务器镜像\n|\n可将源服务器迁移为云服务器镜像，并通过云服务器镜像创建ECS实例。\n容器镜像\n|\n可将源服务器迁移为容器镜像，可通过容器镜像部署容器应用，实现低成本容器化应用迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-product-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/what-is-smc",
+          "source_path": null,
+          "source_updated_at": "2026-05-11T06:08:42+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "9487eda1c9eb6227dd29b7b7d7bf2e2de0108db87193f0f8ebfa68b86d30dd39",
+          "normalized_sha256": "65244e47906c8e4e4b227577563aeaa940eea710714047e337dcc9a010597ee3",
+          "section_path": [
+            "基本概念"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.overview.b672ffc50da4",
+      "knowledge_sha256": "b3db4021443218b90dc39ac989788816693751a551f48e4aa456cbcb57fea248",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_product_fact",
+      "knowledge_type": "overview",
+      "title": "什么是服务器迁移中心",
+      "kind": "concept",
+      "topics": [],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "什么是服务器迁移中心"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b3db4021443218b90dc39ac989788816693751a551f48e4aa456cbcb57fea248",
+        "zh-CN": {
+          "text": "服务器迁移中心SMC是阿里云提供的迁移平台，可将本地IDC、其他云平台、虚拟机及其他来源的迁移源迁移至阿里云。当前能力仅回答服务器有代理迁移（Server，job_type=0）范围的问题。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Server Migration Center (SMC) is Alibaba Cloud's migration platform for moving sources from on-premises data centers, other clouds, virtual machines, and other environments to Alibaba Cloud. This capability answers only agent-based Server migration (job_type=0) questions.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-product-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/what-is-smc",
+          "source_path": null,
+          "source_updated_at": "2026-05-11T06:08:42+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "9487eda1c9eb6227dd29b7b7d7bf2e2de0108db87193f0f8ebfa68b86d30dd39",
+          "normalized_sha256": "65244e47906c8e4e4b227577563aeaa940eea710714047e337dcc9a010597ee3",
+          "section_path": [
+            "什么是服务器迁移中心"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.overview.bb11c9487e59",
+      "knowledge_sha256": "4be9aa547fe4862791eac4b31e7a62bfb562815e3f23d739c7290ac823482a91",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_product_fact",
+      "knowledge_type": "overview",
+      "title": "为什么选择服务器迁移中心SMC",
+      "kind": "concept",
+      "topics": [
+        "speed"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration",
+        "pre_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "为什么选择服务器迁移中心SMC"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4be9aa547fe4862791eac4b31e7a62bfb562815e3f23d739c7290ac823482a91",
+        "zh-CN": {
+          "text": "服务器迁移中心SMC简化迁移流程，易上手，助您轻松迁移各种需求。\n高度成熟化，支持多平台、多环境迁移\n高度自动化，释放人工\n简单操作即可执行迁移，迁移过程中可完全无人值守，自动化完成，迁移进度支持在控制台或API中查询。\n高度智能化，自动修复与验证\n迁移前自动检测并自动提供修复方案，迁移后，可一键验证迁移结果。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-product-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/what-is-smc",
+          "source_path": null,
+          "source_updated_at": "2026-05-11T06:08:42+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "9487eda1c9eb6227dd29b7b7d7bf2e2de0108db87193f0f8ebfa68b86d30dd39",
+          "normalized_sha256": "65244e47906c8e4e4b227577563aeaa940eea710714047e337dcc9a010597ee3",
+          "section_path": [
+            "为什么选择服务器迁移中心SMC"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.overview.b22736061dd6",
+      "knowledge_sha256": "28d181bfbaaa17263ce4b676c2097f751d7bd5f9cd75fdff894e17c1a81aa27c",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "迁移原理",
+      "kind": "concept",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "procedure"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移原理"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "28d181bfbaaa17263ce4b676c2097f751d7bd5f9cd75fdff894e17c1a81aa27c",
+        "zh-CN": {
+          "text": "服务器迁移中心SMC由客户端和控制台两部分组成。服务器迁移原理如下图所示：",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-server-guide",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/server-migration-guidelines",
+          "source_path": null,
+          "source_updated_at": "2026-08-19T09:44:29+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "0604e5f399e1bcaa1e37a4308625900e15a940c6d3c8102c6a2b5126badc6e75",
+          "normalized_sha256": "5b7e51def7b4f784c573664be01d5c90c7e4be004db4dc9e077158e3a17841c9",
+          "section_path": [
+            "迁移原理"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.2607032a8099",
+      "knowledge_sha256": "00211c758eb54fee570bd7581504dcb65c965c07e74d2e9986ac5a596b9b9353",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "迁移到目标实例原理",
+      "kind": "concept",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "network",
+        "snapshot",
+        "source_import",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移到目标实例原理"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "00211c758eb54fee570bd7581504dcb65c965c07e74d2e9986ac5a596b9b9353",
+        "zh-CN": {
+          "text": "image\n迁移到目标实例原理说明如下：\n1.\n在源服务器中下载并安装SMC客户端（如果选择命令行导入或者控制台自动导入迁移源的方式，系统会自动下载并安装SMC客户端，无需用户操作）。\n2.\n在源服务器中运行SMC客户端，SMC客户端会通过SMC服务域名将源服务器信息注册上报到SMC服务端。\n3.\nSMC服务端连接目标实例，创建并挂载临时的中转云盘，在安全组放开入方向的8080和8703端口。\n4.\nSMC客户端通过连接目标实例的8080端口来建立通信，并通过目标实例的8703端口将磁盘数据传输到目标实例的数据盘。\n5.\nSMC服务端将目标实例的磁盘数据创建快照，并通过快照创建镜像。\n6.\nSMC服务端将镜像更换到目标实例的系统盘。\n支持的网络迁移模式说明：\nSMC支持公网和私网两种方式迁移数据。迁移时源系统到中转实例或目标实例的IP的网络需要打通。\n公网传输：需要源服务器能访问公网，并在迁移源的安全组入方向开放8080、8703端口，迁移数据通过公网传输到中转实例。默认使用此方式传输数据。\n私网传输：需要将源服务器与阿里云VPC打通，迁移数据通过VPC内网传输到中转实例。迁移时必须指定VPC和vSwitch。如果您能直接从自建机房IDC、虚拟机环境或者云主机访问阿里云某一地域下的专有网络VPC，建议您使用SMC的私网传输迁移方案。通过SMC的私网传输迁移，比公网更快速、更稳定，能提高迁移的效率。您可以通过VPN网关、高速通道物理专线、智能接入网关将源服务器和云上VPC打通。更多信息，请参见VPC连接本地数据中心/其他云和私网传输迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "迁移到目标实例原理"
+          ],
+          "section_ordinal": 5
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.37d6bec61510",
+      "knowledge_sha256": "fbdeade1c88377dd773884871bbf654d5575b60bf09aeb31cc5a580a63e6586c",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "迁移场景",
+      "kind": "concept",
+      "topics": [
+        "vmware"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "vmware"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移场景"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "fbdeade1c88377dd773884871bbf654d5575b60bf09aeb31cc5a580a63e6586c",
+        "zh-CN": {
+          "text": "从自建IDC机房迁移至阿里云\n从本地虚拟机（VMware、VirtualBox、Xen、KVM、Hyper-V等）迁移至阿里云\n从其他厂商云（亚马逊AWS、微软Azure、谷歌GCP、腾讯云、UCloud、电信云、青云等）迁移至阿里云\n阿里云跨账号或跨地域服务器迁移",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "迁移场景"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.4515a3f6aaf8",
+      "knowledge_sha256": "58bce6f02ec19fd4babbc3cf9f2e7c3fda2d82b797a33b14b7113c405a682149",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "迁移到自定义镜像原理",
+      "kind": "concept",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "network",
+        "snapshot",
+        "source_import",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移到自定义镜像原理"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "58bce6f02ec19fd4babbc3cf9f2e7c3fda2d82b797a33b14b7113c405a682149",
+        "zh-CN": {
+          "text": "image\n迁移到自定义镜像原理说明如下：\n1.\n在源服务器中下载并安装SMC客户端（如果选择命令行导入或者控制台自动导入迁移源的方式，系统会自动下载并安装SMC客户端，无需用户操作）。\n2.\n在源服务器中运行SMC客户端，SMC客户端会通过SMC服务域名将源服务器信息注册上报到SMC服务端。\n3.\nSMC服务端创建临时的中转实例，并在安全组放开入方向的8080和8703端口。\n4.\nSMC客户端通过连接中转实例的8080端口来建立通信，并通过中转实例的8703端口将磁盘数据传输到中转实例的数据盘。\n5.\nSMC服务端将中转实例的磁盘数据创建快照，并通过快照创建镜像。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "迁移到自定义镜像原理"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.5182534ed024",
+      "knowledge_sha256": "367bd418ef81dbb98e07a8cc6f5be7a9edc76a6426acda2029229572d192ebb0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "迁移原理",
+      "kind": "concept",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移原理"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "367bd418ef81dbb98e07a8cc6f5be7a9edc76a6426acda2029229572d192ebb0",
+        "zh-CN": {
+          "text": "您可将源服务器迁移至自定义镜像，再通过自定义镜像创建ECS实例。也可以将源服务器直接迁移至目标ECS实例。原理如下：",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "迁移原理"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.8c2e391a8db8",
+      "knowledge_sha256": "d9b3aea564bf3876e3b4d24d909158680de4a561f439a9dfd2a2e033363cab5f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "功能优势",
+      "kind": "concept",
+      "topics": [
+        "client",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "功能优势"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d9b3aea564bf3876e3b4d24d909158680de4a561f439a9dfd2a2e033363cab5f",
+        "zh-CN": {
+          "text": "不依赖源服务器的底层环境，支持主流平台、操作系统版本\n支持不停机在线迁移，不影响源系统运行\nSMC客户端体积小、无需安装、下载后直接解压运行\n数据传输默认采用2048位RSA密钥加密传输，安全有保障\n支持断点续传、压缩传输\n支持增量迁移、减少业务暂停及交割时间",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "功能优势"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.c635a209f748",
+      "knowledge_sha256": "f4b184a3b852bf4a5c043caaf84e8f61c191f4132d447a332a50104ff478e26b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "服务器有代理迁移",
+      "kind": "concept",
+      "topics": [
+        "client"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "服务器有代理迁移"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f4b184a3b852bf4a5c043caaf84e8f61c191f4132d447a332a50104ff478e26b",
+        "zh-CN": {
+          "text": "有代理迁移通过在源服务器下载并运行SMC客户端，来上报源服务器信息，配合SMC将服务器迁移至阿里云。可完整复制源系统的数据，不会修改源服务器数据。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "服务器有代理迁移"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.overview.fd33857e4df6",
+      "knowledge_sha256": "f8dfeac66faca20e53edc4cc88545e90866273f59266315cffadbd40d844ff88",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "overview",
+      "title": "开始迁移",
+      "kind": "concept",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "开始迁移"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f8dfeac66faca20e53edc4cc88545e90866273f59266315cffadbd40d844ff88",
+        "zh-CN": {
+          "text": "开始服务器迁移：迁移指引",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-agent-based-overview",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/product-overview/with-agent-migration",
+          "source_path": null,
+          "source_updated_at": "2025-12-22T01:47:04+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "75bcb661d3c72db658d55d01ca70ea40f0888aba7f7d11a2da4c0781d781dc6c",
+          "normalized_sha256": "5c5dac9d8b2e2f1da4598a0f418a760cfdf056def380a0920a1215f3ddedb86c",
+          "section_path": [
+            "开始迁移"
+          ],
+          "section_ordinal": 7
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "e5265b1625ad604a9e831ca874d2b6f646a271afe02c2233d333c4a77bc2108d"
+}

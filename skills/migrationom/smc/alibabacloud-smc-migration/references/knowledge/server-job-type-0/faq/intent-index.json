@@ -1,0 +1,1073 @@
+{
+  "schema_version": 1,
+  "index_name": "server_faq_intent",
+  "migration_category": "server",
+  "job_type": 0,
+  "normalization": "unicode_nfkc_casefold_alphanumeric",
+  "entries": {
+    "bringyourownlicense": {
+      "intent_key": "byol_support",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "byolsupport": {
+      "intent_key": "byol_support",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "excludedirectoriesfrommigration": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "excludefilesfrommigration": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "howissmcbilled": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "howlongdoessmcmigrationtake": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "howtoestimatemigrationtimeandspeed": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "incrementalmigration": {
+      "intent_key": "incremental_migration",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "incrementalsynchronization": {
+      "intent_key": "incremental_migration",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "migrationcost": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "migrationisslow": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "migrationjobstatuses": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "postmigrationcheck": {
+      "intent_key": "post_migration_check",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e",
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "postmigrationsystemchecklist": {
+      "intent_key": "post_migration_check",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e",
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "readyrunninginerrorfinishedwaitingexpired": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "requiredoutboundports": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "resumabletransfer": {
+      "intent_key": "resumable_transfer",
+      "knowledge_ids": [
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "resumabletransferandincrementalmigration": {
+      "intent_key": "resumable_and_incremental",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf",
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "resumeinterruptedmigration": {
+      "intent_key": "resumable_transfer",
+      "knowledge_ids": [
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "rsyncexcludes": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smcbilling": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smcdomainandport": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smcpricing": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smcservicedomains": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smctransitioninstance": {
+      "intent_key": "transit_instance_notes",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc如何收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc怎么收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc收费吗": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc是什么": {
+      "intent_key": "product_overview",
+      "knowledge_ids": [
+        "ki.global.overview.b672ffc50da4"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc是否支持增量迁移数据": {
+      "intent_key": "knowledge:ki.server.constraints.1bfe8c80fddf",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc是否支持断点续传": {
+      "intent_key": "knowledge:ki.server.constraints.988600d42f48",
+      "knowledge_ids": [
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc是否支持自带许可证迁移上云": {
+      "intent_key": "knowledge:ki.server.constraints.d5ecc8636e12",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc是如何收费的": {
+      "intent_key": "knowledge:ki.global.billing.7daebc573515",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc服务域名和端口": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc服务域名有哪些": {
+      "intent_key": "knowledge:ki.server.faq.8b24639d50a1",
+      "knowledge_ids": [
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc本身免费吗使用哪些资源另收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc的收费说明迁移服务本身是否收费以及哪些资源可能另收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc迁移太慢": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc迁移所需时间如何评估如何测试传输速度": {
+      "intent_key": "knowledge:ki.server.faq.1bd3586f3cee",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "smc迁移服务免费吗迁移过程中哪些资源需要付费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "smc迁移需要多久": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "transitinstancenotes": {
+      "intent_key": "transit_instance_notes",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "transitinstancespecifications": {
+      "intent_key": "transit_instance_specifications",
+      "knowledge_ids": [
+        "ki.server.faq.b20331e079ff"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "whatdomigrationjobstatusesmean": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "whatisservermigrationcenter": {
+      "intent_key": "product_overview",
+      "knowledge_ids": [
+        "ki.global.overview.b672ffc50da4"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "whatissmc": {
+      "intent_key": "product_overview",
+      "knowledge_ids": [
+        "ki.global.overview.b672ffc50da4"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "windows服务器如何安装openssh服务": {
+      "intent_key": "knowledge:ki.server.faq.b01037a1dabc",
+      "knowledge_ids": [
+        "ki.server.faq.b01037a1dabc"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "不支持smc守护服务的系统应如何启动和停止smc客户端": {
+      "intent_key": "knowledge:ki.shared.constraints.29bbeae42278",
+      "knowledge_ids": [
+        "ki.shared.constraints.29bbeae42278"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "中转实例安全组": {
+      "intent_key": "transit_instance_notes",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "中转实例是什么配置": {
+      "intent_key": "transit_instance_specifications",
+      "knowledge_ids": [
+        "ki.server.faq.b20331e079ff"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "中转实例注意事项": {
+      "intent_key": "transit_instance_notes",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "中转实例的规格有哪些": {
+      "intent_key": "knowledge:ki.server.faq.b20331e079ff",
+      "knowledge_ids": [
+        "ki.server.faq.b20331e079ff"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "中转实例能不能停止": {
+      "intent_key": "transit_instance_notes",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "中转实例规格": {
+      "intent_key": "transit_instance_specifications",
+      "knowledge_ids": [
+        "ki.server.faq.b20331e079ff"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "为什么新建迁移任务页面没有出现数据盘配置项怎么办": {
+      "intent_key": "knowledge:ki.server.faq.72c5885386ab",
+      "knowledge_ids": [
+        "ki.server.faq.72c5885386ab"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "为什么选择服务器迁移中心smc": {
+      "intent_key": "knowledge:ki.global.overview.bb11c9487e59",
+      "knowledge_ids": [
+        "ki.global.overview.bb11c9487e59"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "产品计费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "什么是smc": {
+      "intent_key": "product_overview",
+      "knowledge_ids": [
+        "ki.global.overview.b672ffc50da4"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "什么是服务器迁移中心": {
+      "intent_key": "product_overview",
+      "knowledge_ids": [
+        "ki.global.overview.b672ffc50da4"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "任务状态有哪些": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "使用限制": {
+      "intent_key": "knowledge:ki.server.constraints.11537c096a72",
+      "knowledge_ids": [
+        "ki.server.constraints.11537c096a72"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "修改增量同步频率会立即生效吗": {
+      "intent_key": "knowledge:ki.server.faq.60b763a4a7ee",
+      "knowledge_ids": [
+        "ki.server.faq.60b763a4a7ee"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "公网地址和端口": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "关于中转实例我需要注意什么": {
+      "intent_key": "knowledge:ki.server.constraints.5bbfa6daa938",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "前提条件": {
+      "intent_key": "knowledge:ki.server.constraints.2be852923a8a",
+      "knowledge_ids": [
+        "ki.server.constraints.2be852923a8a"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "功能优势": {
+      "intent_key": "knowledge:ki.shared.overview.8c2e391a8db8",
+      "knowledge_ids": [
+        "ki.shared.overview.8c2e391a8db8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "哪些源服务器支持迁移至轻量应用服务器": {
+      "intent_key": "knowledge:ki.server.faq.bc0f215928d5",
+      "knowledge_ids": [
+        "ki.server.faq.bc0f215928d5"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "在一台物理主机数据库服务器上有单实例oracle数据库在向阿里云做迁移时应该选择整台服务器包含操作系统数据库迁移还是选择数据库迁移仅迁移数据库两种方式都有哪些利弊": {
+      "intent_key": "knowledge:ki.server.faq.48e676acbd12",
+      "knowledge_ids": [
+        "ki.server.faq.48e676acbd12"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "基本概念": {
+      "intent_key": "knowledge:ki.global.overview.755b71557b19",
+      "knowledge_ids": [
+        "ki.global.overview.755b71557b19"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "增量同步": {
+      "intent_key": "incremental_migration",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "增量迁移生成的镜像是启动迁移任务开始时还是结束时的数据": {
+      "intent_key": "knowledge:ki.server.faq.72244d29c1a6",
+      "knowledge_ids": [
+        "ki.server.faq.72244d29c1a6"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何关闭selinux": {
+      "intent_key": "knowledge:ki.server.faq.579dfdef4203",
+      "knowledge_ids": [
+        "ki.server.faq.579dfdef4203"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何固定中转实例的ip地址": {
+      "intent_key": "knowledge:ki.server.faq.67bed50cac1b",
+      "knowledge_ids": [
+        "ki.server.faq.67bed50cac1b"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何安装rsync": {
+      "intent_key": "knowledge:ki.server.faq.fa26af61fa3c",
+      "knowledge_ids": [
+        "ki.server.faq.fa26af61fa3c"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何将各源环境迁移至阿里云": {
+      "intent_key": "knowledge:ki.server.faq.6b0ceca60a90",
+      "knowledge_ids": [
+        "ki.server.faq.6b0ceca60a90"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何将源服务器迁移至目标实例": {
+      "intent_key": "knowledge:ki.server.faq.691b7cab55c8",
+      "knowledge_ids": [
+        "ki.server.faq.691b7cab55c8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何提高smc迁移速度": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "如何查找迁移源": {
+      "intent_key": "knowledge:ki.server.faq.a5e5698e9937",
+      "knowledge_ids": [
+        "ki.server.faq.a5e5698e9937"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何查看smc客户端进程运行情况": {
+      "intent_key": "knowledge:ki.shared.faq.31171a6830a8",
+      "knowledge_ids": [
+        "ki.shared.faq.31171a6830a8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何评估迁移时间和速度": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "如何评估迁移耗时": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "如何迁移服务器": {
+      "intent_key": "knowledge:ki.server.faq.de7462b6bc63",
+      "knowledge_ids": [
+        "ki.server.faq.de7462b6bc63"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何过滤排除不需要迁移的文件或目录": {
+      "intent_key": "knowledge:ki.server.faq.a7097c79d104",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "如何选择导入迁移源方式": {
+      "intent_key": "knowledge:ki.server.faq.b01e95d398d7",
+      "knowledge_ids": [
+        "ki.server.faq.b01e95d398d7"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "开启块复制需要注意哪些": {
+      "intent_key": "knowledge:ki.server.constraints.e4fce4e13d76",
+      "knowledge_ids": [
+        "ki.server.constraints.e4fce4e13d76"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "开始迁移": {
+      "intent_key": "knowledge:ki.shared.overview.fd33857e4df6",
+      "knowledge_ids": [
+        "ki.shared.overview.fd33857e4df6"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "我在什么场景下使用服务器迁移": {
+      "intent_key": "knowledge:ki.server.faq.214090c828bf",
+      "knowledge_ids": [
+        "ki.server.faq.214090c828bf"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "我想要重新导入迁移源怎么办": {
+      "intent_key": "knowledge:ki.server.faq.7249390f0a40",
+      "knowledge_ids": [
+        "ki.server.faq.7249390f0a40"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "我的待迁移服务器需要在出方向访问哪些公网地址和端口": {
+      "intent_key": "knowledge:ki.server.faq.6b2cf62f1138",
+      "knowledge_ids": [
+        "ki.server.faq.6b2cf62f1138"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "排除不需要迁移的文件": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "排除目录": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "支持byol吗": {
+      "intent_key": "byol_support",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "数据中断后能继续迁移吗": {
+      "intent_key": "resumable_transfer",
+      "knowledge_ids": [
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "断点续传与增量同步": {
+      "intent_key": "resumable_and_incremental",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf",
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "断点续传和增量迁移": {
+      "intent_key": "resumable_and_incremental",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf",
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "是否支持增量迁移": {
+      "intent_key": "incremental_migration",
+      "knowledge_ids": [
+        "ki.server.constraints.1bfe8c80fddf"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "是否支持断点续传": {
+      "intent_key": "resumable_transfer",
+      "knowledge_ids": [
+        "ki.server.constraints.988600d42f48"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "服务器有代理迁移": {
+      "intent_key": "knowledge:ki.shared.overview.c635a209f748",
+      "knowledge_ids": [
+        "ki.shared.overview.c635a209f748"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "服务器迁移中心怎么计费哪些资源会单独收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "服务器迁移中心收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "服务域名和端口": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "自带许可上云": {
+      "intent_key": "byol_support",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "自带许可证迁移": {
+      "intent_key": "byol_support",
+      "knowledge_ids": [
+        "ki.server.constraints.d5ecc8636e12"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "计费": {
+      "intent_key": "knowledge:ki.shared.billing.57df1e70cf29",
+      "knowledge_ids": [
+        "ki.shared.billing.57df1e70cf29"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移linux服务器后怎么检查系统": {
+      "intent_key": "knowledge:ki.server.faq.3f1a506e813e",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移windows服务器后怎么检查系统": {
+      "intent_key": "knowledge:ki.server.faq.b57999c10eb8",
+      "knowledge_ids": [
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移任务多久过期过期后会怎样": {
+      "intent_key": "knowledge:ki.server.faq.ace60e1cb4cb",
+      "knowledge_ids": [
+        "ki.server.faq.ace60e1cb4cb"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移任务状态": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移任务状态分别表示什么": {
+      "intent_key": "job_status_meanings",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移任务状态有哪些分别表示什么": {
+      "intent_key": "knowledge:ki.server.faq.d14a72806b37",
+      "knowledge_ids": [
+        "ki.server.faq.d14a72806b37"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移到目标实例原理": {
+      "intent_key": "knowledge:ki.shared.overview.2607032a8099",
+      "knowledge_ids": [
+        "ki.shared.overview.2607032a8099"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移到自定义镜像原理": {
+      "intent_key": "knowledge:ki.shared.overview.4515a3f6aaf8",
+      "knowledge_ids": [
+        "ki.shared.overview.4515a3f6aaf8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移前须知": {
+      "intent_key": "knowledge:ki.server.constraints.2c4793bae0f8",
+      "knowledge_ids": [
+        "ki.server.constraints.2c4793bae0f8"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移原理": {
+      "intent_key": "knowledge:ki.server.overview.b22736061dd6",
+      "knowledge_ids": [
+        "ki.server.overview.b22736061dd6"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移后检查": {
+      "intent_key": "post_migration_check",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e",
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移后系统检查清单": {
+      "intent_key": "post_migration_check",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e",
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移场景": {
+      "intent_key": "knowledge:ki.shared.overview.37d6bec61510",
+      "knowledge_ids": [
+        "ki.shared.overview.37d6bec61510"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移完成后再次迁移该如何操作呢": {
+      "intent_key": "knowledge:ki.server.faq.5612ae850a0b",
+      "knowledge_ids": [
+        "ki.server.faq.5612ae850a0b"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移完成后检查系统": {
+      "intent_key": "post_migration_check",
+      "knowledge_ids": [
+        "ki.server.faq.3f1a506e813e",
+        "ki.server.faq.b57999c10eb8"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移完成后的结果是什么": {
+      "intent_key": "knowledge:ki.server.faq.0921cbcbc991",
+      "knowledge_ids": [
+        "ki.server.faq.0921cbcbc991"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移完成得到自定义镜像后该如何操作": {
+      "intent_key": "knowledge:ki.server.faq.6d42e4f5a41b",
+      "knowledge_ids": [
+        "ki.server.faq.6d42e4f5a41b"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移时间太长": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移服务收费吗哪些资源另收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移服务本身是否收费以及哪些资源可能另收费": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移要多久": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移计费": {
+      "intent_key": "knowledge:ki.server.billing.a73424ac4f92",
+      "knowledge_ids": [
+        "ki.server.billing.a73424ac4f92"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "迁移费用": {
+      "intent_key": "billing",
+      "knowledge_ids": [
+        "ki.global.billing.7daebc573515"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移过滤文件": {
+      "intent_key": "exclude_files",
+      "knowledge_ids": [
+        "ki.server.faq.a7097c79d104"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "迁移速度慢怎么办": {
+      "intent_key": "migration_time_and_speed",
+      "knowledge_ids": [
+        "ki.server.faq.1bd3586f3cee"
+      ],
+      "provenance": "reviewed_intent"
+    },
+    "阿里云ecs实例间如何迁移": {
+      "intent_key": "knowledge:ki.server.faq.ee474c592e29",
+      "knowledge_ids": [
+        "ki.server.faq.ee474c592e29"
+      ],
+      "provenance": "authoritative_item_alias"
+    },
+    "需要开放哪些域名和端口": {
+      "intent_key": "service_domains_and_ports",
+      "knowledge_ids": [
+        "ki.server.constraints.5bbfa6daa938",
+        "ki.server.faq.8b24639d50a1"
+      ],
+      "provenance": "reviewed_intent"
+    }
+  },
+  "scope_boundaries": {
+    "centos迁移到alibabacloudlinux": {
+      "intent_key": "os_migration_scope_boundary",
+      "route": "os_migration",
+      "localized_message": {
+        "zh-CN": "该问题属于操作系统迁移（OS，job_type=1），不在当前服务器迁移（Server，job_type=0）FAQ范围内。请切换到操作系统迁移能力并以最新官网文档确认支持路径。",
+        "en-US": "This question belongs to OS migration (job_type=1), outside the current Server migration (job_type=0) FAQ scope. Use the OS migration workflow and verify supported paths against the latest official documentation."
+      }
+    },
+    "checkmycurrentmigrationstatus": {
+      "intent_key": "current_job_status_operation",
+      "route": "query_current_job_status",
+      "localized_message": {
+        "zh-CN": "这是当前迁移任务状态查询，不是一般FAQ。请使用现有迁移状态查询流程。",
+        "en-US": "This is a current migration job status query, not a general FAQ. Use the existing migration status workflow."
+      }
+    },
+    "configurelicensetypebyol": {
+      "intent_key": "byol_plan_change_operation",
+      "route": "migration_plan_change",
+      "localized_message": {
+        "zh-CN": "这是迁移方案变更请求，不是一般FAQ。请返回迁移方案流程，并保留原有用户确认边界。",
+        "en-US": "This is a migration plan change request, not a general FAQ. Return to the migration planning workflow and preserve its confirmation boundary."
+      }
+    },
+    "howmuchwasichargedforthismigration": {
+      "intent_key": "actual_migration_bill",
+      "route": "actual_bill",
+      "localized_message": {
+        "zh-CN": "请在费用与成本的账单明细中按迁移时间和资源 ID 核对本次实际费用。",
+        "en-US": "Use your billing details to check the actual charges by migration time and resource ID."
+      }
+    },
+    "operatingsystemmigrationpaths": {
+      "intent_key": "os_migration_scope_boundary",
+      "route": "os_migration",
+      "localized_message": {
+        "zh-CN": "该问题属于操作系统迁移（OS，job_type=1），不在当前服务器迁移（Server，job_type=0）FAQ范围内。请切换到操作系统迁移能力并以最新官网文档确认支持路径。",
+        "en-US": "This question belongs to OS migration (job_type=1), outside the current Server migration (job_type=0) FAQ scope. Use the OS migration workflow and verify supported paths against the latest official documentation."
+      }
+    },
+    "osmigrationsupportedpaths": {
+      "intent_key": "os_migration_scope_boundary",
+      "route": "os_migration",
+      "localized_message": {
+        "zh-CN": "该问题属于操作系统迁移（OS，job_type=1），不在当前服务器迁移（Server，job_type=0）FAQ范围内。请切换到操作系统迁移能力并以最新官网文档确认支持路径。",
+        "en-US": "This question belongs to OS migration (job_type=1), outside the current Server migration (job_type=0) FAQ scope. Use the OS migration workflow and verify supported paths against the latest official documentation."
+      }
+    },
+    "setbyolformymigrationjob": {
+      "intent_key": "byol_plan_change_operation",
+      "route": "migration_plan_change",
+      "localized_message": {
+        "zh-CN": "这是迁移方案变更请求，不是一般FAQ。请返回迁移方案流程，并保留原有用户确认边界。",
+        "en-US": "This is a migration plan change request, not a general FAQ. Return to the migration planning workflow and preserve its confirmation boundary."
+      }
+    },
+    "whatismymigrationjobstatus": {
+      "intent_key": "current_job_status_operation",
+      "route": "query_current_job_status",
+      "localized_message": {
+        "zh-CN": "这是当前迁移任务状态查询，不是一般FAQ。请使用现有迁移状态查询流程。",
+        "en-US": "This is a current migration job status query, not a general FAQ. Use the existing migration status workflow."
+      }
+    },
+    "为任务设置byol": {
+      "intent_key": "byol_plan_change_operation",
+      "route": "migration_plan_change",
+      "localized_message": {
+        "zh-CN": "这是迁移方案变更请求，不是一般FAQ。请返回迁移方案流程，并保留原有用户确认边界。",
+        "en-US": "This is a migration plan change request, not a general FAQ. Return to the migration planning workflow and preserve its confirmation boundary."
+      }
+    },
+    "我的任务现在是什么状态": {
+      "intent_key": "current_job_status_operation",
+      "route": "query_current_job_status",
+      "localized_message": {
+        "zh-CN": "这是当前迁移任务状态查询，不是一般FAQ。请使用现有迁移状态查询流程。",
+        "en-US": "This is a current migration job status query, not a general FAQ. Use the existing migration status workflow."
+      }
+    },
+    "我这次任务实际花了多少钱": {
+      "intent_key": "actual_migration_bill",
+      "route": "actual_bill",
+      "localized_message": {
+        "zh-CN": "请在费用与成本的账单明细中按迁移时间和资源 ID 核对本次实际费用。",
+        "en-US": "Use your billing details to check the actual charges by migration time and resource ID."
+      }
+    },
+    "把licensetype设置为byol": {
+      "intent_key": "byol_plan_change_operation",
+      "route": "migration_plan_change",
+      "localized_message": {
+        "zh-CN": "这是迁移方案变更请求，不是一般FAQ。请返回迁移方案流程，并保留原有用户确认边界。",
+        "en-US": "This is a migration plan change request, not a general FAQ. Return to the migration planning workflow and preserve its confirmation boundary."
+      }
+    },
+    "操作系统迁移支持哪些路径": {
+      "intent_key": "os_migration_scope_boundary",
+      "route": "os_migration",
+      "localized_message": {
+        "zh-CN": "该问题属于操作系统迁移（OS，job_type=1），不在当前服务器迁移（Server，job_type=0）FAQ范围内。请切换到操作系统迁移能力并以最新官网文档确认支持路径。",
+        "en-US": "This question belongs to OS migration (job_type=1), outside the current Server migration (job_type=0) FAQ scope. Use the OS migration workflow and verify supported paths against the latest official documentation."
+      }
+    },
+    "查询当前迁移任务状态": {
+      "intent_key": "current_job_status_operation",
+      "route": "query_current_job_status",
+      "localized_message": {
+        "zh-CN": "这是当前迁移任务状态查询，不是一般FAQ。请使用现有迁移状态查询流程。",
+        "en-US": "This is a current migration job status query, not a general FAQ. Use the existing migration status workflow."
+      }
+    },
+    "查询本次迁移的实际费用": {
+      "intent_key": "actual_migration_bill",
+      "route": "actual_bill",
+      "localized_message": {
+        "zh-CN": "请在费用与成本的账单明细中按迁移时间和资源 ID 核对本次实际费用。",
+        "en-US": "Use your billing details to check the actual charges by migration time and resource ID."
+      }
+    },
+    "这次迁移的实际账单": {
+      "intent_key": "actual_migration_bill",
+      "route": "actual_bill",
+      "localized_message": {
+        "zh-CN": "请在费用与成本的账单明细中按迁移时间和资源 ID 核对本次实际费用。",
+        "en-US": "Use your billing details to check the actual charges by migration time and resource ID."
+      }
+    }
+  },
+  "reviewed_intent_count": 13,
+  "payload_sha256": "db2d02c5ddd96942a99b03cf4412eb40be7bcecead6a4de6a25a333b6617bf77"
+}

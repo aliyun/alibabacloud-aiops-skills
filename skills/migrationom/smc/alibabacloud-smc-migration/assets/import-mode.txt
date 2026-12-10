@@ -1,0 +1,11 @@
+### {{L:选择迁移源导入方式¦Choose a Migration Source Import Method}}
+
+{{L:你想迁移哪台服务器？¦Which server do you want to migrate?}}
+
+| {{L:选项¦Option}} | {{L:适用场景¦When to use}} | {{L:我会怎么做¦What I will do}} |
+|---|---|---|
+| {{L:当前机器¦Current machine}} | {{L:你正在这台机器上运行助手¦The assistant is running on this machine}} | {{L:本地安装 SMC 客户端并注册迁移源¦Install the SMC client locally and register the source}} |
+| {{L:远程服务器¦Remote server}} | {{L:迁移另一台服务器；支持 SSH 可用或不可用¦Migrate another server, with or without SSH}} | {{L:Linux/macOS Agent 迁移远程 Linux 且 SSH 可达时自动导入；任一侧为 Windows 或 SSH 不可达时生成统一导入脚本¦Import automatically when a Linux/macOS Agent can reach a remote Linux source over SSH; generate a unified source-side script when either side is Windows or SSH is unreachable}} |
+| {{L:已有迁移源¦Existing migration source}} | {{L:SMC 控制台中已有迁移源¦A source already exists in the SMC console}} | {{L:查询并选择已有迁移源继续¦Query and select an existing source}} |
+
+{{L:请回复“当前机器 / 远程服务器 / 已有迁移源”。¦Reply with “current machine / remote server / existing migration source”.}}

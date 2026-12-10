@@ -1,0 +1,3750 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "troubleshooting",
+  "action_policy": "evidence_only",
+  "item_count": 50,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.troubleshooting.2c0c07b155bc",
+      "knowledge_sha256": "79f5a7664f4795fd3a48b0583882427c3977f9b4c6096eba270e3da5f2efa14f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_agent_based_diagnosis",
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S0客户端调用SMC服务出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "network",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "general",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "S0",
+        "S0_U28",
+        "S0_U35",
+        "S0_U52",
+        "S0_U56",
+        "S0_U6",
+        "S0_U7"
+      ],
+      "aliases": [
+        "出错提示S0客户端调用SMC服务出错",
+        "S0客户端调用SMC服务出错",
+        "S0",
+        "S0_U28",
+        "S0_U35",
+        "S0_U52",
+        "S0_U56",
+        "S0_U6",
+        "S0_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "79f5a7664f4795fd3a48b0583882427c3977f9b4c6096eba270e3da5f2efa14f",
+        "zh-CN": {
+          "text": "S0表示源端客户端无法访问SMC服务。应核查源端网络、DNS或hosts、代理与防火墙出站限制，以及所选公网或私网链路能否访问对应SMC域名的HTTPS 443端口；恢复连通性后再通过受控客户端流程验证。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S0 means that the source client cannot reach the SMC service. Check source networking, DNS or hosts configuration, proxy and firewall egress restrictions, and HTTPS port 443 connectivity to the SMC domain for the selected public or private path. After connectivity is restored, verify through the controlled client workflow.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s0-client-calls-smc-service-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s0-client-calls-smc-service-error",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:20:25+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "04838db8affc7aa2e5341530144def156e52c8cc650530d50010624365707b06",
+          "normalized_sha256": "1f87dc051969ae18aaae7ca873406d68e99cd9cb53c254c7d4830c39f270d1bc",
+          "section_path": [
+            "出错提示S0客户端调用SMC服务出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.troubleshooting.2d10fdfb1679",
+      "knowledge_sha256": "14e178ea73a9079ab82da271174fac80eb6594db25bad35404152d87e678b00d",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_agent_based_diagnosis",
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示SourceServer.Error导入异常",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "source_import",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "general",
+        "source_import"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "SourceServer.Error"
+      ],
+      "aliases": [
+        "出错提示SourceServer.Error导入异常",
+        "SourceServer.Error导入异常",
+        "SourceServer.Error"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "14e178ea73a9079ab82da271174fac80eb6594db25bad35404152d87e678b00d",
+        "zh-CN": {
+          "text": "SourceServer.Error表示控制台导入迁移源异常。物理机、虚拟机或其他云服务器通常需要继续核查源端公网与SSH接入条件；阿里云ECS还需要核查云助手状态。若同时存在S1子码，应以子码对应的环境检查结论为准。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SourceServer.Error indicates a console source-import failure. For physical machines, virtual machines, or servers on other clouds, continue by checking source internet and SSH access prerequisites. For Alibaba Cloud ECS, also check Cloud Assistant status. If an S1 subcode is present, use its specific environment-check result.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-prompt-sourceserver-error-import-exception",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-prompt-sourceserver-error-import-exception",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:25:16+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "7367a1bfbca510cacb60b8d13fe3490c96c8a83d80c761252bd88ffa13216154",
+          "normalized_sha256": "76f3d03101b46a694baecb8289a5c9aad873f063d6574f8d06bc4c54f08a6cfe",
+          "section_path": [
+            "出错提示SourceServer.Error导入异常"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.troubleshooting.8335302308ad",
+      "knowledge_sha256": "629c3df64a9fd132706eea0dac5e6d8efaa0ee8179fab6b56f222fe0a806d6dc",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_agent_based_diagnosis",
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示SourceServer.ImportError导入超时",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "network",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "general",
+        "source_import"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [
+        "SourceServer.ImportError"
+      ],
+      "aliases": [
+        "出错提示SourceServer.ImportError导入超时",
+        "SourceServer.ImportError导入超时",
+        "SourceServer.ImportError"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "629c3df64a9fd132706eea0dac5e6d8efaa0ee8179fab6b56f222fe0a806d6dc",
+        "zh-CN": {
+          "text": "SourceServer.ImportError表示控制台导入迁移源超时。物理机、虚拟机或其他云服务器应核查源端公网和SSH接入条件；阿里云ECS应核查云助手是否安装且运行正常。无法满足控制台导入条件时，应选择当前Skill支持的其他导入流程。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SourceServer.ImportError indicates a console source-import timeout. Check source internet and SSH access prerequisites for physical machines, virtual machines, or servers on other clouds. For Alibaba Cloud ECS, verify that Cloud Assistant is installed and healthy. If console-import prerequisites cannot be met, use another import workflow supported by this Skill.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-prompt-sourceserver-importerror-import-timeout",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-prompt-sourceserver-importerror-import-timeout",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T11:25:10+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "d8d4188990a50a1efaa710c09dd39ec289dbc1e0557c25567330d9fe57cb69ea",
+          "normalized_sha256": "e9320c90c7b503354658d1fec94a5dffa59c6ae87d25cf41a548a84bc86a1c46",
+          "section_path": [
+            "出错提示SourceServer.ImportError导入超时"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.troubleshooting.a6276c934d48",
+      "knowledge_sha256": "61dd7ab9691b671c85198d84e8d02001f54acb9af8952a32037dc816afe0a6a8",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_agent_based_diagnosis",
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示SourceServer.Offline迁移源已离线",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "os_migration",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "general",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "SourceServer.Offline"
+      ],
+      "aliases": [
+        "出错提示SourceServer.Offline迁移源已离线",
+        "SourceServer.Offline迁移源已离线",
+        "SourceServer.Offline"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "61dd7ab9691b671c85198d84e8d02001f54acb9af8952a32037dc816afe0a6a8",
+        "zh-CN": {
+          "text": "SourceServer.Offline表示源端SMC客户端未运行或异常退出，迁移源无法继续上报状态。应先取得当前客户端存活证据；如需启动客户端，必须使用现有受控客户端操作并保留独立确认边界，恢复后继续观察原SourceId和原任务。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SourceServer.Offline means that the source SMC client is not running or exited abnormally, so the source cannot report status. Obtain current client-liveness evidence first. If the client must be started, use the existing controlled client operation with its separate confirmation boundary, then continue observing the same SourceId and job.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-an-error-indicates-that-the-sourceserver-offline-migration-source-is-offline",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/an-error-indicates-that-the-sourceserver-offline-migration-source-is-offline",
+          "source_path": null,
+          "source_updated_at": "2025-12-25T03:38:13+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "baf59371645b31f6792f7810d16336816a4e1e53d0a2c184da37f8ba255cd921",
+          "normalized_sha256": "41ae29277751670d4c0c6436390af6c2b009db5b77f9c613b782b7904621c9bd",
+          "section_path": [
+            "出错提示SourceServer.Offline迁移源已离线"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.global.troubleshooting.bf2d26e91d98",
+      "knowledge_sha256": "a3ce13f3305b8b6137327704137b3b134c8d73bbf867d21d1fcc3c5d7888f802",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global"
+        ],
+        "families": [],
+        "job_types": []
+      },
+      "global_classification": "universal_agent_based_diagnosis",
+      "knowledge_type": "troubleshooting",
+      "title": "错误提示SyncData.NotReport迁移源长时间未上报进度",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "os_migration",
+        "source_import",
+        "speed",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "general",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "SyncData.NotReport"
+      ],
+      "aliases": [
+        "错误提示SyncData.NotReport迁移源长时间未上报进度",
+        "SyncData.NotReport迁移源长时间未上报进度",
+        "SyncData.NotReport"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "a3ce13f3305b8b6137327704137b3b134c8d73bbf867d21d1fcc3c5d7888f802",
+        "zh-CN": {
+          "text": "SyncData.NotReport表示源端SMC客户端长时间没有上报迁移进度，常见原因是客户端未运行或异常退出。应先核查当前客户端状态和本次运行日志；恢复客户端后继续观察原任务，不把一次云端快照当作客户端健康证据。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SyncData.NotReport means that the source SMC client has not reported migration progress for an extended period, commonly because it is stopped or exited abnormally. Check current client status and current-run logs first. After recovery, continue observing the same job; a single cloud snapshot is not proof of client health.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-prompt-syncdata-notreport-migration-source-has-not-reported-progress-for-a-long-time",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-prompt-syncdata-notreport-migration-source-has-not-reported-progress-for-a-long-time",
+          "source_path": null,
+          "source_updated_at": "2025-12-24T17:48:25+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "364296484ed712889637789b5292be0566939cf265ce54b5fcc83351dad078f3",
+          "normalized_sha256": "7a7f26d32a5c1963fd007707cbc4f774fa01eb8d5579a48e5c5e07ea3de4a4aa",
+          "section_path": [
+            "错误提示SyncData.NotReport迁移源长时间未上报进度"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.3a398d660ec8",
+      "knowledge_sha256": "fdf66cb69951098f971edd74e58c059c46ef499cd0c2dc5916ba5c955a3fd4d1",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移中断或提示失败时，如何处理？",
+      "kind": "symptom",
+      "topics": [
+        "client",
+        "speed"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移中断或提示失败时，如何处理？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "fdf66cb69951098f971edd74e58c059c46ef499cd0c2dc5916ba5c955a3fd4d1",
+        "zh-CN": {
+          "text": "迁移任务中断或失败时，处理方式如下：\n当SMC客户端程序异常退出或者迁移进度卡顿时，可以尝试重新运行SMC客户端并重启迁移任务以恢复迁移。\n如果迁移任务状态为出错，您可以在SMC控制台查看迁移任务的日志文件，定位错误原因。\n如果问题仍未解决，建议您添加支持钉钉群。更多联系方式，请参见联系我们。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移中断或提示失败时，如何处理？"
+          ],
+          "section_ordinal": 20
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.5b27c6dff923",
+      "knowledge_sha256": "408f00c4467a6918367a1772aab6c6e166ff14b8fc36b8317819878e98229d80",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "误释放了中转实例怎么办？",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "source_import",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "误释放了中转实例怎么办？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "408f00c4467a6918367a1772aab6c6e166ff14b8fc36b8317819878e98229d80",
+        "zh-CN": {
+          "text": "如果误清理了中转资源，您可以删除当前的迁移任务，重新为迁移源新建并启动迁移任务。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "误释放了中转实例怎么办？"
+          ],
+          "section_ordinal": 25
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.8555a96aa2e2",
+      "knowledge_sha256": "3d343ad0d375074252ab775c4b36069c7e1b454ca1865881a6bf22a2a0fd56c1",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "创建迁移任务时，无法选择目标实例，怎么办？",
+      "kind": "symptom",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "创建迁移任务时，无法选择目标实例，怎么办？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "3d343ad0d375074252ab775c4b36069c7e1b454ca1865881a6bf22a2a0fd56c1",
+        "zh-CN": {
+          "text": "创建迁移任务时，选择迁移至目标实例，下拉列表无法选择目标实例，排查步骤：\n1.\n若是跨账号迁移，查看是否在目标账号创建迁移任务。\n2.\n目标地域选择是否正确。\n3.\n如果源服务器是Windows系统，对应的目标实例也需要是Windows系统；如果源服务器是Linux系统，对应的目标实例也需要是Linux系统。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "创建迁移任务时，无法选择目标实例，怎么办？"
+          ],
+          "section_ordinal": 36
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.94c5db18c25e",
+      "knowledge_sha256": "972bb900dd8b2cda4e127391174fb558db40750b8c6be365c1c2369edfd314a9",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移进行中或迁移报错时，是否可以为迁移源新建迁移任务？",
+      "kind": "symptom",
+      "topics": [
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移进行中或迁移报错时，是否可以为迁移源新建迁移任务？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "972bb900dd8b2cda4e127391174fb558db40750b8c6be365c1c2369edfd314a9",
+        "zh-CN": {
+          "text": "不可以。处理方式如下：\n迁移源关联的迁移任务正在运行中时，先暂停并删除迁移任务后，再为迁移源新建迁移任务。\n迁移源关联的迁移任务出错时，先删除迁移任务后，再为迁移源新建迁移任务。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移进行中或迁移报错时，是否可以为迁移源新建迁移任务？"
+          ],
+          "section_ordinal": 33
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.95e2f38be511",
+      "knowledge_sha256": "5d322bed609cc63eb210a290f1d0d56ed7038372652740208a5a2f27d7055810",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移失败或者中断后，为什么源服务器的磁盘空间使用率不断增长？",
+      "kind": "symptom",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "snapshot",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "服务器迁移失败或者中断后，为什么源服务器的磁盘空间使用率不断增长？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "5d322bed609cc63eb210a290f1d0d56ed7038372652740208a5a2f27d7055810",
+        "zh-CN": {
+          "text": "服务器迁移失败或者中断后，如果源服务器磁盘空间使用率不断增长，可能是由于SMC创建的快照文件增长导致的。如果确认不再需要迁移，请尽快清理磁盘空间。具体操作如下：\nLinux服务器\n1.\n远程连接Linux源服务器。\n2.\n执行以下命令，进入源系统SMC客户端目录。\n默认通过控制台自动导入迁移源的SMC客户端目录为/smc/go2aliyunclient，本操作以/smc/go2aliyunclient2.6.6linuxx8664为例。\n3.\n执行以下命令，清理快照。\n回显信息如下，表示快照清理完成。\nWindows服务器\n1.\n在Windows源服务器中打开CMD。\n2.\n依次执行以下命令，查询已有的VSS卷影副本快照列表，并记录快照shadowid信息。\n回显信息中卷影副本 ID即shadowid，例如：{ad39055a-3aa0-494c-b787-f8589ab8}。\n3.\n执行以下命令，删除VSS快照。\n重要\n查看创建时间跟SMC迁移任务时间是否匹配，确认好需要删除的VSS快照的shadowid后，再清理VSS快照。如果有多个快照，请依次指定shadowid执行。\n示例命令如下：\n在回显信息中输入Y，删除VSS快照。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "服务器迁移失败或者中断后，为什么源服务器的磁盘空间使用率不断增长？"
+          ],
+          "section_ordinal": 42
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.ba5e13f7888e",
+      "knowledge_sha256": "83239bccdde6b5c54f454ae49f40b43f2bd4d88b9a72d81fbc9e9f6d41836f33",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "为什么无法删除迁移源？",
+      "kind": "symptom",
+      "topics": [
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "为什么无法删除迁移源？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "83239bccdde6b5c54f454ae49f40b43f2bd4d88b9a72d81fbc9e9f6d41836f33",
+        "zh-CN": {
+          "text": "因为迁移源关联了尚未完成的迁移任务。您需要先暂停并删除迁移任务后，再删除迁移源。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "为什么无法删除迁移源？"
+          ],
+          "section_ordinal": 5
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.cc21e1bae9f8",
+      "knowledge_sha256": "29b372447933701e8f7f918c97195dcc5e9eb649084ab9e3c90b78b382ac5f15",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "Windows服务器迁移完成，使用镜像创建ECS实例后，为什么多出几个磁盘？",
+      "kind": "symptom",
+      "topics": [
+        "disk"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Windows服务器迁移完成，使用镜像创建ECS实例后，为什么多出几个磁盘？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "29b372447933701e8f7f918c97195dcc5e9eb649084ab9e3c90b78b382ac5f15",
+        "zh-CN": {
+          "text": "创建迁移任务时，设置磁盘大小取GB整数，一般都会比源服务器系统分区多出来几百MB的空间，迁移后如果出现多余盘符可以用磁盘管理删除。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "Windows服务器迁移完成，使用镜像创建ECS实例后，为什么多出几个磁盘？"
+          ],
+          "section_ordinal": 41
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.troubleshooting.e88ae64981e1",
+      "knowledge_sha256": "5a8f867e4f7d1591d36ccff4d13ac00cb1d6c5e5c96b629c2b2a626221b580f4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移源为非在线状态时，无法创建迁移任务怎么办？",
+      "kind": "symptom",
+      "topics": [
+        "client",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "post_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移源为非在线状态时，无法创建迁移任务怎么办？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "5a8f867e4f7d1591d36ccff4d13ac00cb1d6c5e5c96b629c2b2a626221b580f4",
+        "zh-CN": {
+          "text": "先修复迁移源状态为在线后，再新建迁移任务。修复方法如下：\n迁移源状态为离线：\n该状态表明迁移源已和SMC控制台失去联系。您需要重新运行SMC客户端，并且不能关闭客户端直至迁移完成。具体操作，请参见通过SMC客户端导入迁移源。\n迁移源状态为异常：您需要检查控制台日志、客户端日志（Logs目录下）和客户端界面显示的错误信息，根据提示处理。您也可以参考本文中的错误码及处理方法。若仍无法修复问题，请联系我们。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移源为非在线状态时，无法创建迁移任务怎么办？"
+          ],
+          "section_ordinal": 29
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.049ae9a70012",
+      "knowledge_sha256": "f5a89d243a1de03222945e33dac12d59f86b3fccb31cac3cb6835e58fc4eca77",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S9磁盘分区头数据同步出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S9",
+        "S9_F4",
+        "S9_F40"
+      ],
+      "aliases": [
+        "出错提示S9磁盘分区头数据同步出错",
+        "S9磁盘分区头数据同步出错",
+        "S9",
+        "S9_F4",
+        "S9_F40"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f5a89d243a1de03222945e33dac12d59f86b3fccb31cac3cb6835e58fc4eca77",
+        "zh-CN": {
+          "text": "S9表示磁盘分区头块数据同步失败。S9_F4指向同步期间网络中断；S9_F40指向源端到目标实例8703端口不通。应核查目标实例状态、安全组、云防火墙以及源端或中间网络设备对8703端口的限制。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S9 indicates a disk-partition header block synchronization failure. S9_F4 points to a network interruption during synchronization, while S9_F40 points to failed source-to-target connectivity on port 8703. Check target-instance state, security groups, Cloud Firewall, and source or intermediate network restrictions on port 8703.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s9-disk-partition-header-data-synchronization-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s9-disk-partition-header-data-synchronization-error",
+          "source_path": null,
+          "source_updated_at": "2025-06-06T14:43:48+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "a49eb5bc4092472a945c9356ba6bbfc8a8b929ac1cbf47f702bf6328a73b7e18",
+          "normalized_sha256": "64a5d1517432f5e82be1cb3816dade42fb55e4ac0f7ffe0d9aea5df52cd32da8",
+          "section_path": [
+            "出错提示S9磁盘分区头数据同步出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.092c83cf66ff",
+      "knowledge_sha256": "b7c02b9c42964ddc728b5708a66359c611b22ef80cb72f362ea6be3b56aa8860",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移Windows服务器后,启动实例后发现数据盘缺失或者盘符错乱",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "data_consistency",
+        "disk"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Windows服务器后,启动实例后发现数据盘缺失或者盘符错乱"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b7c02b9c42964ddc728b5708a66359c611b22ef80cb72f362ea6be3b56aa8860",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移Windows服务器后，启动实例后发现数据盘缺失或者盘符错乱的问题描述、问题原因及其解决方案。\n问题描述\n迁移Windows服务器后，启动实例后数据盘缺失或者盘符错乱。\n问题原因\n磁盘驱动程序可能出现故障或丢失，导致操作系统无法正常识别磁盘，导致盘符消失或者分配出错。\n解决方案\n如果数据盘盘符缺失，您可以打开磁盘管理器，重新添加即可。\n1.\n打开控制面板 > 系统与安全 > 管理工具 > 计算机管理。盘符缺失1\n2.\n找到并右击盘符缺失的数据盘，单击更改驱动器号和路径。盘符缺失2\n3.\n单击添加并添加数据盘盘符。盘符缺失3\n如果数据盘盘符错乱，您可以打开磁盘管理器，重新更改即可。\n1.\n打开控制面板 > 系统与安全 > 管理工具 > 计算机管理。\n2.\n找到并右击盘符错乱的数据盘，单击更改驱动器和路径。\n3.\n单击更改并更改数据盘盘符。盘符缺失4",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-after-migrating-the-windows-server-how-to-solve-the-problem-of-missing-data-disk-or-disordered-drive-letter-when-starting-the-instance",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/after-migrating-the-windows-server-how-to-solve-the-problem-of-missing-data-disk-or-disordered-drive-letter-when-starting-the-instance",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:26:17+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "de174b848663be81b7823b84c261f9e145a65547c35342aa3440177ea6464600",
+          "normalized_sha256": "4e6f554cea2a1ecd10343c38b447ac6fee7d613fb84de5dc7fa9b86bec6bc245",
+          "section_path": [
+            "迁移Windows服务器后,启动实例后发现数据盘缺失或者盘符错乱"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.0bee2f0ab18b",
+      "knowledge_sha256": "090da241b4a4dc9dcd757dd99c26538b9430e6f9f8eee767c4ebfecd3765db8b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S6磁盘分区创建快照出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "permission",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "S6",
+        "S6_1",
+        "S6_8"
+      ],
+      "aliases": [
+        "出错提示S6磁盘分区创建快照出错",
+        "S6磁盘分区创建快照出错",
+        "S6",
+        "S6_1",
+        "S6_8"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "090da241b4a4dc9dcd757dd99c26538b9430e6f9f8eee767c4ebfecd3765db8b",
+        "zh-CN": {
+          "text": "S6表示块复制创建源端分区快照失败。Windows应重点核查分区可用空间、VSS或卷影副本限制以及安全软件影响；Linux应核查可用内存、分区空间、快照设备状态和日志中的IO调度器证据。任何清理或配置变更都必须走现有受控修复及确认边界。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S6 indicates failure to create a source partition snapshot for block replication. On Windows, focus on free space, VSS or shadow-copy limits, and security-software interference. On Linux, check available memory, partition space, snapshot-device state, and I/O-scheduler evidence in current logs. Any cleanup or configuration change must use an existing controlled repair and confirmation boundary.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s6-disk-partition-create-snapshot-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s6-disk-partition-create-snapshot-error",
+          "source_path": null,
+          "source_updated_at": "2026-06-16T07:41:32+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "ec692fe31096f59593936af574536b19605829a193f1b5414a8e1f1ca4cf0015",
+          "normalized_sha256": "c8808cfca2feca8b5004fddc22569bcede01be87140f7a800bc7c9d6476b407b",
+          "section_path": [
+            "出错提示S6磁盘分区创建快照出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.12f7c3cfe2c6",
+      "knowledge_sha256": "5e970c8a67d14a565ee620a618be66c36d4ac4544d9789a7370d09e165368788",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S12数据同步密钥获取出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S12",
+        "S12_U28",
+        "S12_U56",
+        "S12_U6",
+        "S12_U7"
+      ],
+      "aliases": [
+        "出错提示S12数据同步密钥获取出错",
+        "S12数据同步密钥获取出错",
+        "S12",
+        "S12_U28",
+        "S12_U56",
+        "S12_U6",
+        "S12_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "5e970c8a67d14a565ee620a618be66c36d4ac4544d9789a7370d09e165368788",
+        "zh-CN": {
+          "text": "S12表示数据同步密钥获取失败，通常与目标实例中转服务异常或源端到目标实例8080端口不通有关。应核查目标实例状态、中转服务、安全组、云防火墙以及源端或中间网络的8080端口连通性。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S12 indicates failure to obtain a data-synchronization key, usually because the target transit service is unhealthy or source-to-target connectivity on port 8080 fails. Check target-instance state, the transit service, security groups, Cloud Firewall, and port 8080 connectivity through the source and intermediate network.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-prompt-s12-data-synchronization-key-acquisition-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-prompt-s12-data-synchronization-key-acquisition-error",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:26:08+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "cd2da0d4e438a28a6e16806e684d43d44085b71ec98d1e0dad57fd702167b54c",
+          "normalized_sha256": "4c382668ff75ff0a2a6e831dc0ed8d7d0fc36555cff1e3fd49a736aa482efac3",
+          "section_path": [
+            "出错提示S12数据同步密钥获取出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.1bae0f4606a7",
+      "knowledge_sha256": "c99fd9078a268f605333d2e3b443e1d0f6c49e036620064619383c12762e6abd",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "SMC服务器迁移出错提示Client.Snapshot.AccessFailed",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "permission",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Client.Snapshot.AccessFailed"
+      ],
+      "aliases": [
+        "SMC服务器迁移出错提示Client.Snapshot.AccessFailed",
+        "Client.Snapshot.AccessFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "c99fd9078a268f605333d2e3b443e1d0f6c49e036620064619383c12762e6abd",
+        "zh-CN": {
+          "text": "Client.Snapshot.AccessFailed表示客户端无法访问已创建的块复制快照。Windows应核查分区空间、VSS或卷影副本限制与安全软件影响；Linux应核查内存、分区空间、快照设备和当前smcss相关日志。清理快照等变更必须使用受控修复。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.Snapshot.AccessFailed means that the client cannot access an existing block-replication snapshot. On Windows, check partition space, VSS or shadow-copy limits, and security-software interference. On Linux, check memory, partition space, snapshot-device state, and current smcss-related logs. Snapshot cleanup or other changes must use a controlled repair.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-snapshot-accessfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-snapshot-accessfailed",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T10:33:29+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "44342fb6e9c4a38541b6c11d31705dd04c9454b18193ba260deedd5b1ef9f316",
+          "normalized_sha256": "21d8ee995891410fd41e922442b6b692f3ca621edafa3a487d85090abeaf97ad",
+          "section_path": [
+            "SMC服务器迁移出错提示Client.Snapshot.AccessFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.298f7f2097b5",
+      "knowledge_sha256": "cc84b53f1e862aac339582eddae53c39c4c1a25b36fd12b65347444d985bfbfd",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "配置驱动可安装",
+      "kind": "symptom",
+      "topics": [
+        "permission"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "配置驱动可安装"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "cc84b53f1e862aac339582eddae53c39c4c1a25b36fd12b65347444d985bfbfd",
+        "zh-CN": {
+          "text": "HKEYLOCALMACHINE\\SYSTEM\\CurrentControlSet\\Services注册表树记录着系统中的所有服务，其中一些服务可以控制驱动是否允许被安装，如果设置了不允许安装，用该镜像创建的实例将无法更新驱动。因此需要修改镜像的注册表禁止安装驱动属性。\n1.\n登录制作镜像文件的源服务器。\n2.\n打开注册表。\n以Windows 10为例，在任务栏的搜索框中输入regedit，按Enter即可打开注册表。\n3.\n打开对应的注册表项。\nWindows Server 2008 R2以上系统：注册表路径为HKEYLOCALMACHINE\\SYSTEM\\ControlSet001\\Services\\DeviceInstall\\Parameters。\nWindows Server 2008 R2及以下系统：注册表路径为HKEYLOCALMACHINE\\SYSTEM\\ControlSet001\\Services\\PlugPlay\\Parameters。\n4.\n修改注册表禁止安装驱动属性。如果有DeviceInstallDisabled属性且值非0，则需要将其值修改为0或者删除该属性。\nWindows Server 2008 R2系统\n2008R2系统注册表\nWindows Server 2016系统\n在注册表编辑器中，导航至 HKEYLOCALMACHINE\\SYSTEM\\ControlSet001\\Services\\DeviceInstall\\Parameters，将 DeviceInstallDisabled（REGDWORD）的值为 1 表示禁用设备安装，需将其修改为 0 或删除该属性。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-windows-image-check-remediation",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/solutions-to-issues-detected-in-windows-images",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T12:51:49+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c31f7e5f9c6b869dc5ca2b4fbf7e4194d4b5a6591fa8f43206cce6be1c389184",
+          "normalized_sha256": "1e7b5a056702aeeef04a741462dfde9d3945d1278eab8cdab290e798a0153e6d",
+          "section_path": [
+            "配置驱动可安装"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.2b366565b247",
+      "knowledge_sha256": "84ed024aaa942192ee03bf7aeac0ede6f3741a23a8285f03d0230b1efe43c5d9",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S7磁盘分区头数据同步准备出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S7",
+        "S7_U28",
+        "S7_U56",
+        "S7_U6",
+        "S7_U7"
+      ],
+      "aliases": [
+        "出错提示S7磁盘分区头数据同步准备出错",
+        "S7磁盘分区头数据同步准备出错",
+        "S7",
+        "S7_U28",
+        "S7_U56",
+        "S7_U6",
+        "S7_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "84ed024aaa942192ee03bf7aeac0ede6f3741a23a8285f03d0230b1efe43c5d9",
+        "zh-CN": {
+          "text": "S7表示磁盘分区头数据同步准备失败，通常与目标实例中转服务异常或源端到目标实例8080端口不通有关。应核查目标实例、中转服务、安全组、云防火墙及源端或中间网络的8080端口连通性。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S7 indicates failure while preparing disk-partition header synchronization, usually because the target transit service is unhealthy or source-to-target connectivity on port 8080 fails. Check the target instance, transit service, security groups, Cloud Firewall, and port 8080 connectivity through the source and intermediate network.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s7-disk-partition-header-data-synchronization-preparation-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s7-disk-partition-header-data-synchronization-preparation-error",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T11:25:46+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "61b9d55812a27c6c552251f8749321ae4b4a88e239e76c7ef7ce3740ab3ad873",
+          "normalized_sha256": "3b62c810e2d7da84a72b7c48aeb322e0b52b07db5b1e359e038045bcf0a6a029",
+          "section_path": [
+            "出错提示S7磁盘分区头数据同步准备出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.3c454f06f09a",
+      "knowledge_sha256": "b75881d2f7351a0bfce7c74a0cd59832df9ffe2825b2e4dd5c51261e7b3145c0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S2磁盘分区文件数据同步出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S2",
+        "S2_R1",
+        "S2_R11",
+        "S2_R12",
+        "S2_R255",
+        "S2_R70"
+      ],
+      "aliases": [
+        "出错提示S2磁盘分区文件数据同步出错",
+        "S2磁盘分区文件数据同步出错",
+        "S2",
+        "S2_R1",
+        "S2_R11",
+        "S2_R12",
+        "S2_R255",
+        "S2_R70"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b75881d2f7351a0bfce7c74a0cd59832df9ffe2825b2e4dd5c51261e7b3145c0",
+        "zh-CN": {
+          "text": "S2表示文件级分区数据同步失败。S2_R255指向8703端口不通，S2_R11指向目标分区容量不足，S2_R1指向rsync版本或ACL能力不足，S2_R12指向网络中断，S2_R70指向同步超时。父码或R255仍需结合当前运行日志确认具体根因，不能用历史日志覆盖。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S2 indicates file-level partition data synchronization failure. S2_R255 points to failed port 8703 connectivity, S2_R11 to insufficient target-partition capacity, S2_R1 to an unsupported rsync version or ACL capability, S2_R12 to a network interruption, and S2_R70 to a synchronization timeout. A parent code or R255 still requires current-run log evidence for the specific root cause; historical logs must not override it.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s2-disk-partition-file-data-synchronization-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s2-disk-partition-file-data-synchronization-error",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T09:42:50+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "084edb80f1e6f090ae678ae7abc6409dd538e7313ff66b7a99fce0b70f0baa6b",
+          "normalized_sha256": "b8f4834b7a4cd28bd3e68c79fe8a75b2b57b34b6ce973735cbdeee02c4c71a91",
+          "section_path": [
+            "出错提示S2磁盘分区文件数据同步出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.40445f6ea29a",
+      "knowledge_sha256": "d1714648673bbd77c79725fcdc0165bbd537b7947014603460a1c5b11f1d0fc0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移服务器后生成的镜像创建的实例为何不能启动",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "network"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移服务器后生成的镜像创建的实例为何不能启动"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d1714648673bbd77c79725fcdc0165bbd537b7947014603460a1c5b11f1d0fc0",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移服务器后，生成的镜像创建的实例不能启动的问题描述、问题原因及其解决方案。\n问题描述\n使用SMC迁移服务器后，生成的镜像创建的实例不能启动。\n问题原因\n创建I/O优化的实例时，源服务器未安装virtio驱动。\n源系统引导配置不正确。\n源服务器系统为内核版本较低的CentOS 5或者Debian 7，且自带的GRUB程序版本低于1.99。\nECS神龙环境不兼容部分旧版本操作系统。\n解决方案\n您需要进行下列检查：\n检查驱动。\n创建I/O优化的实例时，请确保源服务器已经安装virtio驱动。更多信息，请参见安装virtio驱动。\n检查源系统引导配置是否正确。\n如果您的源服务器系统是内核版本较低的CentOS 5或者Debian 7，而且自带的GRUB程序版本低于1.99，同时在ECS控制台远程连接实例发现开机界面如下所示。您需要升级GRUB系统引导程序至1.9版本以上后，重新迁移。升级GRUB的具体操作，请参见如何为Linux服务器安装GRUB？。引导配置异常时，启动界面输出示例：\nECS神龙环境不兼容部分旧版本操作系统：具体旧版本操作系统及解决方案，请参见，如何解决实例迁移后的宕机问题？。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-why-cannot-the-instance-created-by-the-image-generated-after-the-linux-server-is-migrated-be-started",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/why-cannot-the-instance-created-by-the-image-generated-after-the-linux-server-is-migrated-be-started",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T09:42:42+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "520b825c61c7d3c89f19b7f25c1b921dd1dc9fb179cfc711e7af6b4ed4a6610b",
+          "normalized_sha256": "f7adb44715f827188cc5413f087d0458b9036028b2292cf2e26f0fd7e29ad794",
+          "section_path": [
+            "迁移服务器后生成的镜像创建的实例为何不能启动"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.410a2ef363ce",
+      "knowledge_sha256": "962bc16b79199659a1650afd0ffa68b08231f3cadab9041023490e16425c14d0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "global",
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "通过命令行导入Windows迁移源,命令执行失败",
+      "kind": "symptom",
+      "topics": [
+        "network",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "general",
+        "in_migration"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "通过命令行导入Windows迁移源,命令执行失败"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "962bc16b79199659a1650afd0ffa68b08231f3cadab9041023490e16425c14d0",
+        "zh-CN": {
+          "text": "本文主要介绍通过命令行导入Windows迁移源时，命令执行失败的问题描述、问题原因及其解决方案。\n问题描述\n通过命令行导入Windows迁移源时，命令执行失败。\n问题原因\n可能原因如下：\n源服务器访问OSS失败。\nSSL证书、TLS版本、代理、防火墙等问题都可能导致无法建立安全的SSL/TLS连接。\n解决方案\n请根据报错提示，选择对应的解决方案：\n报错提示“无法连接到远程服务器”\n请检查源服务器的网络环境，如防火墙、代理等，确保源服务器能正常访问命令中的OSS链接地址。\n报错提示“请求被中止：未能创建SSL/TLS安全通道”\n将命令中的https替换为http后，重新执行命令行命令。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-how-to-resolve-the-failure-of-command-execution-when-importing-windows-migration-source-through-command-line",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/how-to-resolve-the-failure-of-command-execution-when-importing-windows-migration-source-through-command-line",
+          "source_path": null,
+          "source_updated_at": "2025-04-18T01:51:23+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "47e8c14b1d9bb6708e62ea170f31dd436f3a40331d550cce340b769c0b5a4300",
+          "normalized_sha256": "91cd1bc9cac6277443b6a2a169bdf8baa12bb66bca61a45d8767903cfbd47feb",
+          "section_path": [
+            "通过命令行导入Windows迁移源,命令执行失败"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.4445a37f7371",
+      "knowledge_sha256": "bd22f907c06022fc611534d59d605db259ef091272ffbaafbc9f774fa52bd18d",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S11目标实例中转服务网络连接出错",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "S11",
+        "S11_U28",
+        "S11_U56",
+        "S11_U6",
+        "S11_U7"
+      ],
+      "aliases": [
+        "出错提示S11目标实例中转服务网络连接出错",
+        "S11目标实例中转服务网络连接出错",
+        "S11",
+        "S11_U28",
+        "S11_U56",
+        "S11_U6",
+        "S11_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "bd22f907c06022fc611534d59d605db259ef091272ffbaafbc9f774fa52bd18d",
+        "zh-CN": {
+          "text": "S11表示源端连接目标实例中转服务失败，通常涉及目标实例或中转服务状态以及8080端口连通性。应核查目标实例状态、安全组、云防火墙、源端网络、DNS或hosts、代理及公网或私网链路。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S11 indicates that the source cannot connect to the target transit service, usually involving target-instance or transit-service state and port 8080 connectivity. Check target-instance state, security groups, Cloud Firewall, source networking, DNS or hosts configuration, proxy settings, and the selected public or private path.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-prompt-target-instance-transit-service-network-connection-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-prompt-target-instance-transit-service-network-connection-error",
+          "source_path": null,
+          "source_updated_at": "2025-09-18T05:52:40+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "1ca006e0019266f703783e62fe4f0c8fb0ff8f1e10b62cc82141d6848a4b5a4d",
+          "normalized_sha256": "d63d62cee480d2e08bf0a9d1dce01731c980a6474939f160a9168520285e73c6",
+          "section_path": [
+            "出错提示S11目标实例中转服务网络连接出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.4d2cffd213af",
+      "knowledge_sha256": "490864c7ac45d83ddd27285d20fa3b2c43fa32b543df687b0d9ed88490cf4265",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S4目标磁盘分区初始化出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S4",
+        "S4_105",
+        "S4_U28",
+        "S4_U56",
+        "S4_U6",
+        "S4_U7"
+      ],
+      "aliases": [
+        "出错提示S4目标磁盘分区初始化出错",
+        "S4目标磁盘分区初始化出错",
+        "S4",
+        "S4_105",
+        "S4_U28",
+        "S4_U56",
+        "S4_U6",
+        "S4_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "490864c7ac45d83ddd27285d20fa3b2c43fa32b543df687b0d9ed88490cf4265",
+        "zh-CN": {
+          "text": "S4表示目标磁盘分区初始化失败。S4_105指向目标磁盘空间不足，需要重新核对目标分区总量与磁盘头开销；S4_U28、S4_U7、S4_U56和S4_U6指向目标中转服务或8080端口问题。磁盘或任务参数变更必须返回既有计划与确认流程。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S4 indicates target disk-partition initialization failure. S4_105 points to insufficient target-disk capacity and requires checking the total target partitions plus disk-header overhead. S4_U28, S4_U7, S4_U56, and S4_U6 point to target transit-service or port 8080 problems. Disk or job-parameter changes must return to the existing planning and confirmation workflow.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s4-target-disk-partition-initialization-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s4-target-disk-partition-initialization-error",
+          "source_path": null,
+          "source_updated_at": "2025-06-05T14:52:21+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "b80d91d1d87646d225365a2f7bc6e0941a3d47afb115fdba1d017986ad4992fc",
+          "normalized_sha256": "7575d2c6fcc9eaf28da799d00213a6dfb92bcc6a6f1a27a5ce2f879ac3ee3690",
+          "section_path": [
+            "出错提示S4目标磁盘分区初始化出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.54fcc69f0444",
+      "knowledge_sha256": "e368d20681e59df82a8d4eca72c1a41ec1ad72f3443f9f361f96e3780ecc7a85",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.Snapshot.CreateFailed",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "permission",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Client.Snapshot.CreateFailed"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.Snapshot.CreateFailed",
+        "Client.Snapshot.CreateFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "e368d20681e59df82a8d4eca72c1a41ec1ad72f3443f9f361f96e3780ecc7a85",
+        "zh-CN": {
+          "text": "Client.Snapshot.CreateFailed表示块复制快照创建失败。Windows应核查分区空间、VSS或卷影副本限制与安全软件影响；Linux应核查内存、分区空间、快照设备和IO调度器证据。任何清理或配置变更都必须使用现有受控修复。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.Snapshot.CreateFailed indicates failure to create a block-replication snapshot. On Windows, check partition space, VSS or shadow-copy limits, and security-software interference. On Linux, check memory, partition space, snapshot-device state, and I/O-scheduler evidence. Any cleanup or configuration change must use an existing controlled repair.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-snapshot-createfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-snapshot-createfailed",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T03:27:28+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2bae4988c2d9c6694e12997eb93ad9b60d057523dc7ab970565b5c645821fe14",
+          "normalized_sha256": "9e39528fdf67df937a77dfd7a1b2e853852d617a31c43282e78556d80688b3f2",
+          "section_path": [
+            "服务器迁移出错提示Client.Snapshot.CreateFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.609bd2b509b3",
+      "knowledge_sha256": "e5d5f93076b750024f23740c5307cf4762bf5cc17ac4b93bcadcbbc7d2484875",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.SystemConfigure.Grub2InstallFailed",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "disk"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "Client.SystemConfigure.Grub2InstallFailed"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.SystemConfigure.Grub2InstallFailed",
+        "Client.SystemConfigure.Grub2InstallFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "e5d5f93076b750024f23740c5307cf4762bf5cc17ac4b93bcadcbbc7d2484875",
+        "zh-CN": {
+          "text": "Client.SystemConfigure.Grub2InstallFailed表示目标磁盘安装GRUB 2引导失败。应先使用当前运行的p2vstool日志确认缺失模块对应的引导架构，再选择已支持的受控GRUB修复；不得根据错误标题直接安装软件包或执行主机命令。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.SystemConfigure.Grub2InstallFailed indicates failure to install GRUB 2 on the target disk. Use current-run p2vstool log evidence to identify the boot architecture and missing module before selecting a supported controlled GRUB repair. Do not install packages or execute host commands based only on the error title.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-systemconfigure-grub2installfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-systemconfigure-grub2installfailed",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:42:13+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "cd6349c4189a62b932c5c161fea182a62ae45858793d4692c99f71901d24d53a",
+          "normalized_sha256": "9ba2eaf6d640343cf6d8682e18120e4c75c9eff66d63813d33a2fb8820518a7d",
+          "section_path": [
+            "服务器迁移出错提示Client.SystemConfigure.Grub2InstallFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.70cb1eeb614c",
+      "knowledge_sha256": "4d79c6bacd9b0e49b19fccdd1a75f13454aa7cf85bab93a6c77b94f6161e45fc",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "启动Others Linux实例后,网络服务不正常",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "post_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "启动Others Linux实例后,网络服务不正常"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4d79c6bacd9b0e49b19fccdd1a75f13454aa7cf85bab93a6c77b94f6161e45fc",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移后，启动Others Linux实例后，网络服务不正常的问题描述、问题原因及其解决方案。\n问题描述\n使用SMC迁移后，启动Others Linux实例后，网络服务不正常。\n问题原因\n如果是非主流的Linux系统，可能会被识别为Others Linux类型。迁移后生成的自定义镜像所创建的实例，阿里云不会对该自定义镜像所创建的实例做任何配置工作，包括相关网络配置和SSH配置等。\n解决方案\n您需要自行修改系统相关网络配置。自2018年03月31日开始，SMC客户端生成的镜像网络配置有变化，默认以DHCP（Dynamic Host Configuration Protocol）的方式获取IP地址。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-what-is-the-reason-why-the-network-service-is-abnormal-after-starting-the-others-linux-instance",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/what-is-the-reason-why-the-network-service-is-abnormal-after-starting-the-others-linux-instance",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T11:26:33+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "d155757b65b29a6e7dbf923950a8f9cdcbd832888183972eaecb238307fb5420",
+          "normalized_sha256": "db14f17873491e14775077caabb760f38a18745a4bdfa140a2572dd8ce042a72",
+          "section_path": [
+            "启动Others Linux实例后,网络服务不正常"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.7af27505aee8",
+      "knowledge_sha256": "28ea40b1e2721a8a6c6274c0310539d911a908c7f2be82492732f86b483e7f2c",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S5目标磁盘系统配置出错",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "disk",
+        "network",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [
+        "S5",
+        "S5_204",
+        "S5_205",
+        "S5_206",
+        "S5_207",
+        "S5_U28",
+        "S5_U56",
+        "S5_U6",
+        "S5_U7"
+      ],
+      "aliases": [
+        "出错提示S5目标磁盘系统配置出错",
+        "S5目标磁盘系统配置出错",
+        "S5",
+        "S5_204",
+        "S5_205",
+        "S5_206",
+        "S5_207",
+        "S5_U28",
+        "S5_U56",
+        "S5_U6",
+        "S5_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "28ea40b1e2721a8a6c6274c0310539d911a908c7f2be82492732f86b483e7f2c",
+        "zh-CN": {
+          "text": "S5表示目标磁盘系统配置失败。S5_204至S5_207涉及GRUB配置、安装、Legacy或安全引导兼容性；S5_U28、S5_U7、S5_U56和S5_U6涉及目标中转服务或8080端口。应先用当前日志和子码定界，再进入已支持的受控修复或人工边界。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S5 indicates target-disk system configuration failure. S5_204 through S5_207 involve GRUB configuration, installation, Legacy, or secure-boot compatibility. S5_U28, S5_U7, S5_U56, and S5_U6 involve the target transit service or port 8080. Use the current log and subcode to narrow the cause before entering a supported controlled repair or manual boundary.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s5-target-disk-system-configuration-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s5-target-disk-system-configuration-error",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:25:37+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "86aa550bc16ecf5c1c00f1ece50021c20681ed86373f652a5f35cfcb246b02d9",
+          "normalized_sha256": "b391d0735fa79cbf80dd75001aeff54317b95e54cf54e70e1b3d724cb5eeea46",
+          "section_path": [
+            "出错提示S5目标磁盘系统配置出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.7fb50c30fdc2",
+      "knowledge_sha256": "6150e98c673d576a25b905915c65675a08a9d7ded5aa69d5bb3f3445ac0abfda",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S3磁盘分区数据同步出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "snapshot",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S3",
+        "S3_F30",
+        "S3_F32",
+        "S3_F4",
+        "S3_F40",
+        "S3_F6",
+        "S3_F70"
+      ],
+      "aliases": [
+        "出错提示S3磁盘分区数据同步出错",
+        "S3磁盘分区数据同步出错",
+        "S3",
+        "S3_F30",
+        "S3_F32",
+        "S3_F4",
+        "S3_F40",
+        "S3_F6",
+        "S3_F70"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "6150e98c673d576a25b905915c65675a08a9d7ded5aa69d5bb3f3445ac0abfda",
+        "zh-CN": {
+          "text": "S3表示块级分区数据同步失败。S3_F30、S3_F32和S3_F6指向源端读取或快照设备异常，S3_F4指向网络中断，S3_F40指向8703端口不通，S3_F70指向同步卡住或超时。应按真实叶子码核查快照或网络证据。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S3 indicates block-level partition data synchronization failure. S3_F30, S3_F32, and S3_F6 point to source reads or snapshot-device problems, S3_F4 to a network interruption, S3_F40 to failed port 8703 connectivity, and S3_F70 to stalled or timed-out synchronization. Check snapshot or network evidence according to the real leaf code.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tips-s3-disk-partition-data-synchronization-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tips-s3-disk-partition-data-synchronization-error",
+          "source_path": null,
+          "source_updated_at": "2025-03-18T07:01:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2dce21a15f46752be954ca8607b5ae92e89596332acd4378ea6a61049a7dc7ff",
+          "normalized_sha256": "ae128af160f41f71f405f495b10aa5d81a6ef1185be170f2bc48995ed3f5981a",
+          "section_path": [
+            "出错提示S3磁盘分区数据同步出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.87068ea40409",
+      "knowledge_sha256": "2b094a6118be0723574f6b42efa3cc4e0eb616c27c5da76c46aadef3a3c3be78",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示Client.SystemConfigure.RootNotFound",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Client.SystemConfigure.RootNotFound"
+      ],
+      "aliases": [
+        "出错提示Client.SystemConfigure.RootNotFound",
+        "Client.SystemConfigure.RootNotFound"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "2b094a6118be0723574f6b42efa3cc4e0eb616c27c5da76c46aadef3a3c3be78",
+        "zh-CN": {
+          "text": "Client.SystemConfigure.RootNotFound表示目标磁盘系统配置时无法定位根文件系统，常见原因是源端boot或etc目录缺失或文件系统损坏。应先取得目录与文件系统的受控分析证据；确认损坏时进入人工修复边界，不能从标题直接执行主机命令。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.SystemConfigure.RootNotFound means that target-disk configuration cannot locate the root filesystem, commonly because the source boot or etc directory is missing or the filesystem is damaged. Obtain controlled directory and filesystem analysis evidence first. Confirmed corruption requires a manual repair boundary; do not execute host commands from the title alone.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-systemconfigure-rootnotfound",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-systemconfigure-rootnotfound",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:37:02+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "4b3c5c4b44444e72272b9930a2bc293217d82614662c94092f6996f39096c8e2",
+          "normalized_sha256": "d0d0ac22cb772f30f322e18af815b64f9e3baf4f86eebd6880d41fa78098e867",
+          "section_path": [
+            "出错提示Client.SystemConfigure.RootNotFound"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.8aea99eb038f",
+      "knowledge_sha256": "43bfa1fae07ad15b8bbdaa0a8012cdf2b6b10c6a0c34b339a4807869b0cf9c1e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.InitPartition.InsufficientSpace",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Client.InitPartition.InsufficientSpace"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.InitPartition.InsufficientSpace",
+        "Client.InitPartition.InsufficientSpace"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "43bfa1fae07ad15b8bbdaa0a8012cdf2b6b10c6a0c34b339a4807869b0cf9c1e",
+        "zh-CN": {
+          "text": "Client.InitPartition.InsufficientSpace表示目标磁盘容量不足以初始化全部目标分区及磁盘头开销。应重新核对目标分区总量和目标磁盘大小；扩容或重建任务属于独立资源或任务变更，必须返回既有计划与确认流程。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.InitPartition.InsufficientSpace means that the target disk cannot hold all configured target partitions plus disk-header overhead. Recheck the total target partitions and target-disk size. Disk expansion or job recreation is a separate resource or job change and must return to the existing planning and confirmation workflow.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-initpartition-insufficientspace",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-initpartition-insufficientspace",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:39:29+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "9bbd0d5c66787a6bc03e2a30f4b241b7f720eed67cfa07cb5e59977ef6ce6428",
+          "normalized_sha256": "72ce9058e290a8f7dc60baff005a6967a4e219b70088f230ee7220d32633ff2e",
+          "section_path": [
+            "服务器迁移出错提示Client.InitPartition.InsufficientSpace"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.90777d6adc71",
+      "knowledge_sha256": "aa5a7fb1aa1203c32960fe3e14da145552455bb0bcb1534593b191bb2933e0bb",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "文件权限异常或部分系统菜单目录显示语言不统一",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "permission"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "文件权限异常或部分系统菜单目录显示语言不统一"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "aa5a7fb1aa1203c32960fe3e14da145552455bb0bcb1534593b191bb2933e0bb",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移Windows服务器后，启动实例发现文件权限异常或部分系统菜单目录显示语言不统一的问题描述、问题原因及其解决方案。\n问题描述\n迁移Windows服务器后，启动实例发现文件权限异常或部分系统菜单目录显示语言不统一。\n问题原因\n迁移后文件系统权限修复操作未完成。\n解决方案\n您需要等待文件系统权限修复操作成功完成。更多信息，请参见迁移Windows服务器后怎么检查系统？。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-how-to-solve-the-problem-of-abnormal-file-permissions-or-inconsistent-display-languages-in-some-system-menu-directories-when-starting-the-instance-after-migrating-the-windows-server",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/how-to-solve-the-problem-of-abnormal-file-permissions-or-inconsistent-display-languages-in-some-system-menu-directories-when-starting-the-instance-after-migrating-the-windows-server",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:26:21+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "ec4e551d25b8553fee65720d9724d5d3ac08e0732708030c61d6360fa55ad0b7",
+          "normalized_sha256": "d529b0326b8b59d951d3a5c9f9e0d052735a740017bd92444d774a8eced4d3bb",
+          "section_path": [
+            "文件权限异常或部分系统菜单目录显示语言不统一"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.98c50827881e",
+      "knowledge_sha256": "033c170001fda4bd864db270a178f6d829f31bbd5054edcbb37663987944ba0c",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Customer.Client.Network.ResolveHostFailed",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "network"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Customer.Client.Network.ResolveHostFailed"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Customer.Client.Network.ResolveHostFailed",
+        "Customer.Client.Network.ResolveHostFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "033c170001fda4bd864db270a178f6d829f31bbd5054edcbb37663987944ba0c",
+        "zh-CN": {
+          "text": "Customer.Client.Network.ResolveHostFailed表示源端无法解析错误信息中的域名。应确认失败域名，并核查源端DNS配置、防火墙、代理及网络路径是否允许解析和访问该域名；修改DNS等主机配置必须使用已有受控修复。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Customer.Client.Network.ResolveHostFailed means that the source cannot resolve the hostname shown in the error. Identify that hostname, then check source DNS configuration, firewall and proxy settings, and whether the network path permits name resolution and access. DNS or other host-configuration changes must use an existing controlled repair.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-customer-client-net-work-resolvehostfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/customer-client-net-work-resolvehostfailed",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:39:02+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "2a14f71227a7fe38c79023a8e54622eda2b907cf47798e1f6c6f0b3215e3e285",
+          "normalized_sha256": "f18db6ba88bd5a95dbb5d8d7b9a255413e0f531d4a323a866b3a26f8dc5350c4",
+          "section_path": [
+            "服务器迁移出错提示Customer.Client.Network.ResolveHostFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.9c7f9d97e251",
+      "knowledge_sha256": "f3960c833bb1f781fd829f417aa8b15510507cd5379bb2fa2d5707017e346485",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "SMC服务器迁移出错提示Client.Block.AbnormalTermination",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "snapshot",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Client.Block.AbnormalTermination"
+      ],
+      "aliases": [
+        "SMC服务器迁移出错提示Client.Block.AbnormalTermination",
+        "Client.Block.AbnormalTermination"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f3960c833bb1f781fd829f417aa8b15510507cd5379bb2fa2d5707017e346485",
+        "zh-CN": {
+          "text": "Client.Block.AbnormalTermination表示源端块复制传输组件崩溃或被系统终止。Windows应结合当前崩溃日志核查VSS读取和至少500 MB可用内存；Linux应核查当前崩溃证据和至少300 MB可用内存。历史崩溃日志不能覆盖本次运行。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.Block.AbnormalTermination means that the source block-transfer component crashed or was terminated. On Windows, correlate current crash logs with VSS reads and at least 500 MB of available memory. On Linux, check current crash evidence and at least 300 MB of available memory. Historical crash logs must not override the current run.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-block-abnormaltermination",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-block-abnormaltermination",
+          "source_path": null,
+          "source_updated_at": "2025-07-09T02:00:26+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c39b45346f6f74358eae03bdd70d24cd0483cb1ee76a560508482d871d1d7640",
+          "normalized_sha256": "4b0fa03274519b4c96cb9cdafc06486144d570526ed499dc8396c39b1d961021",
+          "section_path": [
+            "SMC服务器迁移出错提示Client.Block.AbnormalTermination"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.9e0ba1d51544",
+      "knowledge_sha256": "dce6004cbbbad05c759c42f57131a06183d1a1f5150ebaea571d8323c57426d5",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移Linux服务器后,启动实例后发现原数据盘目录下没有数据",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "data_consistency"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Linux服务器后,启动实例后发现原数据盘目录下没有数据"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "dce6004cbbbad05c759c42f57131a06183d1a1f5150ebaea571d8323c57426d5",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移Linux服务器后，启动实例后发现原数据盘目录下没有数据的问题描述、问题原因及其解决方案。\n问题描述\n迁移Linux服务器后，启动实例后发现原数据盘目录下没有数据。\n问题原因\n迁移带有数据盘的Linux服务器后，启动实例时默认不挂载数据盘。\n解决方案\n您可以在启动ECS实例后运行ls /dev/vd命令查看数据盘设备，根据实际需要手动挂载，并编辑/etc/fstab配置开机自动挂载。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-after-migrating-the-linux-server-how-to-solve-the-problem-when-starting-the-instance-and-finding-that-there-is-no-data-in-the-original-data-disk-directory",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/after-migrating-the-linux-server-how-to-solve-the-problem-when-starting-the-instance-and-finding-that-there-is-no-data-in-the-original-data-disk-directory",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T11:26:25+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "a3ca8bfb9013df7d5c9ad2e58fd007de8d7b48ec0b3dad1eebc77dd69476a5c1",
+          "normalized_sha256": "67aefebba8731427a196afb26510b001c7ae206bbb1504fdc974e7559edf032f",
+          "section_path": [
+            "迁移Linux服务器后,启动实例后发现原数据盘目录下没有数据"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.a374b2b6457c",
+      "knowledge_sha256": "856a4311fd784b57bae06e6ff7d4a20c331884af198d715dbf72176eadd798bf",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Customer.Client.Rsync.InsufficientSpace",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Customer.Client.Rsync.InsufficientSpace"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Customer.Client.Rsync.InsufficientSpace",
+        "Customer.Client.Rsync.InsufficientSpace"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "856a4311fd784b57bae06e6ff7d4a20c331884af198d715dbf72176eadd798bf",
+        "zh-CN": {
+          "text": "Customer.Client.Rsync.InsufficientSpace表示目标分区大小小于源分区实际数据量。应使用源端分析和任务配置的确定性数据重新核对容量；调整磁盘或重建任务必须返回既有计划、费用和确认门禁。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Customer.Client.Rsync.InsufficientSpace means that a target partition is smaller than the source partition's actual data. Recheck capacity using deterministic source-analysis and job-configuration data. Disk changes or job recreation must return to the existing planning, cost, and confirmation gates.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-customer-client-rsync-insufficientspace",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/customer-client-rsync-insufficientspace",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:38:35+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "a031b363d08d0716a3be5b2fb0f4ec6617f6e74f1a01debde317c3c0e206cacb",
+          "normalized_sha256": "efbc763765f4236a67240ee471228cefe3a4af5d70c79ff74dac288ff0a2fbc9",
+          "section_path": [
+            "服务器迁移出错提示Customer.Client.Rsync.InsufficientSpace"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.ab5a7611f7c1",
+      "knowledge_sha256": "3a901f4e40733e766be3ada495108df1acac3edd9e8f7e5742b61ed47bd95d3f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移Windows服务器后,启动实例被提示需要激活Windows",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "permission"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Windows服务器后,启动实例被提示需要激活Windows"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "3a901f4e40733e766be3ada495108df1acac3edd9e8f7e5742b61ed47bd95d3f",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移Windows服务器后，启动实例被提示需要激活Windows的问题描述、问题原因及其解决方案。\n问题描述\n迁移Windows服务器后，启动实例被提示需要激活Windows。\n问题原因\n将Windows迁移至云平台后，由于底层的硬件发生改变，导致Windows序列号失效，需要重新激活。\n解决方案\n1.\n远程登录Windows实例。\n2.\n在微软KMS Client Keys页面查询到Windows服务器对应的KMS Client Key，例如：xxxx-xxxx-xxxx-xxxx-xxxx。\n3.\n使用管理员权限打开命令行工具，依次运行以下命令。\n4.\n使用KMS激活Windows。具体操作，请参见如何使用KMS域名激活VPC网络中的Windows实例。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-after-migrating-the-windows-server-how-to-solve-the-problem-that-the-startup-instance-is-prompted-to-activate-windows",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/after-migrating-the-windows-server-how-to-solve-the-problem-that-the-startup-instance-is-prompted-to-activate-windows",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T09:54:33+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "6cb6a46b65a9667b7e88e291596222f39044354f40507701bd34b61c6b1cad29",
+          "normalized_sha256": "24f1decd98cc0c2607746617cdeace4b8f94117f585a39e0a9d97e40f8bf1128",
+          "section_path": [
+            "迁移Windows服务器后,启动实例被提示需要激活Windows"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.b268612e0868",
+      "knowledge_sha256": "29b6a6eb56a45675c50889091821278646d6b43ffa5951beca609578b7932635",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S10磁盘分区文件数据同步测试出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S10",
+        "S10_R1",
+        "S10_R255"
+      ],
+      "aliases": [
+        "出错提示S10磁盘分区文件数据同步测试出错",
+        "S10磁盘分区文件数据同步测试出错",
+        "S10",
+        "S10_R1",
+        "S10_R255"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "29b6a6eb56a45675c50889091821278646d6b43ffa5951beca609578b7932635",
+        "zh-CN": {
+          "text": "S10表示文件级分区数据同步测试失败。S10_R255指向源端到目标实例8703端口不通，S10_R1指向rsync版本或ACL能力不支持。R255仍应结合当前运行日志确认，修复后必须通过原JobId的演练重试确认边界。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S10 indicates a file-level partition data synchronization test failure. S10_R255 points to failed source-to-target connectivity on port 8703, while S10_R1 points to an unsupported rsync version or ACL capability. R255 still requires current-run log correlation, and any later test-run retry must use the existing confirmation boundary on the same JobId.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tips-s10-disk-partition-file-data-synchronization-test-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tips-s10-disk-partition-file-data-synchronization-test-error",
+          "source_path": null,
+          "source_updated_at": "2026-05-20T16:36:54+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "442c53845b675b8558125b1fa42ca4b6ed52b9ecb4d8b1c1555533a3de40a299",
+          "normalized_sha256": "2279e0a93ba2dbbed8d78a5b7d7e0a2954abea8798697371958eae7d62c16f6c",
+          "section_path": [
+            "出错提示S10磁盘分区文件数据同步测试出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.b547df9c0e85",
+      "knowledge_sha256": "071c8adbba92e067c6bfd15fff684b5d0ef9b1062e09677483553850dfc42639",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "配置Xen驱动不生效",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "network",
+        "permission"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "配置Xen驱动不生效"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "071c8adbba92e067c6bfd15fff684b5d0ef9b1062e09677483553850dfc42639",
+        "zh-CN": {
+          "text": "对于专有网络已经不使用Xen驱动，在一些比较老的镜像中可能还残留Xen驱动，可能会导致实例启动异常。可以在注册表中对Xen驱动进行配置，使Xen驱动不生效。\n1.\n登录制作镜像文件的源服务器。\n2.\n打开注册表。\n以Windows 10为例，在任务栏的搜索框中输入regedit，按Enter即可打开注册表。\n3.\n打开对应的注册表项。\n注册表路径为HKEYLOCALMACHINE\\SYSTEM\\ControlSet001\\Services\\XenPCI\\Parameters。\n4.\n修改注册表hidedevices属性的值，将其置为空。\n修改注册表",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-windows-image-check-remediation",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/solutions-to-issues-detected-in-windows-images",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T12:51:49+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c31f7e5f9c6b869dc5ca2b4fbf7e4194d4b5a6591fa8f43206cce6be1c389184",
+          "normalized_sha256": "1e7b5a056702aeeef04a741462dfde9d3945d1278eab8cdab290e798a0153e6d",
+          "section_path": [
+            "配置Xen驱动不生效"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.c16ccc6abcf2",
+      "knowledge_sha256": "d072e6e154094e1ceedac9018bb4fc2c43028f2c1065a56116940077dbf2b034",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk",
+          "os"
+        ],
+        "families": [
+          "agent_based",
+          "os_migration"
+        ],
+        "job_types": [
+          0,
+          1,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移后数据一致性问题",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "client",
+        "data_consistency",
+        "disk",
+        "network",
+        "permission",
+        "snapshot",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "post_migration",
+        "pre_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移后数据一致性问题"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d072e6e154094e1ceedac9018bb4fc2c43028f2c1065a56116940077dbf2b034",
+        "zh-CN": {
+          "text": "本文介绍服务器迁移前后发生的数据和系统配置变更问题，并提供调整指引。\nLinux实例迁移后的数据一致性问题\n系统配置变更问题\n以下变更是SMC为了迁移后的服务器能够在ECS上正常运行的修改，不影响源系统业务。\n自动变更项\n|\n原因\n修复引导文件\n|\n涉及文件：/boot/grub/grub.conf或/boot/grub/grub.cfg或/boot/grub2/grub.cfg\n主要为替换系统盘UUID，使操作系统能够识别并从系统盘中启动。\n修复自动挂载配置文件\n|\n涉及文件：etc/fstab\n使数据盘在实例启动后能被正确识别和自动挂载。\n禁用SELinux\n|\n涉及文件：/etc/selinux/config\n为防止应用程序因SELinux的严格访问机制无法启动，禁用SELinux。\n> 如果业务有要求，可以在迁移完成后，根据实际情况评估并重新开启。\n修复cloud-init配置\n|\n涉及文件：/etc/cloud/cloud.cfg\n使迁移后实例能够接收和执行云平台的初始化配置。\n重建initramfs\n|\n涉及文件：/boot/initramfs.img\n为系统安装云环境必需的驱动，如virtio驱动。\n安装依赖模块\n|\n为保证块复制正常启用，将安装块复制组件依赖项：gcc、make。\n安装并运行SMC客户端\n|\nSMC客户端默认安装目录：/smc。\n需要手动修改的配置项。\n问题\n|\n原因\n无法利用ssh工具远程登录实例。\n|\n因为SMC会直接复制源服务器的网卡配置文件，可能导致迁移后，网卡名不满足阿里云 ECS 内部默认的网卡设备名要求（通常为eth0、eth1等形式），影响网络启动。需要手动修改并重启服务。\n以将源网卡名ens192改为eth0为例，请根据实际情况进行修改：\n1.\n登录迁移后的ECS实例。\n> 若您为迁移至镜像，请先使用自定义镜像或共享镜像创建实例。\n1.\n访问ECS控制台-实例。在页面左侧顶部，选择目标资源所在的资源组和地域。\n2.\n进入目标实例详情页，单击远程连接，选择通过Workbench远程连接。根据页面提示登录，进入终端页面。\n2.\n运行cd /etc/sysconfig/network-scripts/进入网卡配置目录。\n3.\n找到网卡配置文件ifcfg-ens192，利用受控操作已省略重新命名配置文件。\n4.\n运行sudo vi ifcfg-eth0，将其中的DEVICE参数修改为eth0，BOOTPROTO修改为dhcp后，保存退出。\n5.\n重启网络服务，使配置生效。\n操作系统\n|\n重启服务命令\nAlibaba Cloud Linux 2\nCentOS 7\nRed Hat 7\nAnolis 7\nSUSE Linux 11/12/15\nOpenSUSE 15/42\n|\n受控操作已省略\n或受控操作已省略\nCentOS 6\nRed Hat 6\n|\n受控操作已省略\nAlibaba Cloud Linux 3\nCentOS 8\nRed Hat 8\nAnolis 8\nFedora 33/34/35\n|\n受控操作已省略或sudo reboot\nUbuntu 18/20/22\nDebian 12\n|\nsudo netplan apply\nUbuntu 14/16\nDebian 8/9/10/11\n|\n受控操作已省略或sudo reboot\n主机名发生变化。\n|\n迁移后，主机名会发生变化，您可重新配置。\n使用原有密码无法登录。\n|\n迁移后密码会被修改。\n迁移至镜像：使用自定义镜像或共享镜像创建实例时，在购买页登录凭证中可自定义登录密码。\n迁移至ECS实例：重置密码。\n存储与数据变更问题\n问题\n|\n原因\n磁盘设备名称变更\n|\n跨盘的LVM逻辑卷变为普通分区：SMC仅支持单盘的LVM结构的复制。对于多块磁盘的卷组（VG）或逻辑卷（LV），无法保留原有LVM结构，其上的逻辑卷（例如 /dev/mapper/test-lvm1）将作为整体，迁移为云盘上的一个普通分区（例如 /dev/vdb1）。数据会被保留。\n源服务器存储设备名称为NVMe、sda类型的，如果迁移到阿里云NVMe驱动实例，迁移后变为NVMe类型；迁移到阿里云virtio驱动实例，迁移后变为vda类型。属于正常现象，不影响使用。\ndu 命令查看的大小小于ls -l 显示的大小\n|\nSMC 迁移默认采用 --sparse 优化选项，这使得目标实例上的稀疏文件（逻辑大小很大，但实际并未占用同等的存储空间）只占用必要的物理空间，不影响正常使用。\n> 如果需要完整复制稀疏文件，可以修改clientdata的sync.options填入\"--no-S\"重新迁移解决。\n迁移后数据不一致\n|\n迁移时业务未停止。\n在迁移期间如果业务仍在写入，迁移后可能会存在数据不一致的情况，建议您在迁移前停止对磁盘的写入操作，保证数据的一致性。\n设置了文件过滤规则。\n存在默认过滤不迁移的文件目录配置。\n临时文件未迁移。\nSMC不会迁移临时文件，包括虚拟内存文件、缓存文件、临时备份快照数据等。\n文件系统重建。\n使用文件复制进行迁移后会重建分区文件系统，文件系统node大小存储格式可能变化，因此迁移前后文件系统大小可能略有不同，约10%。\nDocker环境丢失\n|\n只有在块复制时，SMC才支持完整迁移Docker环境。块复制的注意事项请参见开启块复制需要注意哪些？\nWindows实例迁移后的数据一致性问题\n系统配置变更问题\nSMC 迁移后，新服务器的系统配置、Windows 共享连接等数据与源服务器保持一致。以下为迁移后可能需要关注的变更项及处理方式。\n问题\n|\n解决方案\n主机名发生变化。\n|\n迁移后，主机名会发生变化，您可重新配置。\n使用原有密码无法登录\n|\n迁移后密码会被修改。\n迁移至镜像：使用自定义镜像或共享镜像创建实例时，在购买页登录凭证中可自定义登录密码。\n迁移至ECS实例：重置密码。\n安装并运行SMC客户端\n|\nSMC客户端默认安装目录：C:\\smc。\n存储与数据变更问题\n问题\n|\n原因\n驱动器号发生变化\n|\n当实例首次启动时，会重新检测并按顺序分配驱动器号，可能导致与迁移前驱动器号不一致。可手动修改驱动器号。\n1.\n登录迁移后的ECS实例。\n> 若您为迁移至镜像，请先使用自定义镜像或共享镜像创建实例。\n1.\n访问ECS控制台-实例。在页面左侧顶部，选择目标资源所在的资源组和地域。\n2.\n进入目标实例详情页，单击远程连接，选择通过Workbench远程连接。选择连接方式为终端连接，输入账号和密码，登录图形化终端页面。\n2.\n在Windows Server桌面，右键单击开始图标图标，选择磁盘管理。\n3.\n在磁盘管理界面，右键单击目标卷名，在弹出菜单中选择更改驱动器号和路径。按照界面提示完成操作。\nGPT分区变为了MBR分区\n|\n此变更不会影响分区中的数据读写，为最大化兼容性，SMC在迁移小于2TiB数据盘时，会将其分区表格式从GPT分区重建为MBR分区。\n> 后续若有扩容至2TiB以上需求时需要转换分区为GPT分区。\n动态盘结构未被复制\n|\nWindows暂不支持复制动态盘结构，迁移后将变为普通磁盘分区。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-data-consistency-issues-after-migration",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/data-consistency-issues-after-migration",
+          "source_path": null,
+          "source_updated_at": "2026-08-19T05:31:12+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "cb490171eeaee2f5ceab9adb949ae39bb9dcfaefaf9035fc11e375cd16045620",
+          "normalized_sha256": "0ce844200c69137a3d740e00e146281cc9b5f00d4bd28ea03c0e3a8d403eb81c",
+          "section_path": [
+            "迁移后数据一致性问题"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.c4a106e91de2",
+      "knowledge_sha256": "1115d967adec010fd47b27e9529d62410aebd38df38ac2eb0add96fdb432b14d",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.Block.SyncStuck",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Client.Block.SyncStuck"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.Block.SyncStuck",
+        "Client.Block.SyncStuck"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "1115d967adec010fd47b27e9529d62410aebd38df38ac2eb0add96fdb432b14d",
+        "zh-CN": {
+          "text": "Client.Block.SyncStuck表示块级分区同步卡住并超时。应结合当前任务性能基线核查8703端口链路稳定性、源端带宽和SSL兼容性；任何传输参数变更都必须回到迁移方案流程，不得由诊断轮直接修改。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.Block.SyncStuck means that block-level partition synchronization stalled and timed out. Use the current job's performance baseline to check port 8703 path stability, source bandwidth, and SSL compatibility. Any transfer-parameter change must return to the migration-planning workflow and must not be made directly during diagnosis.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-block-syncstuck",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-block-syncstuck",
+          "source_path": null,
+          "source_updated_at": "2026-05-21T00:36:48+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "e74aa130ea641ad3d942ba1694e6fbc1e00567b8ddb606a2c0cc968b218463ed",
+          "normalized_sha256": "39b15dd3eb84d4b212dc4cbf6f4033cbbcac0435fdef7003304ad34a73f31366",
+          "section_path": [
+            "服务器迁移出错提示Client.Block.SyncStuck"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.c4ff1e61d01d",
+      "knowledge_sha256": "7f7f6fe85432ad5114643dd44ec07d0f113af537d9b337cd4edf72f59e7e9a38",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Customer.Client.Network.SyncConnectFailed",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Customer.Client.Network.SyncConnectFailed"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Customer.Client.Network.SyncConnectFailed",
+        "Customer.Client.Network.SyncConnectFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "7f7f6fe85432ad5114643dd44ec07d0f113af537d9b337cd4edf72f59e7e9a38",
+        "zh-CN": {
+          "text": "Customer.Client.Network.SyncConnectFailed表示源端建立数据同步连接失败，通常涉及目标实例8703端口、实例状态、安全组、云防火墙、源端或中间网络以及公网或私网链路。块复制公网模式还需结合证据核查SSL兼容性。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Customer.Client.Network.SyncConnectFailed means that the source failed to establish a data-synchronization connection. Check target port 8703, instance state, security groups, Cloud Firewall, the source and intermediate network, and the selected public or private path. For public block replication, also evaluate SSL compatibility from evidence.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-customer-client-net-work-syncconnectfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/customer-client-net-work-syncconnectfailed",
+          "source_path": null,
+          "source_updated_at": "2025-12-03T10:03:54+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "ca65545ab6dda3bc73cc7e26759b50dec2c8a43edc4957d75793c90de929cd72",
+          "normalized_sha256": "c9f7138bd5b1c59235f08b943aa3b3036c43c238febcda28e0d74aecc286a3bc",
+          "section_path": [
+            "服务器迁移出错提示Customer.Client.Network.SyncConnectFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.ce673425f7f6",
+      "knowledge_sha256": "41ff1754f6aa8dfc639a40973388abeaa952478e384a7459b9e446fab0eabfc7",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "vmware"
+        ],
+        "families": [
+          "agent_based",
+          "agentless"
+        ],
+        "job_types": [
+          0,
+          3
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "清理注册表残留驱动",
+      "kind": "symptom",
+      "topics": [
+        "boot",
+        "disk"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "清理注册表残留驱动"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "41ff1754f6aa8dfc639a40973388abeaa952478e384a7459b9e446fab0eabfc7",
+        "zh-CN": {
+          "text": "HKEYLOCALMACHINE\\SYSTEM\\CurrentControlSet\\Control注册表树包含了控制系统启动和设备某些方面的配置信息，而其中的Class子项包含了设备上注册的一些过滤驱动。如果这些过滤驱动实际已被删除但是注册表中的过滤驱动中还残留着，会导致实例启动异常，因此需要清理注册表的过滤驱动残留项。以下主要介绍如何手动清理磁盘类注册表中的残留项。\n1.\n登录制作镜像文件的源服务器。\n2.\n打开注册表。\n以Windows 10为例，在任务栏的搜索框中输入regedit，按Enter即可打开注册表。\n3.\n打开磁盘注册表项。\n磁盘注册表路径为HKEYLOCALMACHINE\\SYSTEM\\ControlSet001\\Control\\Class\\{4d36e967-e325-11ce-bfc1-08002be10318}。\n4.\n确认并删除残留驱动。\n1.\n查看UpperFilter属性的值，确认系统是否有残留的驱动。\n如果对应的驱动在镜像中已经不存在（在C:\\Windows\\System32\\drivers中查看），但在UpperFilters中还残留着，表示系统有残留驱动。\n2.\n在UpperFilters中删除残留驱动名称。\n警告\n请您谨慎执行该操作，务必确认该驱动不是系统自带驱动，避免误删除驱动导致系统异常。\n例如，partmgr为系统自带驱动，此时不能在UpperFilters中将其删除。注册表路径为 HKEYLOCALMACHINE\\OfflineSYSTEM\\ControlSet001\\Control\\Class\\{4d36e967-e325-11ce-bfc1-08002be10318}，其中 UpperFilters 的值 partmgr 为系统自带驱动，不可删除。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-windows-image-check-remediation",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/user-guide/solutions-to-issues-detected-in-windows-images",
+          "source_path": null,
+          "source_updated_at": "2026-05-25T12:51:49+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "c31f7e5f9c6b869dc5ca2b4fbf7e4194d4b5a6591fa8f43206cce6be1c389184",
+          "normalized_sha256": "1e7b5a056702aeeef04a741462dfde9d3945d1278eab8cdab290e798a0153e6d",
+          "section_path": [
+            "清理注册表残留驱动"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.d4e5a8e40c0d",
+      "knowledge_sha256": "dbd0f3f34941aaea4c1d43d279f56b569390b16711cedf33d11afeaacb532d23",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Customer.Client.Network.SyncInterrupted",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Customer.Client.Network.SyncInterrupted"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Customer.Client.Network.SyncInterrupted",
+        "Customer.Client.Network.SyncInterrupted"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "dbd0f3f34941aaea4c1d43d279f56b569390b16711cedf33d11afeaacb532d23",
+        "zh-CN": {
+          "text": "Customer.Client.Network.SyncInterrupted表示源端到目标实例8703端口的同步连接中断。应结合当前任务和演练性能证据核查链路稳定性；Iperf只能作为演练网络基准，不能当作正式迁移实际平均速度或单独证明故障侧。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Customer.Client.Network.SyncInterrupted means that the synchronization connection from the source to target port 8703 was interrupted. Use current job and test-run performance evidence to evaluate path stability. Iperf is only a test-run network benchmark; it is not the actual formal-migration average speed and cannot identify the failing side by itself.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-customer-client-net-work-syncinterrupted",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/customer-client-net-work-syncinterrupted",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T02:41:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "a649f6fa65f4a87e05e310f02f7c78f8a014ca3d3ee0e338bd9283efc7bcb53a",
+          "normalized_sha256": "f03f75ea94a74823b31ba998c67b3701ff3fe02089f659eed56af0735023310b",
+          "section_path": [
+            "服务器迁移出错提示Customer.Client.Network.SyncInterrupted"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.e1bb8dc0ea61",
+      "knowledge_sha256": "7d7ce97714a72e8b26046b0890a266a401fec06ead7ab97786a49f074fb4ede1",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Customer.Client.Network.ConnectFailed",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "post_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [
+        "Customer.Client.Network.ConnectFailed"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Customer.Client.Network.ConnectFailed",
+        "Customer.Client.Network.ConnectFailed"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "7d7ce97714a72e8b26046b0890a266a401fec06ead7ab97786a49f074fb4ede1",
+        "zh-CN": {
+          "text": "Customer.Client.Network.ConnectFailed表示源端连接目标中转服务失败，通常涉及目标实例或中转服务状态以及8080端口。应核查目标实例、安全组、云防火墙、源端DNS或hosts、代理及公网或私网链路。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Customer.Client.Network.ConnectFailed means that the source cannot connect to the target transit service, usually involving target-instance or transit-service state and port 8080. Check the target instance, security groups, Cloud Firewall, source DNS or hosts configuration, proxy settings, and the selected public or private path.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-customer-client-net-work-connectfailed",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/customer-client-net-work-connectfailed",
+          "source_path": null,
+          "source_updated_at": "2025-07-08T05:06:32+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2e2c5832052c2670f861d7f56cb13f61eb18024f69d153adc3c246418c452311",
+          "normalized_sha256": "ac2d3121e7fbc4e622ce85465c4f7f6abe66e67273a57c5d720d6e52a558f9f4",
+          "section_path": [
+            "服务器迁移出错提示Customer.Client.Network.ConnectFailed"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.e62fa41fc405",
+      "knowledge_sha256": "ccbbcbcabe9344570422140430a5b89ec5e9d67bab60949714931156d26ccad4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "出错提示S8磁盘分区数据同步准备出错",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "S8",
+        "S8_U28",
+        "S8_U56",
+        "S8_U6",
+        "S8_U7"
+      ],
+      "aliases": [
+        "出错提示S8磁盘分区数据同步准备出错",
+        "S8磁盘分区数据同步准备出错",
+        "S8",
+        "S8_U28",
+        "S8_U56",
+        "S8_U6",
+        "S8_U7"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "ccbbcbcabe9344570422140430a5b89ec5e9d67bab60949714931156d26ccad4",
+        "zh-CN": {
+          "text": "S8表示磁盘分区数据同步准备失败，通常与目标实例中转服务异常或源端到目标实例8080端口不通有关。应核查目标实例、中转服务、安全组、云防火墙及源端或中间网络的8080端口连通性。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "S8 indicates failure while preparing disk-partition data synchronization, usually because the target transit service is unhealthy or source-to-target connectivity on port 8080 fails. Check the target instance, transit service, security groups, Cloud Firewall, and port 8080 connectivity through the source and intermediate network.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-error-tip-s8-disk-partition-data-synchronization-preparation-error",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/error-tip-s8-disk-partition-data-synchronization-preparation-error",
+          "source_path": null,
+          "source_updated_at": "2025-01-10T03:25:50+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "dc16ef92f0e937299fc3a695755a3e5045481aa8ca4f92608bd2bb9d20acc8a9",
+          "normalized_sha256": "e1af6ff6cbfd01b2af84841871bae1230b60e185dc5cd916d2669208f9c1c767",
+          "section_path": [
+            "出错提示S8磁盘分区数据同步准备出错"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.eff80bcd6a1c",
+      "knowledge_sha256": "7496fb94e299d73ed0ea63fca8b55e8a0f53792d51eb845771b8c74bb15ac845",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "迁移Linux服务器hostname依旧保留了其他云平台的名称",
+      "kind": "symptom",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Linux服务器hostname依旧保留了其他云平台的名称"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "7496fb94e299d73ed0ea63fca8b55e8a0f53792d51eb845771b8c74bb15ac845",
+        "zh-CN": {
+          "text": "本文主要介绍使用SMC迁移Linux服务器后，hostname依旧保留了其他云平台的名称的问题描述、问题原因及其解决方案。\n问题描述\nLinux服务器迁移后，hostname依旧保留了其他云平台的名称。\n问题原因\n由于ECS实例未安装、未启动cloud-init，或cloud-init版本与阿里云平台不兼容。\n解决方案\n安装cloud-init后重启实例，hostname即可更新。具体操作，请参见安装cloud-init。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-how-to-solve-the-problem-that-hostname-still-retains-the-name-of-other-cloud-platforms-after-linux-servers-are-migrated",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/how-to-solve-the-problem-that-hostname-still-retains-the-name-of-other-cloud-platforms-after-linux-servers-are-migrated",
+          "source_path": null,
+          "source_updated_at": "2025-04-18T01:55:29+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "a092d881eae1af8a7e71738202a3d8960e97ad1b4c51595f5e8b20d0a1b03408",
+          "normalized_sha256": "99eb4aae191e087621c3bbe772ae2175a1c324c21c1796330c8f0457b4106fbc",
+          "section_path": [
+            "迁移Linux服务器hostname依旧保留了其他云平台的名称"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.f03e7ba71d3a",
+      "knowledge_sha256": "91a282a6e51b8ee9d1d97e1ff1f73e4561377ef3011ff164765f64f6c924a2b2",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.Rsync.SyncStuck",
+      "kind": "error_code",
+      "topics": [
+        "client",
+        "disk",
+        "network",
+        "speed",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Client.Rsync.SyncStuck"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.Rsync.SyncStuck",
+        "Client.Rsync.SyncStuck"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "91a282a6e51b8ee9d1d97e1ff1f73e4561377ef3011ff164765f64f6c924a2b2",
+        "zh-CN": {
+          "text": "Client.Rsync.SyncStuck表示文件级分区同步卡住并超时。应核查8703端口链路稳定性、源端带宽、持续变化的大文件及大量小文件；暂停业务或排除数据会改变迁移范围，必须由用户明确决定并返回既有迁移方案边界。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.Rsync.SyncStuck means that file-level partition synchronization stalled and timed out. Check port 8703 path stability, source bandwidth, continuously changing large files, and very large numbers of small files. Pausing workloads or excluding data changes migration scope and requires an explicit user decision through the existing planning boundary.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-rsync-syncstuck",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-rsync-syncstuck",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T02:40:44+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "82c00e9406c280c66ce479117f9f83a530292f208f400c3e850e5e3d7af9d0df",
+          "normalized_sha256": "a85fde6169eb779c139874c3e710c1383c6b53526694fd5addabafcdcf3d5585",
+          "section_path": [
+            "服务器迁移出错提示Client.Rsync.SyncStuck"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.troubleshooting.f63a0d3c5d63",
+      "knowledge_sha256": "4f481f27b16ade981213315d8cbe1fa378205cc5fbf9309bc7e9440963ffe299",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "troubleshooting",
+      "title": "服务器迁移出错提示Client.SystemConfigure.BootNotFound",
+      "kind": "error_code",
+      "topics": [
+        "boot",
+        "client",
+        "disk",
+        "permission"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [
+        "Client.SystemConfigure.BootNotFound"
+      ],
+      "aliases": [
+        "服务器迁移出错提示Client.SystemConfigure.BootNotFound",
+        "Client.SystemConfigure.BootNotFound"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4f481f27b16ade981213315d8cbe1fa378205cc5fbf9309bc7e9440963ffe299",
+        "zh-CN": {
+          "text": "Client.SystemConfigure.BootNotFound表示目标磁盘系统配置时无法找到源端boot目录或关键引导文件，可能是关键文件缺失或文件系统损坏。应先使用受控分析确认目录和文件证据；重建引导文件属于人工修复边界，不能从标题直接执行主机命令。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Client.SystemConfigure.BootNotFound means that target-disk configuration cannot find the source boot directory or critical boot files, possibly because files are missing or the filesystem is damaged. Confirm directory and file evidence through controlled analysis first. Rebuilding boot files is a manual repair boundary; do not execute host commands from the title alone.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-support-client-systemconfigure-bootnotfound",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/client-systemconfigure-bootnotfound",
+          "source_path": null,
+          "source_updated_at": "2025-05-30T10:37:26+08:00",
+          "source_revision": null,
+          "snapshot_sha256": "b39f75e574f8b980b2781c0fdaf137f736fbb81750de55304c2b885026082f96",
+          "normalized_sha256": "4c40a40a8bf177420070b8cb366219cff0f8a3243359587fd6a8efeaae16e0bd",
+          "section_path": [
+            "服务器迁移出错提示Client.SystemConfigure.BootNotFound"
+          ],
+          "section_ordinal": 0
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "6090ec25a0b285dc1576e5f5b1ead82dc11281cc0401bc9fc5f33ea9596e9137"
+}

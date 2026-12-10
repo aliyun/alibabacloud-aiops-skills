@@ -1,0 +1,1986 @@
+{
+  "schema_version": 1,
+  "bundle_id": "alibabacloud-smc-migration/server-job-type-0",
+  "migration_category": "server",
+  "job_type": 0,
+  "knowledge_type": "faq",
+  "action_policy": "evidence_only",
+  "item_count": 30,
+  "items": [
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.0921cbcbc991",
+      "knowledge_sha256": "f42ecb4a3cc6f52a0c4fdf6e4a37dfad62d2e5db060b60ef81998b09b0923874",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移完成后的结果是什么？",
+      "kind": "question",
+      "topics": [
+        "container",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移完成后的结果是什么？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f42ecb4a3cc6f52a0c4fdf6e4a37dfad62d2e5db060b60ef81998b09b0923874",
+        "zh-CN": {
+          "text": "迁移完成后，根据迁移任务选择的目标类型，SMC会生成对应的迁移结果：\n如果目标类型为云服务镜像：迁移完成后会生成云服务器镜像，您可通过云服务器镜像创建ECS实例。\n如果目标类型为云服务镜像目标实例：迁移完成后，源服务器会直接迁移至目标实例。\n如果目标类型为容器镜像：迁移完成后会生成容器镜像，您可通过容器镜像部署容器应用。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移完成后的结果是什么？"
+          ],
+          "section_ordinal": 17
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.1bd3586f3cee",
+      "knowledge_sha256": "59c2779bed13ef78214e1008abef9db2d7d4e7d284108e4a4e77fec5f8e5d33a",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "SMC迁移所需时间如何评估？如何测试传输速度？",
+      "kind": "question",
+      "topics": [
+        "speed",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration",
+        "pre_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC迁移所需时间如何评估？如何测试传输速度？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "59c2779bed13ef78214e1008abef9db2d7d4e7d284108e4a4e77fec5f8e5d33a",
+        "zh-CN": {
+          "text": "迁移周期分为迁移前、迁移过程中和迁移后三部分，时长与待迁移服务器数量及实际数据量成正比。建议通过实际迁移测试演练评估，并按官网《评估迁移时间与测试传输速度》提供的方法测试迁移耗时和传输速度。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "A migration cycle includes pre-migration, in-migration, and post-migration phases. Its duration grows with the number of source servers and the actual data volume. Estimate it through a real migration test run and use the official migration-time and transfer-speed testing guidance.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC迁移所需时间如何评估？如何测试传输速度？"
+          ],
+          "section_ordinal": 8
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.214090c828bf",
+      "knowledge_sha256": "5cfc713cc62480f8c7c074a7debce3876da91cf29815e2ef273c1dddd7349598",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "我在什么场景下使用服务器迁移？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "我在什么场景下使用服务器迁移？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "5cfc713cc62480f8c7c074a7debce3876da91cf29815e2ef273c1dddd7349598",
+        "zh-CN": {
+          "text": "SMC可将待迁移物理服务器、虚拟机以及其他云平台云主机一站式地迁移到阿里云ECS，支持迁移主流Windows和Linux操作系统。更多信息，请参见什么是服务器迁移中心。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "我在什么场景下使用服务器迁移？"
+          ],
+          "section_ordinal": 6
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.3f1a506e813e",
+      "knowledge_sha256": "812fafb1690060649eaf696289c0234c5be4700f4829d6c4cc40aaf12a9604a0",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移Linux服务器后怎么检查系统？",
+      "kind": "question",
+      "topics": [
+        "boot",
+        "data_consistency",
+        "network"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Linux服务器后怎么检查系统？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "812fafb1690060649eaf696289c0234c5be4700f4829d6c4cc40aaf12a9604a0",
+        "zh-CN": {
+          "text": "Linux迁移后首次启动实例时，应检查系统盘和数据盘数据是否完整，确认缺失的数据盘已正确挂载，并检查主机名、网络、启动配置及其他系统和应用服务。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "When the migrated Linux instance starts for the first time, verify system- and data-disk integrity, mount any missing data disks correctly, and check the hostname, network, boot configuration, and other system or application services.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移Linux服务器后怎么检查系统？"
+          ],
+          "section_ordinal": 14
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.48e676acbd12",
+      "knowledge_sha256": "044bf58d7466e62312e440fb967113d8d7ebcf85004ea6479e6b2587680a3342",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "在一台物理主机数据库服务器上有单实例Oracle数据库，在向阿里云做迁移时，应该选择整台服务器（包含操作系统、数据库）迁移，还是选择数据库迁移（仅迁移数据库）？两种方式都有哪些利弊？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "在一台物理主机数据库服务器上有单实例Oracle数据库，在向阿里云做迁移时，应该选择整台服务器（包含操作系统、数据库）迁移，还是选择数据库迁移（仅迁移数据库）？两种方式都有哪些利弊？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "044bf58d7466e62312e440fb967113d8d7ebcf85004ea6479e6b2587680a3342",
+        "zh-CN": {
+          "text": "请根据您的实际需要，选择迁移方式。 两种迁移方式的利弊如下：\n如果您只需要Oracle数据库应用，则仅迁移Oracle应用更为轻量合适。缺点是您需要重新考虑Oracle应用的部署接入方式。\n如果您既需要Oracle应用，又依赖整体操作系统的应用环境，则整体迁移服务器至阿里云更为方便。缺点是如果服务器整体量大，则迁移周期较长。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "在一台物理主机数据库服务器上有单实例Oracle数据库，在向阿里云做迁移时，应该选择整台服务器（包含操作系统、数据库）迁移，还是选择数据库迁移（仅迁移数据库）？两种方式都有哪些利弊？"
+          ],
+          "section_ordinal": 37
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.5612ae850a0b",
+      "knowledge_sha256": "3a87ae15a0ac3087ac88d547efd86fa06511554e9efbb9207f8ae6c17309f8bd",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移完成后，再次迁移该如何操作呢？",
+      "kind": "question",
+      "topics": [
+        "boot",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "in_migration",
+        "post_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移完成后，再次迁移该如何操作呢？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "3a87ae15a0ac3087ac88d547efd86fa06511554e9efbb9207f8ae6c17309f8bd",
+        "zh-CN": {
+          "text": "重新为迁移源新建并启动迁移任务。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移完成后，再次迁移该如何操作呢？"
+          ],
+          "section_ordinal": 15
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.579dfdef4203",
+      "knowledge_sha256": "30b11031ea8a1d7542510a1d5ee6234f656040b043f6735e8f101ec796848f97",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何关闭SELinux？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何关闭SELinux？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "30b11031ea8a1d7542510a1d5ee6234f656040b043f6735e8f101ec796848f97",
+        "zh-CN": {
+          "text": "建议您运行受控操作已省略，或编辑/etc/selinux/config文件设置SELINUX=disabled。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何关闭SELinux？"
+          ],
+          "section_ordinal": 31
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.60b763a4a7ee",
+      "knowledge_sha256": "62363f41885a33191f0185f2f63fd3f07fcedcb3e34e5b82550a7430a8c63078",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "修改增量同步频率会立即生效吗？",
+      "kind": "question",
+      "topics": [
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "修改增量同步频率会立即生效吗？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "62363f41885a33191f0185f2f63fd3f07fcedcb3e34e5b82550a7430a8c63078",
+        "zh-CN": {
+          "text": "不会。修改增量任务中的同步重复频率，不是在本次生效，而是在下一次生效。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "修改增量同步频率会立即生效吗？"
+          ],
+          "section_ordinal": 40
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.67bed50cac1b",
+      "knowledge_sha256": "b08ae2524bc1afd5585a51069b228df1a817ae2adac548ee4beb04ad9ae6c62b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何固定中转实例的IP地址？",
+      "kind": "question",
+      "topics": [
+        "network",
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何固定中转实例的IP地址？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "b08ae2524bc1afd5585a51069b228df1a817ae2adac548ee4beb04ad9ae6c62b",
+        "zh-CN": {
+          "text": "您可以申请一个弹性公网IP，然后绑定到中转实例上。具体操作，请参见弹性公网IP快速入门。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何固定中转实例的IP地址？"
+          ],
+          "section_ordinal": 21
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.691b7cab55c8",
+      "knowledge_sha256": "85492e32ed5a4964f2e89c9b51aa12b02e43b32a833c57028630a73035a02405",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何将源服务器迁移至目标实例？",
+      "kind": "question",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何将源服务器迁移至目标实例？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "85492e32ed5a4964f2e89c9b51aa12b02e43b32a833c57028630a73035a02405",
+        "zh-CN": {
+          "text": "SMC支持将源服务器迁移至目标实例。您在已购买ECS实例的前提下，可以将源服务器直接迁移至已购买的ECS实例。具体操作，请参见源服务器迁移至目标实例。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何将源服务器迁移至目标实例？"
+          ],
+          "section_ordinal": 24
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.6b0ceca60a90",
+      "knowledge_sha256": "9c372bac2c00c25ccfa73a53cdd6d8e18adf17fe71097200bcf75a2b351c32f6",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何将各源环境迁移至阿里云？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何将各源环境迁移至阿里云？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "9c372bac2c00c25ccfa73a53cdd6d8e18adf17fe71097200bcf75a2b351c32f6",
+        "zh-CN": {
+          "text": "SMC支持多种Windows以及Linux操作系统版本，您可以将自建IDC机房、本地虚拟机或者其他云厂商等环境中的源服务器迁移至阿里云。具体操作，请参见各源环境迁移至阿里云。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何将各源环境迁移至阿里云？"
+          ],
+          "section_ordinal": 18
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.6b2cf62f1138",
+      "knowledge_sha256": "e57c443d0cfccc68663cc8bbc65c719e51bfa629748e142726f9dfb387e6b9d8",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "我的待迁移服务器需要在出方向访问哪些公网地址和端口？",
+      "kind": "question",
+      "topics": [
+        "network",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "我的待迁移服务器需要在出方向访问哪些公网地址和端口？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "e57c443d0cfccc68663cc8bbc65c719e51bfa629748e142726f9dfb387e6b9d8",
+        "zh-CN": {
+          "text": "确认源服务器能访问以下服务地址和端口。\n服务器迁移中心SMC：https://smc.aliyuncs.com443端口。\n中转实例：公网IP地址8080和8703端口。当您使用内网传输的网络模式时，需访问私有IP地址。\n说明\n源服务器不需要开放任何入方向的端口，但是需要在出方向访问上述公网地址和端口。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "我的待迁移服务器需要在出方向访问哪些公网地址和端口？"
+          ],
+          "section_ordinal": 22
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.6d42e4f5a41b",
+      "knowledge_sha256": "ed2c1fddb8aaa9dd858fb85713ba40384d173ed51b332c4c8e760964ef0c6967",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移完成得到自定义镜像后该如何操作？",
+      "kind": "question",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "post_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移完成得到自定义镜像后该如何操作？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "ed2c1fddb8aaa9dd858fb85713ba40384d173ed51b332c4c8e760964ef0c6967",
+        "zh-CN": {
+          "text": "建议先使用该镜像创建一台按量付费的实例，检查系统是否正常。确认镜像可用后，选择合适您业务的实例规格，并创建一台或多台ECS实例。更多信息，请参见实例规格族和自定义购买实例。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移完成得到自定义镜像后该如何操作？"
+          ],
+          "section_ordinal": 16
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.72244d29c1a6",
+      "knowledge_sha256": "324a1db3962e742709cb967da889ec1827057e598e30fbccb8aa3a15da9d64eb",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "增量迁移生成的镜像是启动迁移任务开始时还是结束时的数据？",
+      "kind": "question",
+      "topics": [
+        "boot"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "增量迁移生成的镜像是启动迁移任务开始时还是结束时的数据？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "324a1db3962e742709cb967da889ec1827057e598e30fbccb8aa3a15da9d64eb",
+        "zh-CN": {
+          "text": "每次增量迁移的数据是增量任务开始时刻源服务器的数据，增量迁移过程中源服务器所产生的数据，会在下一次增量任务时迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "增量迁移生成的镜像是启动迁移任务开始时还是结束时的数据？"
+          ],
+          "section_ordinal": 39
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.7249390f0a40",
+      "knowledge_sha256": "ca358a49e8475541a498b1a83f8612cef80a01ad4c7cdcdd15afcf264d185571",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "我想要重新导入迁移源，怎么办？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "我想要重新导入迁移源，怎么办？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "ca358a49e8475541a498b1a83f8612cef80a01ad4c7cdcdd15afcf264d185571",
+        "zh-CN": {
+          "text": "您需要先删除迁移源后，再重新运行客户端导入迁移源。若迁移源已和迁移任务关联，请先删除与之关联的迁移任务，再删除迁移源。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "我想要重新导入迁移源，怎么办？"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.72c5885386ab",
+      "knowledge_sha256": "4a00ee4378b7172e77f2d9e68ccca71f791836ca359c274830da60341e638faf",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "为什么新建迁移任务页面没有出现数据盘配置项？怎么办？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "为什么新建迁移任务页面没有出现数据盘配置项？怎么办？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "4a00ee4378b7172e77f2d9e68ccca71f791836ca359c274830da60341e638faf",
+        "zh-CN": {
+          "text": "SMC客户端导入迁移源时，只会检测已挂载的磁盘分区。若您的迁移源没有数据盘，或数据盘未挂载，新建迁移任务页面便不会出现数据盘配置项。若您需要迁移未挂载的数据盘，需完成以下操作：\n1.\n挂载数据盘。\n2.\n重新运行SMC客户端。\n3.\n刷新SMC控制台迁移源页面后，重新打开新建迁移任务页面。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "为什么新建迁移任务页面没有出现数据盘配置项？怎么办？"
+          ],
+          "section_ordinal": 32
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.8b24639d50a1",
+      "knowledge_sha256": "96452d13411cd4a4694b60126133d86b2a38e3eb042f4edbbd0e9bfd13f42d16",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "SMC服务域名有哪些？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "network",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "SMC服务域名有哪些？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "96452d13411cd4a4694b60126133d86b2a38e3eb042f4edbbd0e9bfd13f42d16",
+        "zh-CN": {
+          "text": "源服务器需要能够下载SMC客户端并访问SMC服务。客户端下载公网域名为https://p2v-tools.oss-cn-hangzhou.aliyuncs.com，激活码默认公网域名为https://smc.aliyuncs.com，私网传输可使用https://<region-id>.axt.aliyun.com。SMC域名默认使用HTTPS 443端口；HTTP 80端口不保证可用。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "The source server must be able to download the SMC client and access the SMC service. The public client download domain is https://p2v-tools.oss-cn-hangzhou.aliyuncs.com, the default public activation-code domain is https://smc.aliyuncs.com, and private transfer can use https://<region-id>.axt.aliyun.com. SMC domains use HTTPS port 443 by default; HTTP port 80 is not guaranteed.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "SMC服务域名有哪些？"
+          ],
+          "section_ordinal": 1
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.a5e5698e9937",
+      "knowledge_sha256": "f4e8b2904a61bfc8b77701af1510b1278708ffb599c56c5b37306f8e2e9df128",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何查找迁移源？",
+      "kind": "question",
+      "topics": [
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何查找迁移源？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f4e8b2904a61bfc8b77701af1510b1278708ffb599c56c5b37306f8e2e9df128",
+        "zh-CN": {
+          "text": "以查找服务器迁移的迁移源为例。操作步骤如下：\n1.\n访问SMC控制台-服务器迁移。\n2.\n在服务器迁移页面，单击搜索框，并选择搜索项。\n搜索项包括迁移源名称、迁移源ID、状态、实例ID和最近一次迁移任务ID。\n3.\n输入搜索项对应的查询值后，单击Enter键。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何查找迁移源？"
+          ],
+          "section_ordinal": 3
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.a7097c79d104",
+      "knowledge_sha256": "8632261b41c0c8b65ef05b566daf2bdee7f5bccc83be009173d1e775cfc5610e",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何过滤、排除不需要迁移的文件或目录？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "data_consistency",
+        "disk",
+        "sync"
+      ],
+      "lifecycle_stages": [
+        "client_operation"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何过滤、排除不需要迁移的文件或目录？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "8632261b41c0c8b65ef05b566daf2bdee7f5bccc83be009173d1e775cfc5610e",
+        "zh-CN": {
+          "text": "只有Linux文件级复制支持排除文件或目录；Windows服务器和块复制不支持。排除项需在运行SMC客户端前配置在客户端Excludes目录对应的系统盘或数据盘配置文件中，数据盘排除路径需去掉挂载路径前缀。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Only Linux file-level replication supports excluding files or directories; Windows servers and block replication do not. Configure exclusions in the corresponding system-disk or data-disk file under the client's Excludes directory before running the SMC client. Remove the mount-path prefix from data-disk exclusions.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何过滤、排除不需要迁移的文件或目录？"
+          ],
+          "section_ordinal": 9
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.ace60e1cb4cb",
+      "knowledge_sha256": "af0f23e5ffd023d885608dcefd690b404dbc8f0c77fe4252f19502f10963a7fc",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移任务多久过期？过期后会怎样？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移任务多久过期？过期后会怎样？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "af0f23e5ffd023d885608dcefd690b404dbc8f0c77fe4252f19502f10963a7fc",
+        "zh-CN": {
+          "text": "通过SMC控制台创建迁移任务时，由于控制台不提供过期时间的设置方式，因此任务的默认有效期为30天。通过CreateReplicationJob创建迁移任务时，您可根据实际需要设置任务的有效期（有效期范围为7天90天）。\n迁移任务创建后，开始计算有效期。任务过期后的处理方式如下：\n迁移任务状态为Running（运行中）时，不做处理。\n迁移任务状态为Ready（未开始）、Stopped（已暂停）和 InError（出错）时，标记为过期状态。过期7天后，SMC自动清理迁移任务。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移任务多久过期？过期后会怎样？"
+          ],
+          "section_ordinal": 34
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.b01037a1dabc",
+      "knowledge_sha256": "748a9c8013821e0ffdef4ffb2a3cb98ab7f0648c4d51d8ca78cfeaa97d332ec8",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "Windows服务器如何安装OpenSSH服务？",
+      "kind": "question",
+      "topics": [
+        "permission"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "Windows服务器如何安装OpenSSH服务？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "748a9c8013821e0ffdef4ffb2a3cb98ab7f0648c4d51d8ca78cfeaa97d332ec8",
+        "zh-CN": {
+          "text": "以Windows 2016为例，安装OpenSSH服务操作步骤如下：\n1.\n下载并解压OpenSSH-Win64.zip到指定目录，例如：C:\\OpenSSH-Win64。\n2.\n以管理员权限打开Windows PowerShell，进入到解压目录。\n3.\n执行以下命令，安装OpenSSH。\n回显信息类似如下所示。\n4.\n执行以下命令，配置SSH远程命令。\n更多信息，请参见安装OpenSSH。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "Windows服务器如何安装OpenSSH服务？"
+          ],
+          "section_ordinal": 38
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.b01e95d398d7",
+      "knowledge_sha256": "700ac37759b3c943e0392b2feaad68c646e69db211e2047b3848c2585ccc1e2b",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何选择导入迁移源方式？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "container",
+        "network",
+        "os_migration",
+        "source_import",
+        "sync",
+        "vmware"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration",
+        "source_import"
+      ],
+      "platforms": [
+        "vmware"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何选择导入迁移源方式？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "700ac37759b3c943e0392b2feaad68c646e69db211e2047b3848c2585ccc1e2b",
+        "zh-CN": {
+          "text": "SMC提供多种导入迁移源方式，您可以根据您的业务场景选择合适的导入迁移源方式。\n导入迁移源方式\n|\n说明\n|\n限制条件\n|\n优势\n|\n支持迁移场景\n通过控制台自动导入阿里云服务器ECS\n|\n在SMC控制台勾选阿里云ECS实例，通过云助手自动导入迁移源，可视化好、操作简单。\n|\n阿里云ECS云服务器需处于正在运行中且云助手处于正常可用状态。具体操作，请参见查看云助手状态及异常状态处理。\n说明\n2017年12月01日之后使用公共镜像创建的ECS实例，默认预装了云助手Agent。如未安装，请安装云助手Agent。\n|\n全自动化\n|\n云服务器ECS迁移\n通过命令行一键导入迁移源（推荐）\n|\n在SMC控制台按需生成激活码命令，然后在待迁移的服务器中一键执行激活码命令导入迁移源。\n|\n源服务器需要具备公网访问能力。如果源服务器存在防火墙限制，请参见SMC服务域名有哪些？获取SMC域名和端口，并在添加至防火墙白名单。\n如果您的源服务器无法访问公网或想通过私网传输提升迁移效率，请通过SMC客户端导入方式。\n|\n半自动化且较通用\n|\n服务器迁移\n操作系统迁移\n桌面迁移\n容器化迁移\n边缘节点迁移\n通过SMC客户端导入迁移源\n|\n通过手动下载SMC客户端，并在待迁移的服务器中安装并运行SMC客户端导入迁移源。\n|\n客户端导入需要源服务器运行客户端，默认打开公网访问模式。如果源服务器存在防火墙限制，请参见SMC服务域名有哪些？获取SMC域名和端口，并在添加至防火墙白名单。\n如果您的源服务器无法访问公网或想通过私网传输提升迁移效率，请参考私网传输迁移搭建私网传输。\n|\n操作灵活且通用\n通过配置VMware无代理连接器导入迁移源\n|\n通过OVF模板部署VMware无代理连接器，并在VMware无代理连接器中通过命令运行SMC客户端导入迁移源。\n|\n支持vCenter版本：6.5/6.7/7.0\n支持ESXi版本：6.0/6.5/6.7/7.0\n更多信息，请参见VMware虚拟机无代理迁移。\n说明\n说明\n如果不满足VMware虚拟机无代理迁移条件，建议您使用通过命令行一键导入迁移源的方式。\n|\n资源无占用\n迁移效率高\n安全性高\n兼容性高\n|\nVMware虚拟机无代理迁移",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何选择导入迁移源方式？"
+          ],
+          "section_ordinal": 2
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.b20331e079ff",
+      "knowledge_sha256": "028a4d021756aff05d02f73221a7a257f51d12c53c194d74fbf4540178925e28",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "中转实例的规格有哪些？",
+      "kind": "question",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "中转实例的规格有哪些？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "028a4d021756aff05d02f73221a7a257f51d12c53c194d74fbf4540178925e28",
+        "zh-CN": {
+          "text": "SMC会根据架构、地域库存和性能价格因素，按官网列出的候选规格顺序创建中转实例；候选规格均无库存时，系统会选择其他兼顾性能和价格的规格，因此不能承诺固定实例规格。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "SMC creates a transit instance according to architecture, regional inventory, and the candidate order documented officially. If those candidates are unavailable, SMC may select another instance type that balances performance and price, so a fixed specification cannot be guaranteed.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "authoritative_over_supplemental",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "中转实例的规格有哪些？"
+          ],
+          "section_ordinal": 27
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.b57999c10eb8",
+      "knowledge_sha256": "34898d52a8b6be6d6167773257b01f62c880cdf3776de8737666b5e1f584a7d4",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移Windows服务器后怎么检查系统？",
+      "kind": "question",
+      "topics": [
+        "boot",
+        "data_consistency",
+        "disk",
+        "network"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移Windows服务器后怎么检查系统？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "34898d52a8b6be6d6167773257b01f62c880cdf3776de8737666b5e1f584a7d4",
+        "zh-CN": {
+          "text": "Windows迁移后首次启动实例时，应检查系统盘和数据盘数据是否完整，在磁盘管理中确认盘符，并检查主机名、网络、激活状态及其他系统和应用服务。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "When the migrated Windows instance starts for the first time, verify system- and data-disk integrity, confirm drive letters in Disk Management, and check the hostname, network, activation state, and other system or application services.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移Windows服务器后怎么检查系统？"
+          ],
+          "section_ordinal": 13
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.bc0f215928d5",
+      "knowledge_sha256": "d7c55addf38ff5e36c41e4cbbac9f6d2b15d25ccec63cf5ce2138e8cd4b7f58f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "哪些源服务器支持迁移至轻量应用服务器？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "哪些源服务器支持迁移至轻量应用服务器？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "d7c55addf38ff5e36c41e4cbbac9f6d2b15d25ccec63cf5ce2138e8cd4b7f58f",
+        "zh-CN": {
+          "text": "SMC支持将其他厂商轻量服务器（腾讯云轻量应用服务器、AWS Lightsail Instance和华为云云耀云服务器）迁移至阿里云轻量应用服务器。具体操作，请参见轻量级服务器迁移至阿里云轻量应用服务器。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "哪些源服务器支持迁移至轻量应用服务器？"
+          ],
+          "section_ordinal": 49
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.d14a72806b37",
+      "knowledge_sha256": "0436e2a7b1b0fdb45acf9f8ceda6f34eb8e6819db33723d25bb6c307579a2a23",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "迁移任务状态有哪些？分别表示什么？",
+      "kind": "question",
+      "topics": [
+        "boot",
+        "client",
+        "source_import",
+        "sync",
+        "target_instance"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "迁移任务状态有哪些？分别表示什么？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "0436e2a7b1b0fdb45acf9f8ceda6f34eb8e6819db33723d25bb6c307579a2a23",
+        "zh-CN": {
+          "text": "迁移任务主状态包括未开始（Ready）、已暂停（Stopped）、出错（InError）、已完成（Finished）、等待中（Waiting）、已过期（Expired）和删除中（Deleting）。运行中任务在控制台以准备中（Preparing）、同步中（Syncing）、处理中（Processing）或清除中（Cleaning）等业务状态展示。Waiting仅适用于增量迁移任务。",
+          "status": "reviewed_source_excerpt"
+        },
+        "en-US": {
+          "text": "Migration job states include Ready, Stopped, InError, Finished, Waiting, Expired, and Deleting. A running job is displayed through business states such as Preparing, Syncing, Processing, or Cleaning. Waiting applies only to incremental migration jobs.",
+          "status": "reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "迁移任务状态有哪些？分别表示什么？"
+          ],
+          "section_ordinal": 35
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.de7462b6bc63",
+      "knowledge_sha256": "f4c55dde08775242a82880e5dd5e903161e4358aba7f36e8dd2a68ed4a2cd7e6",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何迁移服务器？",
+      "kind": "question",
+      "topics": [],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何迁移服务器？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "f4c55dde08775242a82880e5dd5e903161e4358aba7f36e8dd2a68ed4a2cd7e6",
+        "zh-CN": {
+          "text": "您可以参见用户指南迁移服务器。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何迁移服务器？"
+          ],
+          "section_ordinal": 7
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.ee474c592e29",
+      "knowledge_sha256": "6dc457dac1dc34e01820502fc26f725ab79647c414eddfa86193ba8d3a5489c7",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "阿里云ECS实例间如何迁移？",
+      "kind": "question",
+      "topics": [
+        "target_instance"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "general"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "阿里云ECS实例间如何迁移？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "6dc457dac1dc34e01820502fc26f725ab79647c414eddfa86193ba8d3a5489c7",
+        "zh-CN": {
+          "text": "阿里云ECS实例间迁移，建议您首先考虑使用阿里云的镜像复制和镜像共享功能进行迁移，具体操作，请参见复制自定义镜像和共享自定义镜像 。如果镜像复制和镜像共享功能不适用时，可通过SMC进行迁移，具体操作，请参见跨账号和同账号ECS实例间迁移。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "阿里云ECS实例间如何迁移？"
+          ],
+          "section_ordinal": 19
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.server.faq.fa26af61fa3c",
+      "knowledge_sha256": "220c9260349e23b33a49295e42934099d43f3ebf0caf0589af2ebdabd4d0b01f",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何安装Rsync？",
+      "kind": "question",
+      "topics": [
+        "sync"
+      ],
+      "lifecycle_stages": [],
+      "platforms": [
+        "linux"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何安装Rsync？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "220c9260349e23b33a49295e42934099d43f3ebf0caf0589af2ebdabd4d0b01f",
+        "zh-CN": {
+          "text": "请您根据源服务器的操作系统选择相应的命令安装Rsync。\nCentOS：运行受控操作已省略。\nUbuntu：运行受控操作已省略。\nDebian：运行受控操作已省略。\nSUSE：运行受控操作已省略。\n其他发行平台系统：参见发行版官网的安装文档。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-faq",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/faq",
+          "source_path": null,
+          "source_updated_at": "2026-07-13T07:27:05+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "2aec74be24b89582b11dc07adc679460f4433faf2d42bbbeb80dbfe7695af402",
+          "normalized_sha256": "34cf4d1979db11f84f426fb1217ff9ba803d58df51315d0b13042c257679b994",
+          "section_path": [
+            "如何安装Rsync？"
+          ],
+          "section_ordinal": 30
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "knowledge_id": "ki.shared.faq.31171a6830a8",
+      "knowledge_sha256": "54817dda66be51e2f18bdd38eb5a13712b38f4d06edf1813fa68c66c74660bdd",
+      "migration_category": "server",
+      "job_type": 0,
+      "migration_family": "agent_based",
+      "source_scope": {
+        "categories": [
+          "server",
+          "desktop",
+          "container",
+          "ens",
+          "shrunk"
+        ],
+        "families": [
+          "agent_based"
+        ],
+        "job_types": [
+          0,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "global_classification": null,
+      "knowledge_type": "faq",
+      "title": "如何查看SMC客户端进程运行情况？",
+      "kind": "question",
+      "topics": [
+        "client",
+        "source_import"
+      ],
+      "lifecycle_stages": [
+        "client_operation",
+        "in_migration"
+      ],
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "exact_codes": [],
+      "aliases": [
+        "如何查看SMC客户端进程运行情况？"
+      ],
+      "localized_answer": {
+        "source_knowledge_sha256": "54817dda66be51e2f18bdd38eb5a13712b38f4d06edf1813fa68c66c74660bdd",
+        "zh-CN": {
+          "text": "Linux\n需根据实际情况替换，示例为SMC客户端目录默认安装路径。\n> 以安装目录名go2aliyunclient3.1.0newlinuxx8664为例，需运行受控操作已省略。\nWindows\n在Powershell中执行以下命令，查看客户端运行是否正常。\n和 需根据实际情况替换，示例为SMC客户端目录默认安装路径。\n> 以安装目录名go2aliyunclient3.1.0windowsx8664、日志名称为go2aliyunclient20251010.log为例，需运行受控操作已省略。\n运行正常：输出内容将包含Import Source Server [s-bp18x8751kgz2oyh] Successfully!\n如果没有关联的迁移任务，迁移源状态会变成在线。\n如果已有关联的迁移任务，迁移源状态会变成迁移中。如果迁移任务状态为出错，可在操作列，单击重试任务，尝试恢复继续运行迁移任务。\n运行报错：根据错误code，故障排除后再试。",
+          "status": "source_authoritative"
+        },
+        "en-US": {
+          "status": "missing_reviewed_translation"
+        }
+      },
+      "authority": "official",
+      "conflict_status": "none",
+      "action_policy": "evidence_only",
+      "source_refs": [
+        {
+          "source_id": "aliyun-smc-client-management",
+          "authority": "official",
+          "source_url": "https://help.aliyun.com/zh/smc/support/view-and-run-the-smc-client",
+          "source_path": null,
+          "source_updated_at": "2026-05-20T16:36:41+00:00",
+          "source_revision": null,
+          "snapshot_sha256": "93c630ae94793ecf0ce55a7cde9e5248caa18db6bc9cc0012fbcae1982fb7912",
+          "normalized_sha256": "a0a1cbc54406ab158b923d1f6a613612ee04a3e996a4f663fb38284e5a66c689",
+          "section_path": [
+            "常见问题",
+            "如何查看SMC客户端进程运行情况？"
+          ],
+          "section_ordinal": 4
+        }
+      ]
+    }
+  ],
+  "payload_sha256": "659de64323c9948ea6f6575b5a5aa9278cd7c707e064a47f20979525b154300e"
+}
