@@ -1,0 +1,783 @@
+{
+  "2019-09-10": {
+    "DescribeInstanceInfo": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeInstanceInfo"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2019-09-10/apis/DescribeInstanceInfo/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "InstanceInfo": "object"
+      },
+      "response_lists": {}
+    },
+    "DescribeDomainList": {
+      "method": "GET",
+      "parameters": {
+        "ResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "DomainName": {
+          "type": "string",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "IsSub": {
+          "type": "integer",
+          "required": false
+        },
+        "DomainNames": {
+          "type": "array",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "DomainNames"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeDomainList"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2019-09-10/apis/DescribeDomainList/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "DomainNames": "array"
+      },
+      "item_type": "string",
+      "item_identity": []
+    },
+    "DescribeDomain": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "Domain": {
+          "type": "string",
+          "required": true
+        },
+        "ResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeDomain"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2019-09-10/apis/DescribeDomain/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Domain": "object"
+      },
+      "response_lists": {}
+    },
+    "DescribeProtectionModuleRules": {
+      "method": "GET",
+      "parameters": {
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "Domain": {
+          "type": "string",
+          "required": false
+        },
+        "DefenseType": {
+          "type": "string",
+          "required": true
+        },
+        "Query": {
+          "type": "string",
+          "required": false
+        },
+        "Lang": {
+          "type": "string",
+          "required": false
+        },
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "ResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "Rules"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeProtectionModuleRules"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2019-09-10/apis/DescribeProtectionModuleRules/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "Rules": "array"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "RuleId"
+      ]
+    },
+    "DescribeProtectionModuleStatus": {
+      "method": "GET",
+      "parameters": {
+        "Domain": {
+          "type": "string",
+          "required": true
+        },
+        "DefenseType": {
+          "type": "string",
+          "required": true
+        },
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "ResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeProtectionModuleStatus"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2019-09-10/apis/DescribeProtectionModuleStatus/api.json",
+      "response_fields": {
+        "ModuleStatus": "integer",
+        "RequestId": "string"
+      },
+      "response_lists": {}
+    }
+  },
+  "2021-10-01": {
+    "DescribeInstance": {
+      "method": "GET",
+      "parameters": {
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeInstance"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeInstance/api.json",
+      "response_fields": {
+        "Status": "integer",
+        "Details": "object",
+        "RequestId": "string",
+        "EndTime": "integer",
+        "InstanceId": "string",
+        "InDebt": "string",
+        "StartTime": "integer",
+        "RegionId": "string",
+        "PayType": "string",
+        "Edition": "string",
+        "ProcessStatus": "string"
+      },
+      "response_lists": {}
+    },
+    "DescribeDefenseResources": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "Query": {
+          "type": "string",
+          "required": false
+        },
+        "Tag": {
+          "type": "array",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "Resources"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseResources"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseResources/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "Resources": "array"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "Resource"
+      ]
+    },
+    "DescribeDefenseResource": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "Resource": {
+          "type": "string",
+          "required": true
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseResource"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseResource/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Resource": "object"
+      },
+      "response_lists": {}
+    },
+    "DescribeDefenseTemplates": {
+      "method": "GET",
+      "parameters": {
+        "TemplateIds": {
+          "type": "string",
+          "required": false
+        },
+        "TemplateName": {
+          "type": "string",
+          "required": false
+        },
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "TemplateId": {
+          "type": "integer",
+          "required": false
+        },
+        "TemplateType": {
+          "type": "string",
+          "required": false
+        },
+        "DefenseScene": {
+          "type": "string",
+          "required": false
+        },
+        "Resource": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceType": {
+          "type": "string",
+          "required": false
+        },
+        "DefenseSubScene": {
+          "type": "string",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "Templates"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseTemplates"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseTemplates/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Templates": "array",
+        "TotalCount": "integer"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "TemplateId"
+      ]
+    },
+    "DescribeDefenseTemplate": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "TemplateId": {
+          "type": "integer",
+          "required": true
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseTemplate"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseTemplate/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Template": "object"
+      },
+      "response_lists": {}
+    },
+    "DescribeDefenseRules": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "RuleType": {
+          "type": "string",
+          "required": false
+        },
+        "Query": {
+          "type": "string",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "DefenseType": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "Rules"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseRules"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseRules/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "Rules": "array"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "RuleId"
+      ]
+    },
+    "DescribeDefenseRule": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "TemplateId": {
+          "type": "integer",
+          "required": false
+        },
+        "RuleId": {
+          "type": "integer",
+          "required": true
+        },
+        "DefenseType": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "Resource": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseRule"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseRule/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Rule": "object"
+      },
+      "response_lists": {}
+    },
+    "DescribeDefenseResourceTemplates": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "Resource": {
+          "type": "string",
+          "required": true
+        },
+        "ResourceType": {
+          "type": "string",
+          "required": false
+        },
+        "RuleType": {
+          "type": "string",
+          "required": false
+        },
+        "RuleId": {
+          "type": "integer",
+          "required": false
+        },
+        "RuleName": {
+          "type": "string",
+          "required": false
+        },
+        "TemplateName": {
+          "type": "string",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribeDefenseResourceTemplates"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeDefenseResourceTemplates/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Templates": "array"
+      },
+      "response_lists": {
+        "Templates": {
+          "type": "object",
+          "identity": [
+            "TemplateId"
+          ]
+        }
+      }
+    },
+    "DescribeTemplateResources": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "TemplateId": {
+          "type": "integer",
+          "required": true
+        },
+        "ResourceType": {
+          "type": "string",
+          "required": true
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        },
+        "NextToken": {
+          "type": "string",
+          "required": false
+        },
+        "MaxResults": {
+          "type": "integer",
+          "required": false
+        },
+        "Resource": {
+          "type": "string",
+          "required": false
+        },
+        "AssetApi": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "token",
+        "Resources"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeTemplateResources"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeTemplateResources/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "Resources": "array",
+        "TotalCount": "integer",
+        "NextToken": "string",
+        "MaxResults": "integer",
+        "TemplateId": "integer"
+      },
+      "item_type": "string",
+      "item_identity": [
+        "Resource"
+      ]
+    },
+    "DescribeAddresses": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "RuleId": {
+          "type": "integer",
+          "required": false
+        },
+        "AddressLike": {
+          "type": "string",
+          "required": false
+        },
+        "NextToken": {
+          "type": "string",
+          "required": false
+        },
+        "MaxResults": {
+          "type": "integer",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "token",
+        "AddressList"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeAddresses"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeAddresses/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "AddressList": "array",
+        "NextToken": "string",
+        "MaxResults": "integer"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "RuleId",
+        "Address"
+      ]
+    },
+    "DescribePauseProtectionStatus": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": null,
+      "ram_actions": [
+        "yundun-waf:DescribePauseProtectionStatus"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribePauseProtectionStatus/api.json",
+      "response_fields": {
+        "RequestId": "string",
+        "PauseStatus": "integer"
+      },
+      "response_lists": {}
+    },
+    "DescribeMajorProtectionBlackIps": {
+      "method": "GET",
+      "parameters": {
+        "InstanceId": {
+          "type": "string",
+          "required": true
+        },
+        "TemplateId": {
+          "type": "integer",
+          "required": false
+        },
+        "RuleId": {
+          "type": "integer",
+          "required": false
+        },
+        "IpLike": {
+          "type": "string",
+          "required": false
+        },
+        "OrderBy": {
+          "type": "string",
+          "required": false
+        },
+        "PageNumber": {
+          "type": "integer",
+          "required": false
+        },
+        "PageSize": {
+          "type": "integer",
+          "required": false
+        },
+        "RegionId": {
+          "type": "string",
+          "required": false
+        },
+        "ResourceManagerResourceGroupId": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "pagination": [
+        "page",
+        "IpList"
+      ],
+      "ram_actions": [
+        "yundun-waf:DescribeMajorProtectionBlackIps"
+      ],
+      "source": "https://api.aliyun.com/meta/v1/products/waf-openapi/versions/2021-10-01/apis/DescribeMajorProtectionBlackIps/api.json",
+      "response_fields": {
+        "TotalCount": "integer",
+        "RequestId": "string",
+        "IpList": "array"
+      },
+      "item_type": "object",
+      "item_identity": [
+        "TemplateId",
+        "RuleId",
+        "Ip"
+      ]
+    }
+  }
+}

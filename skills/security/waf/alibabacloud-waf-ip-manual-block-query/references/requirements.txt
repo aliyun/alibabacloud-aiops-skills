@@ -1,0 +1,4 @@
+alibabacloud_tea_openapi==0.4.6
+alibabacloud_credentials==1.0.12
+alibabacloud_openapi_util==0.2.4
+alibabacloud_tea_util==0.3.15
