@@ -1,0 +1,27 @@
+{
+  "_comment": "ModuleName/Spec from QuerySavingsPlansDiscount are display strings, while DetailInfo[].Resource and SystemDisk.Category from DescribePrice are API codes. This file is the only allowed mapping source between the two and its literals must never be translated. A key may hold a list because the two account sites spell the same thing differently. The rules and the measurements live in references/api-params.md section 6 (site literals, verbatim reporting, disk mapping and confidence) and references/reporting-rules.md section 2.2 (miss handling, no cross-tier substitution, rate range). Guessing is forbidden and there is no fallback.",
+  "resource_to_module": {
+    "instanceType": ["实例规格", "实例"],
+    "image": "操作系统",
+    "bandwidth": "公网带宽",
+    "systemDisk": "系统盘"
+  },
+  "spec_selector": {
+    "instanceType": "instance_family",
+    "image": "instance_family",
+    "bandwidth": "bandwidth_mbps",
+    "systemDisk": "system_disk_category"
+  },
+  "system_disk_category_to_spn_spec": {
+    "cloud": { "spn_spec": "普通云盘", "confidence": "confident" },
+    "cloud_efficiency": { "spn_spec": "高效云盘", "confidence": "confident" },
+    "cloud_ssd": { "spn_spec": "SSD 云盘", "confidence": "confident" },
+    "cloud_essd": { "spn_spec": "增强型SSD云盘", "confidence": "confident" },
+    "cloud_auto": { "spn_spec": ["AutoPL云盘", "cloud_auto"], "confidence": "confident" },
+    "cloud_essd_entry": { "spn_spec": "cloud_essd_entry", "confidence": "confident" },
+    "ephemeral_ssd": { "spn_spec": "本地 SSD 盘", "confidence": "probable" },
+    "ephemeral": { "spn_spec": "本地磁盘", "confidence": "probable" }
+  },
+  "bandwidth_wildcard_spec": "-",
+  "bandwidth_exact_spec_max_mbps": 5
+}

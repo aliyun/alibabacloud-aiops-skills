@@ -1,0 +1,1446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ecs:price-comparison-response:1.3",
+  "title": "ECS Price Comparison Unified Response",
+  "$comment": "Unified response contract. The document gave only a JSON example and no Schema; this file is the implementation artifact that turns the example into Draft 2020-12. Two extensions relative to the example: discount.module_breakdown (records the per-module discount breakdown, which a single family-wide multiplier cannot express) and results[].sp_discount_match. Amounts and ratios are uniformly 6-decimal strings; the presentation layer then narrows them to 4 decimals for money and unit prices and 2 for percentages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "query_type",
+    "request",
+    "assumptions",
+    "results",
+    "missing_items",
+    "warnings",
+    "data_sources",
+    "request_ids"
+  ],
+  "properties": {
+    "display": {
+      "type": "object",
+      "description": "Presentation-ready mirror of every 6-decimal string: money and hourly prices truncated to 4 decimals, chinese_discount to 2, savings_rate as a percent number to 2 (no % sign). Same paths as the originals; multipliers are omitted. The answering agent copies these strings verbatim and never recomputes a display precision."
+    },
+    "report": {
+      "type": "object",
+      "description": "Script-rendered finished customer answer, keyed by language (zh/en): conclusion sentence, baseline sentence, the fixed-layout table, the conditional after-table prescribed sentences and the footer, assembled by scripts/report_render.py from this payload. For the query types it covers (quote table, comparison table, rate table) the answering agent relays report[lang] verbatim, character for character; it is absent for spot-history and for failure envelopes."
+    },
+    "schema_version": {
+      "const": "1.3"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial_success",
+        "failed"
+      ]
+    },
+    "query_type": {
+      "enum": [
+        "price_by_region",
+        "price_by_regions",
+        "ri_price",
+        "sp_discount",
+        "discount_comparison",
+        "subscription_sp_price_comparison",
+        "spot_realtime_price",
+        "spot_price_history",
+        "merged_comparison",
+        "instance_type_candidates"
+      ]
+    },
+    "request": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferred_currency",
+        "tax_mode",
+        "monthly_hours",
+        "annual_hours",
+        "baseline",
+        "unit_quote_amount",
+        "spot_default_history_window",
+        "spot_history_max_window",
+        "hours_convention",
+        "formula_version"
+      ],
+      "properties": {
+        "preferred_currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tax_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "monthly_hours": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "annual_hours": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "baseline": {
+          "const": "pay_as_you_go_hourly_trade_price"
+        },
+        "unit_quote_amount": {
+          "const": 1
+        },
+        "spot_default_history_window": {
+          "const": "PT24H"
+        },
+        "spot_history_max_window": {
+          "const": "P30D"
+        },
+        "hours_convention": {
+          "$comment": "doc_720_8760 and user_360day_720_8640 are the two named conventions; --monthly-hours/--annual-hours produce custom_<monthly>_<annual>, which must also validate.",
+          "anyOf": [
+            {
+              "enum": [
+                "doc_720_8760",
+                "user_360day_720_8640"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^custom_[0-9]+_[0-9]+$"
+            }
+          ]
+        },
+        "formula_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_disk_default": {
+          "$comment": "Extension: DescribePrice requires SystemDisk.Category for new-generation instance families; when the user does not specify one, it is resolved via DescribeAvailableResource. The disk type actually used for that call is in the result's source.params.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "policy",
+            "size_gb",
+            "first_category"
+          ],
+          "properties": {
+            "policy": {
+              "const": "auto_resolved_via_DescribeAvailableResource"
+            },
+            "size_gb": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 2048
+            },
+            "first_category": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "system_disk_priced": {
+          "$comment": "Extension: the server echoes the system disk tier that was actually priced in DetailInfo[].Attributes; when the request omits PerformanceLevel this is the only evidence of the tier, and it is not visible in source.params.",
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "size_gb",
+              "performance_level"
+            ],
+            "properties": {
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "size_gb": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "performance_level": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "image_priced": {
+          "$comment": "Extension: the image component's TradePrice is always 0.0 because image licensing is not priced by DescribePrice, but its ImageOs attribute is the only evidence of the operating system the quote was actually computed for. Platform=Windows alone still prices as linux, so this is not visible in source.params.",
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "image_os",
+              "trade_price"
+            ],
+            "properties": {
+              "image_os": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trade_price": {
+                "$ref": "#/$defs/decimalOrNull"
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "missing_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "reason",
+          "message",
+          "request_id",
+          "client_trace_id"
+        ],
+        "properties": {
+          "subject": {
+            "type": "object"
+          },
+          "reason": {
+            "enum": [
+              "invalid_parameter",
+              "invalid_time_range",
+              "unavailable",
+              "no_quote",
+              "no_history_data",
+              "not_comparable",
+              "failed_validation",
+              "permission_denied",
+              "timeout",
+              "api_error"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "client_trace_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "error_code": {
+            "$comment": "Extension: the API error code of this failed call, copied from the exception. Absent when the gap was not produced by an API error; never invented.",
+            "type": "string",
+            "minLength": 1
+          },
+          "attempts": {
+            "$comment": "Extension: physical attempts this call really made (retries included), copied from ApiError.attempts. Absent when the gap was not produced by an API call.",
+            "$ref": "#/$defs/integerOrNull"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api",
+          "version",
+          "queried_at"
+        ],
+        "properties": {
+          "api": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "queried_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "request_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "error": {
+      "$comment": "Extension: the first error envelope carried by any merged input payload; null when every input succeeded. merge keeps it so a failed input is not silently reported as success.",
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
+    "observability": {
+      "type": "object",
+      "required": [
+        "query_type",
+        "api_calls",
+        "api_errors",
+        "retries",
+        "total_latency_ms",
+        "results",
+        "missing",
+        "formula_version",
+        "hours_convention",
+        "skill_name",
+        "skill_version",
+        "session_id",
+        "call_log"
+      ],
+      "properties": {
+        "query_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_latency_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "results": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formula_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hours_convention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill_name": {
+          "const": "alibabacloud-ecs-pricing-compare"
+        },
+        "skill_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "call_log": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "decimalString": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "decimalOrNull": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/decimalString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringOrNull": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "booleanOrNull": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "integerOrNull": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "componentPrice": {
+      "$comment": "Per-component amounts behind the compute-only column and multi-resource itemisation; includes 0.0 image/bandwidth components. unit_hourly_price = trade_price / period hours (1 for pay-as-you-go).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "trade_price",
+        "original_price",
+        "discount_price",
+        "unit_hourly_price"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "trade_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "original_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "discount_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "unit_hourly_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        }
+      }
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/comparisonRi"
+        },
+        {
+          "$ref": "#/$defs/comparisonDiscount"
+        },
+        {
+          "$ref": "#/$defs/comparisonSubscriptionSp"
+        },
+        {
+          "$ref": "#/$defs/comparisonSpot"
+        }
+      ]
+    },
+    "comparisonSide": {
+      "type": "object",
+      "required": [
+        "unit_hourly_price",
+        "savings_rate"
+      ],
+      "properties": {
+        "unit_hourly_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "term_total_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "upfront_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "upfront_cash_obligation": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "price_multiplier": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "chinese_discount": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "savings_rate": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "compute_unit_hourly_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "compute_term_total_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "compute_price_multiplier": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "compute_chinese_discount": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "compute_savings_rate": {
+          "$ref": "#/$defs/decimalOrNull"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "upfront_price"
+          ]
+        },
+        {
+          "required": [
+            "upfront_cash_obligation"
+          ]
+        }
+      ]
+    },
+    "comparisonTermSide": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/comparisonSide"
+        },
+        {
+          "required": [
+            "term_total_price"
+          ]
+        }
+      ]
+    },
+    "comparisonNoTermSide": {
+      "$comment": "Spot commits to no term, so a term total is not merely absent but refused: inventing one would put a period on a product that has none.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/comparisonSide"
+        },
+        {
+          "not": {
+            "required": [
+              "term_total_price"
+            ]
+          }
+        }
+      ]
+    },
+    "comparisonSpSide": {
+      "$comment": "sp_type is required: the compute-type and the universal plan are different products with separately configured rates, so an unlabelled savings-plan column cannot be told apart from the other one.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/comparisonSide"
+        },
+        {
+          "required": [
+            "term_total_price",
+            "contract_total_commitment",
+            "upfront_cash_obligation",
+            "sp_type"
+          ],
+          "properties": {
+            "contract_total_commitment": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "sp_type": {
+              "enum": [
+                "ecs",
+                "universal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "comparisonRi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "non_deducted_components",
+        "non_deducted_unit_hourly_price",
+        "pay_as_you_go",
+        "reserved_instance"
+      ],
+      "properties": {
+        "scope": {
+          "const": "whole_order_components"
+        },
+        "non_deducted_components": {
+          "$ref": "#/$defs/components"
+        },
+        "non_deducted_unit_hourly_price": {
+          "$ref": "#/$defs/decimalOrNull"
+        },
+        "pay_as_you_go": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparisonTermSide"
+            },
+            {
+              "required": [
+                "compute_unit_hourly_price"
+              ],
+              "properties": {
+                "compute_unit_hourly_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                }
+              }
+            }
+          ]
+        },
+        "reserved_instance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparisonTermSide"
+            },
+            {
+              "required": [
+                "payment_option",
+                "term",
+                "ri_scope",
+                "coupon_unit_hourly_price",
+                "coupon_term_total_price"
+              ],
+              "properties": {
+                "payment_option": {
+                  "enum": [
+                    "zero",
+                    "half",
+                    "total"
+                  ]
+                },
+                "term": {
+                  "enum": [
+                    "P1M",
+                    "P1Y",
+                    "P3Y",
+                    "P5Y"
+                  ]
+                },
+                "ri_scope": {
+                  "enum": [
+                    "Region",
+                    "Zone"
+                  ]
+                },
+                "coupon_unit_hourly_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                },
+                "coupon_term_total_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                },
+                "reference_quantity_total": {
+                  "$ref": "#/$defs/decimalOrNull"
+                }
+              }
+            }
+          ]
+        },
+        "savings_plan": {
+          "$ref": "#/$defs/comparisonSpSide"
+        },
+        "lower_whole_order_hourly_cost_option": {
+          "enum": [
+            "equal",
+            "reserved_instance",
+            "savings_plan"
+          ]
+        }
+      },
+      "if": {
+        "required": [
+          "reserved_instance"
+        ],
+        "properties": {
+          "reserved_instance": {
+            "required": [
+              "term"
+            ],
+            "properties": {
+              "term": {
+                "const": "P1M"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "lower_whole_order_hourly_cost_option"
+          ]
+        }
+      }
+    },
+    "comparisonDiscount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "pay_as_you_go",
+        "sp",
+        "monthly",
+        "yearly"
+      ],
+      "properties": {
+        "scope": {
+          "const": "whole_order_components"
+        },
+        "pay_as_you_go": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparisonSide"
+            },
+            {
+              "required": [
+                "monthly_term_total_price",
+                "yearly_term_total_price",
+                "sp_contract_term_total_price"
+              ],
+              "properties": {
+                "monthly_term_total_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                },
+                "yearly_term_total_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                },
+                "sp_contract_term_total_price": {
+                  "$ref": "#/$defs/decimalOrNull"
+                }
+              }
+            }
+          ]
+        },
+        "sp": {
+          "$ref": "#/$defs/comparisonSpSide"
+        },
+        "monthly": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/comparisonTermSide"
+            }
+          ]
+        },
+        "yearly": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/comparisonTermSide"
+            }
+          ]
+        }
+      }
+    },
+    "comparisonSubscriptionSp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "observation_period",
+        "observation_hours",
+        "pay_as_you_go",
+        "subscription",
+        "savings_plan"
+      ],
+      "properties": {
+        "scope": {
+          "const": "whole_order_components"
+        },
+        "observation_period": {
+          "enum": [
+            "P1M",
+            "P1Y",
+            "P3Y"
+          ]
+        },
+        "observation_hours": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "pay_as_you_go": {
+          "$ref": "#/$defs/comparisonTermSide"
+        },
+        "subscription": {
+          "$ref": "#/$defs/comparisonTermSide"
+        },
+        "savings_plan": {
+          "$ref": "#/$defs/comparisonSpSide"
+        }
+      }
+    },
+    "comparisonSpot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "pay_as_you_go",
+        "spot"
+      ],
+      "properties": {
+        "scope": {
+          "const": "whole_order_components"
+        },
+        "pay_as_you_go": {
+          "$ref": "#/$defs/comparisonNoTermSide"
+        },
+        "spot": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/comparisonNoTermSide"
+            },
+            {
+              "required": [
+                "quoted_at",
+                "is_price_lock"
+              ],
+              "properties": {
+                "quoted_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "is_price_lock": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result_kind",
+        "subject",
+        "billing",
+        "availability",
+        "comparable",
+        "price_components",
+        "component_prices",
+        "currency",
+        "prices",
+        "discount",
+        "campaigns",
+        "comparison",
+        "subscription_sp_comparison",
+        "distribution",
+        "spot_history",
+        "sample",
+        "source",
+        "notes"
+      ],
+      "properties": {
+        "result_kind": {
+          "enum": [
+            "ecs_price",
+            "ri_price",
+            "sp_discount",
+            "discount_comparison",
+            "subscription_sp_price_comparison",
+            "family_summary",
+            "spot_realtime_price",
+            "spot_price_history",
+            "instance_type_candidate",
+            "instance_family_candidate"
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "region_id",
+            "zone_id",
+            "instance_type",
+            "instance_family",
+            "platform"
+          ],
+          "properties": {
+            "region_id": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "zone_id": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "instance_type": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "instance_family": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "platform": {
+              "$ref": "#/$defs/stringOrNull"
+            }
+          }
+        },
+        "billing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "charge_type",
+            "period_iso8601",
+            "provider_period",
+            "payment_option",
+            "ri_scope",
+            "sp_type",
+            "spot_strategy",
+            "spot_duration",
+            "spot_price_limit",
+            "term_hours",
+            "effective_start",
+            "effective_end"
+          ],
+          "properties": {
+            "charge_type": {
+              "enum": [
+                "pay_as_you_go",
+                "monthly",
+                "yearly",
+                "ri",
+                "sp",
+                "spot",
+                null
+              ]
+            },
+            "period_iso8601": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "provider_period": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "payment_option": {
+              "enum": [
+                "zero",
+                "half",
+                "total",
+                null
+              ]
+            },
+            "ri_scope": {
+              "enum": [
+                "Region",
+                "Zone",
+                null
+              ]
+            },
+            "sp_type": {
+              "enum": [
+                "ecs",
+                "universal",
+                null
+              ]
+            },
+            "spot_strategy": {
+              "enum": [
+                "SpotAsPriceGo",
+                "SpotWithPriceLimit",
+                null
+              ]
+            },
+            "spot_duration": {
+              "enum": [
+                "0",
+                "1",
+                null
+              ]
+            },
+            "spot_price_limit": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "term_hours": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "effective_start": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "effective_end": {
+              "$ref": "#/$defs/stringOrNull"
+            }
+          }
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "sold_out",
+            "closed",
+            "unknown"
+          ]
+        },
+        "availability_reason": {
+          "$comment": "Why the sellable status is unknown: no_sellable_record = the query succeeded but returned no record for this type; availability_query_failed = the status query itself failed (permission/transport), which is a different fact; skipped = the caller passed --skip-availability; not_queried = this subcommand never queries sellable status at all.",
+          "enum": [
+            "no_sellable_record",
+            "availability_query_failed",
+            "skipped",
+            "not_queried",
+            null
+          ]
+        },
+        "zone_availability": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "enum": [
+              "available",
+              "sold_out",
+              "closed",
+              "unknown"
+            ]
+          }
+        },
+        "note_codes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "params"
+            ],
+            "properties": {
+              "code": {
+                "enum": [
+                  "spot_protection",
+                  "spot_bid_limit"
+                ]
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "price_components": {
+          "$ref": "#/$defs/components"
+        },
+        "component_prices": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/componentPrice"
+              }
+            }
+          ]
+        },
+        "currency": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "prices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "original_price",
+            "trade_price",
+            "unit_hourly_price",
+            "upfront_price",
+            "recurring_hourly_price",
+            "term_total_price",
+            "reference_quantity_total",
+            "spot_price",
+            "origin_price",
+            "provider_price_unit",
+            "unit_verified"
+          ],
+          "properties": {
+            "original_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "trade_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "unit_hourly_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "upfront_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "recurring_hourly_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "term_total_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "reference_quantity_total": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "spot_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "origin_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "provider_price_unit": {
+              "enum": [
+                "currency_per_hour",
+                "unknown",
+                null
+              ]
+            },
+            "unit_verified": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "discount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseline_hourly_price",
+            "official_price_multiplier",
+            "contract_price_multiplier",
+            "applied_price_multiplier",
+            "chinese_discount",
+            "savings_rate",
+            "source_field",
+            "module_breakdown"
+          ],
+          "properties": {
+            "baseline_hourly_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "official_price_multiplier": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "contract_price_multiplier": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "applied_price_multiplier": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "chinese_discount": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "savings_rate": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "source_field": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "module_breakdown": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resource",
+                  "module",
+                  "spec",
+                  "rate",
+                  "source_field",
+                  "match"
+                ],
+                "properties": {
+                  "resource": {
+                    "$ref": "#/$defs/stringOrNull"
+                  },
+                  "module": {
+                    "$ref": "#/$defs/stringOrNull"
+                  },
+                  "spec": {
+                    "$ref": "#/$defs/stringOrNull"
+                  },
+                  "rate": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "source_field": {
+                    "$ref": "#/$defs/stringOrNull"
+                  },
+                  "match": {
+                    "enum": [
+                      "exact_spec",
+                      "wildcard_spec",
+                      "spec_unmatched",
+                      "module_absent",
+                      "unknown_resource"
+                    ]
+                  },
+                  "component_price": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "component_original_price": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "catalog_rate": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "contract_rate": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "catalog_sp_price": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "capped_by_pay_as_you_go": {
+                    "$ref": "#/$defs/booleanOrNull"
+                  },
+                  "component_sp_price": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "campaigns": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "applied_rules",
+            "is_contract_promotion",
+            "standard_price",
+            "standard_discount_price",
+            "coupons"
+          ],
+          "properties": {
+            "applied_rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rule_id",
+                  "description",
+                  "discount_off",
+                  "price_components"
+                ],
+                "properties": {
+                  "rule_id": {
+                    "type": [
+                      "integer",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "$ref": "#/$defs/stringOrNull"
+                  },
+                  "discount_off": {
+                    "$ref": "#/$defs/decimalOrNull"
+                  },
+                  "price_components": {
+                    "$ref": "#/$defs/components"
+                  }
+                }
+              }
+            },
+            "is_contract_promotion": {
+              "$ref": "#/$defs/booleanOrNull"
+            },
+            "standard_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "standard_discount_price": {
+              "$ref": "#/$defs/decimalOrNull"
+            },
+            "coupons": {
+              "type": "array"
+            }
+          }
+        },
+        "comparison": {
+          "$ref": "#/$defs/comparison"
+        },
+        "subscription_sp_comparison": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "distribution": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "spot_history": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sample": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "candidate_count",
+            "available_count",
+            "intersection_count",
+            "missing_count"
+          ],
+          "properties": {
+            "scope": {
+              "enum": [
+                "single",
+                "full_family",
+                "specified_subset",
+                null
+              ]
+            },
+            "candidate_count": {
+              "$ref": "#/$defs/integerOrNull"
+            },
+            "available_count": {
+              "$ref": "#/$defs/integerOrNull"
+            },
+            "intersection_count": {
+              "$ref": "#/$defs/integerOrNull"
+            },
+            "missing_count": {
+              "$ref": "#/$defs/integerOrNull"
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "api",
+            "version",
+            "queried_at",
+            "request_id",
+            "client_trace_id"
+          ],
+          "properties": {
+            "api": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "queried_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "$ref": "#/$defs/stringOrNull"
+            },
+            "client_trace_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attempts": {
+              "$ref": "#/$defs/integerOrNull"
+            },
+            "latency_ms": {
+              "$ref": "#/$defs/integerOrNull"
+            },
+            "params": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sellable_type_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "merged_from": {
+          "$comment": "Extension: query_type of the input payload this leg came from. merge keeps it so each leg can be rendered with its own layout and its own request/assumptions.",
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "merged_request": {
+          "$comment": "Extension: the request block of the input payload this leg came from; absent on legs produced by a single query.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "merged_assumptions": {
+          "$comment": "Extension: the assumptions block of the input payload this leg came from, so a merged leg keeps its own hours convention and priced-image evidence.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

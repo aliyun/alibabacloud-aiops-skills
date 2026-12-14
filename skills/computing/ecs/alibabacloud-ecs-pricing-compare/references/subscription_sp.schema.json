@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ecs:subscription-sp-price-comparison:1.2",
+  "title": "Subscription and Savings Plan Price Comparison",
+  "$comment": "Subscription-versus-savings-plan result object, implemented item by item from the documented example. Two deviations: (1) the pattern of decimalString/nonNegativeDecimalString is an unescaped '.' in the document (it would match any character), changed here to '\\.'; (2) lower_period_cost_option keeps the document's 3-value enum and excludes 'unknown' — non-comparable items are required to go into missing_items, and an empty price object must not masquerade as a successful result. The three consts of observation_hours correspond to the documented default convention (month 720 / year 8760); with --hours-convention 360day the CLI loads a patched copy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_period",
+    "observation_months",
+    "observation_hours",
+    "quantity",
+    "currency",
+    "subscription",
+    "savings_plan",
+    "comparison_result"
+  ],
+  "properties": {
+    "observation_period": { "enum": ["P1M", "P1Y", "P3Y"] },
+    "observation_months": { "enum": [1, 12, 36] },
+    "observation_hours": { "$ref": "#/$defs/decimalString" },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "currency": { "type": "string", "minLength": 1 },
+    "subscription": { "$ref": "#/$defs/subscription" },
+    "savings_plan": { "$ref": "#/$defs/savingsPlan" },
+    "comparison_result": { "$ref": "#/$defs/comparisonResult" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "observation_period": { "const": "P1M" } }, "required": ["observation_period"] },
+      "then": {
+        "properties": {
+          "observation_months": { "const": 1 },
+          "observation_hours": { "const": "720" },
+          "subscription": {
+            "properties": {
+              "provider_period": { "const": "Month:1" },
+              "unit_annual_average": { "type": "null" },
+              "quantity_annual_average": { "type": "null" },
+              "unit_annualized_reference": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annualized_reference": { "$ref": "#/$defs/nonNegativeDecimalString" }
+            }
+          },
+          "savings_plan": {
+            "properties": {
+              "contract_period": { "const": "P1Y" },
+              "provider_cycle": { "const": "1:Year" },
+              "unit_annual_average": { "type": "null" },
+              "quantity_annual_average": { "type": "null" },
+              "unit_annualized_reference": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annualized_reference": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "unit_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" }
+            }
+          },
+          "comparison_result": {
+            "properties": {
+              "price_components_equivalent": { "const": true },
+              "commitment_equivalent": { "const": false },
+              "recommendation_allowed": { "const": false },
+              "commitment_warning": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "observation_period": { "const": "P1Y" } }, "required": ["observation_period"] },
+      "then": {
+        "properties": {
+          "observation_months": { "const": 12 },
+          "observation_hours": { "const": "8760" },
+          "subscription": {
+            "properties": {
+              "provider_period": { "const": "Year:1" },
+              "unit_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "unit_annualized_reference": { "type": "null" },
+              "quantity_annualized_reference": { "type": "null" }
+            }
+          },
+          "savings_plan": {
+            "properties": {
+              "contract_period": { "const": "P1Y" },
+              "provider_cycle": { "const": "1:Year" },
+              "unit_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "unit_annualized_reference": { "type": "null" },
+              "quantity_annualized_reference": { "type": "null" },
+              "unit_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" }
+            }
+          },
+          "comparison_result": {
+            "properties": {
+              "price_components_equivalent": { "const": true },
+              "commitment_equivalent": { "const": true },
+              "recommendation_allowed": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "observation_period": { "const": "P3Y" } }, "required": ["observation_period"] },
+      "then": {
+        "properties": {
+          "observation_months": { "const": 36 },
+          "observation_hours": { "const": "26280" },
+          "subscription": {
+            "properties": {
+              "provider_period": { "const": "Year:3" },
+              "unit_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "unit_annualized_reference": { "type": "null" },
+              "quantity_annualized_reference": { "type": "null" }
+            }
+          },
+          "savings_plan": {
+            "properties": {
+              "contract_period": { "const": "P3Y" },
+              "provider_cycle": { "const": "3:Year" },
+              "unit_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_annual_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "unit_annualized_reference": { "type": "null" },
+              "quantity_annualized_reference": { "type": "null" },
+              "unit_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_contract_total_commitment": { "$ref": "#/$defs/nonNegativeDecimalString" }
+            }
+          },
+          "comparison_result": {
+            "properties": {
+              "price_components_equivalent": { "const": true },
+              "commitment_equivalent": { "const": true },
+              "recommendation_allowed": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "savings_plan": {
+            "properties": { "pay_mode": { "const": "total" } },
+            "required": ["pay_mode"]
+          }
+        },
+        "required": ["savings_plan"]
+      },
+      "then": {
+        "properties": {
+          "savings_plan": {
+            "properties": {
+              "unit_upfront_cash_obligation": { "$ref": "#/$defs/nonNegativeDecimalString" },
+              "quantity_upfront_cash_obligation": { "$ref": "#/$defs/nonNegativeDecimalString" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "decimalString": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "nonNegativeDecimalString": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "decimalOrNull": {
+      "anyOf": [
+        { "$ref": "#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "subscription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price_nature", "provider_period", "price_components",
+        "unit_period_total", "quantity_period_total",
+        "unit_monthly_average", "quantity_monthly_average",
+        "unit_annual_average", "quantity_annual_average",
+        "unit_annualized_reference", "quantity_annualized_reference",
+        "request_id"
+      ],
+      "properties": {
+        "price_nature": { "const": "quoted_trade_price" },
+        "provider_period": { "enum": ["Month:1", "Year:1", "Year:3"] },
+        "price_components": { "$ref": "#/$defs/components" },
+        "unit_period_total": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "quantity_period_total": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "unit_monthly_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "quantity_monthly_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "unit_annual_average": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_annual_average": { "$ref": "#/$defs/decimalOrNull" },
+        "unit_annualized_reference": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_annualized_reference": { "$ref": "#/$defs/decimalOrNull" },
+        "request_id": { "type": ["string", "null"] }
+      }
+    },
+    "savingsPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price_nature", "price_components", "sp_type", "pay_mode",
+        "contract_period", "provider_cycle", "price_multiplier",
+        "discount_source_field", "pay_as_you_go_hourly_baseline",
+        "effective_hourly_cost",
+        "unit_observation_period_allocated_total",
+        "quantity_observation_period_allocated_total",
+        "unit_monthly_average", "quantity_monthly_average",
+        "unit_annual_average", "quantity_annual_average",
+        "unit_annualized_reference", "quantity_annualized_reference",
+        "unit_contract_total_commitment", "quantity_contract_total_commitment",
+        "unit_upfront_cash_obligation", "quantity_upfront_cash_obligation",
+        "utilization_assumption", "request_id"
+      ],
+      "properties": {
+        "price_nature": { "const": "modeled_from_discount" },
+        "price_components": { "$ref": "#/$defs/components" },
+        "sp_type": { "enum": ["ecs", "universal"] },
+        "pay_mode": { "enum": ["zero", "half", "total"] },
+        "contract_period": { "enum": ["P1Y", "P3Y"] },
+        "provider_cycle": { "enum": ["1:Year", "3:Year"] },
+        "price_multiplier": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "discount_source_field": { "type": ["string", "null"], "minLength": 1 },
+        "pay_as_you_go_hourly_baseline": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "effective_hourly_cost": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "unit_observation_period_allocated_total": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "quantity_observation_period_allocated_total": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "unit_monthly_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "quantity_monthly_average": { "$ref": "#/$defs/nonNegativeDecimalString" },
+        "unit_annual_average": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_annual_average": { "$ref": "#/$defs/decimalOrNull" },
+        "unit_annualized_reference": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_annualized_reference": { "$ref": "#/$defs/decimalOrNull" },
+        "unit_contract_total_commitment": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_contract_total_commitment": { "$ref": "#/$defs/decimalOrNull" },
+        "unit_upfront_cash_obligation": { "$ref": "#/$defs/decimalOrNull" },
+        "quantity_upfront_cash_obligation": { "$ref": "#/$defs/decimalOrNull" },
+        "utilization_assumption": { "const": "full_coverage" },
+        "request_id": { "type": ["string", "null"] }
+      }
+    },
+    "comparisonResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit_period_cost_difference_subscription_minus_sp",
+        "quantity_period_cost_difference_subscription_minus_sp",
+        "sp_savings_rate_vs_subscription", "lower_period_cost_option",
+        "price_components_equivalent", "commitment_equivalent",
+        "recommendation_allowed", "commitment_warning"
+      ],
+      "properties": {
+        "unit_period_cost_difference_subscription_minus_sp": { "$ref": "#/$defs/decimalString" },
+        "quantity_period_cost_difference_subscription_minus_sp": { "$ref": "#/$defs/decimalString" },
+        "sp_savings_rate_vs_subscription": { "$ref": "#/$defs/decimalString" },
+        "lower_period_cost_option": { "enum": ["subscription", "savings_plan", "equal"] },
+        "price_components_equivalent": { "const": true },
+        "commitment_equivalent": { "type": "boolean" },
+        "recommendation_allowed": { "type": "boolean" },
+        "commitment_warning": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
