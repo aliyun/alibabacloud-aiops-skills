@@ -1,0 +1,43 @@
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBInstances",
+        "rds:DescribeDBInstanceIPArrayList"
+      ],
+      "Resource": "acs:rds:*:<账号UID>:dbinstance/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dds:DescribeDBInstances",
+        "dds:DescribeSecurityIps"
+      ],
+      "Resource": "acs:dds:*:<账号UID>:dbinstance/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "polardb:DescribeDBClusters",
+        "polardb:DescribeDBClusterAccessWhitelist"
+      ],
+      "Resource": "acs:polardb:*:<账号UID>:dbcluster/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeRegions",
+        "dds:DescribeRegions",
+        "polardb:DescribeRegions",
+        "polardbx:DescribeRegions",
+        "polardbx:DescribeDBInstances",
+        "polardbx:DescribeSecurityIps",
+        "resourcecenter:SearchResources",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
