@@ -2,7 +2,7 @@
 
 Use this guide when setting up Alibaba Cloud DirectMail from scratch, configuring a sending domain (SPF/DKIM/DMARC/MX/CNAME), creating sender or reply-to addresses, or managing IP protection.
 
-> **Channel & safety note**: Domain, sender/reply address CRUD, and IP protection APIs are executed via **`aliyun dm` CLI (`>= 3.3.3`)** (Phase-1 MCP servers `dm-sending` / `dm-track` only cover read-only `QueryMailAddressByParam` and `DescAccountSummary`). Always append `--connect-timeout 10 --read-timeout 30` and the required `--user-agent` flag defined in `SKILL.md` to every business `aliyun dm` command, and wrap every dynamic value in **single quotes (`'...'`)** (escaping embedded single quotes as `'\''`) to prevent shell injection.
+> **Channel & safety note**: Domain DNS details/verification/CRUD (`CreateDomain`, `DescDomain`, `CheckDomain`, `DeleteDomain`), sender/reply address CRUD, and IP protection APIs are executed via **`aliyun dm` CLI (`>= 3.3.3`)**. For read-only discovery (`DescAccountSummary`, `QueryDomainByParam`, and `QueryMailAddressByParam`), follow the Ready-First router in `SKILL.md` (use already-mounted **`dm-sending` MCP** or invoke **`aliyun dm` CLI** directly). Always append `--connect-timeout 10 --read-timeout 30` and the required `--user-agent` flag defined in `SKILL.md` to every business `aliyun dm` command, and wrap every dynamic value in **single quotes (`'...'`)** (escaping embedded single quotes as `'\''`) to prevent shell injection.
 
 ---
 
@@ -11,13 +11,13 @@ Use this guide when setting up Alibaba Cloud DirectMail from scratch, configurin
 Before creating any resource, inspect existing account state, domains, and sender addresses in the target region (for example, `cn-hangzhou` or `ap-southeast-1`):
 
 ```bash
-# 1. Check account status, quota level, and resource counts (prefer dm-sending MCP DescAccountSummary if mounted)
+# 1. Check account status, quota level, and resource counts (or use dm-sending MCP DescAccountSummary if mounted)
 aliyun dm desc-account-summary --region cn-hangzhou
 
-# 2. List existing sending domains
+# 2. List existing sending domains (or use dm-sending MCP QueryDomainByParam if mounted)
 aliyun dm query-domain-by-param --region cn-hangzhou --page-no 1 --page-size 50
 
-# 3. List existing sender addresses (prefer dm-sending MCP QueryMailAddressByParam if mounted)
+# 3. List existing sender addresses (or use dm-sending MCP QueryMailAddressByParam if mounted)
 aliyun dm query-mail-address-by-param --region cn-hangzhou --page-no 1 --page-size 50
 ```
 
@@ -125,13 +125,17 @@ Only set `ReplyToAddress: true` in `SingleSendMail` after the reply-to address i
 
 ### 3.3 Configure SMTP Password (Only If User Needs SMTP Integration)
 
-If the user plans to send via SMTP rather than OpenAPI/SDK, **never pass a plaintext password as a literal CLI argument** (which leaks into agent transcripts, shell history, and process lists such as `ps`). Prefer setting the SMTP password directly in the DirectMail Console, or have the user set `DM_SMTP_PASSWORD` in their own terminal environment and pass it via environment variable reference (never echo or log the password):
+If the user plans to send via SMTP rather than OpenAPI/SDK, **prefer setting the SMTP password directly in the DirectMail Console** (zero CLI argument exposure). **Never pass a plaintext password as a literal CLI argument** (which leaks into agent transcripts, shell history, and process lists). By default, have the **user run the command below in their own private, single-tenant terminal** rather than having the Agent execute password-setting commands on shared hosts.
+
+> **Security note on CLI `argv` expansion**: Passing `--password "$DM_SMTP_PASSWORD"` prevents the secret from entering agent transcripts or shell history, **but** the shell still expands the variable into process `argv` before `exec`, creating a brief exposure window in local `ps` listings on multi-user/shared machines. Only invoke this CLI form on a private single-tenant host (or when explicitly instructed by the user in an isolated environment), never echo or log the value, and immediately `unset DM_SMTP_PASSWORD` after execution.
 
 ```bash
-# Preferred: user runs in their own terminal after reading password silently (read -rs DM_SMTP_PASSWORD)
+# Recommended CLI fallback: user runs in their own private terminal
+read -rs DM_SMTP_PASSWORD
 aliyun dm modify-mail-address --region cn-hangzhou \
   --mail-address-id '<MailAddressId>' \
   --password "$DM_SMTP_PASSWORD"
+unset DM_SMTP_PASSWORD
 ```
 
 ### 3.4 Delete an Unused Sender Address (Requires Explicit Confirmation)
@@ -173,5 +177,5 @@ aliyun dm delete-ipfilter-by-edm-id --region cn-hangzhou --id '<IpfilterId>'
 ## Step 5: Send a First Test Email & Verify Delivery
 
 1. Verify `DescAccountSummary` shows `UserStatus == 0` (normal) and sufficient `DailyQuota` / `RemainFreeQuota`.
-2. Send a single test email via `dm-sending` MCP `SingleSendMail` (after explicit user confirmation) using `AddressType: 1`, `AccountName`, `ToAddress`, `Subject`, and `HtmlBody`/`TextBody`.
-3. Wait 10–30 seconds and confirm real delivery via `dm-track` MCP `SenderStatisticsDetailByParam` (`Status: 0` = delivered). Never treat HTTP 200 alone as delivery proof.
+2. Send a single test email via `dm-sending` MCP `SingleSendMail` (if mounted) or `aliyun dm single-send-mail` (after explicit user confirmation) using `AddressType: 1`, `AccountName`, `ToAddress`, `Subject`, and `HtmlBody`/`TextBody`.
+3. Wait 10–30 seconds and confirm real delivery via `dm-track` MCP `SenderStatisticsDetailByParam` (if mounted) or `aliyun dm sender-statistics-detail-by-param` (`Status: 0` = delivered). Never treat HTTP 200 alone as delivery proof.

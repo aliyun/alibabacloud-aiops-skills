@@ -2,7 +2,7 @@
 
 Use this guide for single triggered emails (`SingleSendMail`), template lifecycle management, recipient lists, tags, template test sends (`SendTestByTemplate`), and bulk templated sends (`BatchSendMail`).
 
-> **Channel & safety priority**: Prefer the **`dm-sending` MCP server** (`Dm-20151123-*`, 20 tools, OAuth authenticated) whenever mounted. Fall back to `aliyun dm` CLI (`>= 3.3.3` with `--connect-timeout 10 --read-timeout 30` and `--user-agent`) only when `dm-sending` MCP is unavailable. Always wrap dynamic CLI values (especially HTML bodies, subjects, templates, and JSON arrays) in **single quotes (`'...'`)** and escape embedded single quotes as `'\''` to prevent shell injection. Remember: older `aliyun` CLI builds (`< 3.3.3`) do NOT include Template APIs.
+> **Channel & safety priority**: Follow the Ready-First router in `SKILL.md` — use already-mounted **`dm-sending` MCP** (`Dm-20151123-*`, 21 tools, OAuth authenticated) when available in the session, or invoke **`aliyun dm` CLI** (`>= 3.3.3` with `--connect-timeout 10 --read-timeout 30` and `--user-agent`) directly in local Coding Agent environments. Always wrap dynamic CLI values (especially HTML bodies, subjects, templates, and JSON arrays) in **single quotes (`'...'`)** and escape embedded single quotes as `'\''` to prevent shell injection. Remember: older `aliyun` CLI builds (`< 3.3.3`) do NOT include Template APIs.
 
 ---
 
@@ -157,4 +157,4 @@ aliyun dm batch-send-mail --region cn-hangzhou \
 ```
 
 ### Stage 3: Monitor Batch Progress
-Immediately after `BatchSendMail` succeeds, switch to `dm-track` MCP (`QueryTaskByParam` / `SenderStatisticsByTagNameAndBatchID`) to monitor batch progress and delivery outcomes using the Skill's delivery tracking workflow.
+Immediately after `BatchSendMail` succeeds, query task progress and delivery outcomes via `dm-track` MCP (`QueryTaskByParam` / `SenderStatisticsByTagNameAndBatchID`) or `aliyun dm query-task-by-param` / `aliyun dm sender-statistics-by-tag-name-and-batch-id` using the Skill's delivery tracking workflow.

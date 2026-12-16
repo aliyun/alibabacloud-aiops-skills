@@ -2,7 +2,7 @@
 
 Use this guide when investigating missing emails, diagnosing bounces/spam rejections, checking batch task progress, summarizing delivery metrics, or managing suppression and block lists.
 
-> **Channel & safety priority**: Prefer the **`dm-track` MCP server** (`Dm-20151123-*`, 10 tools, OAuth authenticated) whenever mounted. Fall back to `aliyun dm` CLI (`>= 3.3.3` with `--connect-timeout 10 --read-timeout 30` and `--user-agent`) only when `dm-track` MCP is unavailable. Always wrap dynamic CLI arguments in **single quotes (`'...'`)** and escape embedded single quotes as `'\''`. Older `aliyun` CLI builds (`< 3.3.3`) do NOT include `UserSuppression` or `BlockSending` APIs.
+> **Channel & safety priority**: Follow the Ready-First router in `SKILL.md` — use already-mounted **`dm-track` MCP** (`Dm-20151123-*`, 10 tools, OAuth authenticated) when available in the session, or invoke **`aliyun dm` CLI** (`>= 3.3.3` with `--connect-timeout 10 --read-timeout 30` and `--user-agent`) directly in local Coding Agent environments. Always wrap dynamic CLI arguments in **single quotes (`'...'`)** and escape embedded single quotes as `'\''`. Older `aliyun` CLI builds (`< 3.3.3`) do NOT include `UserSuppression` or `BlockSending` APIs.
 
 ---
 
