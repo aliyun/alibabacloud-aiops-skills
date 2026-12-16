@@ -143,6 +143,7 @@ EDGE_PROVIDER_HINTS = ("cdn", "dcdn", "alicdn", "kunlun", "waf", "eds", "ga",
 CNAME_TYPES = ("CNAME",)
 EXPECTED_HOST_RECORDS = ("@", "www")
 DNS_LIST_SEMANTICS_STATEMENT = (
+    "alidns:DescribeDomains is read first to learn which zones this account serves, and "
     "alidns:DescribeDomainRecords is used only for its list semantics. This skill "
     "never calls a DNS write operation; record changes are output as instructions for the "
     "customer to perform in the DNS console."

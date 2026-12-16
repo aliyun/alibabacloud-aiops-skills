@@ -3,6 +3,11 @@
 """Unified entry for ticket-support: dispatch --area <name> to that area's original
 entry script under scripts/areas/, passing through all remaining argv verbatim.
 Per-area behaviour/contract lives in references/areas/<name>.md (SKILL.md index)."""
+# Metadata-mode commands issued by the area scripts (mock/contract spelling):
+#   alidns DescribeDomains, alidns DescribeDomainRecords, ecs DescribeInstances,
+#   ecs DescribeCloudAssistantStatus, ecs DescribeInstanceAutoRenewAttribute
+# All are issued through the CLI built-in metadata mode; no plugin is installed.
+
 import argparse
 import contextlib
 import glob
@@ -3370,7 +3375,7 @@ def _run_selftest():
           _v26_prompts, [])
     check('v26_the_case_prompt_sweep_is_not_vacuous',
           len(glob.glob(os.path.join(HERE, '..', 'evals', 'scenarios', '*',
-                                     '*.jsonc'))), 41)
+                                     '*.jsonc'))), 44)
     # Eval 15643: the answer block was clean, but the log the leg quoted still said
     # `[EVIDENCE]` / `[FINDING]` / `STATUS: DEGRADED`, and two legs copied those
     # tokens straight into the customer reply. The echo is a boundary too.
@@ -4065,16 +4070,19 @@ def _run_selftest():
         check('jb03_%s_json_body_survives_cli_notice' % _jb_name,
               _jb_got, [True] * 5)
 
-    # -- every area CLI call resolves plugins without a prompt (eval 15619) ------
-    # A fresh eval host had no product plugins, the install prompt met a closed
-    # stdin, and every read was lost; without the plugin the CLI also rejects the
-    # plugin-mode flag aliases (--biz-region-id). EVERY run site wrapped: the
-    # region-flag retry added a second site, and a check that only counted one
-    # would have let an unwrapped retry through.
+    # -- every area CLI call runs in metadata mode, without plugins (1215) ------
+    # Plugin-mode (kebab) commands make the CLI download a product plugin binary;
+    # corporate endpoint protection blocks those binaries and the read dies with an
+    # empty exit-255. Enabling auto-plugin-install also rewrote the user's CLI
+    # configuration. The contract now is: every run site goes through the argv
+    # boundary, the boundary translates to metadata mode, and it never spawns a
+    # subprocess of its own (no plugin inventory, no configure set).
     _cli_paths = sorted(glob.glob(os.path.join(HERE, 'areas', '*', '_cli.py')))
-    check('cli_plugin_autoload_covers_every_area', len(_cli_paths), len(AREAS))
+    check('cli_metadata_mode_covers_every_area', len(_cli_paths), len(AREAS))
     _unwrapped = []
-    _no_config_key = []
+    _touches_config = []
+    _no_translator = []
+    _raw_action = []
     for _cli_path in _cli_paths:
         with open(_cli_path, encoding='utf-8') as _cli_handle:
             _cli_src = _cli_handle.read()
@@ -4082,29 +4090,30 @@ def _run_selftest():
         _parts = _cli_src.split('def _with_auto_plugin(', 1)
         if len(_parts) != 2:
             _unwrapped.append(_area_name)
-            _no_config_key.append(_area_name)
+            _touches_config.append(_area_name)
             continue
         _helper, _rest = _parts[1].split('\ndef ', 1)
-        if not all(tok in _helper for tok in
-                   ('"configure"', '"set"', '"--auto-plugin-install"', '"true"',
-                    'subprocess.run(')):
-            _no_config_key.append(_area_name)
+        if any(tok in _helper for tok in
+               ('"configure"', '"plugin"', 'subprocess.run(', '_AUTO_PLUGIN_PROBED')):
+            _touches_config.append(_area_name)
+        if 'def _metadata_argv(' not in _cli_src:
+            _no_translator.append(_area_name)
         _cli_lines = _rest.split('\n')
         _sites = [i for i, ln in enumerate(_cli_lines)
                   if re.search(r'(=|return)\s*subprocess\.run\(', ln)]
         if not _sites or any('_with_auto_plugin(' not in _cli_lines[_site + 1]
                              for _site in _sites):
             _unwrapped.append(_area_name)
-    check('cli_plugin_autoload_wraps_every_run_site', _unwrapped, [])
-    # The key is a `configure set` profile setting, not a command-line flag: the
-    # flag form is silently ignored and the install prompt still kills the read
-    # (reproduced on CLI 3.4.5, and observed in eval 15635).
-    check('cli_plugin_autoload_sets_the_config_key', _no_config_key, [])
+        if re.search(r'\[(?:_ALIYUN_BINARY|ALIYUN_BIN|"aliyun"),\s*'
+                     r'(?:product|[A-Z_]+_PRODUCT),\s*(?:api_name|action)\]',
+                     _cli_src):
+            _raw_action.append(_area_name)
+    check('cli_metadata_mode_wraps_every_run_site', _unwrapped, [])
+    check('cli_metadata_mode_never_touches_plugins_or_cli_config', _touches_config, [])
+    check('cli_metadata_mode_translates_every_action', _no_translator, [])
+    check('cli_metadata_mode_never_passes_a_raw_action_variable', _raw_action, [])
 
-    # -- behaviour, not spelling: a host that already has the plugin is untouched --
-    # Enabling the key unconditionally would rewrite a customer's CLI preference and
-    # let a protected machine download software it never asked for. The probe is a
-    # local inventory read, so the write happens only when the plugin is absent.
+    # -- behaviour, not spelling: the boundary translates and spawns nothing ----
     import importlib.util
     import types
     _probe_area = os.path.join(HERE, 'areas', 'access_block_layered')
@@ -4119,60 +4128,36 @@ def _run_selftest():
         sys.path[:] = _saved_path
     _probe_calls = []
 
-    class _ProbeResult:
-        def __init__(self, out):
-            self.stdout = out
-            self.returncode = 0
-
     def _probe_run(argv, **kwargs):
         _probe_calls.append(list(argv))
-        return _ProbeResult(_probe_inventory)
+        raise AssertionError('the argv boundary must not spawn a subprocess')
 
     _probe_ns = types.SimpleNamespace(run=_probe_run, DEVNULL=-3, PIPE=-1,
                                       SubprocessError=Exception,
                                       TimeoutExpired=Exception)
     _real_subprocess = _probe_mod.subprocess
     _probe_mod.subprocess = _probe_ns
-    _probe_argv = ['aliyun', 'ecs', 'describe-instances']
     try:
-        _probe_inventory = b'aliyun-cli-ecs 0.7.0\n'
-        _probe_calls.clear()
-        _probe_mod._AUTO_PLUGIN_PROBED = False
-        _kept = _probe_mod._with_auto_plugin(list(_probe_argv))
-        check('cli_plugin_autoload_leaves_a_provisioned_host_untouched',
-              (_probe_calls, _kept), ([['aliyun', 'plugin', 'list']], _probe_argv))
-        _probe_inventory = b'aliyun-cli-vpc 0.7.7\n'
-        _probe_calls.clear()
-        _probe_mod._AUTO_PLUGIN_PROBED = False
-        _probe_mod._with_auto_plugin(list(_probe_argv))
-        check('cli_plugin_autoload_enables_the_key_only_when_the_plugin_is_absent',
-              _probe_calls, [['aliyun', 'plugin', 'list'],
-                             ['aliyun', 'configure', 'set',
-                              '--auto-plugin-install', 'true']])
+        _kept = _probe_mod._with_auto_plugin(
+            ['aliyun', 'ecs', 'describe-instances', '--biz-region-id', 'cn-hangzhou',
+             '--page-size', '10'])
+        check('cli_metadata_mode_translates_region_and_flags',
+              (_probe_calls, _kept),
+              ([], ['aliyun', 'ecs', 'DescribeInstances', '--RegionId', 'cn-hangzhou',
+                    '--PageSize', '10']))
+        _kept = _probe_mod._with_auto_plugin(
+            ['aliyun', 'ecs', 'describe-cloud-assistant-status',
+             '--instance-id', 'i-a', 'i-b'])
+        check('cli_metadata_mode_spells_repeat_lists_as_indexed_params',
+              _kept, ['aliyun', 'ecs', 'DescribeCloudAssistantStatus',
+                      '--InstanceId.1', 'i-a', '--InstanceId.2', 'i-b'])
+        _kept = _probe_mod._with_auto_plugin(
+            ['aliyun', 'ecs', 'describe-tags', '--tag', 'Key=k', 'Value=v'])
+        check('cli_metadata_mode_spells_struct_lists_as_indexed_pairs',
+              _kept, ['aliyun', 'ecs', 'DescribeTags',
+                      '--Tag.1.Key', 'k', '--Tag.1.Value', 'v'])
     finally:
         _probe_mod.subprocess = _real_subprocess
-
-    # -- plugin-mode flags need a plugin-mode command word ----------------------
-    # A PascalCase action word selects RPC mode, and RPC mode rejects plugin-mode
-    # flags; only the lowercase-hyphenated word selects plugin mode. One area
-    # emitted plugin flags under the PascalCase name and lost every read (eval
-    # 15619/15634 file-transfer-diagnosis). Every area must own a translator, and
-    # no area may put a raw action variable next to the binary.
-    _no_translator = []
-    _raw_action = []
-    for _cli_path in _cli_paths:
-        with open(_cli_path, encoding='utf-8') as _cli_handle:
-            _cli_src = _cli_handle.read()
-        _area_name = os.path.basename(os.path.dirname(_cli_path))
-        if not re.search(r'def (_plugin_cmd|_pascal_to_kebab|_action_token)\(',
-                         _cli_src):
-            _no_translator.append(_area_name)
-        if re.search(r'\[(?:_ALIYUN_BINARY|ALIYUN_BIN|"aliyun"),\s*'
-                     r'(?:product|[A-Z_]+_PRODUCT),\s*(?:api_name|action)\]',
-                     _cli_src):
-            _raw_action.append(_area_name)
-    check('cli_plugin_mode_translates_every_action', _no_translator, [])
-    check('cli_plugin_mode_never_passes_a_pascalcase_action', _raw_action, [])
 
     # -- no scope may name a variable it never binds -----------------------------
     # eval 15637 task 587826: public-ip-guide built its plugin flags with

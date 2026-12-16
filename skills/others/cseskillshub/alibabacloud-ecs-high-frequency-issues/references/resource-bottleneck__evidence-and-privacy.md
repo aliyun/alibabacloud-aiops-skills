@@ -53,7 +53,7 @@ Tickets T-441637A1 (three separate occurrences), T-69AEDFA2, T-3EA06F17.
 `--check-auth-only` runs it alone. A failure reports `InvalidCredential`,
 `NoPermission` or `ImplicitDeny` with the guidance in
 `sts_token.py::identity_guidance_lines`: refresh the local chain with
-`aliyun sts get-caller-identity`, confirm the RAM principal belongs to the account that owns the
+`sts GetCallerIdentity`, confirm the RAM principal belongs to the account that owns the
 instance, and see `references/ram-policies.md` for the exact actions. The run
 **never** asks the customer to paste an AccessKey or token, and never reads,
 prints or passes key material. A mismatch between the credential's account and the
@@ -106,7 +106,7 @@ the single next step, including the manual one.
 - **Key material is never a parameter of this package.** There is no key, token or
   profile argument anywhere in the call path; the aliyun CLI default credential
   chain is used and nothing else. A failure therefore points at
-  `aliyun sts get-caller-identity`, not at a request for the customer's secret.
+  `sts GetCallerIdentity`, not at a request for the customer's secret.
 - **`.gitignore` blocks the paths where secrets could accidentally land**: `.env`,
   `.env.*`, `*.pem`, `*.key`, `.sts_cache.json`, plus report outputs
   (`report*.json`, `report*.md`), so a generated capture is never committed.

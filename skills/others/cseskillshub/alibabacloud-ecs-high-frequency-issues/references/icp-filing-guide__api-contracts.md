@@ -12,15 +12,15 @@ backoff on transient errors (throttling / 5xx / timeout), and credential
 masking on every error string. Command style per product:
 
 - `ecs` and `vpc`: plugin mode - lowercase-hyphenated command names,
-  e.g. `aliyun ecs describe-instances --biz-region-id cn-hangzhou`.
+  e.g. `ecs:DescribeInstances` with `RegionId=cn-hangzhou`, issued in the CLI's built-in metadata mode.
 - `sts`: CLI plugin mode - lowercase-hyphenated commands,
-  e.g. `aliyun sts get-caller-identity`. `_cli.py` translates the API action
+  e.g. `sts:GetCallerIdentity`. `_cli.py` issues the API action
   name to the plugin command form automatically.
 
 Every call carries `--user-agent AlibabaCloud-Agent-Skills/alibabacloud-ecs-high-frequency-issues/<session-id> skill-version/<skill-version>`
 (see the Observability section of SKILL.md).
 
-## 1. sts GetCallerIdentity (plugin: `aliyun sts get-caller-identity`)
+## 1. sts GetCallerIdentity (built-in metadata mode, no plugin)
 
 - Version: 2015-04-01. Endpoint: `sts.aliyuncs.com` (pinned by `_cli.py`).
 - Request: no parameters.
@@ -32,7 +32,7 @@ Every call carries `--user-agent AlibabaCloud-Agent-Skills/alibabacloud-ecs-high
   `[WARN] caller identity unavailable`, keeps the report's `uid_label` as
   `unresolved`, and degrades the run (`STATUS: DEGRADED`) when the other
   queries still succeeded. `scripts/areas/icp_filing_guide/sts_token.py` instead exits non-zero with
-  the error code and guidance to verify the default credential chain with `aliyun sts get-caller-identity` - never to hand over
+  the error code and guidance to verify the default credential chain with `sts:GetCallerIdentity` - never to hand over
   credentials.
 
 ## 2. ecs DescribeInstances

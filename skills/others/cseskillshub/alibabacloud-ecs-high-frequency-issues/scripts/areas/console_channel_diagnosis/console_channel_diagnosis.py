@@ -152,16 +152,27 @@ def fetch(store, name, fn, required=False):
         return None
 
 
+RAM_POINT_BY_STEP = {
+    "DescribeInstances": "ecs:DescribeInstances",
+    "DescribeInstancesFullStatus": "ecs:DescribeInstancesFullStatus",
+    "DescribeCloudAssistantStatus": "ecs:DescribeCloudAssistantStatus",
+    "DescribeInvocations": "ecs:DescribeInvocations",
+    "DescribeMetricLast": "cms:QueryMetricLast",
+    "gated dispatch": "RunCommand (consent-gated, see ram-policies)",
+}
+
+
 def permission_hint(store):
     lines = []
     for err in store["errors"]:
         if err.get("category") == "permission":
+            _step = str(err["step"])
+            _point = RAM_POINT_BY_STEP.get(_step, _step)
             lines.append(
                 "permission gap at step '{0}': the RAM policy of the current "
-                "identity is missing the action named there; grant the "
-                "minimal fragment in references/ram-policies.md "
-                "(reported as NoPermission / ImplicitDeny)".format(
-                    err["step"]))
+                "identity is missing {1}; grant the minimal fragment in "
+                "references/ram-policies.md (reported as NoPermission / "
+                "ImplicitDeny)".format(_step, _point))
     return lines
 
 
@@ -1181,6 +1192,25 @@ def run_guest_probe(args):
               "its non-mutating nature and reversibility, get an explicit "
               "yes, then rerun with the gate inputs")
         return 1
+
+    # An instance-keyed read for an id this credential cannot see only yields
+    # InvalidInstance.NotFound, so visibility is established before the Cloud
+    # Assistant status read and before any dispatch.
+    listing = fetch(store, "DescribeInstances", lambda: call_ecs(
+        "DescribeInstances",
+        {"RegionId": args.region_id,
+         "InstanceIds": json.dumps([args.instance_id]), "PageSize": 10},
+        sid, args.region_id, profile=args.profile))
+    if not (((listing or {}).get("Instances") or {}).get("Instance") or []):
+        print("[GATE] {0} is not visible in {1} under this credential; the "
+              "Cloud Assistant read and the dispatch were skipped - an empty "
+              "list is not evidence of a broken agent".format(
+                  args.instance_id, args.region_id))
+        print("STATUS: DEGRADED")
+        print("NEXT_ACTION: confirm the region, the instance id and the account "
+              "in the console resource list, then rerun guest-probe")
+        render_errors(store)
+        return 0
 
     ca = fetch(store, "DescribeCloudAssistantStatus", lambda: call_ecs(
         "DescribeCloudAssistantStatus", {"InstanceId.1": args.instance_id},

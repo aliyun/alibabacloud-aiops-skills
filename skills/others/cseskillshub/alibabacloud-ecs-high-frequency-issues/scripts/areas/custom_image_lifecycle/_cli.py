@@ -58,44 +58,96 @@ from _constants import (
 _AUTO_PLUGIN_PROBED = False
 
 
-def _with_auto_plugin(argv):
-    """Resolve a missing product plugin without an interactive prompt.
+_CLI_GLOBAL_FLAGS = frozenset({
+    "--user-agent", "--region", "--profile", "--endpoint", "--output", "--quiet",
+    "--force", "--retry-count", "--connect-timeout", "--read-timeout", "--header",
+    "--body-file", "--secure", "--insecure",
+})
 
-    These calls run with stdin closed, so the CLI's install prompt would otherwise
-    fail and lose every read on a host that has no plugins yet. auto-plugin-install
-    is a `configure set` profile key, NOT a per-invocation flag: on the command
-    line CLI 3.4.5 ignores it and still prompts.
 
-    Only a host that actually lacks this product's plugin is touched. `plugin
-    list` is a local inventory read - no credential, no network, no download - so
-    a machine that already has the plugin keeps its configuration untouched and
-    never downloads anything. The key itself carries no credential and changes no
-    cloud resource.
+def _pascal_token(token):
+    return "".join(part.capitalize() for part in str(token).split("-"))
+
+
+def _metadata_argv(argv):
+    """Plugin-mode argv -> built-in metadata-mode argv; no plugin is required.
+
+    Kebab commands make the CLI fetch a product plugin binary, and endpoint
+    protection on corporate machines blocks those binaries; enabling
+    auto-plugin-install would also rewrite the user's CLI configuration. The same
+    actions are reachable through the built-in metadata mode, so repeat/struct
+    list values are re-spelled as Name.N tokens here.
     """
-    global _AUTO_PLUGIN_PROBED
-    if not _AUTO_PLUGIN_PROBED:
-        _AUTO_PLUGIN_PROBED = True
-        product = argv[1] if len(argv) > 1 else ""
-        needed = True
-        try:
-            listed = subprocess.run(["aliyun", "plugin", "list"],
-                                    stdin=subprocess.DEVNULL,
-                                    stdout=subprocess.PIPE,
-                                    stderr=subprocess.PIPE, timeout=30)
-            inventory = (listed.stdout or b"").decode("utf-8", "replace")
-            if inventory.strip():
-                needed = ("aliyun-cli-" + product) not in inventory
-        except (OSError, subprocess.SubprocessError):
-            needed = True
-        if needed:
-            try:
-                subprocess.run(["aliyun", "configure", "set",
-                                "--auto-plugin-install", "true"],
-                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE, timeout=30)
-            except (OSError, subprocess.SubprocessError):
-                pass
-    return list(argv)
+    out = []
+    struct_index = 0
+    i, n = 0, len(argv)
+    while i < n:
+        tok = argv[i]
+        if i <= 1:
+            out.append(tok)
+            i += 1
+            continue
+        if i == 2:
+            out.append(_pascal_token(tok))
+            i += 1
+            continue
+        if not tok.startswith("--"):
+            out.append(tok)
+            i += 1
+            continue
+        vals = []
+        j = i + 1
+        while j < n and not argv[j].startswith("--"):
+            vals.append(argv[j])
+            j += 1
+        if tok in _CLI_GLOBAL_FLAGS:
+            out.append(tok)
+            out.extend(vals)
+        elif tok == "--biz-region-id":
+            out.append("--RegionId")
+            out.extend(vals)
+        elif len(vals) <= 1:
+            out.append("--" + _pascal_token(tok[2:]))
+            out.extend(vals)
+        elif all("=" in v for v in vals):
+            struct_index += 1
+            for pair in vals:
+                name, _, value = pair.partition("=")
+                out.append("--%s.%d.%s" % (_pascal_token(tok[2:]), struct_index,
+                                           _pascal_token(name)))
+                out.append(value)
+        else:
+            for k, value in enumerate(vals, 1):
+                out.append("--%s.%d" % (_pascal_token(tok[2:]), k))
+                out.append(value)
+        i = j
+    return out
+
+
+assert _metadata_argv(["aliyun", "ecs", "describe-instances", "--biz-region-id",
+                       "cn-hangzhou", "--page-size", "10"]) == [
+    "aliyun", "ecs", "DescribeInstances", "--RegionId", "cn-hangzhou",
+    "--PageSize", "10"]
+assert _metadata_argv(["aliyun", "ecs", "describe-cloud-assistant-status",
+                       "--instance-id", "i-a", "i-b"]) == [
+    "aliyun", "ecs", "DescribeCloudAssistantStatus",
+    "--InstanceId.1", "i-a", "--InstanceId.2", "i-b"]
+assert _metadata_argv(["aliyun", "ecs", "describe-tags", "--tag", "Key=k",
+                       "Value=v"]) == [
+    "aliyun", "ecs", "DescribeTags", "--Tag.1.Key", "k", "--Tag.1.Value", "v"]
+assert _metadata_argv(["aliyun", "sts", "get-caller-identity",
+                       "--user-agent", "x y"]) == [
+    "aliyun", "sts", "GetCallerIdentity", "--user-agent", "x y"]
+
+
+def _with_auto_plugin(argv):
+    """Historical name kept for call sites; now only switches command mode.
+
+    It no longer probes `plugin list` and no longer runs
+    `configure set --auto-plugin-install`: both caused plugin downloads that
+    endpoint protection blocks, and the latter mutated the user's CLI config.
+    """
+    return _metadata_argv(list(argv))
 
 
 def _surface_error_envelope(parsed):
@@ -288,6 +340,42 @@ def _is_retryable(err: CliError) -> bool:
     return any(marker in haystack for marker in _RETRY_MARKERS)
 
 
+_INSTANCE_ID_SHAPE = re.compile(r"^i-[a-z0-9]{6,40}$")
+
+
+def _local_param_error(action, params):
+    """Refuse known-invalid request shapes locally instead of paying an API error.
+
+    A bare/malformed InstanceIds value or a zero page index makes DescribeInstances
+    answer InvalidParameter; the customer then reads a parameter mistake as a
+    failed diagnosis. Returns (code, message) or None.
+    """
+    if not params:
+        return None
+    if action == "DescribeInstances" and params.get("InstanceIds"):
+        try:
+            ids = json.loads(params["InstanceIds"])
+        except (ValueError, TypeError):
+            ids = None
+        if (not isinstance(ids, list) or not ids
+                or any(not _INSTANCE_ID_SHAPE.match(str(x)) for x in ids)):
+            return ("InvalidInstanceIdShape",
+                    "InstanceIds must be a JSON array of i-... ids; not sent")
+    for key in ("PageNumber", "PageSize"):
+        val = params.get(key)
+        if val is not None and str(val).isdigit() and int(val) < 1:
+            return ("InvalidPagination", f"{key} must be >= 1; not sent")
+    return None
+
+
+assert _local_param_error("DescribeInstances", {"InstanceIds": '["i-bp1abc123def456"]'}) is None
+assert _local_param_error("DescribeInstances", {"InstanceIds": "i-bp1abc123def456"}) is not None
+assert _local_param_error("DescribeInstances", {"InstanceIds": '[]'}) is not None
+assert _local_param_error("DescribeInstances", {"PageNumber": 0}) is not None
+assert _local_param_error("DescribeDisks", {"PageNumber": 0}) is not None
+assert _local_param_error("DescribeInstances", None) is None
+
+
 def call(
     product: str,
     action: str,
@@ -302,6 +390,9 @@ def call(
     raised as CliError so the entry script can degrade with [WARN] instead
     of aborting the whole diagnosis.
     """
+    _bad = _local_param_error(action, params)
+    if _bad:
+        raise CliError(_bad[1], code=_bad[0])
     last_err: Optional[CliError] = None
     for attempt in range(1, _MAX_ATTEMPTS + 1):
         try:

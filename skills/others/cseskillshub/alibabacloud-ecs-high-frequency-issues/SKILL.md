@@ -15,6 +15,8 @@ The single source of truth for which package owns which symptom family (24 core 
 [references/symptom-ownership.json](references/symptom-ownership.json).
 
 ## Execution Principle (MANDATORY, applies to every area)
+
+**CLI command mode (MANDATORY):** scripts issue every query in the CLI's built-in metadata mode; MUST NOT hand-run kebab plugin commands, install plugins, or enable `auto-plugin-install` (endpoint protection blocks plugin binaries; auto-install rewrites the user's CLI config). A missing plugin is never a reason to stop.
 - MANDATORY ENTRY SCRIPT: every area answer MUST be produced by running
   `python3 scripts/ticket-support.py --area <area> -- <args>`. Never answer a
   matched area from general knowledge or by pasting the area reference, and never

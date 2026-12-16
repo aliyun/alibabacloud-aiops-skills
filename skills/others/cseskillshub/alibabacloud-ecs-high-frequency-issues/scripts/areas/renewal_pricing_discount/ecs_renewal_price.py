@@ -61,6 +61,7 @@ from typing import Any, Optional
 
 import _cli
 from _constants import (
+    AUTO_RENEW_ID_BATCH,
     BSS_PAGE_SIZE,
     BSS_SUBSCRIPTION_TYPES,
     ECS_PAGE_SIZE,
@@ -251,34 +252,66 @@ def _finish(rep: Report) -> int:
 # Mode: inventory (C1 + C2 single region)
 # ---------------------------------------------------------------------------
 
+def _chunks(items: list[str], size: int) -> list[list[str]]:
+    """Split into consecutive batches of at most ``size`` items."""
+    return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+assert _chunks([], 2) == []
+assert _chunks(["a"], 2) == [["a"]]
+assert _chunks(["a", "b", "c"], 2) == [["a", "b"], ["c"]]
+assert _chunks(["a", "b"], 2) == [["a", "b"]]
+assert len(_chunks(["x"] * 101, 50)) == 3
+assert max(len(c) for c in _chunks(["x"] * 101, AUTO_RENEW_ID_BATCH)) <= AUTO_RENEW_ID_BATCH
+
+
 def _fetch_auto_renew(rep: Report, region: str, instance_ids: list[str],
                       profile: Optional[str]) -> dict[str, dict[str, Any]]:
-    """Best-effort auto-renewal attributes; failures degrade, never abort."""
+    """Best-effort auto-renewal attributes; failures degrade, never abort.
+
+    ``InstanceId`` accepts at most 100 ids and one stale or foreign id inside a
+    batch invalidates the whole request, so the list is sent in small batches and
+    a failed batch only costs that batch.
+    """
     attrs: dict[str, dict[str, Any]] = {}
     if not instance_ids:
         return attrs
-    try:
-        body = _cli.call(
-            "ecs", "DescribeInstanceAutoRenewAttribute",
-            {"RegionId": region, "InstanceId": ",".join(instance_ids),
-             "PageSize": str(ECS_PAGE_SIZE)},
-            region=region, profile=profile)
-    except _cli.CliError as e:
-        rep.record_error(
-            "DescribeInstanceAutoRenewAttribute",
-            f"{e} | check RAM action ecs:DescribeInstanceAutoRenewAttribute")
-        return attrs
-    rows = (((body.get("InstanceSet") or {}).get("InstanceAutoRenewAttribute"))
-            or [])
-    for row in rows:
-        iid = str(row.get("InstanceId") or "")
-        if iid:
-            attrs[iid] = {
-                "auto_renew_enabled": bool(row.get("AutoRenewEnabled")),
-                "renewal_status": str(row.get("RenewalStatus") or ""),
-                "duration": row.get("Duration"),
-                "period_unit": str(row.get("PeriodUnit") or ""),
-            }
+    failed: list[int] = []
+    for index, batch in enumerate(_chunks(list(instance_ids), AUTO_RENEW_ID_BATCH),
+                                  start=1):
+        try:
+            body = _cli.call(
+                "ecs", "DescribeInstanceAutoRenewAttribute",
+                {"RegionId": region, "InstanceId": ",".join(batch),
+                 "PageSize": str(min(ECS_PAGE_SIZE, len(batch)))},
+                region=region, profile=profile)
+        except _cli.CliError as e:
+            failed.append(index)
+            hint = (f"check RAM action ecs:DescribeInstanceAutoRenewAttribute"
+                    if e.code and ("Forbidden" in e.code or "NoPermission" in e.code
+                                   or "Auth" in e.code)
+                    else f"batch {index} carries an id this account cannot resolve "
+                         "in this region")
+            rep.record_error(
+                "DescribeInstanceAutoRenewAttribute",
+                f"{e} | {hint} | {len(batch)} instance(s) in this batch have no "
+                "renewal state")
+            continue
+        for row in (((body.get("InstanceSet") or {}).get("InstanceAutoRenewAttribute"))
+                    or []):
+            iid = str(row.get("InstanceId") or "")
+            if iid:
+                attrs[iid] = {
+                    "auto_renew_enabled": bool(row.get("AutoRenewEnabled")),
+                    "renewal_status": str(row.get("RenewalStatus") or ""),
+                    "duration": row.get("Duration"),
+                    "period_unit": str(row.get("PeriodUnit") or ""),
+                }
+    if failed:
+        rep.note(f"Auto-renewal attributes are partial: {len(failed)} of "
+                 f"{len(_chunks(list(instance_ids), AUTO_RENEW_ID_BATCH))} batch(es) "
+                 "failed; the affected instances show no renewal state rather than "
+                 "'not renewing'.")
     return attrs
 
 

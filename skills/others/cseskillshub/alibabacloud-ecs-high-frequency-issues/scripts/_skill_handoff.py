@@ -346,8 +346,9 @@ def lines_for(result):
         for candidate in result.get("candidates", [])[:MAX_CANDIDATES]:
             scope = candidate.get("scope") or "its own document states what it settles"
             lines.append("  - %s - %s" % (candidate.get("name"), scope))
-        lines.append("  - Next: tell me to go ahead and I will install it for you "
-                     "through the official platform skill installer; until then this "
+        lines.append("  - Next: installing stays your decision - tell me to go ahead "
+                     "and I will install it for you through the official platform "
+                     "skill installer; until then this "
                      "skill keeps answering within its own scope.")
         return lines
     reason = (result or {}).get("reason") or "no-match"

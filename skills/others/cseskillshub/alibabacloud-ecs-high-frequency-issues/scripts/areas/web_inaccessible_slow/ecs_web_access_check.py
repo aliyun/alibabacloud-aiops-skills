@@ -38,6 +38,7 @@ import os
 import re
 import sys
 import time
+from typing import Optional
 
 import _cli
 import _constants as C
@@ -278,10 +279,69 @@ class Report(object):
 # ---------------------------------------------------------------------------
 # L1 - asset and account ownership
 # ---------------------------------------------------------------------------
+def _norm_domain(value: str) -> str:
+    return str(value or "").strip().lower().rstrip(".")
+
+
+assert _norm_domain(" Example.COM. ") == "example.com"
+assert _norm_domain("") == ""
+
+_ACCOUNT_ZONES: dict = {}
+
+
+# Metadata-mode commands this area issues (the mock/contract spelling):
+#   alidns DescribeDomains, alidns DescribeDomainRecords, alidns DescribeDomainNs,
+#   ecs DescribeInstances, vpc DescribeEipAddresses
+def zone_owned_by_account(zone: str, session_id) -> Optional[bool]:
+    """Ask alidns:DescribeDomains whether this account serves the zone at all.
+
+    Querying records of a zone hosted elsewhere returns IncorrectDomainUser or
+    InvalidDomainName.NoExist, which the customer reads as a broken diagnosis
+    instead of the ordinary "your DNS is not here" answer. Returns True/False when
+    the list was read, None when ownership could not be established.
+    """
+    name = _norm_domain(zone)
+    if not name:
+        return None
+    if name in _ACCOUNT_ZONES:
+        return _ACCOUNT_ZONES[name]
+    owned: Optional[bool] = None
+    names = set()
+    page = 1
+    while page <= C.MAX_PAGES:
+        payload, err = _cli.call_soft("alidns", "DescribeDomains",
+                                      {"PageNumber": page, "PageSize": C.PAGE_SIZE},
+                                      session_id=session_id)
+        if err is not None:
+            owned = None
+            break
+        batch = ((payload.get("Domains") or {}).get("Domain") or [])
+        for row in batch:
+            if isinstance(row, dict):
+                listed = _norm_domain(row.get("DomainName"))
+                if listed:
+                    names.add(listed)
+        total = int(payload.get("TotalCount") or 0)
+        if not batch or len(batch) < C.PAGE_SIZE or len(names) >= total:
+            owned = name in names
+            break
+        page += 1
+    _ACCOUNT_ZONES[name] = owned
+    return owned
+
+
 def resolve_origin_ip(args, report, session_id):
     zone = lookup_zone_of(args)
     if not zone:
         return "", []
+    if zone_owned_by_account(zone, session_id) is False:
+        reason = ("%s is not hosted by this account's Alibaba Cloud DNS, so no "
+                  "record read was attempted" % zone)
+        report.degrade("The origin address behind %s was not resolved: the zone is not "
+                       "one of the domains this account serves in alidns. Ask where the "
+                       "zone is hosted; nothing was looked up inside another account."
+                       % zone)
+        return "", [reason]
     payload, err = _cli.call_soft("alidns", "DescribeDomainRecords",
                                   {"DomainName": zone, "PageNumber": 1, "PageSize": C.PAGE_SIZE},
                                   session_id=session_id)
@@ -614,6 +674,16 @@ def check_dns(args, report, session_id, instance):
         return []
 
     records = []
+    if zone_owned_by_account(zone, session_id) is False:
+        report.degrade("alidns:DescribeDomainRecords was not attempted: %s is not one of the "
+                       "zones this account serves in Alibaba Cloud DNS, so its records are not "
+                       "readable here." % zone)
+        report.add("L2", C.VERDICT_INCONCLUSIVE, "Zone not hosted by this account.",
+                   ["alidns:DescribeDomains did not list %s" % zone],
+                   ["Ask where the zone is hosted (registrar DNS, another account, or a "
+                    "third-party service) and compare the record there; this skill never "
+                    "looks inside another account."])
+        return []
     page = 1
     while page <= C.MAX_PAGES:
         payload, err = _cli.call_soft("alidns", "DescribeDomainRecords",

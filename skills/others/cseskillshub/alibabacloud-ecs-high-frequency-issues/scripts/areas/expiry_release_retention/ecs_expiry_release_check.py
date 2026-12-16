@@ -509,12 +509,25 @@ def fetch_snapshots(region: str, profile: Optional[str],
                  ["Snapshots", "Snapshot"])
 
 
+_INSTANCE_ID_RE = re.compile(r"^i-[a-z0-9]{6,40}$")
+assert _INSTANCE_ID_RE.match("i-bp1gpkbay68sozbiv5ds")
+assert not _INSTANCE_ID_RE.match("i-BP1UPPER")
+assert not _INSTANCE_ID_RE.match("web-server-01")
+
+
 def fetch_auto_renew(region: str, profile: Optional[str],
                      instance_id: Optional[str] = None
                      ) -> tuple[list, Optional[str]]:
     params: dict[str, Any] = {"RegionId": region}
     if instance_id:
-        params["InstanceId"] = instance_id
+        # A malformed id voids the request with InvalidParameter, which reads as a
+        # failed query instead of the plain "that is not an instance id" answer.
+        ids = [x.strip() for x in str(instance_id).split(",") if x.strip()]
+        bad = [x for x in ids if not _INSTANCE_ID_RE.match(x)]
+        if bad:
+            return [], ("malformed instance id(s) not sent to "
+                        "DescribeInstanceAutoRenewAttribute: " + ", ".join(bad[:5]))
+        params["InstanceId"] = ",".join(ids)
     return paged("ecs", "DescribeInstanceAutoRenewAttribute", params,
                  region, profile,
                  ["InstanceRenewAttributes", "InstanceRenewAttribute"])
@@ -597,7 +610,13 @@ def gather_evidence(inst: dict, region: str, profile: Optional[str],
     ev["operation_locks"] = locks  # echoed verbatim, never interpreted
 
     # C5 protection -----------------------------------------------------------
-    renew_items, renew_err = fetch_auto_renew(region, profile, iid)
+    # Post-paid instances have no renewal state to read: asking for one answers
+    # ChargeTypeViolation, so the charge type already on the row decides.
+    if str(inst.get("InstanceChargeType") or "") not in ("", "PrePaid"):
+        renew_items, renew_err = [], None
+        ev["auto_renew"] = "N/A (post-paid instance has no renewal state)"
+    else:
+        renew_items, renew_err = fetch_auto_renew(region, profile, iid)
     if renew_err:
         warn(f"DescribeInstanceAutoRenewAttribute failed: {renew_err}")
         ev["errors"].append(f"auto_renew: {renew_err}")

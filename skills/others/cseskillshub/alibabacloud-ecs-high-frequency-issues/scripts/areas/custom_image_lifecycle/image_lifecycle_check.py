@@ -238,6 +238,19 @@ def _unwrap_locks(attrs: dict[str, Any]) -> list[str]:
     return reasons
 
 
+def _instance_visible(col: Collector, region: str, instance_id: str,
+                      profile: Optional[str]) -> bool:
+    """DescribeInstances first: an id this account cannot see makes every
+    instance-keyed read answer InvalidInstanceId.NotFound, which the customer
+    reads as a broken image workflow instead of a wrong region/id/account."""
+    rows = _pages_checked(
+        col, ECS, "DescribeInstances",
+        {"RegionId": region, "InstanceIds": json.dumps([instance_id])},
+        ["Instances", "Instance"], region, profile)
+    return any(isinstance(r, dict) and str(r.get("InstanceId")) == instance_id
+               for r in rows)
+
+
 def _call_checked(col: Collector, product: str, action: str,
                   params: dict[str, Any], region: str,
                   profile: Optional[str]) -> Optional[dict[str, Any]]:
@@ -307,7 +320,11 @@ def mode_report(args: argparse.Namespace, col: Collector) -> None:
          "ImageId": args.image_id},
         ["Images", "Image"], region, args.profile))
 
-    if args.instance_id:
+    if args.instance_id and not _instance_visible(col, region, args.instance_id,
+                                                  args.profile):
+        col.warn(f"instance {args.instance_id} not visible in {region} under this "
+                 "account; the attribute read was skipped, not failed")
+    elif args.instance_id:
         attrs = _call_checked(col, ECS, "DescribeInstanceAttribute",
                               {"InstanceId": args.instance_id},
                               region, args.profile)
@@ -468,6 +485,12 @@ def mode_capacity(args: argparse.Namespace, col: Collector) -> None:
         return
     image = images[0]
 
+    if not _instance_visible(col, region, args.target_instance_id, args.profile):
+        col.hard_fail = (
+            f"target instance {args.target_instance_id} is not visible in region "
+            f"{region} under this account; confirm the region, the id and the "
+            "account before sizing the replacement")
+        return
     attrs = _call_checked(col, ECS, "DescribeInstanceAttribute",
                           {"InstanceId": args.target_instance_id},
                           region, args.profile)
@@ -530,7 +553,14 @@ def mode_precheck(args: argparse.Namespace, col: Collector) -> None:
     _identity(col, args.profile)
 
     checks: list[dict[str, Any]] = []
-    if args.instance_id:
+    if args.instance_id and not _instance_visible(col, region, args.instance_id,
+                                                  args.profile):
+        checks.append({"check": "instance visible",
+                       "state": "FAIL",
+                       "detail": f"instance {args.instance_id} not visible in "
+                                 f"{region}; attribute read skipped"})
+        attrs = {}
+    elif args.instance_id:
         attrs = _call_checked(col, ECS, "DescribeInstanceAttribute",
                               {"InstanceId": args.instance_id},
                               region, args.profile)
@@ -690,6 +720,10 @@ def _preflight(op: str, params: dict[str, Any], region: str,
     """Non-mutating preflight per operation. Returns False when the plan is
     blocked (then nothing may execute even with --confirm)."""
     if op == "create-image" and params.get("InstanceId"):
+        if not _instance_visible(col, region, params["InstanceId"], args.profile):
+            col.warn("preflight: instance not visible under this account/"
+                     "region view; refusing without an instance-keyed read")
+            return False
         attrs = _call_checked(col, ECS, "DescribeInstanceAttribute",
                               {"InstanceId": params["InstanceId"]},
                               region, args.profile)

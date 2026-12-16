@@ -16,11 +16,12 @@ this list may be added "for convenience": if a call is not here, the skill does 
 | 2 | `ecs:DescribeInstances` | Ecs `2014-05-26` | `../scripts/areas/web_inaccessible_slow/ecs_web_access_check.py` (L1) | A | Existence, region, status, public and private addresses, EIP field, bound security groups, asset type |
 | 3 | `ecs:DescribeSecurityGroups` | Ecs `2014-05-26` | L4 | A | Which groups the instance is a member of, and their default policies |
 | 4 | `ecs:DescribeSecurityGroupAttribute` | Ecs `2014-05-26` | L4 | A | Rule-by-rule inbound **and** outbound: port range, protocol, policy, priority, and the authorisation object (CIDR, group, prefix list) |
-| 5 | Cloud Assistant dispatch, CLI plugin mode `aliyun ecs run-command` | Ecs `2014-05-26` | L5 | **B** (needs the customer's agreement) | The only way to see listeners, service state and the host firewall; a describe call never exposes them |
+| 5 | Cloud Assistant dispatch, gated dispatch of RunCommand | Ecs `2014-05-26` | L5 | **B** (needs the customer's agreement) | The only way to see listeners, service state and the host firewall; a describe call never exposes them |
 | 6 | `ecs:DescribeInvocations` | Ecs `2014-05-26` | L5 | A | Reads back the result of a command already dispatched; never dispatches anything |
 | 7 | `vpc:DescribeEipAddresses` | Vpc `2016-04-28` | L1/L4 | A | Whether an EIP is actually bound to the instance and in what state; an unbound or reassigned EIP breaks the DNS-to-origin chain |
 | 8 | `alidns:DescribeDomainRecords` | Alidns `2015-01-09` | L2 | A | Lists the current records of the customer's own zone for comparison |
 | 9 | `cms:QueryMetricLast` | Cms `2019-01-01` | L8 | A | Latest monitoring points for the capacity line |
+| 11 | `alidns:DescribeDomains` | Alidns `2015-01-09` | L2 | A | Which zones this account actually serves; a zone that is not listed here is never queried record-by-record, because that only returns IncorrectDomainUser |
 | 10 | `alidns:DescribeDomainNs` | Alidns `2015-01-09` | L2 | A | Which name servers are authoritative for the domain, and whether the DNS service holding the records is among them |
 
 Three notes on this table that are easy to get wrong:
@@ -28,6 +29,7 @@ Three notes on this table that are easy to get wrong:
 - **The monitoring permission point is not derived from the API name.** The API is
   `DescribeMetricLast`; the permission that has to be granted is `cms:QueryMetricLast`.
   Granting a point named after the API leaves the call failing.
+- **`alidns:DescribeDomains` runs before any record read.** It answers ownership of the zone in one call; without it the tool would query a zone hosted by another account and report the resulting IncorrectDomainUser as a diagnosis failure.
 - **`alidns:DescribeDomainRecords` is used for its list semantics only.** The skill never calls
   a DNS write operation. Record changes are printed as instructions for the customer to perform
   in the DNS console.
@@ -42,7 +44,7 @@ Three notes on this table that are easy to get wrong:
   the in-guest layer (L5) then degrades to a paste-back checklist while every cloud-side layer
   still runs.
 
-The snapshot operation (`aliyun ecs create-snapshot`) is **not** in this list. Snapshot creation
+The snapshot operation (CreateSnapshot) is **not** in this list. Snapshot creation
 is presented as console steps the customer performs, with the billing note; the skill does not
 call it.
 
@@ -64,6 +66,7 @@ Attach it to the RAM role or RAM user that runs the scripts. The action list is 
         "ecs:DescribeInvocations",
         "vpc:DescribeEipAddresses",
         "alidns:DescribeDomainRecords",
+        "alidns:DescribeDomains",
         "alidns:DescribeDomainNs",
         "cms:QueryMetricLast",
         "sts:GetCallerIdentity"
@@ -111,12 +114,13 @@ action are lowercase-hyphenated, while the RPC parameter names keep their Pascal
 each call carries the session User-Agent. Equivalent manual preflight commands:
 
 ```bash
-aliyun sts get-caller-identity
-aliyun ecs describe-instances --biz-region-id cn-hangzhou --instance-ids '["i-bp1xxxxxxxxxxxxxxxxx"]'
-aliyun ecs describe-security-group-attribute --biz-region-id cn-hangzhou --security-group-id sg-bp1xxxxxxx --direction all
-aliyun vpc describe-eip-addresses --biz-region-id cn-hangzhou
-aliyun alidns describe-domain-records --domain-name example.com
-aliyun cms describe-metric-last --namespace <operator-supplied> --metric-name <operator-supplied>
+sts:GetCallerIdentity
+<!-- Command spelling below is the CLI built-in metadata mode (the scripts prepend the binary at runtime). Kebab plugin spellings are never executed: plugin binaries are blocked by endpoint protection. -->
+ecs DescribeInstances --BizRegionId cn-hangzhou --InstanceIds '["i-bp1xxxxxxxxxxxxxxxxx"]'
+ecs DescribeSecurityGroupAttribute --BizRegionId cn-hangzhou --SecurityGroupId sg-bp1xxxxxxx --direction all
+vpc DescribeEipAddresses --BizRegionId cn-hangzhou
+alidns DescribeDomainRecords --DomainName example.com
+cms DescribeMetricLast --namespace <operator-supplied> --MetricName <operator-supplied>
 ```
 
 `<operator-supplied>` is intentional. No CloudMonitor namespace or metric name was verified for
@@ -153,7 +157,7 @@ could be collected, so a denial is always visible in the report and never silent
 Credentials stay on the ambient CLI chain. Nothing in this skill reads, writes, prints, asks for
 or stores an access key id, an access key secret, a security token, a password or a private key;
 `../scripts/areas/web_inaccessible_slow/_cli.py` masks any of those that appear accidentally in captured output. Configure
-the profile outside the conversation with `aliyun sts get-caller-identity`; if the customer pastes a credential
+the profile outside the conversation with `sts:GetCallerIdentity`; if the customer pastes a credential
 into the ticket, do not repeat it and use the reminder sentence in `SKILL.md`.
 
 ## Area: renewal-pricing-discount
@@ -593,7 +597,7 @@ degrades to `STATUS: DEGRADED`. Expected literals:
   action must be added to the effective policy.
 * `InvalidAccessKeyId` / `SignatureDoesNotMatch` / `SDK.InvalidCredential` /
   `DefaultChainFailed` — the CLI credential chain is unconfigured or broken;
-  have the user verify the default credential chain with `aliyun sts get-caller-identity`. Never ask the user to paste access
+  have the user verify the default credential chain with `sts:GetCallerIdentity`. Never ask the user to paste access
   keys or instance passwords into chat.
 
 ## What this skill never requests permission to do
@@ -622,7 +626,7 @@ API names. Never derive the RAM action from the apiName:
 | CLI product | API name (apiName) | RAM action to grant | Note |
 |---|---|---|---|
 | `bssopenapi` | `QueryAvailableInstances` | `bss:DescribeInstances` | BSS APIs are authorized under the `bss:` prefix (belt-and-braces: also `bssapi:DescribeInstances`). A policy written with `bssopenapi:...` is accepted by the console but silently grants nothing -- authorization keeps failing with NoPermission. |
-| `sts` | `GetCallerIdentity` | `sts:GetCallerIdentity` | CLI invocation is plugin mode: `aliyun sts get-caller-identity`. |
+| `sts` | `GetCallerIdentity` | `sts:GetCallerIdentity` | CLI invocation is plugin mode: `sts:GetCallerIdentity`. |
 
 ## Required actions (exactly what the scripts call -- nothing more)
 
@@ -826,7 +830,7 @@ permission wording. The recovery is always the same: ask the account
 administrator to attach the fragment above for the missing action only, then
 re-run the identical command. The skill does not ask for, read, store or pass
 any credential material — the local CLI default credential chain is the only
-source, and refreshing it is done with `aliyun sts get-caller-identity` by the operator.
+source, and refreshing it is done with `sts:GetCallerIdentity` by the operator.
 
 ## Credential and data-handling rules baked into the code
 
@@ -967,14 +971,14 @@ taken from verified API metadata for this tier, not guessed from the PascalCase 
 
 | Product | CLI invocation | API action | RAM action | Class | Why it is needed |
 |---|---|---|---|---|---|
-| ecs | `aliyun ecs describe-instances` | `DescribeInstances` | `ecs:DescribeInstances` | A query | Current control-plane status and operation locks; the spine of the run |
-| ecs | `aliyun ecs describe-instance-status` | `DescribeInstanceStatus` | `ecs:DescribeInstanceStatus` | A query | Independent status cross-check, also for a batch of instances |
-| ecs | `aliyun ecs describe-instances-full-status` | `DescribeInstancesFullStatus` | `ecs:DescribeInstancesFullStatus` | A query | Health status plus scheduled system events |
-| ecs | `aliyun ecs describe-instance-history-events` | `DescribeInstanceHistoryEvents` | `ecs:DescribeInstanceHistoryEvents` | A query | Platform-initiated event history for the incident window |
-| ecs | `aliyun ecs describe-cloud-assistant-status` | `DescribeCloudAssistantStatus` | `ecs:DescribeCloudAssistantStatus` | A query | Decides whether the in-guest channel exists at all |
-| ecs | `aliyun ecs run-command` | `RunCommand` | `ecs:run-command` | B, read-probe class | Sends exactly one whitelisted non-mutating diagnostic read; tier-1 entries are query-only and auto-approved |
-| ecs | `aliyun ecs describe-invocations` | `DescribeInvocations` | `ecs:DescribeInvocations` | A query | Reads back the stdout of that single whitelisted read (IncludeOutput) |
-| sts | `aliyun sts get-caller-identity` | `GetCallerIdentity` | `sts:GetCallerIdentity` | A query | Credential pre-flight and account provenance on every evidence line |
+| ecs | `ecs DescribeInstances` | `DescribeInstances` | `ecs:DescribeInstances` | A query | Current control-plane status and operation locks; the spine of the run |
+| ecs | `ecs DescribeInstanceStatus` | `DescribeInstanceStatus` | `ecs:DescribeInstanceStatus` | A query | Independent status cross-check, also for a batch of instances |
+| ecs | `ecs DescribeInstancesFullStatus` | `DescribeInstancesFullStatus` | `ecs:DescribeInstancesFullStatus` | A query | Health status plus scheduled system events |
+| ecs | `ecs DescribeInstanceHistoryEvents` | `DescribeInstanceHistoryEvents` | `ecs:DescribeInstanceHistoryEvents` | A query | Platform-initiated event history for the incident window |
+| ecs | `ecs DescribeCloudAssistantStatus` | `DescribeCloudAssistantStatus` | `ecs:DescribeCloudAssistantStatus` | A query | Decides whether the in-guest channel exists at all |
+| ecs | `ecs RunCommand` | `RunCommand` | `ecs:run-command` | B, read-probe class | Sends exactly one whitelisted non-mutating diagnostic read; tier-1 entries are query-only and auto-approved |
+| ecs | `ecs DescribeInvocations` | `DescribeInvocations` | `ecs:DescribeInvocations` | A query | Reads back the stdout of that single whitelisted read (IncludeOutput) |
+| sts | `sts:GetCallerIdentity` | `GetCallerIdentity` | `sts:GetCallerIdentity` | A query | Credential pre-flight and account provenance on every evidence line |
 
 ## Parameters the scripts pass
 
@@ -1718,7 +1722,7 @@ Report it as follows:
 
 The skill does not ask for, read, store or pass any credential material: the
 local CLI default credential chain is the only source, and refreshing it is
-done with `aliyun sts get-caller-identity` by the operator.
+done with `sts:GetCallerIdentity` by the operator.
 
 ## Area: public-ip-guide
 
@@ -1778,7 +1782,7 @@ credential as `InvalidAccessKeyId` or an expired token code. The report then:
 1. states which single action was denied, in the form `action: message`;
 2. names the missing permission point from the table above and shows the policy
    fragment;
-3. asks the platform to inject credentials so the CLI default chain resolves, verifiable with `aliyun sts get-caller-identity`
+3. asks the platform to inject credentials so the CLI default chain resolves, verifiable with `sts:GetCallerIdentity`
    when the credential itself is the problem;
 4. keeps `STATUS: DEGRADED`, or `STATUS: FAIL` when no query at all could run, and
    never substitutes a remembered value for the missing data.
@@ -2308,7 +2312,7 @@ Option A -- RAM user (recommended for daily operation):
 1. RAM console -> Permissions -> Policies -> create policy (JSON mode),
    paste the document above.
 2. Attach it to a dedicated RAM user; configure the aliyun CLI with that
-   user via `aliyun sts get-caller-identity`. The scripts resolve credentials through
+   user via `sts:GetCallerIdentity`. The scripts resolve credentials through
    the CLI default chain only; they never take or print key material.
 
 Option B -- RAM role: attach the policy to a role, assume it, and use the
@@ -2409,7 +2413,7 @@ are wanted), confirm scope, then verify it appears under the identity's
 The scripts report a denial with the literals `NoPermission` or `ImplicitDeny`,
 together with the exact action that was missing, and never with a generic
 permission wording. A credential-chain problem is reported separately (refresh
-the local CLI with `aliyun sts get-caller-identity`). Recovery is always: attach the missing
+the local CLI with `sts:GetCallerIdentity`). Recovery is always: attach the missing
 action from the table above, then re-run the identical command. The skill never
 asks for, reads, stores or passes credential material; the local CLI default
 credential chain is the only source.
@@ -2418,7 +2422,7 @@ credential chain is the only source.
 | --- | --- | --- |
 | `NoPermission` on an instance / security-group / assistant read | a query action is missing | attach that ECS read from the table |
 | `NoPermission` / refusal on the guest query | dispatch permission absent | attach section 3, or switch to the manual checklist |
-| `InvalidCredential` / signature error | credential chain broken | refresh with `aliyun sts get-caller-identity` |
+| `InvalidCredential` / signature error | credential chain broken | refresh with `sts:GetCallerIdentity` |
 
 ## 6. Credential and data-handling rules baked into the code
 
@@ -2624,9 +2628,9 @@ The skill does **not** ask for, and will fail closed without, permissions for:
 2. Attach it to a dedicated RAM user or RAM role intended for this skill — not to
    an administrator principal.
 3. Configure a local CLI profile for that principal with
-   `aliyun sts get-caller-identity --profile <profile-name>`, and pass `--profile <profile-name>`
+   `sts:GetCallerIdentity --profile <profile-name>`, and pass `--profile <profile-name>`
    (or set `ALIBABA_CLOUD_PROFILE`) when running the skill.
-4. Verify the effective identity before triage: `aliyun sts get-caller-identity`.
+4. Verify the effective identity before triage: `sts:GetCallerIdentity`.
    Confirm the returned `AccountId` and `Arn` are the intended read-only principal.
 
 ## Credentials handling

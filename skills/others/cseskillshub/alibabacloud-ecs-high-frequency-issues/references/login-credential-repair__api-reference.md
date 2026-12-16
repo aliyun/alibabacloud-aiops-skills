@@ -13,7 +13,7 @@ dispatched by the scripts even if it is requested.
 CLI shape: the transport builds an argument list, never a shell string.
 RPC-style products pass the PascalCase action name as one argument (for
 example the `ecs` product with `DescribeInstances`); the plugin-style `sts`
-product uses its lowercase hyphenated command (`aliyun sts get-caller-identity`). Region scoping is passed
+product is issued in the CLI's built-in metadata mode (`sts:GetCallerIdentity`); no plugin is installed. Region scoping is passed
 as `--region` in addition to any `RegionId` parameter the action defines. Every
 call carries `--user-agent` and an explicit per-call timeout.
 

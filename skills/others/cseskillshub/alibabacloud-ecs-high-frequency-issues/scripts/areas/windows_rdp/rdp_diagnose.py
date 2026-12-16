@@ -737,10 +737,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     guest = None
     vnc = None
 
-    if args.instance_id:
+    if args.instance_id and inst:
         ca = check_cloud_assistant(args.region_id, args.instance_id, sid, warnings, errors)
+    elif args.instance_id:
+        # An unresolved id only yields InvalidInstance.NotFound from the
+        # instance-keyed reads, so those reads are skipped and stated as skipped.
+        ca = {"checked": False, "ready": False, "reason": "instance-not-resolved"}
+        warnings.append(
+            "Cloud Assistant and VNC reads were skipped: no instance matched the "
+            "supplied locator in {0}".format(args.region_id))
 
-    if args.vnc and args.instance_id:
+    if args.vnc and args.instance_id and inst:
         vnc = fetch_vnc_url(args.region_id, args.instance_id, sid, warnings, errors)
 
     if args.guest_check:

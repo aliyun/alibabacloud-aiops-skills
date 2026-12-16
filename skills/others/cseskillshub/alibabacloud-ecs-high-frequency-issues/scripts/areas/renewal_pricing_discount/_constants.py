@@ -47,6 +47,9 @@ DEFAULT_TIMEOUT = 60
 
 # Page sizes.
 ECS_PAGE_SIZE = 100          # DescribeInstances PageSize (ECS max 100)
+# DescribeInstanceAutoRenewAttribute takes at most 100 comma-separated ids, and
+# one bad id voids the entire batch, so ids go out in smaller batches.
+AUTO_RENEW_ID_BATCH = 50
 BSS_PAGE_SIZE = 50           # QueryAvailableInstances PageSize
 MAX_PAGES = 20               # hard guardrail per pagination loop
 

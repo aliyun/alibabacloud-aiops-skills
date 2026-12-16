@@ -342,9 +342,40 @@ def vnc_link(region: str, instance_id: str, profile: Optional[str],
         return None
 
 
+def _instance_visible(region: str, instance_id: str, profile: Optional[str],
+                      timeout: int, gaps: list) -> bool:
+    """Ask DescribeInstances whether this id is ours to query at all.
+
+    Cloud Assistant and the VNC URL answer InvalidInstance.NotFound for an id the
+    credential cannot see, which the customer reads as an agent fault instead of
+    the plain "wrong region, id or account". An unreadable listing is treated as
+    visible so a permission gap never hides the real read.
+    """
+    try:
+        body = _cli.call(ECS_PRODUCT, "DescribeInstances",
+                         {"RegionId": region,
+                          "InstanceIds": json.dumps([instance_id])},
+                         region=region, profile=profile, timeout=timeout)
+    except _cli.CliError as e:
+        note_gap(gaps, "DescribeInstances", e)
+        return True
+    return bool(_cli.dig(body, "Instances", "Instance") or [])
+
+
 def cloud_assistant_state(region: str, instance_id: str,
                           profile: Optional[str], gaps: list,
                           timeout: int = DEFAULT_TIMEOUT) -> str:
+    if not _instance_visible(region, instance_id, profile, timeout, gaps):
+        gaps.append({
+            "step": "DescribeCloudAssistantStatus",
+            "code": "InstanceNotVisible",
+            "message": ("%s is not visible in %s under this credential, so the Cloud "
+                        "Assistant read was skipped rather than queried; confirm the "
+                        "region, the id and the account" % (instance_id, region))[:300],
+        })
+        print("[WARN] instance %s not visible in %s: Cloud Assistant read skipped"
+              % (instance_id, region), file=sys.stderr)
+        return "unknown"
     try:
         body = _cli.call(ECS_PRODUCT, "DescribeCloudAssistantStatus",
                          {"RegionId": region, "InstanceId.1": instance_id},

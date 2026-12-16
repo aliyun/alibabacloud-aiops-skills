@@ -49,6 +49,7 @@ from _constants import (
     ECS_PRODUCT,
     ENTRY_MAP,
     INSTANCE_STATUS_MEANING,
+    INSTANCE_IDS_QUERY_CHUNK,
     INTAKE_QUESTIONS,
     LOCK_REASON_MEANING,
     MAX_INSTANCE_IDS,
@@ -128,36 +129,85 @@ def _is_permission_error(code):
     return any(marker in low for marker in _STATUS_CODES)
 
 
+def _canonical_status(value: str) -> str:
+    """Map a customer-typed state onto the API's documented spelling.
+
+    DescribeInstances answers InvalidStatus.NotFound for anything outside its five
+    control-plane states, which the customer reads as the tool failing rather than
+    the value being unusable. Returns "" when the value is not one of them.
+    """
+    want = str(value or "").strip().lower()
+    for name in INSTANCE_STATUS_MEANING:
+        if name.lower() == want:
+            return name
+    return ""
+
+
+assert _canonical_status("running") == "Running"
+assert _canonical_status(" Stopped ") == "Stopped"
+assert _canonical_status("Expired") == ""
+assert _canonical_status("") == ""
+
+
+def _instance_id_chunks(params):
+    """Split an over-long InstanceIds list into API-sized chunks.
+
+    ECS answers InvalidParameter for an InstanceIds list beyond its documented cap,
+    and one oversized request loses every id in it, so the list goes out in chunks.
+    Returns a list of param dicts to query in turn.
+    """
+    raw = params.get("InstanceIds")
+    if not raw:
+        return [params]
+    try:
+        ids = json.loads(raw)
+    except ValueError:
+        return [params]
+    if not isinstance(ids, list) or len(ids) <= INSTANCE_IDS_QUERY_CHUNK:
+        return [params]
+    return [dict(params, InstanceIds=json.dumps(
+        ids[i:i + INSTANCE_IDS_QUERY_CHUNK], separators=(",", ":")))
+        for i in range(0, len(ids), INSTANCE_IDS_QUERY_CHUNK)]
+
+
+assert len(_instance_id_chunks({"InstanceIds": json.dumps(["i-a"] * 120)})) == 3
+assert len(_instance_id_chunks({"InstanceIds": json.dumps(["i-a"] * 50)})) == 1
+assert _instance_id_chunks({"Status": "Running"}) == [{"Status": "Running"}]
+assert _instance_id_chunks({"InstanceIds": "not-json"}) == [
+    {"InstanceIds": "not-json"}]
+
+
 def find_regions(regions, params, errors, fatal):
     """Sweep DescribeInstances over `regions`; return (hits, fatal_stop)."""
     hits = []
-    for region in regions:
-        page = 1
-        while page <= MAX_PAGES:
-            call_params = dict(params)
-            call_params["RegionId"] = region
-            call_params["PageSize"] = PAGE_SIZE
-            call_params["PageNumber"] = page
-            try:
-                body = _cli.call(ECS_PRODUCT, "DescribeInstances",
-                                 call_params, region=region,
-                                 timeout=CLI_TIMEOUT)
-            except CliError as err:
-                errors.append({"region": region, "code": err.code,
-                               "message": str(err)[:200]})
-                if _is_permission_error(err.code):
-                    fatal.append(
-                        "credential lacks the read permission (see "
-                        "references/ram-policies.md); the remaining regions "
-                        "were not queried")
-                    return hits, True
-                break
-            found = _instance_list(body)
-            for inst in found:
-                hits.append(_slim(inst, region))
-            if len(found) < PAGE_SIZE:
-                break
-            page += 1
+    for scoped in _instance_id_chunks(params):
+        for region in regions:
+            page = 1
+            while page <= MAX_PAGES:
+                call_params = dict(scoped)
+                call_params["RegionId"] = region
+                call_params["PageSize"] = PAGE_SIZE
+                call_params["PageNumber"] = page
+                try:
+                    body = _cli.call(ECS_PRODUCT, "DescribeInstances",
+                                     call_params, region=region,
+                                     timeout=CLI_TIMEOUT)
+                except CliError as err:
+                    errors.append({"region": region, "code": err.code,
+                                   "message": str(err)[:200]})
+                    if _is_permission_error(err.code):
+                        fatal.append(
+                            "credential lacks the read permission (see "
+                            "references/ram-policies.md); the remaining regions "
+                            "were not queried")
+                        return hits, True
+                    break
+                found = _instance_list(body)
+                for inst in found:
+                    hits.append(_slim(inst, region))
+                if len(found) < PAGE_SIZE:
+                    break
+                page += 1
     return hits, False
 
 
@@ -289,6 +339,16 @@ def main():
                         help="machine-readable output")
     args = parser.parse_args()
     _cli.check_cli_available()
+
+    if args.status:
+        canonical = _canonical_status(args.status)
+        if not canonical:
+            _finish({}, args.json, "FAIL",
+                    "--status %r is not one of the ECS control-plane states (%s); "
+                    "the query was not sent -- ask which state the customer means"
+                    % (args.status, "/".join(INSTANCE_STATUS_MEANING)), vars(args))
+            return 1
+        args.status = canonical
 
     account_id = _cli.resolve_account_id(profile=args.profile)
     errors = []

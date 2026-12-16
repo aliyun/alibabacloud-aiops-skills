@@ -49,6 +49,9 @@ PAGE_SIZE = 50                # DescribeInstances page size
 MAX_PAGES = 10                # pagination guardrail per region+filter query
 MAX_SWEEP_REGIONS = 40        # guardrail on --regions overrides
 MAX_INSTANCE_IDS = 10         # status cross-check batch cap per API call
+# DescribeInstances rejects an InstanceIds list past its documented cap with
+# InvalidParameter, so a longer list is queried in chunks.
+INSTANCE_IDS_QUERY_CHUNK = 50
 
 # ---------------------------------------------------------------------------
 # Region sweep list (cross-region exhaustive lookup: core action C1)
