@@ -23,6 +23,10 @@ never prepend `bash`, `sh`, `cd`, `env`, or another carrier.
 fallback, complete it explicitly before any import command. Import, source-ID resolution, and
 `analyze_source` remain Stage 2 operations and reject an incomplete Stage 1.
 
+Local and SSH installation confirmations cover the effective activation token. If it changes,
+the launcher returns a new confirmation instead of installing. Render that message and wait
+for the new exact reply. Manual import prompts for the token on the source machine.
+
 ## Contents
 
 - [Step 0 — Choose Migration Mode](#step-0--choose-migration-mode)
@@ -166,6 +170,9 @@ task creation. Do not infer `auto_running` merely because import succeeded.
 
 ### Remote Import Workflow
 
+Follow the current `inspect_migration_context` result first. If it offers manual import for
+a Windows endpoint, handle that choice in Step 2R before collecting any further inputs.
+
 **Step 1R — Resolve Access Token State**
 
 Use the Stage 1 `detect_credentials` result as the sole authority. When `method` is
@@ -177,7 +184,7 @@ Token) and provide the `AccessTokenId` and `AccessTokenCode`.
 When the user provides a new or replacement token, write it once to the exact
 `configure_credentials_args.json` file in the current Agent's verified private workspace. Never
 place sensitive token values in a launcher argument, scheduler payload, or chat-visible command.
-Then configure it with the consumed one-time file:
+Then call `configure_credentials` with the consumed one-time file:
 
 ```bash
 <posix_smc_launcher> configure_credentials --args-file <trusted_workspace>/configure_credentials_args.json
@@ -191,11 +198,11 @@ inline sensitive JSON is rejected.
 On the normal guided path, use the `inspect_migration_context.system_infos` platform result and the
 source OS collected by its fixed missing-information message. Do not call `detect_platform` again.
 
-- **Current Agent runs on Windows** → call `diagnose_ssh_connection` with the known source OS,
-  remote address when available, and `locked_language`; render its code-owned unsupported
-  `message`, then continue with Step 3Rb after the later user response. Do not request/save a password.
-- **Remote source is Windows** → use the same code-owned unsupported result regardless of Agent
-  OS. Do not request/save a password.
+- **Current Agent runs on Windows** or **Remote source is Windows** → when
+  `inspect_migration_context` rejects automatic SSH, render its code-owned unsupported
+  `message` verbatim and stop. Do not request SSH credentials or run a separate SSH diagnosis.
+  After an accepted manual-import reply, follow `next_step.continuations.provided.next_step`
+  unchanged. Follow any remaining credential, platform or Registry choices before Step 3Rb.
 - **Current Agent runs on Linux/macOS and the remote source is Linux** → ask the user whether SSH into the source server is reachable.
 
 - **SSH available and reachable from the Linux/macOS Agent** → Step 3Ra (automatic import)
@@ -287,7 +294,7 @@ The pending record intentionally has no SourceId, host, machine fingerprint, dis
 source-region facts.
 
 1. The initializer generates the script for the selected execution platform (`os_type` is `linux`
-   or `windows`). The activation token is auto-loaded after `configure_credentials`; controlled
+   or `windows`). The generated command prompts for the activation ID and code on the source; controlled
    code owns the complete user message. `generate_import_script` remains an internal atomic
    operation, not another normal-path Agent call.
 
@@ -300,8 +307,8 @@ source-region facts.
 > present to the user MUST be the exact script embedded in the successful initializer's terminal
 > `message`. Copy the whole message verbatim. NEVER hand-write, paraphrase, or reconstruct the
 > download/install command from memory (for example, do not invent `smc_client.exe`, `--token-id`,
-> `--token-code`, or ad-hoc download URLs). The controlled result uses `run_smc_client.sh` /
-> `run_smc_client.ps1` with `-accesstokenid` / `-accesstokencode`.
+> `--token-code`, or ad-hoc download URLs). The generated command verifies the official installer
+> and prompts for both activation values in the source terminal.
 
 The launcher owns the complete localized manual-import `message`, including source label,
 root/Administrator requirement, exact generated script, success marker and SourceId handoff. Do

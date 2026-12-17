@@ -18,11 +18,7 @@ CLIENT_INSTALLERS = {
 }
 
 
-_ALLOWED_DOWNLOAD_HOST_SUFFIXES = (
-    ".aliyuncs.com",
-    ".aliyun.com",
-    ".alibaba.com",
-)
+SMC_ARTIFACT_HOST = "p2v-tools.oss-cn-hangzhou.aliyuncs.com"
 
 
 _HOST_PATTERN = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9.\-]{0,253}$")

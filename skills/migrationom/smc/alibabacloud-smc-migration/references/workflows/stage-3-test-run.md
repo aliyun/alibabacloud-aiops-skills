@@ -29,14 +29,14 @@ After the code-owned cost message, `only_test` requires a later exact localized 
 
 Normal path: after the accepted later reply, execute
 `prepare_migration_plan.next_step.continuations.confirmed.next_step` exactly once. Copy its fixed
-`registry_record_id` and `locked_language`, add only the exact latest user message as
+`registry_record_id` and `locked_language`, add the exact latest user message as
 `confirmation_text`, and invoke `create_job_from_confirmed_plan` with short inline JSON on POSIX.
 Do not Read this workflow or a command card, do not Write an args file, and do not copy target
 parameters from `resolved_creation_parameters`. Code reloads the fingerprint-bound plan from
 Registry, validates it, and delegates the original atomic `create_job`. Omit `monitoring_mode` so
 the host adapter selects automatic monitoring or its safe fallback.
 
-The complete reply must match the code-presented confirmation; negated, quoted, or appended text is not authorization. Both creation entry points require the same unique Registry binding, stage, and cost gate.
+The complete reply must match the code-presented confirmation. Negated, quoted, or appended text is not authorization. Both creation entry points require the same unique Registry binding, stage, and cost gate. For `auto_running`, pass an explicitly requested formal reminder interval separately as `user_interval_seconds` (1–86400, effective minimum 120). Test runs stay at 120 seconds. For `only_test`, pass the interval at formal start.
 
 Atomic recovery fallback only: if code explicitly names direct `create_job`, call it once:
 
@@ -47,8 +47,8 @@ Atomic recovery fallback only: if code explicitly names direct `create_job`, cal
 ```
 
 Every `<resolved>` value comes directly from the preceding
-`prepare_migration_plan.resolved_creation_parameters`; copy that object unchanged and add only
-`confirmation_text` in that trusted, mode-`0600`, consumed one-shot args file. Inline confirmation
+`prepare_migration_plan.resolved_creation_parameters`. Copy it unchanged and add `confirmation_text`
+and any requested interval as above in that trusted, mode-`0600`, consumed one-shot args file. Inline confirmation
 JSON is rejected for direct `create_job`, and scheduled monitor turns must never create this file.
 Do not parse values from the displayed cost message.
 

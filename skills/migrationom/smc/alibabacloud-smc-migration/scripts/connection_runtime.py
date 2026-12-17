@@ -118,6 +118,8 @@ def _expand_connection_args(command: str, args: Dict[str, Any]) -> Dict[str, Any
             completed_stage=1,
         )
     elif command == "import_local_source":
+        if "recovery_source_id" in expanded:
+            raise ValueError("recovery_source_id 只能由 Migration Registry 注入。")
         stage = record.get("stage")
         completed = record.get("completed_stages")
         completed = completed if isinstance(completed, list) else []

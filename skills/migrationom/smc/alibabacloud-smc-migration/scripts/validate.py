@@ -685,23 +685,16 @@ def check_no_cross_reference(checks: List[dict]) -> None:
 
 
 def check_requirements_pin(checks: List[dict]) -> None:
-    req = ROOT / "scripts" / "requirements.txt"
-    if not req.exists():
-        _fail(checks, "requirements.pin", "scripts/requirements.txt 不存在")
+    import bootstrap
+    extra = sorted(p.name for p in SCRIPTS_DIR.glob("requirements*.txt") if p.name != "requirements.txt")
+    if extra:
+        _fail(checks, "requirements.pin", f"AgentHub §1.1.2: move extra requirements to assets/: {', '.join(extra)}")
         return
-    bad: List[str] = []
-    for line in read_contract_source(req).splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        # 必须使用 ==,不允许 >= ~= < > !=
-        if "==" not in line:
-            bad.append(line)
-        elif any(op in line.replace("==", "") for op in (">=", "~=", "<=", "!=", ">", "<")):
-            bad.append(line)
-    if bad:
-        _fail(checks, "requirements.pin",
-              f"以下依赖未使用 == 锁版本(规范 §1.3.2): {', '.join(bad)}")
+    try:
+        for lock in ("scripts/requirements.txt", "assets/requirements-legacy.txt"):
+            bootstrap._load_requirements(ROOT / lock)
+    except bootstrap.BootstrapError as exc:
+        _fail(checks, "requirements.pin", f"{exc} {exc.details}")
     else:
         _ok(checks, "requirements.pin", "全部依赖使用 == 锁版本")
 
@@ -1033,6 +1026,16 @@ def check_silent_redaction_contract(checks: List[dict]) -> None:
         problems.append(
             "scripts/smc_ops.py: CLI 参数日志未使用 _redact_sensitive"
         )
+    source_tree = ast.parse((ROOT / "scripts/source_operations.py").read_text(encoding="utf-8"))
+    manual = next((node for node in source_tree.body if isinstance(node, ast.FunctionDef)
+                   and node.name == "generate_import_script"), None)
+    # Legacy parameters stay accepted, but their values must never feed the template.
+    if manual is None or any(
+        (isinstance(node, ast.Name) and node.id in {"access_token_id", "access_token_code", "credential_ops"})
+        or (isinstance(node, ast.Attribute) and node.attr in {"environ", "getenv", "_read_credentials_file"})
+        for node in ast.walk(manual)
+    ):
+        problems.append("generate_import_script: 手动导入模板不能使用宿主凭据")
     if "config = _redact_sensitive(" in smc_text:
         problems.append(
             "scripts/smc_ops.py: 客户端配置仍误用宽泛 CLI 参数处理函数"
@@ -1083,6 +1086,7 @@ def check_repair_postcondition_contract(checks: List[dict]) -> None:
             problems.append(f"scripts/smc_ops.py: 缺少修复结果契约 {needle}")
     for forbidden in (
         '"NO_PACKAGE_MANAGER", "rsync"',
+        "vssadmin delete shadows",
         '"CHECK_DIR_NOT_FOUND"',
         "returncode == 0 or has_success",
     ):
@@ -1703,6 +1707,7 @@ def check_monitoring_cron_contract(checks: List[dict]) -> None:
         "test_concurrent_monitor_file_creation_rejects_conflicting_content",
         "test_legacy_monitor_policy_requires_persisted_identity_before_removal",
         "test_finished_calls_completion_preparation_once",
+        "test_deferred_report_survives_cache_write_failure_until_retry",
         "test_registry_sync_failure_returns_fixed_repair_action",
         "test_test_not_pass_offers_test_run_diagnosis_in_both_languages",
         "test_progress_message_is_ascii_and_gbk_encodable",
@@ -2690,9 +2695,17 @@ def check_workflow_fail_closed_contract(checks: List[dict]) -> None:
             "test_cli_create_job_rejects_inline_confirmation",
             "test_cli_start_job_accepts_consumed_confirmation_args_file",
             "test_cli_unknown_command_keeps_launcher_boundary",
+            "test_formal_retry_restores_user_interval_from_registry",
+            "test_auto_running_preserves_formal_interval_across_test_run",
+        ],
+        "tests/test_install_security.py": [
+            "test_ssh_import_rechecks_environment_before_launch",
+            "test_manual_linux_installer_disables_echo_before_prompting",
+            "test_manual_linux_installer_reads_hidden_input_on_source",
         ],
         "tests/test_prepare_migration_plan.py": [
             "test_first_call_stops_at_source_import_confirmation",
+            "test_import_confirmation_follows_the_configured_activation_pair",
             "test_confirmed_local_path_reaches_one_persisted_cost_gate",
             "test_pending_cost_gate_is_replayed_and_does_not_reimport",
             "test_advanced_registry_record_resumes_original_workflow",
@@ -3245,7 +3258,8 @@ def check_generic_agent_bounded_orchestration_contract(checks: List[dict]) -> No
             "def resume_migration_record(",
             '"resume_migration_record.message"',
             'source_os_type: str = ""',
-            'required_inputs.append("os_type")',
+            'platform_field = "source_os_type" if recheck_manual else "os_type"',
+            'required_inputs.append(platform_field)',
             'detect_platform() if source_access != "manual" else {}',
             '"authority": "manual_import_pending"',
             '"manual_context_id": f"manual-{uuid.uuid4().hex}"',
@@ -3287,6 +3301,7 @@ def check_generic_agent_bounded_orchestration_contract(checks: List[dict]) -> No
             'parameter("source_access", "local|ssh|manual", required=True)',
             'parameter("source_os_type", "linux|windows")',
             'parameter("manual_context_id", "manual-context-id")',
+            'parameter("manual_reason", "windows_agent|windows_source")',
             "Registry concurrency is code-owned",
             "Never invent or calculate expected_registry_revision",
             'parameter("selected_registry_record_id", "registry-record-id")',
@@ -3408,6 +3423,14 @@ def check_generic_agent_bounded_orchestration_contract(checks: List[dict]) -> No
             "test_self_reported_smcclaw_without_host_marker_uses_manual_query",
             "test_auto_detects_host_verified_scheduler_without_model_identity",
             "test_invalid_registry_state_is_not_reported_as_successful_resume",
+        ],
+        "tests/test_manual_import_entry.py": [
+            "test_legacy_manual_record_requires_explicit_resume_even_on_same_platform",
+            "test_late_region_with_old_record_asks_before_initialization",
+            "test_windows_agent_keeps_language_without_forwarding_first_request",
+            "test_multiple_records_and_missing_intent_do_not_echo_request",
+            "test_source_known_before_access",
+            "test_windows_discovered_after_ssh_keeps_start_new_without_saving_host",
         ],
         "tests/test_smc_ops.py": [
             "test_inspect_manual_context_avoids_local_source_probes",
@@ -3542,7 +3565,7 @@ def check_generic_agent_bounded_orchestration_contract(checks: List[dict]) -> No
 
 
 def check_terminal_delivery_order_contract(checks: List[dict]) -> None:
-    """Code prepares terminal evidence; adapters only clean up then render."""
+    """Check both scheduler cleanup orders and the independent user receipt."""
     problems: List[str] = []
     paths = {
         "stage5": ROOT / "references" / "workflows" / "stage-5-monitoring.md",
@@ -3574,6 +3597,14 @@ def check_terminal_delivery_order_contract(checks: List[dict]) -> None:
         problems.append(
             "Stage 5 必须按 code prepare → pending → persisted-ID cleanup → render → receipt 排序"
         )
+
+    for name, marker in (
+        ("claw", "deferred_bound_transcript.cron_job_base"),
+        ("stage5", "matching scheduler delivery receipt"),
+        ("stage7", "deferred scheduled result"),
+    ):
+        if marker not in texts[name]:
+            problems.append(f"{name} 缺少已投递后清理的定时任务契约")
 
     for name in ("cron", "claw"):
         adapter_text = texts[name]
@@ -3674,7 +3705,7 @@ def check_terminal_delivery_order_contract(checks: List[dict]) -> None:
         _ok(
             checks,
             "terminal_delivery_order.contract",
-            "monitor_tick prepare → persisted-ID cleanup → message → later receipt 已统一",
+            "监控按计划清理，延迟清理要求投递回执，归档仍要求用户确认",
         )
 
 

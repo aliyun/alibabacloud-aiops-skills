@@ -9,11 +9,11 @@ workflow, a generated command card, command-reference, launcher source, or Pytho
 
 ## Model-owned input mapping
 
-- Copy the first user request unchanged into `request_text`.
+- Copy the first user request into `request_text` on initial entry. Use returned arguments for continuations.
 - Map an explicit current-machine request to `source_access:"local"`; explicit remote SSH to `ssh`;
   explicit manual source-side execution or an unreachable SSH source to `manual`; otherwise use
-  `unknown`. For manual import, map an explicitly known source execution platform to
-  `source_os_type:"linux"` or `"windows"`; this selects the script only and is not authoritative
+  `unknown`. Even before the access method is known, map an explicit remote source platform to
+  `source_os_type:"linux"` or `"windows"`; this selects the import route or script and is not authoritative
   source metadata.
 - Map an unambiguous destination to its exact region ID, such as Shanghai to `cn-shanghai`. Omit an
   uncertain value; code returns all missing inputs together.
@@ -35,8 +35,8 @@ down, or delete the original server.
 3. Call `initialize_migration_context` only when inspection names it. It atomically creates or
    reuses the local, SSH, or manual connection and Stage 1 Registry record. A manual record stores
    no source facts before registration and returns the generated script plus a SourceId-bound
-   continuation. For a missing manual platform, the continuation field is `os_type`, matching the
-   target command. Registry concurrency is code-owned: never invent or calculate
+   continuation. Use the named platform field (`source_os_type` for inspection, `os_type` for
+   initialization). Registry concurrency is code-owned: never invent or calculate
    `expected_registry_revision`, hash Registry files, or issue a separate Registry query. A
    new-request or multiple-record `start_new` continuation may contain a code-owned revision; copy it unchanged
    and never reconstruct it. Do not surround it with `detect_credentials`, `detect_platform`, `connection_save`, or `registry_upsert`.
@@ -52,7 +52,7 @@ down, or delete the original server.
    workflow progress decision. Do not read workflow/card files or call `list_jobs`, `registry_list`,
    `estimate_cost`, `registry_sync`, or a shell search around it.
 6. A Registry record-number reply or localized `start_new`/resume-versus-new reply executes only the
-   matching `next_step.continuations` entry. That continuation preserves the first request,
+   matching `next_step.continuations` entry. That continuation preserves the first request's language,
    source-access mapping, target region, manual script platform, exact record ID, and code-owned
    decision. A multiple-record `start_new` continuation additionally carries the exact code-owned
    Registry revision shown by that choice boundary. Do not call inspection with the short reply as `request_text`,
@@ -78,7 +78,8 @@ An explicitly named POSIX recovery uses the already selected `<posix_smc_launche
 `<posix_registry_launcher>` prefix; it never discovers another wrapper.
 
 Remote SSH is allowed only for a Linux source when the Agent runs on Linux/macOS. If either the
-Agent or remote source is Windows, use manual import. Never inspect SSH keys or run raw probe,
+Agent or remote source is Windows, wait for the explicit manual-import choice. This choice selects
+the method only. Resume a manual record only after an explicit record choice. Never inspect SSH keys or run raw probe,
 package-manager, disk, metadata, or download commands.
 
 ## User visibility contract

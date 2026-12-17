@@ -13,7 +13,7 @@ to the capability below. It does not create a workflow stage or persist a second
 | Start, import, configure, or continue a migration | `migration` | `inspect_migration_context` |
 | Local migration records, migration history, or Migration Registry | `history` | Read-only `registry_list` with the detected language; terminal history message |
 | Current task progress or state | `status` | Status-query workflow |
-| Download a delivered completion report | `report_export` | Stage 7 attachment from the current conversation |
+| Download a delivered completion report | `report_export` | Stage 7 attachment from the current conversation. Use `report_format:"txt"` for plain text, otherwise Markdown. |
 | Start, stop, restart, inspect, or uninstall the client | `client_management` | Client-management workflow |
 | Target boot, disk, network, or activation verification after migration | `post_migration` | Post-migration verification |
 | No reliable semantic choice | `unknown` | One code-owned clarification |

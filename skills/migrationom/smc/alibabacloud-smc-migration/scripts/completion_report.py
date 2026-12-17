@@ -10,9 +10,11 @@ import report_views
 
 
 def export_delivered_report(
-    reports: list[str], selected_job: str, language: str,
+    reports: list[str], selected_job: str, language: str, report_format: str = "md",
 ) -> dict:
     """Prepare a host attachment from messages already delivered in this conversation."""
+    if report_format not in ("md", "txt"):
+        raise ValueError("report_format 必须是 md 或 txt。")
     if not isinstance(reports, list) or not all(isinstance(body, str) for body in reports):
         raise ValueError("delivered_reports 必须是当前会话已投递报告的字符串数组。")
     if not isinstance(selected_job, str):
@@ -50,25 +52,32 @@ def export_delivered_report(
             "launcher_operation_budget_remaining": 0, "message": message,
             "message_contract": migration_common._terminal_message_contract("prepare_smc_request.message"),
         }
-    content = by_job[selected_job]
-    if not content:
-        import registry_service
+    import registry_service
 
-        content = registry_service._saved_completion_report(selected_job)
-        if not content:
-            return {
-                "ok": True, "status": "success", "report_job_id": selected_job,
-                "next_step": {"kind": "workflow_route", "name": "use_delivered_report_text",
-                              "next_reference": "references/workflows/stage-7-report.md",
-                              "required_input": {"report_job_id": selected_job},
-                              "reason_code": "LEGACY_REPORT_TEXT_REQUIRED"},
-                "assistant_turn_terminal": False, "additional_launcher_operations_allowed": True,
-                "launcher_operation_budget_remaining": 1,
-            }
+    # A quote identifies the delivered language even when the download request
+    # is in another language. A job ID alone can use its only saved version.
+    quoted = by_job[selected_job]
+    report_language = language
+    if quoted:
+        report_language = "zh-CN" if quoted.startswith("# 迁移完成报告") else "en-US"
+    content = registry_service._saved_completion_report(
+        selected_job, report_language, exact_language=bool(quoted),
+    ) or quoted
+    if not content:
+        return {
+            "ok": True, "status": "success", "report_job_id": selected_job,
+            "next_step": {"kind": "workflow_route", "name": "use_delivered_report_text",
+                          "next_reference": "references/workflows/stage-7-report.md",
+                          "required_input": {"report_job_id": selected_job},
+                          "reason_code": "LEGACY_REPORT_TEXT_REQUIRED"},
+            "assistant_turn_terminal": False, "additional_launcher_operations_allowed": True,
+            "launcher_operation_budget_remaining": 1,
+        }
+    media_type = "text/plain" if report_format == "txt" else "text/markdown"
     return {
         "ok": True, "status": "success",
-        "attachment": {"filename": f"migration-completion-report-{selected_job}.md",
-                       "content_type": "text/markdown; charset=utf-8", "content": content},
+        "attachment": {"filename": f"migration-completion-report-{selected_job}.{report_format}",
+                       "content_type": f"{media_type}; charset=utf-8", "content": content},
         "next_step": {"kind": "render", "name": "attach_report", "required_input": {},
                       "reason_code": "REPORT_ATTACHMENT_READY"},
         "assistant_turn_terminal": False, "additional_launcher_operations_allowed": False,

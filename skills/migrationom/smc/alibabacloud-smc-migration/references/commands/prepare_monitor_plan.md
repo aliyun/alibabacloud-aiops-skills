@@ -14,6 +14,6 @@
 - Normally omit `trusted_runtime_identity`; the launcher adapter selects a uniquely host-verified scheduler capability without model brand inference.
 - The optional identity is compatibility-only and must match the host capability when supplied; a JSON value alone is untrusted.
 - When the trusted scheduler schema exposes one atomic monitor adapter, pass this complete unchanged result plus verified binding once; do not issue separate create or readback calls.
-- Copy `cron_job_base` without removing `payload.lightContext:true`; a persisted false or missing value is a routing failure and the new monitor must be removed.
-- For a verified Dashboard transcript use `sessionTarget:current` with `delivery.mode:none`; use isolated announce only with exact non-last channel and exact recipient.
+- Copy the selected plan variant’s `cron_job_base` without removing `payload.lightContext:true`; a persisted false or missing value is a routing failure and the new monitor must be removed.
+- Apply the host-verified `claw_binding_contract.bound_transcript` to the creating conversation. Native OpenClaw requires current + announce and a conversation-only delivery preview. External announce requires an exact channel and recipient.
 - On Windows this may create the trusted persistent non-sensitive monitor args file returned in the plan.

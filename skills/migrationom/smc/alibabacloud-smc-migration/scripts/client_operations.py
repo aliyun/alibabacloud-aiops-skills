@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import sys
 import json
+import subprocess
 import time
 from pathlib import Path
 from typing import Optional, Dict, Any
@@ -93,7 +95,9 @@ def check_client_status(
     if os_type.lower() == "linux":
         cmd = _linux_client_management_command("status")
     else:
-        cmd = 'if (Test-Path C:\\smc\\smc_daemon.exe) { C:\\smc\\smc_daemon.exe --status } else { echo "NOT_FOUND" }'
+        cmd = _windows_powershell(
+            'if (Test-Path C:\\smc\\smc_daemon.exe) { C:\\smc\\smc_daemon.exe --status } else { echo "NOT_FOUND" }'
+        )
 
     try:
         result = host_execution._run_on_target(
@@ -156,7 +160,9 @@ def start_client(
     if os_type.lower() == "linux":
         cmd = _linux_client_management_command("start")
     else:
-        cmd = 'C:\\smc\\smc_daemon.exe --start; Start-Sleep 2; C:\\smc\\smc_daemon.exe --status'
+        cmd = _windows_powershell(
+            'C:\\smc\\smc_daemon.exe --start; Start-Sleep 2; C:\\smc\\smc_daemon.exe --status'
+        )
 
     try:
         result = host_execution._run_on_target(
@@ -190,7 +196,9 @@ def stop_client(
     if os_type.lower() == "linux":
         cmd = _linux_client_management_command("stop")
     else:
-        cmd = 'C:\\smc\\smc_daemon.exe --stop; Start-Sleep 2; C:\\smc\\smc_daemon.exe --status'
+        cmd = _windows_powershell(
+            'C:\\smc\\smc_daemon.exe --stop; Start-Sleep 2; C:\\smc\\smc_daemon.exe --status'
+        )
 
     try:
         result = host_execution._run_on_target(
@@ -401,6 +409,100 @@ def uninstall_client(
         return {"status": "error", "error": str(e)}
 
 
+def _windows_powershell(script: str) -> str:
+    # A fixed script must arrive unchanged through either cmd.exe or a PowerShell SSH shell.
+    encoded = base64.b64encode(script.strip().encode("utf-16le")).decode("ascii")
+    return "powershell -NoProfile -NonInteractive -OutputFormat Text -EncodedCommand " + encoded
+
+
+_WINDOWS_DNS_REPAIR = _windows_powershell(r"""
+$ErrorActionPreference = 'Stop'
+function Test-SmcDns {
+    return [bool](@(Resolve-DnsName smc.aliyuncs.com -Type A -DnsOnly -ErrorAction SilentlyContinue | Where-Object IPAddress).Count)
+}
+if (Test-SmcDns) { 'DNS_READY'; exit 0 }
+$up = @(Get-NetAdapter | Where-Object Status -eq 'Up')
+if ($up.Count -ne 1) { 'DNS_INTERFACE_AMBIGUOUS'; exit 0 }
+$nic = $up[0]
+$idx = $nic.ifIndex
+$policy = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient'
+$mdm = 'HKLM:\SOFTWARE\Microsoft\Provisioning\OMADM\Accounts'
+if ((Test-Path -LiteralPath $policy) -or (Get-CimInstance Win32_ComputerSystem).PartOfDomain -ne $false -or
+    ((Test-Path -LiteralPath $mdm) -and @(Get-ChildItem -LiteralPath $mdm).Count) -or @(Get-DnsClientNrptPolicy -Effective).Count) {
+    'DNS_MANAGED'; exit 0
+}
+$iface = 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\' + ([guid]$nic.InterfaceGuid).ToString('B')
+function Get-StaticDns { (Get-ItemProperty -LiteralPath $iface).NameServer -split '[,\s]+' | Where-Object { $_ } }
+function Test-StaticInterface { [string](Get-NetIPInterface -InterfaceIndex $idx -AddressFamily IPv4).Dhcp -eq 'Disabled' }
+function Get-IPv4Dns { Get-DnsClientServerAddress -InterfaceIndex $idx -AddressFamily IPv4 }
+$config = Get-IPv4Dns
+$old = @($config.ServerAddresses)
+if (!$old.Count -or ($old -join ',') -ne ((Get-StaticDns) -join ',') -or !(Test-StaticInterface)) { 'DNS_MANAGED'; exit 0 }
+if ($old -contains '223.5.5.5') { 'DNS_UNRESOLVED'; exit 0 }
+$expected = $old + @('223.5.5.5')
+'DNS_WRITE_STARTED'
+try {
+    Set-DnsClientServerAddress -InputObject $config -ServerAddresses $expected
+    if (((Get-IPv4Dns).ServerAddresses -join ',') -eq ($expected -join ',') -and (Test-SmcDns)) {
+        'DNS_REPAIR_VERIFIED'; exit 0
+    }
+} catch { Write-Warning $_.Exception.Message }
+
+# Restore only while this adapter still has the static configuration we wrote.
+try {
+    $current = Get-IPv4Dns
+    if (!(Test-StaticInterface) -or ($current.ServerAddresses -join ',') -ne ((Get-StaticDns) -join ',')) { exit 0 }
+    if (($current.ServerAddresses -join ',') -eq ($expected -join ',')) {
+        try { Set-DnsClientServerAddress -InputObject $current -ServerAddresses $old } catch { Write-Warning $_.Exception.Message }
+        $current = Get-IPv4Dns
+    }
+    if (($current.ServerAddresses -join ',') -eq ($old -join ',') -and ((Get-StaticDns) -join ',') -eq ($old -join ',')) {
+        'DNS_RESTORED'
+    }
+} catch { Write-Warning $_.Exception.Message }
+""")
+
+
+def _repair_windows_dns(target_args: dict) -> dict:
+    try:
+        execution = host_execution._run_on_target(_WINDOWS_DNS_REPAIR, **target_args)
+    except subprocess.TimeoutExpired:
+        execution = {"returncode": None, "stdout": "", "stderr": "Windows DNS repair timed out."}
+    markers = set(execution["stdout"].splitlines())
+    wrote = "DNS_WRITE_STARTED" in markers
+    verified = execution["returncode"] == 0 and (
+        "DNS_REPAIR_VERIFIED" in markers if wrote else "DNS_READY" in markers
+    )
+    result = {
+        "fix_type": "fix_dns", "execution": _repair_result_excerpt(execution),
+        "changed": wrote and verified,
+        "postcondition_verified": verified,
+    }
+    restored = execution["returncode"] == 0 and wrote and "DNS_RESTORED" in markers
+    if not verified and not restored and (wrote or execution["returncode"] in {None, 255}):
+        reason = "DNS_ROLLBACK_UNVERIFIED"
+        return dict(result, changed=None, status="failed", error_code=reason, retryable=False,
+                    error="无法确认目标网卡的最终 DNS 配置，请在源机核对后再处理。",
+                    next_step=_repair_next_step(reason))
+    if verified:
+        return dict(result, status="success", idempotent_replay=not wrote,
+                    next_operation="return_to_diagnosis",
+                    next_step=_repair_next_step("REPAIR_POSTCONDITION_VERIFIED"))
+    reason = "REPAIR_POSTCHECK_FAILED" if wrote else "REPAIR_PRECHECK_FAILED"
+    detail = "Windows DNS 检查未通过，请检查源机 DNS 解析。"
+    for marker, message in (
+        ("DNS_INTERFACE_AMBIGUOUS", "无法唯一确定目标网卡，已保留 DNS 配置。"),
+        ("DNS_MANAGED", "DNS 由 DHCP、策略或其他配置管理，已保留原配置。"),
+        ("DNS_UNRESOLVED", "已配置备用 DNS，但 SMC 域名仍无法解析。"),
+        ("DNS_RESTORED", "修复未通过验证，已核对目标网卡的 DNS 配置与原配置一致。"),
+    ):
+        if marker in markers:
+            reason, detail = marker, message
+            break
+    return dict(result, status="failed", error_code=reason, error=detail,
+                retryable=False, next_step=_repair_next_step(reason))
+
+
 _REPAIR_FIX_TYPES = {
     "clear_snapshots": {
         "description": "清理源端快照/快照残留",
@@ -432,24 +534,17 @@ _REPAIR_FIX_TYPES = {
             "verification_kind": "idempotent_operation",
         },
         "windows": {
-            "precheck": (
-                "powershell -NoProfile -NonInteractive -Command \""
+            "precheck": _windows_powershell(
                 "$count=@(Get-CimInstance Win32_ShadowCopy -ErrorAction Stop).Count; "
                 "if($count -eq 0){Write-Output 'SNAPSHOTS_ABSENT'}"
-                "else{Write-Output 'SNAPSHOTS_PRESENT'}\""
+                "else{Write-Output 'SNAPSHOTS_PRESENT'}"
             ),
             "precheck_states": {
                 "SNAPSHOTS_ABSENT": "satisfied",
-                "SNAPSHOTS_PRESENT": "required",
+                "SNAPSHOTS_PRESENT": "blocked",
             },
-            "mutate": "vssadmin delete shadows /all /quiet",
-            "postcheck": (
-                "powershell -NoProfile -NonInteractive -Command \""
-                "$count=@(Get-CimInstance Win32_ShadowCopy -ErrorAction Stop).Count; "
-                "if($count -eq 0){Write-Output 'SNAPSHOTS_ABSENT'}"
-                "else{Write-Output 'SNAPSHOTS_PRESENT'}\""
-            ),
-            "postcheck_marker": "SNAPSHOTS_ABSENT",
+            "blocked_reason": "REPAIR_SNAPSHOT_OWNERSHIP_UNKNOWN",
+            "blocked_message": "检测到 Windows VSS 快照，无法确认归属。已保留全部快照。",
             "verification_kind": "state_check",
         },
     },
@@ -580,29 +675,7 @@ _REPAIR_FIX_TYPES = {
             "postcheck_marker": "DNS_READY",
             "verification_kind": "state_check",
         },
-        "windows": {
-            "precheck": (
-                "powershell -NoProfile -NonInteractive -Command \""
-                "$servers=@(Get-DnsClientServerAddress -AddressFamily IPv4 -ErrorAction Stop | "
-                "ForEach-Object {$_.ServerAddresses}); if($servers -contains '223.5.5.5')"
-                "{Write-Output 'DNS_READY'}else{Write-Output 'DNS_NEEDS_CHANGE'}\""
-            ),
-            "precheck_states": {"DNS_READY": "satisfied", "DNS_NEEDS_CHANGE": "required"},
-            "mutate": (
-                "powershell -NoProfile -NonInteractive -Command \""
-                "$adapter=Get-NetAdapter | Where-Object Status -eq 'Up' | Select-Object -First 1; "
-                "if($null -eq $adapter){exit 2}; Set-DnsClientServerAddress "
-                "-InterfaceIndex $adapter.ifIndex -ServerAddresses '223.5.5.5' -ErrorAction Stop\""
-            ),
-            "postcheck": (
-                "powershell -NoProfile -NonInteractive -Command \""
-                "$servers=@(Get-DnsClientServerAddress -AddressFamily IPv4 -ErrorAction Stop | "
-                "ForEach-Object {$_.ServerAddresses}); if($servers -contains '223.5.5.5')"
-                "{Write-Output 'DNS_READY'}else{Write-Output 'DNS_NEEDS_CHANGE'}\""
-            ),
-            "postcheck_marker": "DNS_READY",
-            "verification_kind": "state_check",
-        },
+        "windows": {"handler": _repair_windows_dns},
     },
     "install_grub_modules": {
         "description": "安装 GRUB2 引导模块",
@@ -643,9 +716,7 @@ def _repair_result_excerpt(result: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _repair_output_markers(result: Dict[str, Any]) -> set:
-    output = "\n".join(
-        (str(result.get("stdout") or ""), str(result.get("stderr") or ""))
-    )
+    output = str(result.get("stdout") or "")
     return {line.strip() for line in output.splitlines() if line.strip()}
 
 
@@ -753,6 +824,8 @@ def repair_source(
             "mode": mode, "host": host, "user": user, "port": port,
             "password": password, "key_file": key_file, "timeout": 120,
         }
+        if "handler" in platform_spec:
+            return platform_spec["handler"](target_args)
         precheck = host_execution._run_on_target(
             platform_spec["precheck"], **target_args,
         )
@@ -766,13 +839,8 @@ def repair_source(
             }
 
         markers = _repair_output_markers(precheck)
-        precheck_state = next(
-            (
-                state for marker, state in platform_spec["precheck_states"].items()
-                if marker in markers
-            ),
-            "unknown",
-        )
+        states = {state for marker, state in platform_spec["precheck_states"].items() if marker in markers}
+        precheck_state = states.pop() if len(states) == 1 else "unknown"
         precheck_excerpt["state"] = precheck_state
 
         if precheck_state == "satisfied":
@@ -794,12 +862,15 @@ def repair_source(
                 "next_step": _repair_next_step("REPAIR_NOT_APPLICABLE"),
             }
         if precheck_state != "required":
+            blocked = platform_spec if precheck_state == "blocked" else {}
+            reason = blocked.get("blocked_reason", "REPAIR_PRECONDITION_FAILED")
             return {
                 "status": "failed", "fix_type": fix_type, "description": desc,
-                "error_code": "REPAIR_PRECONDITION_FAILED", "retryable": False,
+                "error_code": reason, "retryable": False,
+                "error": blocked.get("blocked_message", desc),
                 "changed": False, "postcondition_verified": False,
                 "precondition": precheck_excerpt,
-                "next_step": _repair_next_step("REPAIR_PRECONDITION_FAILED"),
+                "next_step": _repair_next_step(reason),
             }
 
         execution = host_execution._run_on_target(
@@ -809,6 +880,7 @@ def repair_source(
         if execution_excerpt["returncode"] != 0:
             return {
                 "status": "failed", "fix_type": fix_type, "description": desc,
+                "os_type": normalized_os,
                 "error_code": "REPAIR_EXECUTION_FAILED", "retryable": True,
                 "changed": False, "postcondition_verified": False,
                 "precondition": precheck_excerpt, "execution": execution_excerpt,
@@ -828,6 +900,7 @@ def repair_source(
         if not postcheck_ok:
             return {
                 "status": "failed", "fix_type": fix_type, "description": desc,
+                "os_type": normalized_os,
                 "error_code": "REPAIR_POSTCHECK_FAILED", "retryable": True,
                 "changed": True, "postcondition_verified": False,
                 "precondition": precheck_excerpt, "execution": execution_excerpt,
@@ -838,6 +911,7 @@ def repair_source(
         runtime_logging.log.info(f"[repair_source] 修复完成并通过后置验证: fix_type={fix_type}")
         return {
             "status": "success", "fix_type": fix_type, "description": desc,
+            "os_type": normalized_os,
             "changed": True, "idempotent_replay": False,
             "postcondition_verified": True,
             "verification_kind": platform_spec.get("verification_kind", "state_check"),

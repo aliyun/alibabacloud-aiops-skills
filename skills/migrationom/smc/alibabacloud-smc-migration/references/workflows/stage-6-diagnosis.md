@@ -79,11 +79,11 @@ Use only launcher operations. Supported mappings include:
 | rsync dependency | `repair_source` + `fix_type:"install_rsync"` |
 | rsync exists but is not executable | `repair_source` + `fix_type:"restore_rsync_execute"` |
 | ssh exists but is not executable | `repair_source` + `fix_type:"restore_ssh_execute"` |
-| SELinux interference | `repair_source` + `fix_type:"disable_selinux"` |
-| snapshot residue/pressure | `repair_source` + `fix_type:"clear_snapshots"` |
-| DNS resolution | `repair_source` + `fix_type:"fix_dns"` |
+| SELinux interference | `repair_source` + `fix_type:"disable_selinux"`. Record runtime and boot policy first. Restore and verify the original policy after migration. |
+| snapshot residue/pressure | `repair_source` + `fix_type:"clear_snapshots"`. Windows only checks VSS presence and leaves existing snapshots intact. |
+| DNS resolution | `repair_source` + `fix_type:"fix_dns"`. Linux adds the public resolver 223.5.5.5 system-wide. Keep the prior settings and undo only the migration change. Windows checks SMC name resolution first. Only a uniquely identified, unmanaged static IPv4 configuration can receive a fallback after its existing servers. If the repair returns `DNS_ROLLBACK_UNVERIFIED`, have the user check that adapter's DNS settings before retrying. |
 | GRUB modules | `repair_source` + `fix_type:"install_grub_modules"` |
-Explain the exact change and obtain confirmation before a mutating repair. Job/source deletion, task stop, client reinstall, and post-migration cleanup remain separate destructive boundaries. A confirmed local client reinstall must reuse the Registry `connection_id`; the launcher binds it to the existing SourceId and permits only Stage 5 recovery (including Stage 6 with `return_stage:5`).
+Explain the exact change and obtain confirmation before a mutating repair. Migration does not automatically restore Linux SELinux or DNS settings. Job/source deletion, task stop, client reinstall, and post-migration cleanup remain separate destructive boundaries. A confirmed local client reinstall must reuse the Registry `connection_id`; the launcher binds it to the existing SourceId and permits only Stage 5 recovery (including Stage 6 with `return_stage:5`).
 
 For a confirmed `*_command_not_executable`, present only its returned `controlled_repair` and confirmation boundary. Never install a package, change SELinux, or print the underlying host command. `repair_source` owns the fixed precheck, one bounded mutation, idempotent handling, and postcondition check. Treat only `status:"success"` with `postcondition_verified:true` as repaired; `skipped`, `failed`, and `error` remain in Stage 6 and must follow the returned `next_step`. A later `retry_job` or `retry_test_run` remains a separate exact confirmation boundary.
 

@@ -55,7 +55,7 @@ Post-migration ECS pricing is separate. Do not make a price promise.
 
 ## Serialized delivery
 
-Terminal actions are order-sensitive:
+Terminal actions are order-sensitive. On a deferred scheduled result, follow its `delivery_step`: render the prepared body first and silently clean up only after the matching scheduler receipt. Only a later explicit user receipt completes Stage 7. For immediate cleanup:
 
 1. Call `prepare_completion_report` (or accept the already-prepared `monitor_tick` result).
 2. Verify `report_delivery_pending` and `next_action:"remove_current_monitor"`.
@@ -69,9 +69,11 @@ again on resume. Never ask which monitor to remove.
 
 ## Download an already delivered report
 
-On `collect_delivered_report_messages`, call the SMC launcher's `prepare_smc_request` with `request_kind:"report_export"` in the same turn. In `delivered_reports`, pass the referenced report's JobId, otherwise the JobIds of reports delivered in this conversation. Pass an empty list if none are visible. Code reads the original Markdown saved at the delivery checkpoint. On `use_delivered_report_text`, pass the selected legacy report's exact visible Markdown in the same field.
-On `select_report`, ask the returned question and use the chosen `report_job_id` on the same action.
-On `attach_report`, publish `attachment.content` unchanged with `attachment.filename` using the host's downloadable-file tool. Return its clickable attachment after success. Repeated downloads use the same action.
+Treat a download request as a new `report_export` request even while receipt is pending. Never reconstruct the file from chat. A saved snapshot for the same job and language takes precedence over a quoted copy.
+
+On `collect_delivered_report_messages`, call the SMC launcher's `prepare_smc_request` with `request_kind:"report_export"` in the same turn. In `delivered_reports`, pass the quoted report's original Markdown to select its language. Without a quote, pass the referenced JobId or the JobIds of reports delivered in this conversation. Pass an empty list if none are visible. Code prefers the request language for a JobId alone. On `use_delivered_report_text`, pass the selected legacy report's exact visible Markdown in the same field.
+On `select_report`, ask the returned question and use the chosen `report_job_id` on the same action. For TXT or plain text, keep `report_format:"txt"` across all export steps. For Markdown use `md`. When omitted, `auto` recognizes plain text requests and otherwise defaults to Markdown. Both formats preserve the same UTF-8 body.
+On `attach_report`, publish `attachment.content` unchanged with `attachment.filename` using the host's downloadable-file tool. Preserve quotes, line endings and the presence or absence of a final newline. Return its clickable attachment after success. Repeated downloads use the same action.
 
 ## Receipt endpoint
 

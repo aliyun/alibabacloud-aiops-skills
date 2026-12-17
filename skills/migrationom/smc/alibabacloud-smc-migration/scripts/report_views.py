@@ -239,6 +239,7 @@ def _render_completion_report_message(
             "- [ ] 主机名和域名配置正确",
             "- [ ] Windows 系统已激活（如适用）",
             "- [ ] Linux SELinux/防火墙配置符合预期（如适用）",
+            "- [ ] 如曾修复 Linux 源端，按原策略核对并恢复 SELinux 运行模式与启动配置，仅撤销本次 DNS 变更。迁移不会自动恢复这些设置。",
             "",
             (
                 "当前进度：[v 意图确认] [v 可行性分析] [v 迁移演练] "
@@ -302,6 +303,7 @@ def _render_completion_report_message(
             "- [ ] Hostname and domain settings are correct",
             "- [ ] Windows is activated (if applicable)",
             "- [ ] Linux SELinux/firewall settings are as expected (if applicable)",
+            "- [ ] If the Linux source was repaired, restore its original SELinux runtime and boot settings and undo only DNS changes made for this migration. These settings are not restored automatically.",
             "",
             (
                 "Current progress: [v Intent confirmed] [v Feasibility analysis] "

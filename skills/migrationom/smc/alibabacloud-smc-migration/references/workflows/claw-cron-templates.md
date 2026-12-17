@@ -1,23 +1,22 @@
 ### Claw Scheduler Adapter
 
 Use this mapping only when trusted tool metadata identifies exactly `smcclaw` or `openclaw` and the callable scheduler schema supports persistent add, get, update, and remove operations with name, recurring interval, prompt payload, execution binding, result delivery, and enabled state. Otherwise use the portable contract; a name containing “claw” is not proof.
-Map the `prepare_monitor_plan` result without changing its business fields:
 
-| Intent | Execution binding | Result placement |
-|---|---|---|
-| verified external message | isolated scheduled context | one resolved live outbound target |
-| verified visible transcript | exact current conversation | transcript only; no outbound send |
-| user-requested history only | isolated scheduled context | run history only |
 Creation must prefer one trusted atomic monitor adapter when its scheduler schema exposes that operation: set its `monitorPlan` field to the complete unchanged returned `MonitorPlan`, including `status:"success"`, plus exact `sessionTarget` and `delivery` once, and use its verified persisted result. Never set `monitorPlan` to `cron_job_base`. Otherwise copy `cron_job_base` exactly as the fallback scheduler `job`, add only `sessionTarget` and `delivery`, submit `{"action":"add","job":<result>}`, and perform exact readback. The base already contains exact name/schedule/prompt, `enabled:true`, `payload.lightContext:true`, and `payload.toolsAllow:["exec","cron"]`; omission, disabling light context, or a broader tool set is invalid.
-For an SMCClaw Dashboard transcript, use exactly `sessionTarget:"current"` with `delivery:{"mode":"none"}` and the resolved caller session. Use `sessionTarget:"isolated"` with `delivery.mode:"announce"` only when exact non-`last` `channel` and exact `to` are already resolved; never try announce with either field omitted. Isolated `delivery.mode:"none"` is history-only and requires an explicit user request. Do not manually add destination identifiers when the trusted adapter owns live-target resolution.
-On the non-atomic fallback, immediately call `{"action":"get","jobId":"<returned persisted ID>"}`. Compare the persisted fields and hashes from `verification`, including `payload.lightContext:true`; `add` output, a compact list row, or a claim that defaults were applied is not readback. The atomic adapter must provide equivalent verified persisted evidence. Remove the new task and fail closed if light context or routing changed. After verification, the adapter fills the hashed Skill-owned `setup_output_contract` and returns its terminal `message`; the model must not fill any setup field.
+Before add or replacement, select from `cron_adapter_contract.terminal_self_removal` using the connected Gateway version. On native 2026.9.1, for the bound transcript with current-job `runs` receipts and `next_check`, copy `deferred_bound_transcript.cron_job_base` and use that variant’s verification hashes. On stable upstream 2026.9.2 or later (numeric comparison), or a build verified to preserve the final reply after self-removal, use the base job. For unverified behavior, schema or placement, render `fallback_message` and keep the running migration.
+Use the `prepare_monitor_plan` result's host-verified `claw_binding_contract.bound_transcript` for a verified visible transcript in the Dashboard:
 
-For `formal_started_reschedule`, update that same persisted task to
-`next_interval_seconds`, then read it back. Keep the version-2 invocation and the persistent
-Windows args file unchanged; `monitor_tick` uses Registry Stage 5 as the durable formal-phase
-authority on later ticks. Never create a second monitor.
+- Native OpenClaw uses `sessionTarget:"current"` and `delivery:{"mode":"announce"}`, with no channel or recipient. Verify `add.deliveryPreview` commits to the creating conversation with no external channel route. Only if omitted, use a trusted full list's `deliveryPreviews[persistedJobId]` when exposed, following pagination to that ID. A conflicting add preview fails verification. A compact row cannot prove delivery. Compare the persisted session key and delivery fields from `get` against the creating conversation and the plan. Remove the new task if either check fails. Mode none leaves the result in run history.
+- SMCClaw uses `sessionTarget:"current"` with `delivery:{"mode":"none"}` and the resolved caller session.
 
-For `cleanup_required:true`, remove the current task by its persisted current-task ID before
+For a verified external message, use `sessionTarget:"isolated"` with `delivery.mode:"announce"` only when exact non-`last` `channel` and exact `to` are resolved. Isolated `delivery.mode:"none"` is reserved for user-requested history only. Do not manually add destination identifiers when the trusted adapter owns live-target resolution.
+
+Use the scheduler tool name exposed by the host (`cron` or native alias `automations`). Keep `cron` in the submitted allowlist; a verified native alias on readback represents that same single scheduler permission. On the non-atomic fallback, take the persisted ID from the returned job (`id` or `job.id`) and immediately call `{"action":"get","jobId":"<returned persisted ID>"}`. Compare the persisted fields and hashes from `verification`, including `payload.lightContext:true`; `add` output, a compact list row, or a claim that defaults were applied is not readback. The atomic adapter must provide equivalent verified persisted evidence. Remove the new task and fail closed if light context or routing changed. After verification, the adapter fills the hashed Skill-owned `setup_output_contract` and returns its terminal `message`; the model must not fill any setup field.
+
+For the 2026.9.1 variant, preserve the returned pacing bounds; its scheduled turn uses `next_check` for a changed cadence. For `formal_started_reschedule` on the immediate-cleanup path, update that same persisted task to `next_interval_seconds`, then read it back. Send only the partial schedule in the tool schema’s update field: `job` on newer automations tools or `patch` on older cron tools. Direct Gateway `cron.update` uses `patch`. For get/update/remove use the ID field declared by the callable surface (`jobId` or `id`); never send both forms or retry an ambiguous write without readback. Keep the version-2 invocation and the persistent
+Windows args file unchanged; `monitor_tick` uses Registry Stage 5 as the durable formal-phase authority on later ticks. Never create a second monitor.
+
+In the 2026.9.1 variant, return `delivery_step:announce` immediately. On a later `verify` tick compare the exact current task’s delivery receipt as instructed by the generated prompt. In the immediate-cleanup variant, for `cleanup_required:true`, remove the current task by its persisted current-task ID before
 returning `message` verbatim with nothing before or after it; an already-absent result succeeds.
 Do not execute another SMC/Registry launcher operation after `monitor_tick`, including stale
 confirmation, start, report, or repair actions from earlier context. On creation, update, readback, binding, or

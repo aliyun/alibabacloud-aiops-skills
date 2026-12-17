@@ -9,7 +9,7 @@ This portable adapter contract owns scheduling and delivery only; it never inter
 Do not infer a conversation or destination from owner, provider name, route metadata, recent,
 default, or last-used state. Outbound mode requires every live destination dimension and exactly
 one platform delivery; the scheduled task returns text and sends no second message. Bound
-transcript mode requires proof that results are visible there with outbound delivery disabled.
+transcript mode requires proof that results are visible there without sending externally, using the verified host’s transcript binding.
 Creation is fail-closed: find exact-name matches, apply the version-2 legacy replacement order from
 `prepare_monitor_plan`, create once, then re-read the persisted task. Verify the plan's
 `verification` object plus binding and result placement. On mismatch, remove the exact returned
@@ -25,8 +25,8 @@ that exact task and fail closed instead of inheriting pending chat intent.
 
 During a tick, run only the prompt returned by `prepare_monitor_plan`; prior confirmations,
 pending actions, and tool results are stale. The exact `monitor_tick` invocation is the only exec
-operation allowed. Apply
-`next_interval_seconds` to the same task with readback, or when `cleanup_required:true`, remove the current task by its persisted current-task ID before returning `message`. Never ask for a task ID.
+operation allowed. If `next_interval_seconds` is null, return `message` without a scheduler call.
+Follow the verified adapter’s deferred receipt check when present. Otherwise when `cleanup_required:true`, remove the current task by its persisted current-task ID before returning `message`. Never ask for a task ID. For ongoing monitoring only, apply a changed `next_interval_seconds` to the same task with readback.
 Return `message` verbatim with nothing before or after it. Already absent is success. A successful query with failed delivery is a delivery failure, not an
 SMC query failure; clean up the invalid monitor.
 

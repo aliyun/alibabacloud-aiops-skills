@@ -19,6 +19,8 @@ without `confirmation_text`, render its terminal `message` verbatim, and stop. A
 user reply, replay that command with unchanged arguments through its consumed one-shot args file.
 Continue to the next independently selected target only after the prior launcher result succeeds.
 
+On Windows, the snapshot check preserves every existing VSS recovery point because its SMC ownership cannot be established.
+
 ## Controlled operations
 
 For each user-selected target, make the first confirmation-producing call with only the exact

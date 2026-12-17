@@ -497,6 +497,13 @@ def run_remote_cmd(
     }
 
 
+class NoDownloadRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep downloads on the exact endpoint checked before the request."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.URLError("SMC download redirects are not allowed")
+
+
 def _display_download_url(url: str) -> str:
     """Return a narrow display form without URL credentials or signed data."""
     parsed = urllib.parse.urlsplit(url)
@@ -518,7 +525,7 @@ def download_file(
     """
     受控文件下载，替代 Agent 直接调用 curl/wget。
 
-    URL 必须为 HTTPS 且 host 在阿里云白名单后缀内（.aliyuncs.com / .aliyun.com / .alibaba.com）。
+    Only direct HTTPS downloads from the official SMC artifact directory are allowed.
     目标路径必须在 /tmp/ 或当前工作目录下，禁止目录穿越。
 
     Args:
@@ -531,20 +538,20 @@ def download_file(
     """
     # 1. URL 校验
     try:
-        parsed = urllib.parse.urlparse(url)
+        parsed = urllib.parse.urlsplit(url)
         display_url = _display_download_url(url)
-    except Exception as e:
-        return {"status": "failed", "error": f"URL 解析失败: {e}"}
+    except (ValueError, TypeError):
+        return {"status": "failed", "error": "无效的 SMC 下载地址"}
 
-    if parsed.scheme != "https":
-        return {"status": "failed", "error": f"URL 必须是 HTTPS，拒绝 {parsed.scheme!r}"}
-
-    host = (parsed.hostname or "").lower()
-    if not any(host.endswith(suffix) for suffix in migration_constants._ALLOWED_DOWNLOAD_HOST_SUFFIXES):
-        return {
-            "status": "failed",
-            "error": f"URL 主机 {host!r} 不在阿里云白名单内，允许后缀: {', '.join(migration_constants._ALLOWED_DOWNLOAD_HOST_SUFFIXES)}",
-        }
+    host = migration_constants.SMC_ARTIFACT_HOST
+    # Check the full authority and literal path. Signed queries never select the host.
+    if (
+        parsed.scheme != "https"
+        or parsed.netloc.lower() not in {host, f"{host}:443"}
+        or not re.fullmatch(r"/smc/[A-Za-z0-9._~/-]+", parsed.path)
+        or any(part in {"", ".", ".."} for part in parsed.path.split("/")[2:])
+    ):
+        return {"status": "failed", "error": f"仅允许从 https://{host}/smc/ 直接下载文件"}
     runtime_logging.log.info(f"[download_file] 下载: {display_url} -> {dest}")
 
     # 2. 目标路径校验
@@ -571,7 +578,8 @@ def download_file(
     max_bytes = max_size_mb * 1024 * 1024
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "smc-ops/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        opener = urllib.request.build_opener(NoDownloadRedirect())
+        with opener.open(req, timeout=60) as resp:
             # 检查 Content-Length
             content_length = resp.headers.get("Content-Length")
             if content_length and int(content_length) > max_bytes:

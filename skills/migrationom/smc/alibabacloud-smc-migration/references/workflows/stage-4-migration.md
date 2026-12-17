@@ -17,7 +17,7 @@ Require authoritative test-pass evidence:
 An ambiguous `Ready` is insufficient. Recover with one `query_test_run_reports` call before cost
 estimation. Do not delete and recreate the job.
 
-The single Stage 4 boundary is user authorization for the already-created `only_test` job.
+Stage 4 authorizes only formal start. It preserves the existing job's diagnostic log upload setting (enabled by default at creation).
 No source import, feasibility analysis, task recreation, or free-form confirmation belongs here.
 
 If the exact Stage 4 job was deleted outside the activation-token runtime after its test run passed,
@@ -55,16 +55,16 @@ Only a new `role:user` message exactly matching an accepted formal-start confirm
 Normal scheduled path: only after the current monitor is removed, execute
 `monitor_tick.post_cleanup_next_step.continuations.confirmed.next_step` once. A direct/manual
 `estimate_cost` path instead executes `next_step.continuations.confirmed.next_step`. Copy its fixed
-`registry_record_id` and `locked_language`, add only that new message verbatim as
+`registry_record_id` and `locked_language`, add that new message verbatim as
 `confirmation_text`, and invoke `start_job_from_confirmed_plan` with short inline JSON on POSIX.
-Do not Read this workflow or a command card and do not Write an args file. The facade reloads the
-job, region, language binding, and pending gate from Registry, then delegates the original atomic
+Only if the user requested a formal reminder interval for this job, include `user_interval_seconds` (1–86400, effective minimum 120). Never append it to the confirmation text.
+Do not Read this workflow or a command card and do not Write an args file. The facade reloads the job, region, language binding, and pending gate from Registry, then delegates the original atomic
 `start_job`. For an incomplete shadow record or a missing/invalidated gate, the facade runs one bounded `query_workflow_progress` decision internally and returns a fresh terminal confirmation or recovery boundary.
 The current confirmation is never reused for the new estimate; only another later user message may authorize start. Never pass or reconstruct `cost_confirmation_fingerprint`. Generic, scheduled-task, prior, or reconstructed text is rejected. Do not call `registry_load`, `registry_cost_confirm`, or
 `prepare_monitor_plan` separately, and do not emit “confirmed” or “started” intermediate messages.
 
 Atomic recovery fallback only: if code explicitly names direct `start_job`, copy the returned
-`resolved_start_parameters`, add only the new `confirmation_text`, and use one trusted-workspace,
+`resolved_start_parameters`, add the new `confirmation_text` and any requested `user_interval_seconds`, and use one trusted-workspace,
 mode-`0600`, consumed args file. Inline confirmation JSON remains rejected for direct `start_job`,
 and a scheduled monitor turn must never create this file:
 

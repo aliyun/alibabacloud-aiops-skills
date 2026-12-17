@@ -176,12 +176,19 @@ _IMPACTS = {
     "stop_client": ("停止迁移客户端，传输将中断", "Stop the client and interrupt transfers"),
     "restart_client": ("重启迁移客户端，传输将短暂中断", "Restart the client and briefly interrupt transfers"),
     "uninstall_client": ("卸载迁移客户端，重新安装前无法继续迁移", "Remove the client. Migration requires reinstallation"),
-    "clear_snapshots": ("清理快照残留，删除后无法恢复", "Remove residual snapshots irreversibly"),
+    "clear_snapshots": ("Windows 只检查 VSS 快照；Linux 清理 SMC 快照残留，删除后无法恢复",
+                        "Windows checks VSS snapshots only. Linux removes residual SMC snapshots irreversibly"),
     "install_rsync": ("安装系统软件包 rsync", "Install the rsync system package"),
     "restore_rsync_execute": ("恢复系统 rsync 的执行权限", "Restore execute permission on the system rsync binary"),
     "restore_ssh_execute": ("恢复系统 SSH 程序的执行权限", "Restore execute permission on the system SSH binary"),
-    "disable_selinux": ("关闭 SELinux 强制访问控制，降低系统防护", "Disable SELinux enforcement, reducing protection"),
-    "fix_dns": ("修改 DNS 解析配置，可能影响联网", "Change DNS configuration, potentially affecting connectivity"),
+    "disable_selinux": (
+        "Linux 将 SELinux 从强制模式改为宽容模式，降低系统防护。修改启动配置后重启仍生效。请记录原模式和配置，迁移后需自行恢复",
+        "Switch Linux SELinux from enforcing to permissive, reducing protection. Changes to the boot configuration persist across restarts. Record the original mode and settings for manual restoration after migration",
+    ),
+    "fix_dns": (
+        "Linux 在 /etc/resolv.conf 追加公共 DNS 223.5.5.5，影响全机解析。请记录原配置，迁移后不会自动恢复。Windows 仅向唯一且非托管的静态网卡追加备用 DNS",
+        "On Linux, append public DNS 223.5.5.5 to /etc/resolv.conf for system-wide resolution. Record the original settings. Migration does not restore them automatically. Windows appends a fallback only on one unmanaged static adapter",
+    ),
     "install_grub_modules": ("安装 GRUB 引导模块", "Install GRUB boot modules"),
 }
 

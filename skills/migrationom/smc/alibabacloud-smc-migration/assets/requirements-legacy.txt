@@ -1,0 +1,3 @@
+# Intel macOS and 32-bit Windows Python need the older binary wheels.
+-r requirements-common.txt
+cryptography==48.0.1

@@ -763,7 +763,7 @@ def prepare_migration_plan(
         result = _prepare_plan_terminal_result(
             status="confirmation_required",
             record=record,
-            message=str(gate["message"]),
+            message=migration_costs._with_diagnostic_log_notice(gate["message"], language),
             next_operation="wait_for_new_user_confirmation",
             completed_operations=completed_operations,
             ok=True,
@@ -1272,7 +1272,7 @@ def prepare_migration_plan(
         result = _prepare_plan_terminal_result(
             status="confirmation_required",
             record=record,
-            message=str(current_gate["message"]),
+            message=migration_costs._with_diagnostic_log_notice(current_gate["message"], language),
             next_operation="wait_for_new_user_confirmation",
             completed_operations=completed_operations,
             ok=True,

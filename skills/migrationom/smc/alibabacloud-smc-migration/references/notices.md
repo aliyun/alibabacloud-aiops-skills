@@ -42,6 +42,11 @@ includes it without creating another confirmation round.
 
 ## 2. Costs and Production Migration Confirmation (Stage 4 hard gate before starting start_job)
 
+Creating a migration job enables source diagnostic log uploads to SMC by default for
+troubleshooting. The Stage 2 estimate discloses this before confirmation, including for
+automatic migration. Direct `create_job` calls can disable uploads with
+`replication_parameters.upload_logs_enable=false`. Starting an existing job preserves its setting.
+
 Before a production migration, execute the registered cost operation and render only its returned
 `message`. The code computes the estimate, balance threshold, recommended balance, pricing link,
 exact operation parameters, fingerprint, and purpose-specific confirmation phrase. The later user

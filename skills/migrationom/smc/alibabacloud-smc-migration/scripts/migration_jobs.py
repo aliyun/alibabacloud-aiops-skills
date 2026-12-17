@@ -56,6 +56,7 @@ def create_job(
     locked_language: str = "",
     trusted_runtime_identity: str = "",
     monitoring_mode: str = "auto",
+    user_interval_seconds: Optional[int] = None,
 ) -> dict:
     """
     为指定迁移源创建迁移任务。
@@ -107,6 +108,7 @@ def create_job(
             "create_job 仅支持 target_type=Image；禁止 TargetInstance / ContainerImage"
         )
     effective_test_run = migration_policy._resolve_test_run_mode(test_run, test_only)
+    migration_common._validate_monitor_interval(user_interval_seconds)
     if effective_test_run == "auto_running" and not registry_record_id:
         raise ValueError(
             "FORMAL_MIGRATION_AUTHORIZATION_REQUIRED: auto_running 必须绑定"
@@ -619,6 +621,7 @@ def create_job(
         os_name=source.get("Platform", ""),
         region_id=region_id,
         test_run_mode=effective_test_run,
+        user_interval_seconds=user_interval_seconds,
         workflow_event="test_running",
         status="testing",
         image_name=image_name,
@@ -679,6 +682,7 @@ def create_job(
                     locked_language=locked_language,
                     region_id=region_id,
                     trusted_runtime_identity=trusted_runtime_identity,
+                    user_interval_seconds=user_interval_seconds,
                 )
             except Exception as exc:
                 monitor_plan = {
@@ -700,10 +704,12 @@ def start_job(
     locked_language: str = "",
     trusted_runtime_identity: str = "",
     monitoring_mode: str = "auto",
+    user_interval_seconds: Optional[int] = None,
 ) -> dict:
     """启动迁移任务。"""
     if confirmation_text:
         validate_cost_confirmation(confirmation_text, purpose="start_job")
+    migration_common._validate_monitor_interval(user_interval_seconds)
     resolved_monitoring_mode = monitor_planning._resolve_guided_monitoring_mode(
         bool(registry_record_id),
         locked_language,
@@ -820,6 +826,7 @@ def start_job(
     registry = registry_bridge._sync_migration_registry(
         job_id=job_id,
         region_id=region_id,
+        user_interval_seconds=user_interval_seconds,
         workflow_event="formal_started",
         status="migrating",
         error_code="",
@@ -865,6 +872,7 @@ def start_job(
                     locked_language=locked_language,
                     region_id=region_id,
                     trusted_runtime_identity=trusted_runtime_identity,
+                    user_interval_seconds=user_interval_seconds,
                 )
             except Exception as exc:
                 monitor_plan = {
@@ -1469,6 +1477,7 @@ def start_job_from_confirmed_plan(
     confirmation_text: str,
     locked_language: str,
     monitoring_mode: str = "auto",
+    user_interval_seconds: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Reconstruct or safely refresh the Stage 4 plan in one launcher call."""
     import registry_service
@@ -1477,6 +1486,7 @@ def start_job_from_confirmed_plan(
     if not isinstance(registry_record_id, str) or not registry_record_id.strip():
         raise ValueError("registry_record_id 不能为空。")
     validate_cost_confirmation(confirmation_text, purpose="start_job")
+    migration_common._validate_monitor_interval(user_interval_seconds)
     record = registry_service.registry_load(registry_record_id)
     gate = record.get("cost_gate")
     gate = gate if isinstance(gate, dict) else {}
@@ -1540,6 +1550,8 @@ def start_job_from_confirmed_plan(
         "confirmation_text": confirmation_text,
         "monitoring_mode": monitoring_mode,
     })
+    if user_interval_seconds is not None:
+        arguments["user_interval_seconds"] = user_interval_seconds
     return start_job(**arguments)
 
 
@@ -1721,6 +1733,7 @@ def create_job_from_confirmed_plan(
     confirmation_text: str,
     locked_language: str,
     monitoring_mode: str = "auto",
+    user_interval_seconds: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Reconstruct the persisted Stage 3 plan and delegate one atomic create_job."""
     import registry_service
@@ -1730,6 +1743,7 @@ def create_job_from_confirmed_plan(
         raise ValueError("registry_record_id 不能为空。")
     if not isinstance(confirmation_text, str) or not confirmation_text.strip():
         raise ValueError("COST_CONFIRMATION_EVIDENCE_REQUIRED: confirmation_text 不能为空。")
+    migration_common._validate_monitor_interval(user_interval_seconds)
     record = registry_service.registry_load(registry_record_id)
     gate = record.get("cost_gate")
     gate = gate if isinstance(gate, dict) else {}
@@ -1758,4 +1772,6 @@ def create_job_from_confirmed_plan(
         "confirmation_text": confirmation_text,
         "monitoring_mode": monitoring_mode,
     })
+    if user_interval_seconds is not None:
+        arguments["user_interval_seconds"] = user_interval_seconds
     return create_job(**arguments)

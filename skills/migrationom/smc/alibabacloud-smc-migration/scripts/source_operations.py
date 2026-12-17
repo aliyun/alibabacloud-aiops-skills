@@ -25,11 +25,6 @@ import source_api
 import source_identity
 
 
-class _NoInstallerRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise urllib.error.URLError("SMC installer redirects are not allowed")
-
-
 def _installer(os_type, download_url=None):
     if os_type not in migration_constants.CLIENT_INSTALLERS:
         raise ValueError("Unsupported SMC installer platform")
@@ -41,7 +36,7 @@ def _installer(os_type, download_url=None):
 
 def _download_installer(os_type, download_url=None):
     url, digest = _installer(os_type, download_url)
-    opener = urllib.request.build_opener(_NoInstallerRedirect())
+    opener = urllib.request.build_opener(host_execution.NoDownloadRedirect())
     with opener.open(url, timeout=30) as response:
         data = response.read(1024 * 1024 + 1)
     if len(data) > 1024 * 1024 or hashlib.sha256(data).hexdigest() != digest:
@@ -327,6 +322,16 @@ def delete_source(source_id: str, force: bool = False) -> dict:
     return {"RequestId": data.get("requestId", "")}
 
 
+def _resolve_import_credentials(access_token_id=None, access_token_code=None):
+    """Resolve once per invocation so consent and installation use the same pair."""
+    token_id = access_token_id or os.environ.get("SMC_ACCESS_TOKEN_ID")
+    token_code = access_token_code or os.environ.get("SMC_ACCESS_TOKEN_CODE")
+    if token_id and token_code:
+        return token_id, token_code
+    file_id, file_code = credential_ops._read_credentials_file()
+    return token_id or file_id, token_code or file_code
+
+
 def _source_import_confirmation_result(
     confirmation_text: str, locked_language: str, *, method="local", connection_id="",
     host="", user="root", port=22, recovery_source_id="", os_type="",
@@ -384,13 +389,16 @@ def _source_import_confirmation_result(
 
 
 def prepare_source_import(locked_language: str = "zh-CN", connection_id: str = "") -> dict:
-    """Prepare consent without loading any connection credentials."""
+    """Bind automatic imports to the activation pair without loading SSH credentials."""
     import registry_service
 
     record = registry_service.registry_load(connection_id) if connection_id else {}
     connection = record.get("connection", {})
+    method = connection.get("method", "local")
+    token_id, token_code = (None, None) if method == "manual" else _resolve_import_credentials()
     return _source_import_confirmation_result(
-        "", locked_language, method=connection.get("method", "local"), connection_id=connection_id,
+        "", locked_language, method=method, connection_id=connection_id,
+        access_token_id=token_id, access_token_code=token_code,
         host=connection.get("host", ""), user=connection.get("user", "root"), port=connection.get("port", 22),
         os_type=connection.get("script_os_type") or connection.get("os_type") or record.get("os_type"),
         recovery_source_id=record.get("source_id", "") if record.get("stage") in (5, 6) else "",
@@ -430,6 +438,7 @@ def import_source_via_ssh(
     """
     host_validation._ensure_remote_ssh_supported()
     os_type = host_validation._ensure_ssh_source_supported(os_type)
+    access_token_id, access_token_code = _resolve_import_credentials(access_token_id, access_token_code)
     confirmation = _source_import_confirmation_result(
         confirmation_text,
         locked_language, connection_id=connection_id, download_url=download_url,
@@ -440,13 +449,6 @@ def import_source_via_ssh(
         return confirmation
     import subprocess
 
-    # 激活码可省略：环境变量 -> 凭证文件（避免 Agent 裸读 credentials.json 触发审批）
-    access_token_id = access_token_id or os.environ.get("SMC_ACCESS_TOKEN_ID", "")
-    access_token_code = access_token_code or os.environ.get("SMC_ACCESS_TOKEN_CODE", "")
-    if not access_token_id or not access_token_code:
-        tid, tcode = credential_ops._read_credentials_file()
-        access_token_id = access_token_id or tid
-        access_token_code = access_token_code or tcode
     if not access_token_id or not access_token_code:
         return {
             "status": "failed",
@@ -630,41 +632,26 @@ def generate_import_script(access_token_id: Optional[str] = None,
                            download_url: Optional[str] = None,
                            source_host: str = "",
                            locked_language: str = "zh-CN") -> dict:
-    """
-    生成统一导入迁移源的脚本命令（用于不支持 SSH 连接的服务器，由用户手动执行）。
-
-    Args:
-        access_token_id:   激活码 ID（可省略，从环境变量或凭证文件 ~/.smc/credentials.json 读取）
-        access_token_code: 激活码 Code（可省略，从环境变量或凭证文件 ~/.smc/credentials.json 读取）
-        os_type:           linux 或 windows
-        download_url:      仅支持对应平台的官方安装地址
-
-    注：激活码省略时自动从凭证文件读取，Agent 无需再用 `type` / `cat` 等裸命令读取 credentials.json（避免审批）。
-    """
-    # 激活码可省略：环境变量 -> 凭证文件（与 import_local_source 一致，避免 Agent 裸读 credentials.json）
-    access_token_id = access_token_id or os.environ.get("SMC_ACCESS_TOKEN_ID", "")
-    access_token_code = access_token_code or os.environ.get("SMC_ACCESS_TOKEN_CODE", "")
-    if not access_token_id or not access_token_code:
-        tid, tcode = credential_ops._read_credentials_file()
-        access_token_id = access_token_id or tid
-        access_token_code = access_token_code or tcode
-    if not access_token_id or not access_token_code:
-        return {
-            "status": "failed",
-            "error": "缺少激活码。请通过 JSON 参数传入 access_token_id 和 access_token_code，"
-                     "或先用 configure_credentials 写入凭证文件 ~/.smc/credentials.json。",
-        }
-
-    # 输入校验（规范 §1.3.1）
-    host_validation._validate_token_and_url(access_token_id, access_token_code, download_url)
-
+    """生成源端交互式导入命令。旧调用方的凭据参数仅为接口兼容保留。"""
     url, digest = _installer(os_type.lower(), download_url)
     if os_type.lower() == "linux":
+        # Disable echo before either prompt is visible, including to a fast paste.
+        prompt_and_start = (
+            'set +x; unset token_id token_code; '
+            'tty_state=$(stty -g </dev/tty) || exit 1; '
+            'restore_tty() { stty "$tty_state" </dev/tty; }; '
+            'trap restore_tty EXIT; trap "exit 1" HUP INT TERM; '
+            'stty -echo </dev/tty || exit 1; '
+            'IFS= read -rs -p "SMC Activation ID: " token_id </dev/tty && printf "\\n" && '
+            'IFS= read -rs -p "SMC Activation Code: " token_code </dev/tty && printf "\\n" && '
+            '[[ $token_id =~ ^at-[a-zA-Z0-9]{6,64}$ && $token_code =~ ^[a-zA-Z0-9_+/=-]{8,128}$ ]] '
+            '|| { echo "Invalid SMC activation credentials" >&2; exit 1; }; '
+            'restore_tty || exit 1; trap - EXIT HUP INT TERM; '
+            'source "$1" "--accesstokenid=$token_id" "--accesstokencode=$token_code" --sourcetype=smcskill'
+        )
         script = (
             "(" + _linux_download(download_url)
-            + 'bash "$p" '
-            + f"--accesstokenid={access_token_id} --accesstokencode={access_token_code} "
-            + "--sourcetype=smcskill)"
+            + 'bash -c ' + shlex.quote(prompt_and_start) + ' smc "$p")'
         )
     else:
         script = (
@@ -674,7 +661,11 @@ def generate_import_script(access_token_id: Optional[str] = None,
             f"Invoke-WebRequest -UseBasicParsing -MaximumRedirection 0 -Uri '{url}' -OutFile $p; "
             f"if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash -ne '{digest}') "
             "{ throw 'SMC installer SHA-256 mismatch' }; "
-            f"& $p -accesstokenid {access_token_id} -accesstokencode {access_token_code} "
+            "$id=(New-Object Net.NetworkCredential -ArgumentList '',(Read-Host 'SMC Activation ID' -AsSecureString)).Password; "
+            "$code=(New-Object Net.NetworkCredential -ArgumentList '',(Read-Host 'SMC Activation Code' -AsSecureString)).Password; "
+            "if ($id -cnotmatch '^at-[a-zA-Z0-9]{6,64}$' -or $code -cnotmatch '^[a-zA-Z0-9_+/=-]{8,128}$') "
+            "{ throw 'Invalid SMC activation credentials' }; "
+            "& $p -accesstokenid $id -accesstokencode $code "
             "-sourcetype smcskill }"
         )
 
@@ -692,12 +683,14 @@ def generate_import_script(access_token_id: Optional[str] = None,
         "the source server" if locked_language == "en-US" else "源端服务器"
     )
     privilege = "Administrator" if os_type.lower() == "windows" else "root"
+    shell = "PowerShell" if os_type.lower() == "windows" else "Bash"
     if locked_language == "en-US":
         message = (
             "### Manual Migration Source Import\n\n"
             f"The script is ready. Run it on {source_label}.\n\n"
             "1. Sign in to the source server as " + privilege + ".\n"
-            "2. Copy and run this command exactly:\n\n"
+            f"2. Open {shell} on the source server and run the command. Enter the SMC activation ID and code "
+            "at the masked prompts.\n\n"
             f"```\n{script}\n```\n\n"
             "3. Wait until you see `Import Source Server [s-xxxx] Successfully!`.\n\n"
             "Send me the exact `s-...` SourceId from that success line; "
@@ -708,7 +701,7 @@ def generate_import_script(access_token_id: Optional[str] = None,
             "### 手动导入迁移源\n\n"
             f"脚本已生成，请在 {source_label} 上执行。\n\n"
             f"1. 以 {privilege} 身份登录源端服务器。\n"
-            "2. 原样复制并执行以下命令：\n\n"
+            f"2. 在源机的 {shell} 中执行以下命令，按提示输入 SMC 激活码 ID 和 Code（输入不回显）。\n\n"
             f"```\n{script}\n```\n\n"
             "3. 等待出现 `Import Source Server [s-xxxx] Successfully!`。\n\n"
             "请把成功行中精确的 `s-...` SourceId 发给我；我只确认这个迁移源。"
@@ -718,7 +711,7 @@ def generate_import_script(access_token_id: Optional[str] = None,
         "os_type": os_type,
         "script": script,
         "instructions": (
-            f"请在源端服务器上以{'root' if os_type.lower() == 'linux' else '管理员'}权限执行以上命令。"
+            f"请在源端服务器上以{'root' if os_type.lower() == 'linux' else '管理员'}权限打开 {shell}，执行以上命令。"
             "等待命令执行完成，看到类似 "
             "Import Source Server [s-xxxx] Successfully! 的提示即表示导入成功。"
         ),
@@ -765,6 +758,7 @@ def import_local_source(
     Returns:
         {"status": "success/failed", "message": "...", ...}
     """
+    access_token_id, access_token_code = _resolve_import_credentials(access_token_id, access_token_code)
     confirmation = _source_import_confirmation_result(
         confirmation_text,
         locked_language, connection_id=connection_id, download_url=download_url,
@@ -775,12 +769,6 @@ def import_local_source(
         return confirmation
     import subprocess
 
-    access_token_id = access_token_id or os.environ.get("SMC_ACCESS_TOKEN_ID", "")
-    access_token_code = access_token_code or os.environ.get("SMC_ACCESS_TOKEN_CODE", "")
-    if not access_token_id or not access_token_code:
-        tid, tcode = credential_ops._read_credentials_file()
-        access_token_id = access_token_id or tid
-        access_token_code = access_token_code or tcode
     if not access_token_id or not access_token_code:
         return {
             "status": "failed",
@@ -827,11 +815,12 @@ def import_local_source(
             client_args = _local_client_install_args(script_path, recovery_source_id)
         else:
             quoted_path = script_path.replace("'", "''")
+            source_arg = f" -sourceid {recovery_source_id}" if recovery_source_id else ""
             client_args = [
                 "powershell", "-NoProfile", "-NonInteractive", "-Command",
                 "$id=[Console]::ReadLine(); $code=[Console]::ReadLine(); "
                 f"& '{quoted_path}' "
-                "-accesstokenid $id -accesstokencode $code -sourcetype smcskill",
+                f"-accesstokenid $id -accesstokencode $code -sourcetype smcskill{source_arg}",
             ]
         with open(log_file, "x") as log_fh, tempfile.TemporaryFile() as token_input:
             token_input.write(f"{access_token_id}\n{access_token_code}\n".encode())

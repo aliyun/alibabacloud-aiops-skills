@@ -66,7 +66,6 @@ from host_validation import (
 )
 import migration_constants
 from migration_constants import (
-    _ALLOWED_DOWNLOAD_HOST_SUFFIXES,
     _HOST_PATTERN,
     _USER_PATTERN,
     _BUSINESS_STATUS_DESCRIPTIONS,
@@ -718,6 +717,28 @@ def _attach_code_owned_operation_result(
             )
         else:
             result_text = raw_detail
+            if language == "en-US":
+                result_text = {
+                    "REPAIR_SNAPSHOT_OWNERSHIP_UNKNOWN": "Existing VSS snapshots were preserved because SMC ownership could not be verified.",
+                    "DNS_INTERFACE_AMBIGUOUS": "The target adapter could not be uniquely identified. DNS settings were preserved.",
+                    "DNS_MANAGED": "The DNS configuration is managed or its ownership is unclear. DNS settings were preserved.",
+                    "DNS_UNRESOLVED": "The fallback DNS is configured, but the SMC domain still cannot be resolved.",
+                    "DNS_RESTORED": "The repair failed verification. The adapter's DNS settings match the original configuration.",
+                    "DNS_ROLLBACK_UNVERIFIED": "The final DNS settings could not be verified. Check the adapter on the source server before retrying.",
+                }.get(error_code, raw_detail)
+        if rendered.get("os_type") == "linux" and "execution" in rendered:
+            if rendered.get("fix_type") == "disable_selinux":
+                result_text += (
+                    " 迁移结束后不会自动恢复 SELinux。请核对运行模式和 /etc/selinux/config，按原策略恢复并验证。"
+                    if language == "zh-CN" else
+                    " Migration does not restore SELinux automatically. Check the runtime mode and /etc/selinux/config, then restore and verify the original policy."
+                )
+            elif rendered.get("fix_type") == "fix_dns":
+                result_text += (
+                    " 迁移结束后不会自动恢复 DNS。请核对原配置，仅移除本次新增的 223.5.5.5，并验证解析。"
+                    if language == "zh-CN" else
+                    " Migration does not restore DNS automatically. Check the original settings, remove 223.5.5.5 only if added by this repair, and verify resolution."
+                )
     else:
         result_text = raw_detail
     next_operation = str(

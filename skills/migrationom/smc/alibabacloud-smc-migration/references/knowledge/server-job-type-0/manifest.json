@@ -9,11 +9,11 @@
     "commit": "f8a586934ecd10f8ff30a5a6069df065d8a1309a",
     "commit_time": "2026-08-23T02:23:18+08:00"
   },
-  "input_manifest_sha256": "5bf623248975f149bf4262f64b9b36fae823bd183eaf074cd6ad91da30efc55f",
+  "input_manifest_sha256": "f4fe28ec65abde76d19827af55c2b2de151475351e752e1427482413dee521b6",
   "knowledge_catalog_sha256": "d09664c13414dc5478d86d5e7d14242d9912ac7df47f3c34d3606e51bc71c495",
   "selected_knowledge_manifest_sha256": "dc81a4e044d329765bb6a20f9951f83dcfb60bc70b4a7c7a8e00685028dbaef4",
   "source_snapshot_manifest_sha256": "7a7b80dc980883d3863bb01726eb9bd2f9a7828939162abf7ba140f53c7fd054",
-  "consumer_command_registry_sha256": "09c893265e7c0f898c6bd717c8551adb4797a1bcc9eac97fd354aa74c1654e21",
+  "consumer_command_registry_sha256": "5aded71d1eb633b50d7b19e66e009d0e1311675703cde628e87a1badc582ac1c",
   "item_count": 155,
   "item_counts_by_knowledge_type": {
     "billing": 4,
@@ -87,5 +87,5 @@
     }
   ],
   "bundle_content_sha256": "04dd0fd262e32e1d8595c7f958c6bb4d7c419c54e19516f1e63220d915e1c351",
-  "manifest_sha256": "29516f1d2ac79d46b7605cb3c4219cf9b663c19f23b1264e43dbd4167124e2bd"
+  "manifest_sha256": "9de8b773cedf57947355d06cdcc660740392105b269d67a4efe69ee41b9a48b1"
 }

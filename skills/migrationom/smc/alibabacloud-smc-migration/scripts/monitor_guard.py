@@ -132,7 +132,11 @@ def monitor_tick_guard(
                 timestamp = cached.get("completed_at", cached.get("claimed_at", 0))
                 age = time.time() - float(timestamp)
                 in_window = 0 <= age < REPLAY_WINDOW_SECONDS
-                if in_window and cached.get("status") == "completed":
+                # A legacy native task must retain its terminal body until a later
+                # run can compare the scheduler's own delivery receipt.
+                result = cached.get("result")
+                pending_delivery = isinstance(result, dict) and result.get("delivery_step") == "announce"
+                if (in_window or pending_delivery) and cached.get("status") == "completed":
                     if not isinstance(cached.get("result"), dict):
                         raise ValueError("monitor tick 缓存结果必须是对象。")
                     claim = MonitorTickClaim(path, execution_key, "replay", cached["result"])

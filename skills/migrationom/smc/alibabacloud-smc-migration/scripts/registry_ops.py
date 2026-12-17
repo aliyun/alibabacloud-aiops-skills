@@ -371,6 +371,8 @@ def main():
         return
 
     try:
+        if command == "registry_sync" and isinstance(args, dict) and "user_interval_seconds" in args:
+            raise ValueError("CODE_OWNED_FIELD: 提醒间隔由迁移任务创建或启动时记录。")
         result = func_map[command](**args)
         _print_registry_cli_result(_registry_cli_success(result))
     except ValueError as e:

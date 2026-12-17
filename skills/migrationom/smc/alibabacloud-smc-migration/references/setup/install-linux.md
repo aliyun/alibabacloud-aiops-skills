@@ -16,7 +16,7 @@
    <posix_smc_launcher> detect_credentials '{}'
    ```
 
-3. Subsequent calls reuse the verified environment while `requirements.txt`, Python ABI, OS, and architecture remain compatible.
+3. Subsequent calls reuse the verified environment while its host-specific dependency pins, Python ABI, OS, and architecture remain compatible.
 
 The bootstrap never installs dependencies into the system Python. If Python venv support or package
 network access is unavailable, the launcher returns a structured recovery error.
@@ -75,4 +75,4 @@ bash scripts/setup.sh
 - PyYAML (YAML frontmatter validation)
 - cryptography (encrypted local connection credential storage)
 
-For complete version constraints, see `scripts/requirements.txt`.
+The launcher selects `assets/requirements-legacy.txt` for macOS x86_64 Python (including Rosetta) and `scripts/requirements.txt` for native Apple Silicon and Linux. Both include `assets/requirements-common.txt`.

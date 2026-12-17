@@ -83,9 +83,9 @@ must update the same source identity, `source_analysis`, cost fingerprint, and s
 the bounded call. Do not invent another sequence, confirmation, or resume field.
 
 After a later exact cost confirmation, enter Stage 3 and pass that message verbatim to its single
-`create_job` call. Pass every field in `resolved_creation_parameters` unchanged; add only the exact
-new `confirmation_text` and `monitoring_mode`. The launcher adapter resolves any host scheduler
-capability. Never reconstruct disk, region, network, or test-run values from the rendered
+`create_job` call. Pass `resolved_creation_parameters` unchanged and add the exact new `confirmation_text`.
+For `auto_running` include `user_interval_seconds` only on explicit request. Omit `monitoring_mode`
+for automatic scheduler selection. Never reconstruct disk, region, network, or test-run values from the rendered
 message. Do **not** call `registry_cost_confirm` or `registry_checkpoint` separately;
 `create_job` atomically confirms, completes Stage 2, creates the task, and consumes the gate.
 

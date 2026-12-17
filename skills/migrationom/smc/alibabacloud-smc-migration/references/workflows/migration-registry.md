@@ -119,7 +119,7 @@ SMC commands. When pre-create parameters change at Stage 3, call `registry_reest
 preserves connection/source identity and analysis, removes Stage 2 from completed stages,
 invalidates the old creation-cost gate, and returns to Stage 2. It is unavailable after a job exists.
 
-Stage 7 is a two-turn delivery protocol:
+Stage 7 is a two-turn delivery protocol: a deferred scheduler renders the prepared body first and cleans up on its own delivery receipt; only the user’s later explicit receipt completes Stage 7. The immediate-cleanup order is:
 
 1. `prepare_completion_report` persists `report_delivery_pending` and returns complete `message`;
 2. Remove the current monitor by its persisted current-task ID;

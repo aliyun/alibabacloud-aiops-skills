@@ -363,6 +363,7 @@ SMC_COMMANDS = (
             parameter("observed_error_text", "string"),
             parameter("delivered_reports", "array[string]", sensitive=True),
             parameter("report_job_id", "string"),
+            parameter("report_format", "auto|md|txt"),
         ),
         example=(
             '{"request_text":"What does this error mean?","request_kind":"troubleshooting",'
@@ -384,6 +385,7 @@ SMC_COMMANDS = (
             ),
             parameter("target_region_id", "string"),
             parameter("source_os_type", "linux|windows"),
+            parameter("manual_reason", "windows_agent|windows_source"),
             parameter("entry_mode", "guided_migration"),
             parameter(
                 "migration_record_decision",
@@ -618,6 +620,7 @@ SMC_COMMANDS = (
             parameter("confirmation_text", "string", required=True),
             parameter("locked_language", "zh-CN|en-US", required=True),
             parameter("monitoring_mode", "auto|scheduler|manual_query"),
+            parameter("user_interval_seconds", "integer"),
         ),
         example=(
             '{"registry_record_id":"source-record-id",'
@@ -665,6 +668,7 @@ SMC_COMMANDS = (
             parameter("locked_language", "zh-CN|en-US", required=True),
             parameter("trusted_runtime_identity", "smcclaw|openclaw"),
             parameter("monitoring_mode", "auto|scheduler|manual_query"),
+            parameter("user_interval_seconds", "integer"),
         ),
         example=(
             '{"source_id":"s-xxx","region_id":"cn-hangzhou","net_mode":0,'
@@ -717,6 +721,7 @@ SMC_COMMANDS = (
             parameter("confirmation_text", "string", required=True),
             parameter("locked_language", "zh-CN|en-US", required=True),
             parameter("monitoring_mode", "auto|scheduler|manual_query"),
+            parameter("user_interval_seconds", "integer"),
         ),
         example=(
             '{"registry_record_id":"source-record-id",'
@@ -737,6 +742,7 @@ SMC_COMMANDS = (
             parameter("locked_language", "zh-CN|en-US", required=True),
             parameter("trusted_runtime_identity", "smcclaw|openclaw"),
             parameter("monitoring_mode", "auto|scheduler|manual_query"),
+            parameter("user_interval_seconds", "integer"),
         ),
         example=(
             '{"job_id":"j-xxx","region_id":"cn-hangzhou",'
@@ -892,6 +898,7 @@ SMC_COMMANDS = (
             parameter("monitor_phase", "test_run|formal", required=True),
             parameter("locked_language", "zh-CN|en-US", required=True),
             parameter("user_interval_seconds", "integer"),
+            parameter("delivery_instance", "string"),
         ),
         example=(
             '{"contract_version":2,"job_id":"j-xxx",'
@@ -1197,13 +1204,13 @@ SMC_COMMANDS = (
     command(
         "download_file",
         "分析、修复与验证",
-        "Download an allowlisted HTTPS file through the controlled downloader",
+        "Download a file directly from the official SMC artifact directory over HTTPS without redirects",
         parameters=(
             parameter("url", "https-url", required=True, sensitive=True),
             parameter("dest", "path", required=True),
             parameter("max_size_mb", "integer"),
         ),
-        example='{"url":"https://example.aliyuncs.com/file","dest":"/tmp/file"}',
+        example='{"url":"https://p2v-tools.oss-cn-hangzhou.aliyuncs.com/smc/run_smc_client.sh","dest":"/tmp/file"}',
         mutating=True,
     ),
 )
@@ -1422,6 +1429,12 @@ CODE_OWNED_CONFIRMATION_NOTES = (
     "After confirmed execution, code owns the localized atomic result message. When assistant_turn_terminal:true, render message verbatim and stop; start/restart may remain nonterminal only to run their declared bounded wait_source continuation.",
 )
 
+_CREATE_MONITOR_INTERVAL_NOTE = (
+    "Pass explicitly requested formal reminders as `user_interval_seconds` (1-86400, effective minimum 120) "
+    "at creation for `auto_running` or at formal start for `only_test`. Test runs keep a 120-second interval."
+)
+
+
 COMMAND_NOTES: dict[str, tuple[str, ...]] = {
     "get_local_source_id": (
         "With connection_id, code binds only local source identity to that exact Stage 2 record and preserves its current job_id and target region_id. prepare_migration_plan supplies this record ID for every new local migration.",
@@ -1434,15 +1447,15 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "Code gives exact error evidence priority over the model hint, detects language once, and delegates migration to inspect_migration_context, history to read-only registry_list, FAQ to answer_smc_faq, and troubleshooting to prepare_diagnosis. It creates no second migration state machine.",
         "Use history for local migration records, migration history, or Migration Registry queries; use status for live cloud task progress. History needs no SourceId, JobId, target region, credential probe, or host inspection; code renders the existing Registry history message and stops.",
         "A delegated terminal result keeps its original message_contract; render message verbatim and stop. A nonterminal status/client/post-migration route is silent and permits only the returned next_reference/next_step.",
-        "For report_export pass the referenced report's JobId or this conversation's delivered report JobIds in delivered_reports. On use_delivered_report_text pass the selected original message for a legacy report. On attach_report use the host attachment channel with the returned filename and content. A download is not a receipt.",
+        "For report_export set report_format=txt for UTF-8 plain text or md for Markdown. When omitted, auto recognizes a plain text request and otherwise defaults to Markdown. Keep the format when selecting a report or providing a legacy message. Pass the quoted report in delivered_reports to select its language. Without a quote, pass the referenced JobId or this conversation's delivered report JobIds. On use_delivered_report_text pass the selected original message for a legacy report. On attach_report use the host attachment channel with the exact returned filename and content, including the original line endings. A download is not a receipt.",
         "For unknown, follow a returned export route or render the clarification verbatim. Never default an uncertain request to Guided Migration. After a typed user-input boundary, execute its returned continuation directly.",
     ),
     "inspect_migration_context": (
         "This is the only normal Stage 1 read entry. It detects language, performs registry_list as the first Registry operation, and then returns the bounded credential, platform, disk-hint, Registry, and initialization decision in one result.",
-        "Pass the first request unchanged as request_text plus only model-semantic source_access, target_region_id, and an explicitly known source_os_type for manual import. On POSIX, pass that object as the launcher's single inline JSON argument; never invent named flags, --args-stdin, stdin, a heredoc, or an args-file write. Windows keeps one consumed inspect_migration_context_<unique_id>.json file.",
+        "For initial inspection, map source_access, target_region_id, and an explicitly known source_os_type even when the access method is unknown. Copy request_text and manual_reason from a continuation exactly as supplied. On POSIX, pass the launcher's single inline JSON argument and never invent named flags, --args-stdin, stdin, a heredoc, or an args-file write. Windows keeps one consumed inspect_migration_context_<unique_id>.json file.",
         "Completed records are history only and never create a new-migration choice gate. Only unfinished candidates participate in recovery routing; never select a completed record for the current source. Never probe the host or run a raw shell command.",
-        "At a Registry selection or resume-versus-new boundary, render message verbatim and end the turn. After the exact accepted reply, execute only the matching next_step.continuations entry; copy its preserved original request context and all code-owned continuation arguments unchanged. Never rerun inspection from the short choice reply, reconstruct a record ID or Registry revision, or issue registry_list separately.",
-        "For SSH or manual-import missing information, render message verbatim and end the turn. After the reply, execute only next_step.continuations.provided.next_step by combining its fixed arguments with the named user fields and defaults; do not issue separate target, source, or credential questions.",
+        "At a Registry choice, render message verbatim and stop. Only the accepted record choice authorizes resume. Choosing manual import only selects the method. Execute the matching next_step.continuations entry with its structured context unchanged. Never rerun inspection from the short choice reply, reconstruct a record ID or Registry revision, or issue registry_list separately.",
+        "For SSH or manual-import missing information, render message verbatim and end the turn. If Windows prevents SSH import, wait for the accepted manual-import reply and never request SSH credentials. After the reply, execute only next_step.continuations.provided.next_step by combining its fixed arguments with the named user fields and defaults; do not issue separate target, source, or credential questions.",
         "For a new migration request, prepare_smc_request delegates here directly. For a typed continuation, call it only when that continuation names it. Do not search files or read launcher core, command-reference, detect_platform.md, detect_credentials.md, or this generated card first.",
         "Copy an executable next_step.arguments object unchanged into the named registered tool. A terminal result owns its user boundary and forbids another launcher operation in the same turn.",
     ),
@@ -1459,7 +1472,7 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "The command atomically initializes or reuses one local, SSH, or manual Stage 1 Registry record. Manual initialization stores no source identity or host facts, generates the platform-specific script, and returns a SourceId-only continuation bound to the same record. It does not call a cloud write API, advance beyond Stage 1, or consume any migration confirmation.",
         "SSH password or key input uses one consumed initialize_migration_context_<unique_id>.json args file; passwordless default authentication may use inline JSON.",
         "Do not call connection_save, registry_upsert, detect_platform, or detect_credentials around this command on the normal path.",
-        "Local/SSH success returns prepare_migration_plan directly. Manual success is a terminal script boundary; after the user supplies the exact success-line SourceId, execute only next_step.continuations.provided.next_step, copy its fixed arguments, and add manual_source_id.",
+        "Local/SSH success returns prepare_migration_plan directly. If a newly supplied Windows platform triggers a manual-import choice, render the message and wait for the accepted reply. After the manual script returns a success-line SourceId, execute only next_step.continuations.provided.next_step with its fixed arguments and manual_source_id.",
     ),
     "detect_language": (
         "Put only the first migration request under the exact `request_text` key in a private consumed one-shot args file; no other key is accepted.",
@@ -1535,6 +1548,7 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "Pass only the requested exact phrase from the later new user message verbatim as `confirmation_text`.",
     ),
     "generate_import_script": (
+        "Supply only the platform, language and optional source label. Legacy token arguments are ignored; the command prompts on the source.",
         "Render `message` verbatim and end the turn; it already contains the exact generated command and the complete manual instructions.",
         "Never prefix or suffix the message, and do not add a credential reminder after it.",
     ),
@@ -1548,7 +1562,9 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "Do not persist or infer a second guided/fast-path state; replay is determined only from the existing source identity, source_analysis, cost_gate, and workflow stage.",
     ),
     "create_job_from_confirmed_plan": (
-        "Normal Stage 3 route only: execute prepare_migration_plan.next_step.continuations.confirmed.next_step exactly once after the accepted later reply; copy its fixed arguments and add only the exact latest user message as confirmation_text.",
+        "The creation estimate discloses that SMC receives source diagnostic logs by default. Do not submit a job if the user declines.",
+        "Execute prepare_migration_plan.next_step.continuations.confirmed.next_step exactly once after the accepted later reply. Copy its fixed arguments and add the exact latest user message as confirmation_text.",
+        _CREATE_MONITOR_INTERVAL_NOTE,
         "On POSIX, pass this minimal object as inline JSON; do not read a command card or workflow and do not write an args file. The command reconstructs every target parameter from the Registry cost gate and delegates the original create_job atomically.",
         "Omit monitoring_mode unless the caller explicitly disables background monitoring or trusted host policy requires a specific supported mode.",
         "The direct create_job command remains the atomic fallback and keeps its one-shot args-file confirmation contract.",
@@ -1561,9 +1577,11 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "A unique Migration Registry binding and matching stage/cost gate are mandatory, including atomic recovery. No standalone mutation is permitted. "
         "Cost confirmation must exactly match the code-presented purpose-specific reply; negated, quoted, or appended text is rejected. "
         "Always creates an ECS image. Do not pass `target_type`; compatibility value `Image` is tolerated.",
-        "Omitted `test_run` resolves to `only_test`; the Stage 3 decision table supplies semantic selection, while code requires the dedicated exact automatic-formal-migration authorization for `auto_running`.",
+        "Omitted `test_run` resolves to `only_test`. Code requires the dedicated exact automatic-formal-migration authorization for `auto_running`. "
+        + _CREATE_MONITOR_INTERVAL_NOTE,
         "`net_mode:0` is the default and forbids VPC fields; `net_mode:2` requires both exact `vpc_id` and `vswitch_id`.",
-        "Usage fields are top-level; omitted usage reuses the saved `analyze_source` result.",
+        "Usage fields are top-level. Omitted usage reuses the saved `analyze_source` result. "
+        "Creation enables source diagnostic log uploads to SMC by default. Set `replication_parameters.upload_logs_enable=false` to disable them.",
         "After the code-owned estimate, write the exact later new user confirmation as `confirmation_text` in one trusted consumed `create_job_<unique_id>.json` and invoke `--args-file`; `only_test` uses the cost phrase, while `auto_running` requires the returned cost-plus-automatic-formal-migration phrase. Inline confirmation JSON is rejected. Scheduled monitor turns must never create this file. Do not call `registry_cost_confirm` or `registry_checkpoint` first.",
         "A guided call requires `locked_language`; normally omit `monitoring_mode` and `trusted_runtime_identity`. The default `auto` mode uses a uniquely host-verified scheduler capability when available and otherwise selects `manual_query` with zero launcher budget. Pass `manual_query` only when the caller explicitly disables background monitoring or trusted host policy requires interactive checks; never copy it as the normal Guided Migration default.",
         "The confirmed call is atomic and must run once. An exact accidental replay returns `idempotent_replay:true` without another cloud mutation; on any other gate error, stop and never ask for the same confirmation again.",
@@ -1582,10 +1600,11 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "Current job status, migration plan changes, OS migration, and troubleshooting follow the typed boundary or their existing workflow; never answer them from model memory.",
     ),
     "monitor_tick": (
+        "When next_interval_seconds is null, another tick owns the decision. Return message without calling the scheduler.",
         "Active equivalent ticks retain exclusive ownership until exit, independently of the 60-second completed-result cache. Guard failures never execute an unprotected tick. "
         "A host-verified Claw scheduler replays the first code-owned result for equivalent arguments within 60 seconds, so an accidental duplicate launcher call sends no second SMC query. Generic Agent behavior is unchanged.",
         "Every result sets `assistant_turn_terminal:true`, `additional_launcher_operations_allowed:false`, `launcher_operation_budget_remaining:0`, and `message_contract.render:verbatim_terminal`; never use exec again in that scheduled turn.",
-        "Perform only the listed cron cleanup/update/readback, make the complete assistant output equal `message`, and end the turn.",
+        "Perform only the listed scheduler operations. Return `message` verbatim. For a deferred monitor, `announce` returns it immediately; `verify` follows the plan’s current-job receipt check and silent cleanup.",
         "`requires_new_user_message:true` rejects every prior or scheduled-task message as formal-start authorization.",
     ),
     "registry_confirm_report_receipt": (
@@ -1604,21 +1623,23 @@ COMMAND_NOTES: dict[str, tuple[str, ...]] = {
         "Normally omit `trusted_runtime_identity`; the launcher adapter selects a uniquely host-verified scheduler capability without model brand inference.",
         "The optional identity is compatibility-only and must match the host capability when supplied; a JSON value alone is untrusted.",
         "When the trusted scheduler schema exposes one atomic monitor adapter, pass this complete unchanged result plus verified binding once; do not issue separate create or readback calls.",
-        "Copy `cron_job_base` without removing `payload.lightContext:true`; a persisted false or missing value is a routing failure and the new monitor must be removed.",
-        "For a verified Dashboard transcript use `sessionTarget:current` with `delivery.mode:none`; use isolated announce only with exact non-last channel and exact recipient.",
+        "Copy the selected plan variant’s `cron_job_base` without removing `payload.lightContext:true`; a persisted false or missing value is a routing failure and the new monitor must be removed.",
+        "Apply the host-verified `claw_binding_contract.bound_transcript` to the creating conversation. Native OpenClaw requires current + announce and a conversation-only delivery preview. External announce requires an exact channel and recipient.",
         "On Windows this may create the trusted persistent non-sensitive monitor args file returned in the plan.",
     ),
     "start_job_from_confirmed_plan": (
-        "Normal Stage 4 route only: after monitor cleanup use monitor_tick.post_cleanup_next_step, or on a direct/manual estimate use estimate_cost.next_step; execute its confirmed continuation once after the accepted later reply, copy fixed arguments, and add only the exact latest user message as confirmation_text.",
+        "Only for an explicit reminder interval requested for this formal migration, include user_interval_seconds (1-86400, minimum effective 120). Otherwise omit it. Keep the exact confirmation separate.",
+        "Normal Stage 4 route only: after monitor cleanup use monitor_tick.post_cleanup_next_step, or on a direct/manual estimate use estimate_cost.next_step; execute its confirmed continuation once after the accepted later reply, copy fixed arguments, and use the exact latest user message as confirmation_text.",
         "On POSIX, pass this minimal object as inline JSON; do not read a command card or workflow and do not write an args file. The command reconstructs the job and region from the Registry cost gate and delegates the original start_job atomically.",
         "If the selected record is an incomplete shadow or its formal estimate is missing/invalidated, this same command performs one bounded mainline reconciliation and returns a fresh terminal cost confirmation or recovery boundary. It never reuses the current confirmation for a newly generated estimate; render message verbatim, stop, and require the declared later new user reply.",
         "Omit monitoring_mode unless the caller explicitly disables background monitoring or trusted host policy requires a specific supported mode.",
         "The direct start_job command remains the atomic fallback and keeps its one-shot args-file confirmation contract.",
     ),
     "start_job": (
+        "Only for an explicit reminder interval requested for this formal migration, include user_interval_seconds (1-86400, minimum effective 120). Otherwise omit it. Keep the exact confirmation separate.",
         "A unique Migration Registry binding and matching stage/cost gate are mandatory, including atomic recovery. No standalone mutation is permitted. "
         "Cost confirmation must exactly match the code-presented purpose-specific reply; negated, quoted, or appended text is rejected. "
-        "Copy returned `resolved_start_parameters` unchanged, add only the exact later new formal-start `confirmation_text`, write one trusted consumed `start_job_<unique_id>.json`, and invoke `--args-file`. Never supply or reconstruct a cost fingerprint; start_job derives it from Registry. Inline confirmation JSON is rejected. Scheduled monitor turns must never create this file. Do not preconfirm or call `prepare_monitor_plan` separately.",
+        "Copy returned `resolved_start_parameters` unchanged, add the exact later new formal-start `confirmation_text`, write one trusted consumed `start_job_<unique_id>.json`, and invoke `--args-file`. Never supply or reconstruct a cost fingerprint; start_job derives it from Registry. Inline confirmation JSON is rejected. Scheduled monitor turns must never create this file. Do not preconfirm or call `prepare_monitor_plan` separately.",
         "A guided call requires `locked_language`; normally omit `monitoring_mode` and `trusted_runtime_identity`. The default `auto` mode selects a uniquely host-verified scheduler or safely falls back to `manual_query`. Pass `manual_query` only when the caller explicitly disables background monitoring or trusted host policy requires interactive checks; never copy it as the normal Guided Migration default.",
         "After success, obey only returned `MonitorPlan`: scheduler mode permits its Cron work, while manual-query mode waits for a later progress request; launcher budget is zero.",
         "An exact accidental replay after the start gate was consumed returns `idempotent_replay:true` without calling the cloud API again.",

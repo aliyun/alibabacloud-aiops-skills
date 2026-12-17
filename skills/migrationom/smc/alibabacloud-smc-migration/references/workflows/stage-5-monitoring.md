@@ -4,6 +4,7 @@
 ## 1. Setup
 
 When `create_job` / `start_job` returns `MonitorPlan.status:"manual_query"`, do not call `prepare_monitor_plan` or any scheduler tool. Render its terminal `message` and stop. On each later explicit progress request, route to `status-query.md` and call `query_workflow_progress` once; it can reconcile ambiguous `Ready` evidence and prepare the formal gate.
+The Registry keeps the requested formal interval for retries of the same job. Test runs use 120 seconds. A replacement job gets its own interval.
 
 For scheduler mode, read this file and [cron-session-delivery.md](cron-session-delivery.md), then branch only on trusted adapter evidence: a verified SMCClaw/OpenClaw-compatible identity plus the required schema reads [claw-cron-templates.md](claw-cron-templates.md) and prefers its atomic `apply_smc_monitor` path; another verified scheduler uses portable create + exact readback; without a verified scheduler, the job command already returned `manual_query`, so do not call Cron.
 This is an adapter branch, not a migration workflow branch. Resolve `region_id` from the successful job result or one exact Registry `job_id` match; never guess it.
@@ -27,7 +28,7 @@ When the trusted scheduler schema exposes one atomic monitor adapter, pass the c
 create by copying every field in `cron_job_base` exactly, adding only the verified `sessionTarget`
 and `delivery` fields, and performing exact readback. Do not omit `enabled:true` or change
 `payload.lightContext:true` or `payload.toolsAllow:["exec","cron"]`.
-For a verified Dashboard transcript use current-session binding with outbound delivery disabled; announce from an isolated session only with exact channel and recipient. Never fall back to a non-isolated current-session turn. Then call scheduler `get` with the returned persisted ID.
+Check native terminal self-removal support as described in the Claw template before any scheduler mutation. For a verified Dashboard transcript apply the plan’s `claw_binding_contract.bound_transcript` and verify conversation-only placement as described in the Claw template; announce from an isolated session only with exact channel and recipient. Never fall back to a non-isolated current-session turn. Then call scheduler `get` with the returned persisted ID.
 Verify exact name, interval, enabled state, allowed tools, result destination, complete prompt, light-context isolation, version/reply-instruction/phase/mode markers, and both hashes under `verification`. An atomic adapter must return equivalent verified persisted evidence. An `add` response alone is not readback. On mismatch, remove the new task by its returned ID and report setup failure.
 
 After successful readback, the scheduler adapter returns the complete localized setup `message` from
@@ -42,9 +43,9 @@ The scheduled turn performs exactly this sequence:
    require `assistant_turn_terminal:true`, `additional_launcher_operations_allowed:false`,
    `launcher_operation_budget_remaining:0`, and `message_contract.render:verbatim_terminal`;
    no second `exec` call is allowed in the scheduled turn.
-2. If `cleanup_required:true`, remove this current task by its persisted current-task ID; treat
-   already absent as success.
-3. Otherwise, update the current task only when `next_interval_seconds` changed and read it back;
+2. If `next_interval_seconds` is null, return `message` without any scheduler call.
+   Apply the generated `delivery_step` when present (see Claw template). With `delivery_retry_required:true`, return the full `message` and leave the monitor active for the next tick. Otherwise if `cleanup_required:true`, remove this current task by its persisted current-task ID. Treat already absent as success.
+3. For ongoing monitoring only, update the current task when the interval changed and read it back.
    Registry Stage 5 makes later ticks treat the same version-2 invocation as formal monitoring.
 4. Return only `message` verbatim, with nothing before or after it, after the required update or cleanup succeeds.
 
@@ -56,7 +57,7 @@ An approval request, shell/parser failure, timeout, or non-JSON exec result is n
 `monitor_tick` result. In that case do not call cron, remove or update the task, infer SMC state, or
 invent user-facing migration status; end the scheduled turn without another tool call.
 
-Do not call `query_job`, `query_test_run_reports`, `estimate_cost`, `prepare_completion_report`, `registry_cost_confirm`, `start_job`, or any Registry command separately. Do not interpret SMC statuses. `monitor_tick` owns the fixed `next_action` enum, Registry progression, report lookup, the `only_test` formal cost gate, interval choice, diagnosis category, and localized user copy. For `formal_cost_confirmation_required`, require `status:"confirmation_required"`, `assistant_turn_terminal:true`, and `requires_new_user_message:true`; it has already persisted the single detailed formal-start confirmation. Cleanup and exact delivery end the turn, and only a later new user confirmation may authorize start. For `finished_report_ready`, it has already executed `prepare_completion_report`, persisted `report_delivery_pending`, and returned the fixed completion report. Cleanup must occur before rendering that message; only a later explicit receipt may complete Stage 7.
+Do not call `query_job`, `query_test_run_reports`, `estimate_cost`, `prepare_completion_report`, `registry_cost_confirm`, `start_job`, or any Registry command separately. Do not interpret SMC statuses. `monitor_tick` owns the fixed `next_action` enum, Registry progression, report lookup, the `only_test` formal cost gate, interval choice, diagnosis category, and localized user copy. For `formal_cost_confirmation_required`, require `status:"confirmation_required"`, `assistant_turn_terminal:true`, and `requires_new_user_message:true`; it has already persisted the single detailed formal-start confirmation. Cleanup and exact delivery end the turn, and only a later new user confirmation may authorize start. For `finished_report_ready`, it has already executed `prepare_completion_report`, persisted `report_delivery_pending`, and returned the fixed completion report. Cleanup must occur before rendering that message for immediate-cleanup plans. A deferred plan renders first and removes the task only after a matching scheduler delivery receipt; only a later explicit receipt may complete Stage 7.
 
 ## 3. Code-owned setup output
 

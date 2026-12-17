@@ -60,7 +60,7 @@ card for each command about to run; never load every card as fixed context.
 | `verify_target` | `smc` | Run controlled post-migration verification | [card](verify_target.md) |
 | `prepare_post_migration_verification` | `smc` | Combine evidence from the exact migration record, terminal cloud state, and target instance into a read-only verification report | [card](prepare_post_migration_verification.md) |
 | `run_remote_cmd` | `smc` | Run one predefined remote diagnostic command | [card](run_remote_cmd.md) |
-| `download_file` | `smc` | Download an allowlisted HTTPS file through the controlled downloader | [card](download_file.md) |
+| `download_file` | `smc` | Download a file directly from the official SMC artifact directory over HTTPS without redirects | [card](download_file.md) |
 | `registry_load` | `registry` | Read one migration record | [card](registry_load.md) |
 | `registry_list` | `registry` | List migration records with an optional status filter | [card](registry_list.md) |
 | `registry_upsert` | `registry` | Create a migration record or merge updates into it | [card](registry_upsert.md) |

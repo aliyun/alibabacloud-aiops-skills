@@ -11,5 +11,6 @@
 - Failure: top-level ok=false; structured handled failure exit 0; only fatal runtime/integrity/result-contract failure nonzero
 
 ## Command-specific rules
+- Supply only the platform, language and optional source label. Legacy token arguments are ignored; the command prompts on the source.
 - Render `message` verbatim and end the turn; it already contains the exact generated command and the complete manual instructions.
 - Never prefix or suffix the message, and do not add a credential reminder after it.

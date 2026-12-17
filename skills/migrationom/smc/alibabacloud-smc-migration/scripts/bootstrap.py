@@ -11,8 +11,10 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -25,7 +27,6 @@ BOOTSTRAP_VERSION = 1
 MIN_PYTHON = (3, 9)
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
-REQUIREMENTS_FILE = SCRIPT_DIR / "requirements.txt"
 VENV_DIR = SKILL_DIR / ".venv"
 MARKER_NAME = ".smc-skill-bootstrap.json"
 LOCK_FILE = SKILL_DIR / ".bootstrap.lock"
@@ -37,6 +38,18 @@ TARGETS = {
 IMPORT_NAME_OVERRIDES = {
     "pyyaml": "yaml",
 }
+
+
+def _requirements_file_for_host(system: str, machine: str, pointer_bytes: int) -> Path:
+    # A 32-bit Windows interpreter can report AMD64 under WOW64.
+    if (system == "win32" and pointer_bytes == 4) or (
+        system == "darwin" and machine.lower() == "x86_64"
+    ):
+        return SKILL_DIR / "assets" / "requirements-legacy.txt"
+    return SCRIPT_DIR / "requirements.txt"
+
+
+REQUIREMENTS_FILE = _requirements_file_for_host(sys.platform, platform.machine(), struct.calcsize("P"))
 
 
 class BootstrapError(RuntimeError):
@@ -56,29 +69,36 @@ def _python_in_venv(venv_dir: Path) -> Path:
     return venv_dir / "bin" / "python"
 
 
-def _requirements_hash() -> str:
-    if not REQUIREMENTS_FILE.is_file():
+def _load_requirements(requirements_file: Path) -> list[dict[str, Any]]:
+    if not requirements_file.is_file():
         raise BootstrapError(
             "requirements_missing",
-            f"Dependency declaration not found: {REQUIREMENTS_FILE}",
+            f"Dependency declaration not found: {requirements_file}",
         )
-    return hashlib.sha256(REQUIREMENTS_FILE.read_bytes()).hexdigest()
-
-
-def _load_requirements() -> list[dict[str, str]]:
-    requirements: list[dict[str, str]] = []
+    # Only allow the bundled shared pins, relative to each lock as in pip.
+    common = {
+        "requirements.txt": "../assets/requirements-common.txt",
+        "requirements-legacy.txt": "requirements-common.txt",
+    }.get(requirements_file.name)
+    requirements: list[dict[str, Any]] = []
     for line_number, raw_line in enumerate(
-        REQUIREMENTS_FILE.read_text(encoding="utf-8").splitlines(),
+        requirements_file.read_text(encoding="utf-8").splitlines(),
         start=1,
     ):
         line = raw_line.split("#", 1)[0].strip()
         if not line:
             continue
-        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([^;\s]+)", line)
+        if common and line == f"-r {common}":
+            requirements.extend(_load_requirements(requirements_file.parent / common))
+            continue
+        match = re.fullmatch(
+            r'([A-Za-z0-9_.-]+)==([0-9][A-Za-z0-9_.+-]*)'
+            r'(?:;\s*python_version\s*(<|>=)\s*"(\d+)\.(\d+)")?', line,
+        )
         if not match:
             raise BootstrapError(
                 "requirements_unsupported",
-                "Only exact name==version requirements are supported.",
+                "Expected an exact version pin, optionally bounded by python_version.",
                 line=line_number,
             )
         distribution = match.group(1)
@@ -93,19 +113,44 @@ def _load_requirements() -> list[dict[str, str]]:
                 "version": match.group(2),
             }
         )
+        if match.group(3):
+            boundary = "python_before" if match.group(3) == "<" else "python_from"
+            requirements[-1][boundary] = [int(match.group(4)), int(match.group(5))]
     return requirements
 
 
-_RUNTIME_PROBE = r"""
-import importlib
-import importlib.metadata
+def _requirements_hash(requirements: list[dict[str, Any]]) -> str:
+    # Include the shared pins as well as the pin selected for this interpreter.
+    return hashlib.sha256(json.dumps(requirements, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+_RUNTIME_IDENTITY = r"""
 import json
 import platform
+import struct
 import sys
+
+signature = {
+    "cache_tag": sys.implementation.cache_tag,
+    "machine": platform.machine(),
+    "platform": sys.platform,
+    "pointer_bits": struct.calcsize("P") * 8,
+    "python": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
+}
+"""
+
+_RUNTIME_PROBE = _RUNTIME_IDENTITY + r"""
+import importlib
+import importlib.metadata
 
 requirements = json.loads(sys.argv[1])
 errors = []
 for requirement in requirements:
+    version = sys.version_info[:2]
+    if "python_before" in requirement and version >= tuple(requirement["python_before"]):
+        continue
+    if "python_from" in requirement and version < tuple(requirement["python_from"]):
+        continue
     try:
         importlib.import_module(requirement["import_name"])
     except Exception as exc:
@@ -135,19 +180,14 @@ for requirement in requirements:
 print(json.dumps({
     "ok": not errors,
     "errors": errors,
-    "signature": {
-        "cache_tag": sys.implementation.cache_tag,
-        "machine": platform.machine(),
-        "platform": sys.platform,
-        "python": f"{sys.version_info.major}.{sys.version_info.minor}",
-    },
+    "signature": signature,
 }))
 """
 
 
 def _probe_runtime(
     python_executable: Path,
-    requirements: list[dict[str, str]],
+    requirements: list[dict[str, Any]],
 ) -> dict[str, Any]:
     if not python_executable.is_file():
         return {
@@ -195,14 +235,15 @@ def _probe_runtime(
         }
 
 
-def _validate_seed_python(python_executable: Path) -> None:
+def _seed_signature(python_executable: Path) -> dict[str, Any]:
     result = subprocess.run(
         [
             str(python_executable),
             "-c",
             (
-                "import sys;"
-                f"raise SystemExit(0 if sys.version_info >= {MIN_PYTHON!r} else 1)"
+                "import sys\n"
+                f"if sys.version_info < {MIN_PYTHON!r}: sys.exit(1)\n"
+                + _RUNTIME_IDENTITY + "\nprint(json.dumps(signature))"
             ),
         ],
         capture_output=True,
@@ -216,6 +257,7 @@ def _validate_seed_python(python_executable: Path) -> None:
             f"Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]}+ is required.",
             python=str(python_executable),
         )
+    return json.loads(result.stdout)
 
 
 def _read_marker(venv_dir: Path) -> dict[str, Any] | None:
@@ -245,22 +287,21 @@ def _write_marker(
 
 
 def _managed_runtime_if_healthy(
-    requirements: list[dict[str, str]],
+    requirements: list[dict[str, Any]],
     requirements_sha256: str,
+    seed_signature: dict[str, Any],
 ) -> Path | None:
     python_executable = _python_in_venv(VENV_DIR)
     marker = _read_marker(VENV_DIR)
-    if not marker:
-        return None
-    probe = _probe_runtime(python_executable, requirements)
-    if not probe.get("ok"):
-        return None
     expected = {
         "bootstrap_version": BOOTSTRAP_VERSION,
         "requirements_sha256": requirements_sha256,
-        "runtime_signature": probe.get("signature"),
+        "runtime_signature": seed_signature,
     }
-    return python_executable if marker == expected else None
+    if marker != expected:
+        return None
+    probe = _probe_runtime(python_executable, requirements)
+    return python_executable if probe.get("ok") and probe.get("signature") == seed_signature else None
 
 
 class _InstallationLock:
@@ -324,9 +365,30 @@ def _path_is_within(path: Path, parent: Path) -> bool:
         return False
 
 
+def _stage_embedded_python(seed: Path, destination: Path) -> bool:
+    """Build a relocatable private interpreter from a Windows embeddable ZIP layout."""
+    root = seed.parent
+    paths = list(root.glob("python[0-9]*._pth"))
+    if seed.name.lower() != "python.exe" or len(paths) != 1:
+        return False
+    stem = paths[0].stem
+    if not stem[6:].isdigit() or not all((root / (stem + ext)).is_file() for ext in (".dll", ".zip")):
+        return False
+
+    # Do not copy host site-packages, pip configuration or absolute import paths.
+    destination.parent.mkdir(parents=True)
+    shutil.copy2(seed, destination)
+    for item in root.iterdir():
+        if item.is_file() and (item.suffix.lower() in {".dll", ".pyd"} or item.name == stem + ".zip"):
+            shutil.copy2(item, destination.parent / item.name)
+    (destination.parent / paths[0].name).write_text(
+        f"{stem}.zip\n.\nLib/site-packages\nimport site\n", encoding="utf-8"
+    )
+    return True
+
 def _install_managed_runtime(
     seed_python: Path,
-    requirements: list[dict[str, str]],
+    requirements: list[dict[str, Any]],
     requirements_sha256: str,
 ) -> Path:
     if _path_is_within(seed_python, VENV_DIR):
@@ -348,7 +410,14 @@ def _install_managed_runtime(
             text=True,
             timeout=180,
         )
-        if create.returncode != 0 or not temporary_python.is_file():
+        installer = temporary_python
+        target_args = []
+        if (os.name == "nt" and create.returncode != 0 and "No module named venv" in create.stderr
+                and _stage_embedded_python(seed_python, temporary_python)):
+            # Embeddable Python lacks venv. Use its pip, writing only to the staged copy.
+            installer = seed_python
+            target_args = ["--target", str(temporary_python.parent / "Lib" / "site-packages")]
+        elif create.returncode != 0 or not temporary_python.is_file():
             raise BootstrapError(
                 "venv_creation_failed",
                 "Unable to create the Skill virtual environment.",
@@ -358,10 +427,11 @@ def _install_managed_runtime(
 
         install = subprocess.run(
             [
-                str(temporary_python),
+                str(installer),
                 "-m",
                 "pip",
                 "install",
+                *target_args,
                 "--disable-pip-version-check",
                 "--no-input",
                 "--quiet",
@@ -428,11 +498,11 @@ def ensure_runtime(
     *,
     allow_current_runtime: bool,
 ) -> tuple[Path, str]:
-    _validate_seed_python(seed_python)
-    requirements = _load_requirements()
-    requirements_sha256 = _requirements_hash()
+    seed_signature = _seed_signature(seed_python)
+    requirements = _load_requirements(REQUIREMENTS_FILE)
+    requirements_sha256 = _requirements_hash(requirements)
 
-    managed = _managed_runtime_if_healthy(requirements, requirements_sha256)
+    managed = _managed_runtime_if_healthy(requirements, requirements_sha256, seed_signature)
     if managed:
         return managed, "skill_venv"
 
@@ -442,7 +512,7 @@ def ensure_runtime(
             return seed_python, "bundled_runtime"
 
     with _InstallationLock(LOCK_FILE, LOCK_TIMEOUT_SECONDS):
-        managed = _managed_runtime_if_healthy(requirements, requirements_sha256)
+        managed = _managed_runtime_if_healthy(requirements, requirements_sha256, seed_signature)
         if managed:
             return managed, "skill_venv"
         return (
@@ -459,7 +529,7 @@ def _result_payload(runtime: Path, source: str) -> dict[str, Any]:
     return {
         "status": "success",
         "bootstrap_version": BOOTSTRAP_VERSION,
-        "requirements_sha256": _requirements_hash(),
+        "requirements_sha256": _requirements_hash(_load_requirements(REQUIREMENTS_FILE)),
         "runtime": str(runtime),
         "runtime_source": source,
         "venv": str(VENV_DIR),

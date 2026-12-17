@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 import json
+import os
 import time
 import hmac
 import base64
@@ -100,6 +101,10 @@ class SMCROAClient:
         body_bytes = json.dumps(body, separators=(",", ":")).encode("utf-8")
         user_agent = _user_agent()
 
+        # Supply the TLS trust path explicitly to avoid Requests 2.32.x's
+        # legacy zipped-path extraction on Python 3.9. Preserve CA overrides.
+        ca_bundle = (os.environ.get("REQUESTS_CA_BUNDLE") or os.environ.get("CURL_CA_BUNDLE")
+                     or requests.certs.where())
         last_err: Optional[Exception] = None
         for attempt in range(retries):
             if attempt > 0:
@@ -119,7 +124,7 @@ class SMCROAClient:
                     "User-Agent": user_agent,
                 }
                 resp = requests.post(
-                    url, data=body_bytes, headers=headers, timeout=30
+                    url, data=body_bytes, headers=headers, timeout=30, verify=ca_bundle
                 )
                 result = resp.json()
                 if not result.get("success"):

@@ -14,7 +14,7 @@
    scripts\smc.cmd detect_credentials "{}"
    ```
 
-3. Subsequent calls reuse the verified environment while `requirements.txt`, Python ABI, OS, and architecture remain compatible.
+3. Subsequent calls reuse the verified environment while its host-specific dependency pins, Python ABI, OS, and architecture remain compatible.
 
 The bootstrap never installs dependencies into the system Python. A verified Python runtime bundled by an Agent platform can be used directly. Otherwise, missing venv support or package network access produces a structured recovery error.
 
@@ -27,3 +27,4 @@ Double-click `scripts\init-windows.bat` or run `scripts\setup.cmd`. The init scr
 - Python discovery supports platform-bundled Python, `python`, `python3`, and `py -3`
 - Windows users may also consider using an embedded Python runtime version (package size approximately 50MB)
 - Python 3.9+ is required
+- The launcher selects `assets/requirements-legacy.txt` for 32-bit Python, including on 64-bit Windows, and `scripts/requirements.txt` for 64-bit Python.

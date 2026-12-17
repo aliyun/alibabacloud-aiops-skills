@@ -18,23 +18,29 @@ if exist "%SKILL_DIR%\runtime\python\python.exe" (
     set "PYTHON_EXE=%PLATFORM_ROOT%\runtime\python\python.exe"
     set "ALLOW_CURRENT=1"
 ) else (
-    where python >nul 2>&1
-    if not errorlevel 1 (
-        set "PYTHON_EXE=python"
-    ) else (
-        where python3 >nul 2>&1
+    for /f "delims=" %%P in ('where python 2^>nul') do if not defined PYTHON_EXE set "PYTHON_EXE=%%P"
+    if not defined PYTHON_EXE for /f "delims=" %%P in ('where python3 2^>nul') do if not defined PYTHON_EXE set "PYTHON_EXE=%%P"
+    if not defined PYTHON_EXE (
+        where py >nul 2>&1
         if not errorlevel 1 (
-            set "PYTHON_EXE=python3"
-        ) else (
-            where py >nul 2>&1
-            if not errorlevel 1 (
-                set "PYTHON_EXE=py"
-                set "PYTHON_MODE=py"
-            ) else if exist "%SKILL_DIR%\.venv\Scripts\python.exe" (
-                set "PYTHON_EXE=%SKILL_DIR%\.venv\Scripts\python.exe"
-                set "ALLOW_CURRENT=1"
-            )
+            set "PYTHON_EXE=py"
+            set "PYTHON_MODE=py"
+        ) else if exist "%SKILL_DIR%\.venv\Scripts\python.exe" (
+            set "PYTHON_EXE=%SKILL_DIR%\.venv\Scripts\python.exe"
         )
+    )
+)
+
+rem The selected python may also come from an activated Skill venv on PATH.
+rem Use its base interpreter so Windows can replace the venv during an upgrade.
+if /i "%PYTHON_EXE%"=="%SKILL_DIR%\.venv\Scripts\python.exe" (
+    set "ALLOW_CURRENT=1"
+    pushd "%SKILL_DIR%" && (
+        for /f "delims=" %%P in ('.venv\Scripts\python.exe -c "import sys; print(sys._base_executable)"') do if exist "%%P" (
+            set "PYTHON_EXE=%%P"
+            set "ALLOW_CURRENT=0"
+        )
+        popd
     )
 )
 

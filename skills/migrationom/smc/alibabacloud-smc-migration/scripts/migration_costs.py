@@ -304,6 +304,18 @@ def _build_formal_migration_confirmation(
     return f"{issue_section}\n\n{message}" if issue_section else message
 
 
+def _with_diagnostic_log_notice(message: str, language: str) -> str:
+    """Also cover pending creation estimates saved before the notice was added."""
+    notice = (
+        "By default, creating the job enables uploads of source diagnostic logs to SMC for troubleshooting."
+        if language == "en-US"
+        else "创建任务时默认开启源服务器诊断日志上报，日志将上传至阿里云 SMC 用于故障排查。"
+    )
+    if notice in message:
+        return message
+    return f"{notice}\n\n{message}"
+
+
 def _build_creation_cost_confirmation(
     cost_message: str,
     locked_language: str,
@@ -337,7 +349,7 @@ def _build_creation_cost_confirmation(
             "请明确回复“确认费用”，我才会创建迁移演练任务；"
             "“好的/嗯/知道了”不算确认。"
         )
-    return f"{cost_message.rstrip()}\n\n{confirmation}"
+    return f"{cost_message.rstrip()}\n\n{_with_diagnostic_log_notice(confirmation, locked_language)}"
 
 
 _FORMAL_COST_CREATION_PARAMETERS = (

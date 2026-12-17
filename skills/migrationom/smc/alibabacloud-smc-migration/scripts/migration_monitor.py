@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import re
 from typing import Optional, Dict, Any, List
 import registry_store
 import runtime_logging
@@ -33,7 +34,7 @@ _MONITOR_NEXT_ACTIONS = {
 def _monitor_action_result(
     *,
     next_action: str,
-    next_interval_seconds: int,
+    next_interval_seconds: Optional[int],
     cleanup_required: bool,
     message: str,
     monitor_phase: str,
@@ -69,6 +70,9 @@ def _monitor_action_result(
         "assistant_turn_terminal": True,
         "message_contract": migration_common._terminal_message_contract("monitor_tick.message"),
     }
+    if next_interval_seconds is None:
+        result["next_allowed_operations"] = []
+        result["post_result_allowed_tool_names"] = []
     if confirmation_wait:
         result.update({
             "confirmation_required": True,
@@ -562,6 +566,7 @@ def monitor_tick(
     locked_language: str,
     region_id: Optional[str] = None,
     user_interval_seconds: Optional[int] = None,
+    delivery_instance: Optional[str] = None,
 ) -> dict:
     """Run one monitor decision with bounded replay on verified schedulers."""
     args = (
@@ -572,6 +577,12 @@ def monitor_tick(
         region_id,
         user_interval_seconds,
     )
+    if delivery_instance is not None:
+        from launcher_contract import verify_scheduler_runtime_identity
+        if not isinstance(delivery_instance, str) or not re.fullmatch(r"[0-9a-f]{32}", delivery_instance):
+            raise ValueError("Invalid monitor delivery_instance.")
+        if verify_scheduler_runtime_identity("") != "openclaw":
+            raise ValueError("delivery_instance requires a native OpenClaw monitor plan.")
     if not _trusted_monitor_replay_enabled():
         return _monitor_tick_once(*args)
 
@@ -592,14 +603,27 @@ def monitor_tick(
         requested_interval,
     )
 
-    import registry_service
+    if delivery_instance:
+        execution_key = hashlib.sha256(f"{execution_key}:{delivery_instance}".encode()).hexdigest()
 
     with registry_store.registry_monitor_tick(execution_key) as claim:
         if claim.status == "replay":
             replay = dict(claim.result)
+            if replay.get("delivery_step") == "announce":
+                # OpenClaw 2026.9.1 bounds its run summary at 2000 UTF-16 units.
+                body = replay["message"].strip().encode("utf-16-le")
+                summary = body[:4000].decode("utf-16-le", errors="ignore")
+                if len(body) > 4000:
+                    summary += "…"
+                replay.update(
+                    delivery_step="verify", cleanup_required=True, receipt_summary=summary,
+                    next_allowed_operations=["read_current_runs", "remove_current_monitor_if_delivered"],
+                    post_result_allowed_tool_names=["cron"],
+                )
             replay["equivalent_tick_replayed"] = True
             return replay
         if claim.status == "busy":
+            # Only the lock owner can decide the cadence, including a phase transition.
             message = (
                 "An equivalent monitoring tick is already running. No duplicate SMC query was sent."
                 if language == "en-US"
@@ -607,7 +631,7 @@ def monitor_tick(
             )
             return _monitor_action_result(
                 next_action="continue",
-                next_interval_seconds=120 if phase == "test_run" else 300,
+                next_interval_seconds=None,
                 cleanup_required=False,
                 message=message,
                 monitor_phase=phase,
@@ -616,10 +640,18 @@ def monitor_tick(
         result = _monitor_tick_once(
             contract_version, job_id, phase, language, region_id, requested_interval,
         )
+        if delivery_instance and result.get("cleanup_required"):
+            result.update(delivery_step="announce", cleanup_required=False,
+                          next_allowed_operations=[], post_result_allowed_tool_names=[])
+        elif delivery_instance:
+            result["next_allowed_operations"] = ["pace_next_check_if_different_from_schedule"]
         try:
             claim.complete(result)
         except (OSError, ValueError) as exc:
-            runtime_logging.log.warning("[monitor_tick] 保存防重结果失败，保持原结果: %s", exc)
+            if result.get("delivery_step") == "announce":
+                # Deliver the body now. Only a persisted announcement can authorize verification.
+                result["delivery_retry_required"] = True
+            runtime_logging.log.warning("[monitor_tick] Could not cache the monitor result: %s", exc)
         return result
 
 

@@ -19,7 +19,7 @@ compatibility: >
   凭证使用 SMC 激活码(AccessToken)认证(~/.smc/credentials.json);
   本地引导客户端时需要 root(Linux)或 Administrator(Windows)权限。
 metadata:
-  version: 1.1.143
+  version: 1.1.147
   domain: aiops
   category: compute
   product: smc
@@ -39,7 +39,10 @@ probe, or run shell.
 
 Supply `request_kind` and explicit facts:
 `migration|history|faq|troubleshooting|status|client_management|post_migration|unknown|report_export`.
-For `report_export`, pass the referenced JobId or this conversation’s delivered report JobIds.
+A report download starts a new `prepare_smc_request` with `request_kind:"report_export"`, even while awaiting receipt.
+Use `report_format:"txt"` for plain text (default Markdown). Supply `delivered_reports` with the quoted report
+for language selection, otherwise the referenced JobId or this conversation's delivered JobIds.
+Only on `attach_report`, use the returned filename and content unchanged, including the receipt prompt and line endings. A download never confirms receipt.
 Local records/Registry use `history` (read-only, code-rendered); live task progress uses `status`.
 Exact user/attachment error evidence has priority over the hint and routes to `troubleshooting`.
 Explicit no SourceId/JobId is code-detected as unavailable and skips the
@@ -47,6 +50,7 @@ identity question. Never default uncertainty to migration.
 
 Copy `request_text`; pass explicit migration `source_access`/`target_region_id`
 (`this machine`→`local`, `Shanghai`→`cn-shanghai`) or literal diagnosis evidence.
+Include known remote `source_os_type` (`linux|windows`).
 For migration, supply `migration_intent:"new"` for a separate new flow, `"auto"` otherwise.
 POSIX call (one Exec, exact argv shape):
 `<skill_root>/scripts/smc.sh prepare_smc_request '{"request_text":"<exact request>","request_kind":"<kind>"}'`.
@@ -57,7 +61,7 @@ Windows writes one consumed `<trusted_workspace>\prepare_smc_request_<id>.json`,
 Render terminal `message` verbatim; follow nonterminal routes
 silently. Existing typed continuations take priority; execute directly without repeating entry or identity questions.
 
-For migration, only unfinished records can resume. Inspection selects language. Start later prompts with `basic_infos.prompt_instruction`; SSH collects target/source/connection together; manual asks target and platform.
+For migration, only unfinished records can resume. Inspection selects language. Start later prompts with `basic_infos.prompt_instruction`. Supported SSH collects target/source/connection together. Manual import asks for the target and platform.
 Call `initialize_migration_context` only from returned continuations, adding requested fields/defaults. Copy code-owned Registry continuations unchanged, including returned revisions. Never rerun inspection from the short choice reply, calculate revisions, reconstruct IDs, or drop context.
 Stage 3–7 returns `resume_migration_record({"registry_record_id":<returned ID>,"locked_language":<returned language>})`; call it once with unchanged `next_step.arguments`, no Read/list/search or adjacent launcher, then render terminal `message` verbatim and stop.
 Local/SSH continues to `prepare_migration_plan`; manual returns a terminal script whose SourceId goes to the stored continuation as `manual_source_id`.
@@ -79,7 +83,7 @@ Agent drives migration:
 - **Migration mode**: Map explicit intent through the decision table in [Stage 3 §3.0](references/workflows/stage-3-test-run.md#30-choose-test-run-mode). Omission safely selects `only_test`; an ordinary request to migrate never selects `auto_running`. Code binds `auto_running` to the Stage 2 cost fingerprint and dedicated exact authorization for automatic formal migration after a passed test run. Never call `start_job` for an `auto_running` job; call it only for `only_test` after `Ready` and formal confirmation.
 - **Closed-loop flow**: Prepare plan → confirm/create → scheduler or manual query → reconcile test evidence → confirm/start `only_test` formal migration → monitor/query → report. Scheduler uses returned version-2 `MonitorPlan`; manual mode uses one later `query_workflow_progress` per request.
 - **Generic monitoring capability**: `monitoring_mode:"auto"` uses a uniquely host-verified scheduler capability when available and otherwise selects `manual_query`. Explicit scheduler mode fails closed without that capability; never infer a runtime brand. Scheduler availability never authorizes or blocks `create_job` / `start_job`. Scheduler calls only `monitor_tick`; manual mode renders `message` and waits for a progress request.
-- **Monitor identity contract**: `MONITOR_CONTRACT_VERSION=2` atomic `monitorPlan` is the complete returned `MonitorPlan` with `status:"success"`, never `cron_job_base`; fallback copies `cron_job_base` as `job` and reads it back. Preserve `payload.lightContext:true`, `payload.toolsAllow:["exec","cron"]`, and `enabled:true`. Keep the persisted task ID; never ask the user which task ID to delete. Verified Claw schedulers replay equivalent ticks within 60 seconds without a new SMC query. Ticks exhaust launcher operations: do listed scheduler work, remove only for valid `monitor_tick` JSON with `cleanup_required:true`, and return `message` verbatim. Approval, shell/parser failure, timeout, or non-JSON is not a tick result and never authorizes cron mutation or SMC-state inference.
+- **Monitor identity contract**: Atomic `monitorPlan` takes the complete successful `MONITOR_CONTRACT_VERSION=2` plan. Fallback copies the selected `cron_job_base` as `job` and verifies readback, including `payload.lightContext:true`, `payload.toolsAllow:["exec","cron"]`, and `enabled:true`. Keep the persisted task ID; never ask the user which task ID to delete. Verified Claw schedulers replay equivalent ticks within 60 seconds without a new SMC query. Follow the returned scheduler operations. Remove only for valid `monitor_tick` JSON with `cleanup_required:true`. Deferred plans announce first and verify delivery on a later silent tick. Approval, timeout, shell failure or invalid JSON never authorizes mutation or state inference.
 - **Migration is copy, not move**: In cross-platform, same-account cross-region, and cross-account ECS scenarios, SMC copies source system/data to a target-region ECS image without changing the source. Client installation enables reading/copying, not OS conversion. Never describe cross-region ECS server migration as unsupported cloning.
 - **Windows launcher is a one-shot contract**: When `platform=windows`, write one operation-specific JSON object to a unique ordinary `.json` file in the verified Agent workspace. Next, directly execute the absolute trusted `smc.cmd` or `registry.cmd` as the first executable token. Never use Windows device names such as `NUL`, `CON`, `PRN`, `AUX`, `COM1`, or `LPT1`; never add `cmd /c`, `powershell -Command`, `cd`, `pushd`, `&&`, `||`, `;`, pipes, or redirection. Exit `0` means complete JSON delivery, not business success: inspect `ok`, `error_code`, `message`, and `fatal`. Handled errors use `ok:false`, `fatal:false`, and exit `0`; nonzero is reserved for trusted args-file security, launcher/bootstrap, Registry integrity, invalid result contracts, and system-level fatal errors. Only code-generated `monitor_tick_<job_id>_<phase>_<sha256>.json` may persist for scheduled Windows `monitor_tick --monitor-args-file`; code rejects every other command.
 - **Args files are consumed one-shot**: Every non-credential args file must be named `<command>_<unique_id>.json`, live in the verified Agent workspace, and be created as `0600` where POSIX permissions apply. The wrapper deletes it immediately after safe reading, including JSON/business failure paths. The only non-consuming form is `--monitor-args-file`, restricted in code to version-2 `monitor_tick` with the exact non-sensitive args returned by `prepare_monitor_plan`; scheduled turns must not rewrite it. On POSIX, use inline JSON for short non-sensitive payloads such as `registry_checkpoint`; use an args file only when the payload shape requires it. A written args file is not an executed operation.
@@ -122,7 +126,7 @@ For unavoidable user action, explain why; give at most five steps, expected resu
 
 ## Runtime and Command Entry Points
 
-Use only `scripts/smc.sh` / `scripts\smc.cmd` for SMC operations and `scripts/registry.sh` / `scripts\registry.cmd` for Registry operations. Never call the underlying Python files directly or run raw shell, PowerShell, SSH, or download commands. Stage 1 invocation is in its direct contract; other platform invocation and command contracts are in the applicable generated references.
+Use only `scripts/smc.sh` / `scripts\smc.cmd` for SMC operations and `scripts/registry.sh` / `scripts\registry.cmd` for Registry operations. Never call the underlying Python files directly or run raw shell, PowerShell, SSH, or download commands. Follow the Stage 1 contract and generated command cards.
 
 **Credential interaction note:** When requesting or receiving credentials, show the [Chinese notice](assets/credential-notice.zh-CN.txt) or its English equivalent once: protect passwords, keys and activation tokens, and clean local configuration or logs containing them after migration. Never append it to a code-owned terminal message.
 
@@ -133,14 +137,14 @@ copying its `arguments` and adding the latest message as `confirmation_text`. Do
 call an atomic operation unless the aggregate names that recovery.
 
 **Cost hard gate:** Stage 2 `prepare_migration_plan` owns creation estimation; `estimate_cost` owns Stage 4.
-Render terminal `message`. A later exact reply executes the returned
-`create_job_from_confirmed_plan` or `start_job_from_confirmed_plan` continuation once: copy fixed
-arguments and add only the latest message as `confirmation_text`. POSIX uses short inline JSON with
-no Read or Write; the current reply never authorizes a new estimate. Render `message` verbatim and
-stop. Direct `create_job` and `start_job`
-remain mode-`0600` args-file recovery fallbacks. Never call `registry_cost_confirm` or a separate
-monitor plan. Atomic fallbacks require a unique Registry binding and matching stage/cost gate.
-Earlier or inferred consent is invalid; changes require re-estimation. Never invent costs.
+SMC receives source diagnostic logs by default.
+Render `message` verbatim and stop. Only a later exact reply executes the
+`create_job_from_confirmed_plan` or `start_job_from_confirmed_plan` continuation once. Copy fixed
+arguments and the latest message as `confirmation_text`. Pass explicitly requested `user_interval_seconds`
+at `auto_running` creation or `only_test` formal start (1–86400, effective minimum 120). POSIX: inline JSON without Read/Write.
+Direct `create_job` and `start_job` remain mode-`0600` args-file recovery fallbacks requiring
+unique Registry and matching stage/cost gate. Never call `registry_cost_confirm` or plan separately.
+Never invent costs or infer consent. Require fresh confirmation because the current reply never authorizes a new estimate.
 
 **Client log diagnosis authority:** Stage 6 `prepare_diagnosis` owns bound/unbound Bundle/log
 diagnosis. Without IDs it asks once, then continues. Never select another record, claim cloud
@@ -184,14 +188,13 @@ Disk shrink is a Stage 2/3 policy subflow only:
 
 **Trigger phrases**: import source / register server / I have an ESXi/VMware/physical machine / remote import / local import / SSH import
 
-Detailed flow in [references/workflows/import-source.md](references/workflows/import-source.md), covering:
+Follow the [import workflow](references/workflows/import-source.md) for the chosen method.
 
-- **Step 0 — Choose import method**: Local import (user installs client on source) / Remote import (Agent installs client via SSH)
-- **Local import flow**: User creates activation token in [SMC Console](https://smcnext.console.aliyun.com) → `import_local_source` (or `generate_import_script` when run manually on this machine) → `get_local_source_id` resolves THIS machine's source from `client_data.status.last_source_id`
-- **Remote import flow**: Configure a console-created activation token → Linux SSH import uses connection-bound `wait_source` for the target client's exact SourceId; otherwise manual initialization generates the source-side script, and its stored `prepare_migration_plan` continuation accepts the success-line SourceId
+- **Local** — Use a [console](https://smcnext.console.aliyun.com) activation token with `import_local_source`. Resolve this machine's SourceId through `get_local_source_id`.
+- **Remote Linux over SSH** — Only Linux/macOS agents may automate import. Use connection-bound `wait_source`.
+- **Manual remote import** — If either side runs Windows or SSH is unavailable, offer manual import without requesting SSH credentials. After confirmation, use the initializer's script. Pass the success-line SourceId to its stored `prepare_migration_plan` continuation.
 
-After completion, return to Guided Migration Stage 2. Do not select a workflow from the user's
-original wording; Registry recovery remains authoritative for existing records.
+After import, return to Guided Migration Stage 2 using Registry state.
 
 ---
 
@@ -256,7 +259,7 @@ Executed per the spec's "No Surprise Principle" and "Explainability Principle":
 11. **Scope disclosure** — After Stage 1 intent confirmation, proactively inform user that this assistant **only supports agent-based server migration**; unsupported scenarios (OS migration / VMware agentless migration) are directed to [SMC Console](https://smcnext.console.aliyun.com). See [references/notices.md](references/notices.md) #1
 12. **Bound invocation recovery** — Never issue equivalent/parallel invocations; `ok` exhausts that command. For one handled invocation/parameter/language validation error, reread the exact card and retry the same launcher once using only that card with corrected arguments. If it fails again, render returned `message` verbatim and stop. Never guess keys/flags, reuse rejected arguments, call `--help` or Python, change prefix, request approval, expose arguments, or inspect/edit implementation files. An approval request or non-JSON result stops immediately; never try an alternate command.
 13. **Command whitelist enforcement** — Execute only generated-card launchers. Raw shell, PowerShell, SSH, metadata, and download commands are prohibited in execution and advice; name controlled operations. Otherwise use the manual path.
-14. **Migration record authority** — `registry_list` is authoritative. `inspect_migration_context` MUST invoke `registry_list` as the first Registry operation, alone; never place entry inspection in a parallel tool batch. Unfinished means non-null `resume_stage`. Record selection and resume-versus-new choices use only code-owned continuations binding the persisted record and original request. Never use chat or Agent `memory/` as records. Only an empty Registry permits a labeled `list_jobs` fallback after resolving target region.
+14. **Migration record authority** — `inspect_migration_context` MUST invoke `registry_list` as the first Registry operation and never place entry inspection in a parallel tool batch. Unfinished means non-null `resume_stage`. Record selection and resume-versus-new choices use only code-owned continuations. Manual import alone never authorizes resume. Never use chat or Agent `memory/` as records. Only an empty Registry permits a labeled `list_jobs` fallback after resolving target region.
 15. **Reusable connection authority** — `initialize_migration_context` atomically persists local/SSH/manual Stage 1. Before SourceId binding, manual records have no source facts. Recovery uses `connection_save`; later calls reuse `connection_id`. Never inspect `~/.ssh`.
 16. **Windows SSH boundary** — Automatic SSH requires a Linux/macOS Agent and Linux source; otherwise use manual initialization and its SourceId continuation, never surrounding atomic calls.
 17. **SSH recovery boundary** — Normal `prepare_migration_plan` owns diagnosis and at most one SourceId-only retry. Use atomic diagnosis only when code names that recovery route; never compose probes or retry installation. `ssh_client_dependency_missing` stops automatic handling and routes to an authorized dependency channel, saved key, or manual import.
@@ -274,7 +277,7 @@ Executed per the spec's "No Surprise Principle" and "Explainability Principle":
 | `references/notices.md` | Scope, cost, bandwidth, licensing, region, permissions, credential, and cleanup notices |
 | `references/workflows/stage-{1..7}-*.md` | Guided Migration 7-stage detailed flows |
 | `references/workflows/request-entry.md` | First-turn SMC intent routing and clarification output contract |
-| `references/workflows/import-source.md` | Local + SSH remote import methods |
+| `references/workflows/import-source.md` | Local, SSH and manual import methods |
 | `references/workflows/shrink-scenario.md` | Disk shrink scenario sub-flow |
 | `references/workflows/troubleshooting.md` | Stage 6 route-only adapter |
 | `references/workflows/status-query.md` | One-shot task status/list query only |

@@ -228,6 +228,30 @@ def _smc_request_workflow_route(
     }
 
 
+def _infer_report_format(request_text: str) -> str:
+    """Choose an attachment format for callers that only forward the request text."""
+    flags = re.IGNORECASE | re.ASCII
+    plain = r"(?<![\w-])(?:txt|plain[ -]?text)\b|纯文本"
+    markdown = r"(?<![\w-])(?:markdown|md)\b"
+    formats = rf"(?:{plain}|{markdown})"
+    target = r"(?:改成|改为|换成|转成|转为|转换为|另存为|保存为|导出为|\b(?:as|to|in)\b)"
+    rejected = r"(?:不要|不用|不需要|别|而非|不是|\b(?:no|not|don't|without|instead of|rather than)\b)"
+    action = r"(?:用|使用|导出|提供|生成|\b(?:send|use|export|convert)\b)"
+    modifier = r"(?:\s+an?)?\s*(?:UTF-?8\s*)?\.?"
+
+    # Exclude only formats directly rejected by the request.
+    text = re.sub(
+        rf"{rejected}(?:\s*{action})?(?:\s*{target})?{modifier}{formats}",
+        " ", request_text, flags=flags,
+    )
+
+    # A single destination supersedes the source. Keep Markdown for mixed alternatives.
+    parts = re.split(rf"{target}(?={modifier}{formats})", text, flags=flags)
+    if len(parts) == 2:
+        text = parts[1]
+    return "txt" if re.search(plain, text, flags) and not re.search(markdown, text, flags) else "md"
+
+
 def prepare_smc_request(
     request_text: str,
     request_kind: str,
@@ -242,6 +266,7 @@ def prepare_smc_request(
     migration_intent: str = "",
     delivered_reports: Optional[List[str]] = None,
     report_job_id: str = "",
+    report_format: str = "auto",
 ) -> Dict[str, Any]:
     """Route one new SMC request into an existing code-owned capability."""
     if not isinstance(request_text, str) or not request_text.strip():
@@ -291,7 +316,11 @@ def prepare_smc_request(
             )
         job_match = re.search(r"(?<![A-Za-z0-9-])j-[A-Za-z0-9-]+", request_text)
         selected_job = report_job_id or (job_match[0] if job_match else "")
-        return completion_report.export_delivered_report(delivered_reports, selected_job, language)
+        if report_format == "auto":
+            report_format = _infer_report_format(request_text)
+        return completion_report.export_delivered_report(
+            delivered_reports, selected_job, language, report_format,
+        )
     reviewed_faq_match = bool(
         not has_error_evidence
         and requested_kind in {"faq", "troubleshooting", "unknown"}
@@ -377,7 +406,8 @@ def prepare_smc_request(
                             "auto": "No separate new flow was requested; use the existing Registry resume/selection rules.",
                         },
                         "prepare_smc_request_arguments": {
-                            "request_text": request_text, "request_kind": "migration",
+                            "request_text": _stage1_continuation_text(language),
+                            "request_kind": "migration",
                             "source_access": source_access, "target_region_id": target_region_id,
                             "source_os_type": source_os_type,
                         },
@@ -514,20 +544,21 @@ def _entry_disk_snapshot() -> Dict[str, Any]:
         }
 
 
+def _stage1_continuation_text(language: str) -> str:
+    """Only the language is needed again. Never replay free text that may contain secrets."""
+    return entry_views._stage1_message(language, "继续迁移", "Continue migration")
+
+
 def _stage1_inspection_reentry_arguments(
+    context: Dict[str, str],
     *,
-    request_text: str,
-    source_access: str,
-    target_region_id: str,
-    source_os_type: str,
     migration_record_decision: str,
     selected_registry_record_id: str = "",
     expected_registry_revision: str = "",
 ) -> Dict[str, Any]:
-    """Preserve the original Stage 1 context across a Registry choice turn."""
+    """Bind the structured context to a Registry choice."""
     arguments = {
-        "request_text": request_text,
-        "source_access": source_access,
+        **context,
         "entry_mode": "guided_migration",
         "migration_record_decision": migration_record_decision,
     }
@@ -535,20 +566,13 @@ def _stage1_inspection_reentry_arguments(
         arguments["selected_registry_record_id"] = selected_registry_record_id
     if expected_registry_revision:
         arguments["expected_registry_revision"] = expected_registry_revision
-    if target_region_id:
-        arguments["target_region_id"] = target_region_id
-    if source_os_type:
-        arguments["source_os_type"] = source_os_type
     return arguments
 
 
 def _stage1_registry_selection_continuations(
     *,
     candidates: List[Dict[str, Any]],
-    request_text: str,
-    source_access: str,
-    target_region_id: str,
-    source_os_type: str,
+    context: Dict[str, str],
     registry_revision: str,
     language: str,
 ) -> Dict[str, Any]:
@@ -572,10 +596,7 @@ def _stage1_registry_selection_continuations(
             "next_step": migration_common._stage1_command_next_step(
                 "inspect_migration_context",
                 _stage1_inspection_reentry_arguments(
-                    request_text=request_text,
-                    source_access=source_access,
-                    target_region_id=target_region_id,
-                    source_os_type=source_os_type,
+                    context,
                     migration_record_decision="resume_existing",
                     selected_registry_record_id=record_id,
                 ),
@@ -590,10 +611,7 @@ def _stage1_registry_selection_continuations(
         "next_step": migration_common._stage1_command_next_step(
             "inspect_migration_context",
             _stage1_inspection_reentry_arguments(
-                request_text=request_text,
-                source_access=source_access,
-                target_region_id=target_region_id,
-                source_os_type=source_os_type,
+                context,
                 migration_record_decision="start_new",
                 expected_registry_revision=registry_revision,
             ),
@@ -689,6 +707,7 @@ def inspect_migration_context(
     migration_record_decision: str = "",
     selected_registry_record_id: str = "",
     expected_registry_revision: str = "",
+    manual_reason: str = "",
 ) -> Dict[str, Any]:
     """Collect the bounded read-only context for a new Stage 1 migration."""
     if entry_mode != "guided_migration":
@@ -701,6 +720,10 @@ def inspect_migration_context(
         raise ValueError("target_region_id 必须是规范地域 ID。")
     if source_os_type and source_os_type not in {"linux", "windows"}:
         raise ValueError("source_os_type 必须是 linux 或 windows。")
+    if manual_reason and (
+        source_access != "manual" or manual_reason not in {"windows_agent", "windows_source"}
+    ):
+        raise ValueError("manual_reason 仅用于 Windows 限制后的手动导入。")
     if migration_record_decision not in {"", "resume_existing", "start_new"}:
         raise ValueError(
             "migration_record_decision 只支持 resume_existing 或 start_new。"
@@ -788,6 +811,17 @@ def inspect_migration_context(
             start_new_arguments["expected_registry_revision"] = expected_registry_revision
         else:
             start_new_arguments["selected_registry_record_id"] = selected_registry_record_id
+    context = {
+        "request_text": _stage1_continuation_text(language),
+        "source_access": source_access,
+    }
+    if target_region_id:
+        context["target_region_id"] = target_region_id
+    if source_os_type:
+        context["source_os_type"] = source_os_type
+    if manual_reason:
+        context["manual_reason"] = manual_reason
+
     if entry_route.get("reply_required") is True and not migration_record_decision:
         candidates = entry_route.get("candidates", [])
         candidates = candidates if isinstance(candidates, list) else []
@@ -835,10 +869,7 @@ def inspect_migration_context(
                 "REGISTRY_SELECTION_REQUIRED",
                 _stage1_registry_selection_continuations(
                     candidates=candidates,
-                    request_text=request_text,
-                    source_access=source_access,
-                    target_region_id=target_region_id,
-                    source_os_type=source_os_type,
+                    context=context,
                     registry_revision=registry_revision,
                     language=language,
                 ),
@@ -879,8 +910,11 @@ def inspect_migration_context(
             entry_context = record.get("entry_context")
             connection = record.get("connection")
             connection = connection if isinstance(connection, dict) else {}
+            # A remote method and region do not identify a source. SSH identity
+            # is checked by the initializer; manual import needs an explicit choice.
             legacy_match = (
-                not entry_context
+                source_access == "local"
+                and not entry_context
                 and connection.get("method") == source_access
                 and record.get("region_id") == target_region_id
             )
@@ -958,6 +992,46 @@ def inspect_migration_context(
         "migration_registry": migration_registry,
     }
 
+    windows_agent = platform_result.get("os_type") == "windows"
+    if (source_access == "ssh" and (windows_agent or source_os_type == "windows")
+            and migration_record_decision != "resume_existing"):
+        manual_reason = "windows_agent" if windows_agent else "windows_source"
+        reason = manual_reason + "_unsupported"
+        reply = entry_views._stage1_message(language, "手动导入", "Manual import")
+        subject = "当前助手运行在 Windows 上" if windows_agent else "远程迁移源是 Windows"
+        subject_en = "The assistant runs on Windows" if windows_agent else "The remote source runs Windows"
+        manual = migration_common._stage1_command_next_step(
+            "inspect_migration_context",
+            {
+                **context,
+                "source_access": "manual",
+                "source_os_type": source_os_type,
+                "manual_reason": manual_reason,
+                **start_new_arguments,
+            },
+            "MANUAL_IMPORT_SELECTED",
+        )
+        return {
+            **common,
+            "ok": True,
+            "status": "user_choice_required",
+            "initialization": {"required": False, "reason_code": reason},
+            "message": entry_views._stage1_message(
+                language,
+                f"{subject}，不支持通过 SSH 自动导入。无需提供 SSH 凭据。"
+                f"如需在源机运行导入脚本，请回复“{reply}”。",
+                f"{subject_en}. Automatic SSH import is not supported. "
+                f"No SSH credentials are needed. Reply “{reply}” to use a script on the source.",
+            ),
+            **entry_views._stage1_terminal_boundary("inspect_migration_context.manual_import.message"),
+            "next_step": migration_common._stage1_user_input_next_step(
+                "collect_missing_information",
+                {"fields": ["source_access"]},
+                reason,
+                {"provided": {"accepted_user_replies": [reply], "next_step": manual}},
+            ),
+        }
+
     if source_access in {"ssh", "manual"} and credential_status != "configured":
         return {
             **common,
@@ -1003,6 +1077,11 @@ def inspect_migration_context(
             "assistant_turn_terminal": False,
         }
 
+    # Collect missing facts first, then resolve the existing record before writing.
+    recheck_manual = (
+        source_access == "manual" and bool(unfinished_sources) and not start_new_arguments
+    )
+    platform_field = "source_os_type" if recheck_manual else "os_type"
     required_inputs = []
     if source_access == "unknown":
         required_inputs.append("source_access")
@@ -1011,7 +1090,7 @@ def inspect_migration_context(
     if source_access == "ssh":
         required_inputs.extend(["host", "os_type", "auth_type"])
     elif source_access == "manual" and not source_os_type:
-        required_inputs.append("os_type")
+        required_inputs.append(platform_field)
     if required_inputs:
         if source_access == "ssh":
             ssh_items_zh = []
@@ -1075,12 +1154,12 @@ def inspect_migration_context(
             labels_zh = {
                 "source_access": "迁移源位置（本机、SSH 远程机器或手动导入）",
                 "target_region_id": "目标地域（例如上海、北京）",
-                "os_type": "用于生成手动导入脚本的平台（Linux 或 Windows）",
+                platform_field: "用于生成手动导入脚本的平台（Linux 或 Windows）",
             }
             labels_en = {
                 "source_access": "source location (local, remote over SSH, or manual import)",
                 "target_region_id": "target region (for example, Shanghai or Beijing)",
-                "os_type": "platform for the manual import script (Linux or Windows)",
+                platform_field: "platform for the manual import script (Linux or Windows)",
             }
             message = entry_views._stage1_message(
                 language,
@@ -1092,12 +1171,12 @@ def inspect_migration_context(
                 + ".",
             )
             required_input = {"fields": required_inputs}
-            if source_access == "manual":
+            if source_access == "manual" and not recheck_manual:
                 fixed_arguments = {
                     "source_access": "manual",
                     "locked_language": language,
                     "manual_context_id": f"manual-{uuid.uuid4().hex}",
-                    "reason": "ssh_unreachable",
+                    "reason": manual_reason or "ssh_unreachable",
                     **start_new_arguments,
                 }
                 if target_region_id:
@@ -1118,23 +1197,14 @@ def inspect_migration_context(
                     }
                 }
             else:
-                continuations = None
-                if start_new_arguments:
-                    continuations = {
-                        "provided": {
-                            "next_step": {
-                                "kind": "command", "name": "inspect_migration_context",
-                                "launcher": "smc", "tool": "inspect_migration_context",
-                                "arguments": {
-                                    "request_text": request_text, "source_access": source_access,
-                                    "target_region_id": target_region_id,
-                                    **start_new_arguments,
-                                },
-                                "required_input": required_input,
-                                "reason_code": "NEW_MIGRATION_CONTEXT_PROVIDED",
-                            }
-                        }
-                    }
+                fixed_arguments = {**context, **start_new_arguments}
+                for field in required_inputs:
+                    fixed_arguments.pop(field, None)
+                step = migration_common._stage1_command_next_step(
+                    "inspect_migration_context", fixed_arguments, "NEW_MIGRATION_CONTEXT_PROVIDED"
+                )
+                step["required_input"] = required_input
+                continuations = {"provided": {"next_step": step}}
         return {
             **common,
             "ok": False,
@@ -1261,10 +1331,7 @@ def inspect_migration_context(
         )
         fixed_arguments = {
             decision: _stage1_inspection_reentry_arguments(
-                request_text=request_text,
-                source_access=source_access,
-                target_region_id=target_region_id,
-                source_os_type=source_os_type,
+                context,
                 migration_record_decision=decision,
                 selected_registry_record_id=record_id,
             )
@@ -1323,7 +1390,7 @@ def inspect_migration_context(
         initialize_args.update({
             "manual_context_id": f"manual-{uuid.uuid4().hex}",
             "os_type": source_os_type,
-            "reason": "ssh_unreachable",
+            "reason": manual_reason or "ssh_unreachable",
         })
     else:
         initialize_args.update({
@@ -1462,6 +1529,23 @@ def initialize_migration_context(
     ):
         raise ValueError("source_region 必须是规范地域 ID。")
     generated_manual_script: Optional[Dict[str, Any]] = None
+    if source_access == "ssh" and str(os_type).strip().lower() == "windows":
+        # The source OS may arrive with the connection details. Reuse the same
+        # read-only choice boundary without forwarding any connection material.
+        if migration_record_decision not in {"", "start_new"}:
+            raise ValueError("初始化只允许 start_new 续接。")
+        return inspect_migration_context(
+            request_text=_stage1_continuation_text(language),
+            source_access="ssh",
+            target_region_id=target_region_id,
+            source_os_type="windows",
+            migration_record_decision=migration_record_decision,
+            selected_registry_record_id=selected_registry_record_id,
+            expected_registry_revision=expected_registry_revision,
+        )
+    manual_reason_args = (
+        {"manual_reason": reason} if reason in {"windows_agent", "windows_source"} else {}
+    )
     if source_access == "manual":
         generated_manual_script = source_operations.generate_import_script(
             os_type=os_type,
@@ -1490,6 +1574,7 @@ def initialize_migration_context(
                         "source_access": "manual",
                         "target_region_id": target_region_id,
                         "source_os_type": os_type,
+                        **manual_reason_args,
                     },
                     "MANUAL_IMPORT_SCRIPT_FAILED",
                 ),
@@ -1542,6 +1627,7 @@ def initialize_migration_context(
         }
         if source_access == "manual":
             inspect_args["source_os_type"] = os_type
+            inspect_args.update(manual_reason_args)
         return {
             "ok": False,
             "status": "stale_migration_context",

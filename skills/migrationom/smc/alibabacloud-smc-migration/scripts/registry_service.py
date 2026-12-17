@@ -116,6 +116,9 @@ def _upsert_record(
     now = _now_iso()
     if idx is not None:
         record = workflow_state._normalize_workflow_record(data["sources"][idx])
+        # A reminder preference belongs to one job, not the source or its replacement.
+        if "job_id" in kwargs and kwargs["job_id"] != record.get("job_id"):
+            record.pop("user_interval_seconds", None)
         old_stage = record["stage"]
         invalidated_gate = workflow_state._cost_gate_invalidated_by_update(record, kwargs, timestamp=_now_iso())
         if invalidated_gate and "cost_gate" not in kwargs:
@@ -1184,6 +1187,8 @@ def registry_reconcile_mutation(
 def registry_upsert(id: str, **kwargs) -> Dict[str, Any]:
     if not id:
         raise ValueError("参数 id 不能为空")
+    if "user_interval_seconds" in kwargs:
+        raise ValueError("CODE_OWNED_FIELD: 提醒间隔由迁移任务创建或启动时记录。")
     if "completion_report_snapshot" in kwargs or "sync_sample" in kwargs:
         raise ValueError("CODE_OWNED_FIELD: 报告原文和同步样本由 SMC 命令记录。")
     if "test_run_performance" in kwargs:
@@ -1218,6 +1223,7 @@ def registry_sync(
     job_id: str = "",
     allow_source_rebind: bool = False,
     source_rebind_reason: str = "",
+    user_interval_seconds: Optional[int] = None,
     **kwargs,
 ) -> Dict[str, Any]:
     """Auto-sync a record using any stable identity available to SMC operations.
@@ -1233,6 +1239,11 @@ def registry_sync(
     if "completion_report_snapshot" in fields:
         raise ValueError("CODE_OWNED_FIELD: 报告原文由完成报告检查点记录。")
     workflow_event = str(fields.pop("workflow_event", "") or "")
+    if user_interval_seconds is not None:
+        if not job_id or workflow_event not in {"test_running", "formal_started"}:
+            raise ValueError("CODE_OWNED_FIELD: 提醒间隔需要绑定到创建或启动的迁移任务。")
+        # The job command validates the interval before making a cloud request.
+        fields["user_interval_seconds"] = user_interval_seconds
     workflow_state._reject_direct_workflow_update("registry_sync", fields)
     if source_id:
         fields["source_id"] = source_id
@@ -1610,12 +1621,16 @@ def registry_checkpoint(
     )
 
 
-def _saved_completion_report(job_id: str) -> str:
+def _saved_completion_report(job_id: str, language: str = "", *, exact_language: bool = False) -> str:
     records = registry_store._load_registry()["sources"]
     matches = [r for r in records if r.get("job_id") == job_id]
     if len(matches) == 1:
         snapshot = matches[0].get("completion_report_snapshot") or {}
         if snapshot.get("job_id") == job_id:
+            if language and snapshot.get("language") != language:
+                return snapshot.get("other_languages", {}).get(
+                    language, "" if exact_language else snapshot["message"],
+                )
             return snapshot["message"]
     return ""
 
@@ -1698,10 +1713,19 @@ def _registry_checkpoint(
     )
     if report_message:
         snapshot = current.get("completion_report_snapshot") or {}
-        if snapshot.get("job_id") != job_id or snapshot.get("language") != report_language:
+        if snapshot.get("job_id") != job_id:
+            snapshot = {}
+        if snapshot.get("language") != report_language:
+            # Keep the latest language/message pair readable by older launchers.
+            others = dict(snapshot.get("other_languages", {}))
+            original = others.pop(report_language, report_message)
+            if snapshot.get("language"):
+                others[snapshot["language"]] = snapshot["message"]
             fields["completion_report_snapshot"] = {
-                "job_id": job_id, "language": report_language, "message": report_message,
+                "job_id": job_id, "language": report_language, "message": original,
             }
+            if others:
+                fields["completion_report_snapshot"]["other_languages"] = others
     if source_id:
         fields["source_id"] = source_id
     if job_id:
