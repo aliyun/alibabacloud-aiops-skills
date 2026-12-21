@@ -88,29 +88,34 @@ Control token and API cost by invoking ACK Agent only when the cluster anomaly f
 python3 scripts/ack_agent.py guard \
   --profile <profile> \
   --region <region> \
-  --cluster-id <cluster-id> \
+  --cluster-id <cluster-id> --kubeconfig /path/to/target-kubeconfig \
   --state-dir .ack-agent-guard \
   --tracking-file tracking.jsonl
 ```
 
 Execution flow:
-1. Collects current non-Running/non-Completed pods via `kubectl get pods -A --no-headers` (or reads a pre-collected list via `--anomalies-file`).
-2. Computes a sorted SHA-256 fingerprint and compares it against `<state-dir>/fingerprint`.
+1. Checks the selected local kubeconfig context against the requested ACK cluster using one read-only `DescribeClusterDetail` call per poll. After verification, runs `kubectl get pods -A --no-headers` across all namespaces and summarizes rows outside `Running`, `Completed`, and `Succeeded` as namespace/name, status, restarts, and age. If the endpoint cannot be verified (for example, an IP-only endpoint or custom alias with no matching ACK hostname), Guard stops before listing Pods. Confirm the target and use a trusted kubeconfig for its verified HTTPS endpoint; do not bypass TLS or enable public access for Guard. Alternatively, `--anomalies-file` skips local collection and cluster verification. Confirm the list belongs to the target and may be sent to ACK Agent; it is labeled as user-supplied evidence.
+2. Computes a sorted SHA-256 fingerprint and compares it against `<state-dir>/fingerprint`. Use a separate state directory per profile, region, cluster, and source (live vs. supplied file). After upgrading, start with a new directory if the previous state predates target binding; retain old logs separately.
 3. Invokes `aliyun cs invoke-agent` **only when the fingerprint changes or `--force` is passed**, reusing `<state-dir>/thread_id` so the Agent keeps full historical context.
 4. Appends one structured record to `tracking.jsonl` (ready for SLS, alerting webhooks, or dashboards).
 5. Exit codes for scheduler and alerting integration:
-   - `0`: Healthy (zero anomalies)
+   - `0`: No anomalies observed or supplied (a supplied empty list does not establish cluster health)
    - `1`: Anomalies detected
    - `2`: Guard check or CLI invocation failed
    - `3`: Server paused on `interrupt` awaiting human review
 
 ### Crontab Scheduling Note
 
-Cron runs with a minimal `PATH`. Explicitly export the directories containing `python3`, `aliyun`, and `kubectl` in the crontab entry:
+A cron job runs unattended using the specified CLI profile and kubeconfig. Before installing, changing, disabling, or removing a job, show the target user and each exact crontab line to add, replace, or remove. Include the schedule, explicit `PATH`, target profile/region/cluster, dedicated kubeconfig, and absolute paths for the script, state, and logs. Wait for explicit confirmation before editing. Re-preview and ask again if the crontab changed since approval. Do not put credentials in the entry.
+
+Example for review only (substitute actual values and quote them for cron and the shell):
 
 ```cron
-*/30 * * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin python3 /path/to/scripts/ack_agent.py guard --profile <profile> --region <region> --cluster-id <cluster-id> --state-dir /path/to/state --tracking-file /path/to/tracking.jsonl >> /path/to/cron.log 2>&1
+# ACK Guard: <unique-job-id>
+*/30 * * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin python3 /path/to/scripts/ack_agent.py guard --profile <profile> --region <region> --cluster-id <cluster-id> --kubeconfig /path/to/target-kubeconfig --state-dir /path/to/state --tracking-file /path/to/tracking.jsonl >> /path/to/cron.log 2>&1
 ```
+
+To stop future runs, preview removal of the job line and its unique marker, then obtain confirmation. Use `crontab -e` as the job owner to remove only those two lines. Verify with `crontab -l` that the job is gone and unrelated entries are unchanged. An already-running check is not stopped by removing the schedule. Leave the state and logs in place unless the user separately asks to remove them.
 
 ## 4. Cluster Health Report and Pre-Change Risk Check
 

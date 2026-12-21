@@ -29,10 +29,9 @@ DEFAULT_SKILL_VERSION = "0.1.0"
 MIN_ALIYUN_CLI_VERSION = (3, 3, 3)
 
 DEFAULT_ENDPOINT = "cs.aliyuncs.com"
-CLI_PROBE_TIMEOUT = 15
+DEFAULT_ALIYUN_TIMEOUT = 600
 ENDPOINT_PROBE_TIMEOUT = 10
 KUBECTL_TIMEOUT = 20
-DEFAULT_INVOKE_TIMEOUT = 180
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -408,7 +407,7 @@ def invoke_agent_run(
     language: str | None = None,
     enable_thinking: bool = False,
     log_out: Path | None = None,
-    timeout: int = DEFAULT_INVOKE_TIMEOUT,
+    timeout: int = DEFAULT_ALIYUN_TIMEOUT,
 ) -> dict[str, Any]:
     if thread_id and not HEX32_RE.match(thread_id):
         raise ValueError(
@@ -550,7 +549,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     add_check("aliyun CLI installed", bool(aliyun_path), aliyun_path or "aliyun not found in PATH")
 
     if aliyun_path:
-        rc, out, err = run_cmd(["aliyun", "version"], timeout=CLI_PROBE_TIMEOUT, env=build_aliyun_env())
+        rc, out, err = run_cmd(["aliyun", "version"], timeout=args.timeout, env=build_aliyun_env())
         ver_str = (out or err).strip().splitlines()[0] if (out or err).strip() else ""
         ver_tuple = parse_semver(ver_str)
         ok_ver = rc == 0 and ver_tuple is not None and ver_tuple >= MIN_ALIYUN_CLI_VERSION
@@ -562,7 +561,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
 
         rc_h, _, err_h = run_cmd(
             ["aliyun", "cs", "invoke-agent", "--help"],
-            timeout=CLI_PROBE_TIMEOUT,
+            timeout=args.timeout,
             env=build_aliyun_env(),
         )
         add_check(
@@ -573,7 +572,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
 
         rc_p, out_p, err_p = run_cmd(
             ["aliyun", "configure", "list"],
-            timeout=CLI_PROBE_TIMEOUT,
+            timeout=args.timeout,
             env=build_aliyun_env(),
         )
         profile_ok = False
@@ -886,46 +885,135 @@ def cmd_report(args: argparse.Namespace) -> int:
     return status_to_exit_code(result["status"])
 
 
-def collect_pod_anomalies(kubeconfig: str | None) -> tuple[bool, list[str], str]:
-    cmd = ["kubectl"]
-    if kubeconfig:
-        cmd.extend(["--kubeconfig", kubeconfig])
-    cmd.extend(["get", "pods", "-A", "--no-headers"])
-    rc, stdout, stderr = run_cmd(cmd, timeout=KUBECTL_TIMEOUT)
+def guard_https_endpoint(value: Any) -> tuple[str, int] | None:
+    if not isinstance(value, str) or len(value) > 270:
+        return None
+    label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+    match = re.fullmatch(rf"https://((?:{label}\.)+[a-z]{2,63})(?::([1-9][0-9]{{0,4}}))?/?", value.lower())
+    if not match:
+        return None
+    port = int(match[2] or "443")
+    return (match[1], port) if port <= 65535 else None
+
+
+def verified_guard_kubectl(args: argparse.Namespace) -> list[str]:
+    kubectl = ["kubectl"]
+    if args.kubeconfig:
+        kubectl.extend(["--kubeconfig", args.kubeconfig])
+    rc, config_json, _ = run_cmd(kubectl + ["config", "view", "--minify", "-o", "json"], timeout=KUBECTL_TIMEOUT)
+    if rc:
+        raise ValueError("Cannot inspect the effective kubectl context; check your kubeconfig.")
+    try:
+        config = json.loads(config_json)
+        context = config["current-context"]
+        (entry,) = config["clusters"]
+        (selected,) = config["contexts"]
+        if not isinstance(context, str) or not context or selected["name"] != context:
+            raise ValueError
+        if selected["context"]["cluster"] != entry["name"] or not isinstance(entry["cluster"], dict):
+            raise ValueError
+        cluster = entry["cluster"]
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Cannot identify a single active kubectl context; check your kubeconfig.") from None
+    server = guard_https_endpoint(cluster.get("server"))
+    if not server or cluster.get("insecure-skip-tls-verify", False) is not False:
+        raise ValueError("Guard requires a verifiable ACK HTTPS hostname with TLS verification enabled; check your kubeconfig.")
+    host, port = server
+    if cluster.get("tls-server-name") not in (None, "", host):
+        raise ValueError("The kubeconfig TLS server name does not match its API server hostname.")
+
+    cmd = ["aliyun", "cs", "GET", f"/clusters/{args.cluster_id}", "--region", args.region,
+           "--endpoint", normalize_endpoint(args.endpoint)]
+    if args.profile:
+        cmd.extend(["--profile", args.profile])
+    rc, detail_json, _ = run_cmd(cmd, timeout=args.timeout, env=build_aliyun_env())
+    if rc:
+        raise ValueError("DescribeClusterDetail failed; check the profile, region, cluster ID, and cluster-scoped RAM permission.")
+    try:
+        detail = json.loads(detail_json)
+        if not isinstance(detail, dict):
+            raise ValueError
+        if detail.get("cluster_id") != args.cluster_id or detail.get("region_id") != args.region:
+            raise ValueError
+        control_plane = detail.get("control_plane_endpoints_config") or {}
+        if not isinstance(control_plane, dict):
+            raise ValueError
+        internal_dns = control_plane.get("internal_dns_config") or {}
+        master_urls = json.loads(detail.get("master_url") or "{}")
+        if not isinstance(internal_dns, dict) or not isinstance(master_urls, dict):
+            raise ValueError
+    except (TypeError, ValueError):
+        raise ValueError("DescribeClusterDetail did not return valid metadata matching the requested cluster and region.") from None
+    endpoints = {guard_https_endpoint(master_urls.get("intranet_api_server_endpoint"))}
+    if internal_dns.get("enabled") is True:
+        endpoints.add((f"apiserver.{args.cluster_id.lower()}.{args.region}.cs.aliyuncs.com", 6443))
+    if server not in endpoints:
+        raise ValueError("The kubeconfig API server cannot be verified for the requested ACK cluster; check the target and context.")
+    return kubectl + [f"--context={context}", f"--server=https://{host}:{port}", f"--tls-server-name={host}",
+                      "--insecure-skip-tls-verify=false"]
+
+
+def collect_pod_anomalies(kubectl: list[str]) -> list[str]:
+    rc, stdout, _ = run_cmd(kubectl + ["get", "pods", "-A", "--no-headers"], timeout=KUBECTL_TIMEOUT)
     if rc != 0:
-        return False, [], stderr.strip() or stdout.strip() or f"kubectl exited with {rc}"
+        raise ValueError(f"kubectl could not list pods on the verified cluster (exit {rc}); check connectivity and pod list RBAC.")
     anomalies: list[str] = []
     for line in stdout.splitlines():
         parts = line.split()
         if len(parts) < 6:
             continue
-        ns, name, status, restarts, age = parts[0], parts[1], parts[3], parts[4], parts[5]
+        ns, name, status, restarts, age = parts[0], parts[1], parts[3], parts[4], parts[-1]
         if status not in ("Running", "Completed", "Succeeded"):
             anomalies.append(f"{ns}/{name} {status} restarts={restarts} age={age}")
-    return True, sorted(anomalies), ""
+    return sorted(anomalies)
+
+
+def bind_guard_state(state_dir: Path, target: dict[str, str | None]) -> None:
+    state_dir.mkdir(parents=True, exist_ok=True)
+    binding = state_dir / "target.json"
+    if not binding.exists():
+        if any((state_dir / name).exists() for name in ("fingerprint", "thread_id", "last-verdict.md")) or any(
+            state_dir.glob("guard-*.jsonl")
+        ):
+            raise ValueError("Guard state has no verified target binding; use a new --state-dir and keep the old logs.")
+        try:
+            with binding.open("x", encoding="utf-8") as fh:
+                json.dump(target, fh)
+            return
+        except FileExistsError:
+            pass
+    try:
+        if json.loads(binding.read_text(encoding="utf-8")) == target:
+            return
+    except ValueError:
+        pass
+    raise ValueError("Guard state target or source does not match; use a new --state-dir.")
 
 
 def cmd_guard(args: argparse.Namespace) -> int:
     state_dir = Path(args.state_dir)
-    state_dir.mkdir(parents=True, exist_ok=True)
     fp_file = state_dir / "fingerprint"
     thread_file = state_dir / "thread_id"
     verdict_file = state_dir / "last-verdict.md"
     tracking_path = Path(args.tracking_file)
     tracking_path.parent.mkdir(parents=True, exist_ok=True)
     ts = now_iso()
+    source = "user_supplied" if args.anomalies_file else "verified_kubectl"
+    target = {"profile": args.profile, "region": args.region, "cluster_id": args.cluster_id, "source": source}
 
-    if args.anomalies_file:
-        raw_lines = Path(args.anomalies_file).read_text(encoding="utf-8").splitlines()
-        anomalies = sorted(ln.strip() for ln in raw_lines if ln.strip())
-    else:
-        ok, anomalies, err = collect_pod_anomalies(args.kubeconfig)
-        if not ok:
-            record = {"ts": ts, "cluster_id": args.cluster_id, "status": "check_failed", "reason": err}
-            with tracking_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
-            print(json.dumps(record, ensure_ascii=False, indent=2))
-            return EXIT_USAGE
+    try:
+        if args.anomalies_file:
+            raw_lines = Path(args.anomalies_file).read_text(encoding="utf-8").splitlines()
+            anomalies = sorted(ln.strip() for ln in raw_lines if ln.strip())
+        else:
+            anomalies = collect_pod_anomalies(verified_guard_kubectl(args))
+        bind_guard_state(state_dir, target)
+    except ValueError as exc:
+        record = {"ts": ts, **target, "status": "check_failed", "reason": str(exc)}
+        with tracking_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        print(json.dumps(record, ensure_ascii=False, indent=2))
+        return EXIT_USAGE
 
     fp = compute_anomaly_fingerprint(anomalies)
     prev_fp = fp_file.read_text(encoding="utf-8").strip() if fp_file.is_file() else ""
@@ -943,10 +1031,16 @@ def cmd_guard(args: argparse.Namespace) -> int:
     if should_invoke:
         run_id = new_run_id()
         agent_run_id = run_id
-        anomaly_block = "\n".join(anomalies) if anomalies else "(none - all pods healthy)"
+        if args.anomalies_file:
+            evidence_label = "User-supplied anomaly list (cluster provenance not independently verified)"
+            empty_list = "(none reported in the supplied list)"
+        else:
+            evidence_label = "Current abnormal pods (collected locally from the verified cluster)"
+            empty_list = "(no abnormal pods observed)"
+        anomaly_block = "\n".join(anomalies) or empty_list
         prompt = (
             f"[Scheduled Guard Check] Cluster {args.cluster_id} ({args.region}).\n"
-            f"Current abnormal pods (collected locally):\n{anomaly_block}\n"
+            f"{evidence_label}:\n{anomaly_block}\n"
             "Provide a concise read-only assessment (<= 200 words): "
             "1) Are prior issues ongoing, recovered, or worsening? "
             "2) Are there any new anomalies? "
@@ -980,6 +1074,7 @@ def cmd_guard(args: argparse.Namespace) -> int:
         "ts": ts,
         "region": args.region,
         "cluster_id": args.cluster_id,
+        "source": source,
         "anomaly_count": len(anomalies),
         "fingerprint": fp,
         "fingerprint_changed": changed,
@@ -1146,11 +1241,23 @@ def cmd_parse(args: argparse.Namespace) -> int:
     return status_to_exit_code(parsed["status"])
 
 
+def parse_region(value: str) -> str:
+    if len(value) > 64 or not re.fullmatch(r"[a-z]{2}(?:-[a-z0-9]+)+", value):
+        raise argparse.ArgumentTypeError("expected an Alibaba Cloud region ID (e.g. cn-hangzhou)")
+    return value
+
+
+def parse_cluster_id(value: str) -> str:
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,127}", value):
+        raise argparse.ArgumentTypeError("expected an ACK cluster ID (1–128 ASCII letters, digits or hyphens, starting with a letter or digit)")
+    return value
+
+
 def add_common_connection_args(p: argparse.ArgumentParser, *, region_required: bool = True) -> None:
     p.add_argument("--profile", default=None, help="Alibaba Cloud CLI profile name (uses active profile if omitted).")
-    p.add_argument("--region", required=region_required, default="", help="Alibaba Cloud region ID (e.g. cn-hangzhou).")
+    p.add_argument("--region", required=region_required, type=parse_region, help="Alibaba Cloud region ID (e.g. cn-hangzhou).")
     p.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help=f"CS service endpoint host (default: {DEFAULT_ENDPOINT}).")
-    p.add_argument("--timeout", type=int, default=DEFAULT_INVOKE_TIMEOUT, help=f"Subprocess timeout in seconds (default: {DEFAULT_INVOKE_TIMEOUT}).")
+    p.add_argument("--timeout", type=int, default=DEFAULT_ALIYUN_TIMEOUT, help="Timeout per aliyun subprocess in seconds (default: %(default)s).")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1169,15 +1276,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cls = sub.add_parser("clusters", help="List ACK clusters or resolve cluster names via describe-clusters-v1.")
     p_cls.add_argument("--profile", default=None, help="Alibaba Cloud CLI profile name.")
-    p_cls.add_argument("--region", default="", help="Optional region ID filter.")
+    p_cls.add_argument("--region", type=parse_region, help="Optional region ID filter.")
     p_cls.add_argument("--name", default=None, help="Optional cluster name filter.")
-    p_cls.add_argument("--timeout", type=int, default=CLI_PROBE_TIMEOUT, help=f"Timeout in seconds (default: {CLI_PROBE_TIMEOUT}).")
+    p_cls.add_argument("--timeout", type=int, default=DEFAULT_ALIYUN_TIMEOUT, help="Timeout per aliyun subprocess in seconds (default: %(default)s).")
     p_cls.set_defaults(func=cmd_clusters)
 
     p_ask = sub.add_parser("ask", help="Run a single or multi-turn ACK Agent session.")
     add_common_connection_args(p_ask, region_required=True)
     p_ask.add_argument("--thread-id", default=None, help="32-char lowercase hex thread ID to continue a conversation.")
-    p_ask.add_argument("--cluster-id", default="", help="Optional ACK cluster ID context.")
+    p_ask.add_argument("--cluster-id", type=parse_cluster_id, help="Optional ACK cluster ID context.")
     p_ask.add_argument("--message", default=None, help="Prompt text.")
     p_ask.add_argument("--message-file", default=None, help="Read prompt text from file.")
     p_ask.add_argument("--language", default=None, help="Optional response language hint (e.g. zh-CN, en-US).")
@@ -1187,7 +1294,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_diag = sub.add_parser("diagnose", help="Run read-only A2A diagnosis producing Markdown and structured JSON.")
     add_common_connection_args(p_diag, region_required=True)
-    p_diag.add_argument("--cluster-id", required=True, help="Target ACK cluster ID.")
+    p_diag.add_argument("--cluster-id", required=True, type=parse_cluster_id, help="Target ACK cluster ID.")
     p_diag.add_argument("--namespace", default="default", help="Target Kubernetes namespace.")
     p_diag.add_argument("--kind", default="Pod", help="Target Kubernetes resource kind (default: Pod).")
     p_diag.add_argument("--name", default="", help="Target Kubernetes resource name.")
@@ -1203,7 +1310,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_rep = sub.add_parser("report", help="Generate a read-only graded cluster health report.")
     add_common_connection_args(p_rep, region_required=True)
-    p_rep.add_argument("--cluster-id", required=True, help="Target ACK cluster ID.")
+    p_rep.add_argument("--cluster-id", required=True, type=parse_cluster_id, help="Target ACK cluster ID.")
     p_rep.add_argument("--thread-id", default=None, help="Optional existing 32-char hex thread ID.")
     p_rep.add_argument("--language", default=None, help="Optional response language hint.")
     p_rep.add_argument("--enable-thinking", action="store_true", help="Enable server-side extended thinking.")
@@ -1214,7 +1321,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_grd = sub.add_parser("guard", help="Fingerprint-deduplicated continuous issue tracking for cron/guard.")
     add_common_connection_args(p_grd, region_required=True)
-    p_grd.add_argument("--cluster-id", required=True, help="Target ACK cluster ID.")
+    p_grd.add_argument("--cluster-id", required=True, type=parse_cluster_id, help="Target ACK cluster ID.")
     p_grd.add_argument("--state-dir", required=True, help="Directory storing fingerprint and thread_id state.")
     p_grd.add_argument("--tracking-file", required=True, help="JSONL tracking ledger file path.")
     p_grd.add_argument("--kubeconfig", default=None, help="Optional kubeconfig path for kubectl collection.")

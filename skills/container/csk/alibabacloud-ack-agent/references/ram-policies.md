@@ -24,6 +24,9 @@ Attach a least-privilege custom RAM policy with explicit actions (no wildcard ac
 |---|---|---|---|
 | `cs:InvokeAgent` | Required | Invoke the Container Service Agent session (`CS/2015-12-15/InvokeAgent`) | [Use Alibaba Cloud CLI to call Container Service Agent](https://help.aliyun.com/zh/ack/use-alibaba-cloud-cli-to-call-the-container-service-agent) |
 | `cs:DescribeClustersV1` | Optional | List ACK clusters and resolve cluster names to cluster IDs (`CS/2015-12-15/DescribeClustersV1`) | [DescribeClustersV1](https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/developer-reference/api-cs-2015-12-15-describeclustersv1) |
+| `cs:DescribeClusterDetail` | Live `guard` only | Verify the selected kubeconfig API server against the target ACK cluster | [DescribeClusterDetail](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/developer-reference/api-cs-2015-12-15-describeclusterdetail) |
+
+For live Guard, grant `cs:DescribeClusterDetail` in a separate statement scoped to `acs:cs:<region>:<account-id>:cluster/<cluster-id>`. The local kubeconfig identity also needs Kubernetes RBAC to `list` Pods across namespaces. Neither permission is needed to supply an `--anomalies-file` instead of collecting locally.
 
 ### Minimal Custom Policy Example
 

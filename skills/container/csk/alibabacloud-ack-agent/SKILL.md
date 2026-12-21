@@ -90,12 +90,16 @@ Select the subcommand that matches the user's goal (see [operational scenarios](
 
 - **Fingerprint-based continuous issue tracking (`guard` / `crontab`)**:
 
+  Live `guard` checks the local kubeconfig context against the requested ACK cluster before running `kubectl get pods -A --no-headers`. It reads Pod status across all namespaces and sends a summary of abnormal Pods (namespace/name, status, restarts, and age) to ACK Agent when the fingerprint changes or `--force` is set. If the target cannot be verified, stop and ask the user to confirm the target and correct the kubeconfig. For `--anomalies-file`, confirm that the user supplied the list for this target and understands it may be sent to ACK Agent; the script cannot verify the list's origin.
+
   ```bash
   python3 scripts/ack_agent.py guard \
     --profile <profile> --region <region> \
-    --cluster-id <cluster-id> \
+    --cluster-id <cluster-id> --kubeconfig /path/to/target-kubeconfig \
     --state-dir .ack-agent-guard --tracking-file tracking.jsonl
   ```
+
+  This runs one check; it does not install a cron job.
 
 ### Step 3: Inspect the Structured Result and Event Stream
 
@@ -139,7 +143,7 @@ Present findings concisely in the user's language:
 | Continue investigating the same incident | Re-run `ask` or `diagnose` with `--thread-id <previous-thread-id>` to preserve server-side session context. |
 | Compare a healthy cluster against a failing cluster | Pass both cluster IDs and the symptom to `ask` (and optional local diff via `--evidence-file`) to identify configuration or cloud-layer drift. |
 | Inspect a previously saved AG-UI event log | Run `python3 scripts/ack_agent.py parse --log-file <run.jsonl>`. |
-| Schedule recurring issue monitoring | Configure cron with an explicit `PATH` invoking `scripts/ack_agent.py guard` as documented in [operational scenarios](references/scenarios.md). |
+| Schedule, change, or stop recurring issue monitoring | Show each exact crontab addition, change, or removal for the target user and wait for explicit confirmation before editing. Follow the [cron setup and removal instructions](references/scenarios.md#crontab-scheduling-note). |
 
 ## References
 
