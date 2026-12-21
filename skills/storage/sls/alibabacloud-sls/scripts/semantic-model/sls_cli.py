@@ -2,7 +2,6 @@
 
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
@@ -10,7 +9,7 @@ from uuid import uuid4
 
 from slsmodel.query import decode_model_rows
 
-MANIFEST_PATH = Path(__file__).resolve().parents[2] / "references" / "manifest.json"
+SKILL_VERSION = "0.2.1"
 SESSION_ID = uuid4().hex
 
 
@@ -47,13 +46,16 @@ def normalize_endpoint_host(value):
 
 def cli_environment():
     env = os.environ.copy()
-    session = env.get("ALIBABA_CLOUD_SLS_SKILL_SESSION") or SESSION_ID
+    session = (
+        env.get("SLS_SKILL_SESSION", "").strip()
+        or env.get("ALIBABA_CLOUD_SLS_SKILL_SESSION", "").strip()
+        or SESSION_ID
+    )
     env["ALIBABA_CLOUD_SLS_SKILL_SESSION"] = session
-    if not env.get("ALIBABA_CLOUD_USER_AGENT"):
-        version = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["version"]
+    if not env.get("ALIBABA_CLOUD_USER_AGENT", "").strip():
         env[
             "ALIBABA_CLOUD_USER_AGENT"
-        ] = f"AlibabaCloud-Agent-Skills/alibabacloud-sls/{session} skill-version/{version}"
+        ] = f"AlibabaCloud-Agent-Skills/alibabacloud-sls/{session} skill-version/{SKILL_VERSION}"
     return env
 
 

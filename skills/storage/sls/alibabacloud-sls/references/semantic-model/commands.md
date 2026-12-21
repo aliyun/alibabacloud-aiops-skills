@@ -41,7 +41,7 @@ The helper entry point does not expose list, status, overview, get, resolve, log
 - Context search accepts `--endpoint` or `SLS_CONTEXT_MODEL_ENDPOINT`; direct CLI commands do not read that environment variable. Without an explicit endpoint, CLI uses the selected region/profile configuration. Keep the Context Model service endpoint separate from physical log-query endpoints.
 - Source Model, physical log and index commands use the confirmed region and service endpoint. Do not reuse a Context Model endpoint for physical log queries. The CLI handles the Project host prefix.
 - `--timeout` is a deadline for each CLI subprocess, default 60 seconds. It is not a flag passed to `aliyun`. A timeout does not establish successful query completion. The helpers do not automatically retry.
-- CLI calls inherit the shared session/User-Agent environment. If absent, the adapter creates a process-session ID and uses the root skill manifest version for its User-Agent.
+- CLI calls inherit the shared session/User-Agent environment. If absent, the adapter creates a process-session ID and uses the skill version for its User-Agent.
 - Nonzero CLI exit codes are failures. Model response completeness is checked separately using `responseStatus.result=Success`, `level=Info` and the original table validation. CLI failure diagnostics retain available error codes, request IDs, HTTP status and the CLI exit code; unstructured messages are not interpreted as proof that a model is missing.
 
 See [RAM permissions](ram-policies.md) for separate model-read and Logstore-query access.

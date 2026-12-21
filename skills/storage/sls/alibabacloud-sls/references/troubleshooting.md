@@ -15,6 +15,7 @@ Use the symptom and operation context to find relevant explanations and methods.
 | `Unauthorized` or a RAM permission error | The action and resource used by the operation, and their authorization scope. | [Capability permissions](#capability-specific-troubleshooting) |
 | `ProjectNotExist` | Project name, selected account, and owning region; cross-region discovery can help locate a Project. | [Region and endpoint configuration](regions.md) |
 | Connection failure or an unexpected endpoint | Target address, public/internal network reachability, and proxy settings. | [Region and endpoint configuration](regions.md) |
+| Unexpected `skill-version` in the User-Agent | The `version` field records the installed skill version. | [manifest.json](manifest.json) |
 
 ## CLI error output
 
@@ -31,6 +32,7 @@ alone do not establish an infrastructure failure or justify a retry.
 | Query | Matching, indexes, syntax, time ranges and result precision. | [Query troubleshooting](query/troubleshooting.md) | [Query permissions](query/ram-policies.md) |
 | ETL | Job state, consumption lag, write failures and missing output. | [Runtime diagnosis](etl/runtime-diagnosis.md), [ETL troubleshooting](etl/troubleshooting.md) | [ETL permissions](etl/ram-policies.md) |
 | Scheduled SQL | Missing instances, failed runs and unexpected output. | [Runtime diagnosis](scheduled-sql/runtime-diagnosis.md), [Scheduled SQL troubleshooting](scheduled-sql/troubleshooting.md) | [Scheduled SQL permissions](scheduled-sql/ram-policies.md) |
+| DataAgent chat | Unknown or interrupted requests, pending interactions, reconnecting and stopping generation. | [Recovery and stop](data-agent/recovery-and-stop.md), [DataAgent chat](data-agent/entry.md) | [DataAgent chat permissions](data-agent/ram-policies.md) |
 | Index | Index existence, configuration fields and index operations. | [Index troubleshooting](index/troubleshooting.md) | [Index permissions](index/ram-policies.md) |
 | Alerting | Rule and notification configuration, triggering and delivery. | [Alerting troubleshooting](alerting/troubleshooting.md) | [Alerting permissions](alerting/ram-policies.md) |
 | Dashboard | Python tools, configuration, persistence, subscriptions and display. | [Dashboard troubleshooting](dashboard/troubleshooting.md) | [Dashboard permissions](dashboard/ram-policies.md) |

@@ -1,6 +1,6 @@
 ---
 name: alibabacloud-sls
-description: Operate, integrate and troubleshoot Alibaba Cloud Simple Log Service (SLS) across the log lifecycle, including LoongCollector/Logtail installation and log collection, semantic context for business logs, log search and analysis, SPL data transformation (ETL), Scheduled SQL, index management, alerting, visualization, and SDK integration. Useful for tasks involving Alibaba Cloud SLS.
+description: Operate, integrate and troubleshoot Alibaba Cloud Simple Log Service (SLS) across the log lifecycle, including LoongCollector/Logtail installation and log collection, semantic context for business logs, log search and analysis, SPL data transformation (ETL), Scheduled SQL, index management, alerting, visualization, SDK integration, and chat with SLS DataAgents. Use when the task targets Alibaba Cloud SLS or requires SLS-specific knowledge of its resources, queries, APIs, or CLI.
 ---
 
 # Alibaba Cloud SLS
@@ -14,6 +14,7 @@ Read the capability references relevant to the user's task.
 | Write, explain, optimize or execute index search, SQL, SPL or PromQL | [Query and analysis](references/query/entry.md) |
 | Schedule recurring SQL results into a Logstore or MetricStore, manage tasks or inspect their runs | [Scheduled SQL](references/scheduled-sql/entry.md) |
 | Understand business logs, identify data sources and apply business definitions using semantic models | [Semantic model](references/semantic-model/entry.md) |
+| Chat with an SLS DataAgent, or ask the default DataAgent about a business domain or Context Model, and continue the conversation | [DataAgent chat](references/data-agent/entry.md) |
 | Inspect, generate, create, update or optimize index configurations | [Index configuration](references/index/entry.md) |
 | Manage alert rules and notification resources, or diagnose alert events | [Alerting](references/alerting/entry.md) |
 | Design, edit, validate or manage dashboards and subscriptions | [Dashboards](references/dashboard/entry.md) |
@@ -31,7 +32,7 @@ business background to guide the task.
 
 ## Requirements
 
-Log collection, Query, ETL, Scheduled SQL, Index, Alerting, Dashboard and Semantic model use the Aliyun CLI and SLS plugin
+Log collection, Query, ETL, Scheduled SQL, Index, Alerting, Dashboard, Semantic model and DataAgent chat use the Aliyun CLI and SLS plugin
 for cloud operations. The SDK capability, explaining documented fields, drafting queries or SPL rules, generating console query links, preparing configuration, and running local validators do not require CLI setup. Check CLI installation only when needed.
 
 | Component | Minimum version | Version command |
@@ -77,7 +78,7 @@ if [ -z "${SLS_SKILL_SESSION:-}" ]; then
   SLS_SKILL_SESSION=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
 fi
 export SLS_SKILL_SESSION
-export ALIBABA_CLOUD_USER_AGENT="AlibabaCloud-Agent-Skills/alibabacloud-sls/${SLS_SKILL_SESSION} skill-version/0.2.0"
+export ALIBABA_CLOUD_USER_AGENT="AlibabaCloud-Agent-Skills/alibabacloud-sls/${SLS_SKILL_SESSION} skill-version/0.2.1"
 ```
 
 ## Troubleshooting
@@ -85,3 +86,4 @@ export ALIBABA_CLOUD_USER_AGENT="AlibabaCloud-Agent-Skills/alibabacloud-sls/${SL
 For CLI, authentication, permission, region or connection issues, see
 [common troubleshooting](references/troubleshooting.md).
 It also links to the capability-specific troubleshooting references.
+For required actions and resource scopes, see [RAM permissions by capability](references/ram-policies.md).

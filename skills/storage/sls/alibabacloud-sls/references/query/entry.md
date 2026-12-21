@@ -89,6 +89,8 @@ With `--format json`, `query` returns rows in `data` and query information in `m
 - `meta.count`: the number of rows reported for this response, not the total matching log count.
 - `data`: raw logs or analysis result rows. Numeric values can be represented as JSON strings.
 
+For response fields and service errors, see the official
+[GetLogsV2 API reference](https://help.aliyun.com/zh/sls/developer-reference/api-sls-2020-12-30-getlogsv2).
 PromQL commands have [different result structures](query-execution.md#metricstore-result-fields).
 
 ## Console query links

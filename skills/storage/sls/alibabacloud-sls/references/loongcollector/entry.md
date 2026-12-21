@@ -19,10 +19,10 @@ groups, and diagnose missing data or abnormal heartbeat.
 | Task | Reference |
 | --- | --- |
 | Install or upgrade on ECS, self-hosted Linux, ACK or self-built Kubernetes | [ECS](install/install-ecs.md), [self-hosted Linux](install/install-host.md), [ACK](install/install-ack.md), [self-built Kubernetes](install/install-k8s.md) |
-| Create or modify collection pipelines | [Pipeline configuration](pipeline-config.md), [index coupling](index-coupling.md) |
+| Create or modify collection pipelines | [Pipeline configuration](pipeline-config.md), [pipeline templates](assets/pipeline-templates/README.md), [index coupling](index-coupling.md) |
 | Manage machine groups, members and bindings | [Machine groups](machine-group.md) |
 | Configure AgentSight / Agentloop collection | [AgentSight workflow](agentsight-agentloop.md), [input options](input-agentsight.md) |
-| Manage a Pipeline through Kubernetes CRD | [CRD workflow](crd-pipeline.md) |
+| Manage a Pipeline through Kubernetes CRD | [CRD workflow](crd-pipeline.md), [CRD templates](assets/crd-templates/README.md) |
 | Query collection alarms, status or pipeline metrics | [Lens queries](sls-lens-contracts.md), [query templates](monitoring-queries.yaml) |
 | Diagnose missing data or abnormal heartbeat | [Troubleshooting](troubleshooting.md), [alarm catalog](alarm-catalog.yaml) |
 

@@ -2,6 +2,8 @@
 
 `dashboard.py validate` checks configuration, chart references, token dependencies
 and grid overlaps.
+`chart_validator.py` uses [chart-display.json](../contracts/chart-display.json)
+to check required fields and value types in each chart type's `display` configuration.
 
 ```sh
 python3 scripts/dashboard/dashboard.py validate --input final.json
