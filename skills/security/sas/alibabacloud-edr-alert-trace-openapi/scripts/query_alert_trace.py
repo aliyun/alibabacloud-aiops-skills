@@ -37,7 +37,11 @@ def query(args):
     if not re.fullmatch(r'[1-9][0-9]{0,18}', args.event_id) or int(args.event_id) >= 2**63:
         raise ValueError('Expected a positive int64 EventId')
     manifest = json.loads((Path(__file__).resolve().parents[1] / 'references/manifest.json').read_text())
-    ua = manifest['userAgent'].replace('{session-id}', secrets.token_hex(16))
+    # The published package may retain only the version in its manifest.
+    version = manifest.get('version') if isinstance(manifest, dict) else None
+    if not isinstance(version, str) or not re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+(?:-beta[.][0-9]+)?', version):
+        raise ValueError('Invalid Skill version')
+    ua = f'AlibabaCloud-Agent-Skills/alibabacloud-edr-alert-trace-openapi/{version}/{secrets.token_hex(16)}'
     ctx = tls_context()
     cred = CLIProfileCredentialsProvider(profile_name=args.profile).get_credentials()
     req = TeaRequest()
