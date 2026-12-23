@@ -1,6 +1,6 @@
 ---
 name: alibabacloud-sls
-description: Operate, integrate and troubleshoot Alibaba Cloud Simple Log Service (SLS) across the log lifecycle, including LoongCollector/Logtail installation and log collection, semantic context for business logs, log search and analysis, SPL data transformation (ETL), Scheduled SQL, index management, alerting, visualization, SDK integration, and chat with SLS DataAgents. Use when the task targets Alibaba Cloud SLS or requires SLS-specific knowledge of its resources, queries, APIs, or CLI.
+description: Operate, integrate and troubleshoot Alibaba Cloud Simple Log Service (SLS) across the log lifecycle, including LoongCollector/Logtail installation and log collection, semantic models (Source Model / Context Model), log search and analysis, SPL data transformation (ETL), Scheduled SQL, index management, alerting, visualization, SDK integration, and chat with SLS DataAgents. Use when the task targets Alibaba Cloud SLS, references an SLS business domain or Context Model (modelId), or requires SLS-specific knowledge of its resources, queries, APIs, or CLI.
 ---
 
 # Alibaba Cloud SLS
@@ -24,6 +24,11 @@ Read the capability references relevant to the user's task.
 | Inspect SLS service logs, operation logs or alert history, or manage service-log collection | [SLS insights](references/sls-insights/entry.md) |
 | Remove superseded local SLS skills on explicit request | [Legacy skill cleanup](references/legacy-skill-cleanup.md) |
 | Install the Aliyun CLI and SLS plugin or configure CLI access | [Installation](references/cli-installation-guide.md), [profiles and authentication](references/profile-configuration.md), [regions and endpoints](references/regions.md) |
+
+When the user provides a business domain, Context Model, or Source Model for log analysis,
+data queries, or definition lookup, default to [Semantic model](references/semantic-model/entry.md).
+Use [DataAgent chat](references/data-agent/entry.md) only when the user explicitly asks to use
+or chat with an SLS DataAgent (named or `system-default`) or to continue an existing DataAgent thread.
 
 When a task requires business context for Project or Logstore logs, check
 [semantic model](references/semantic-model/entry.md) availability for the target scope.

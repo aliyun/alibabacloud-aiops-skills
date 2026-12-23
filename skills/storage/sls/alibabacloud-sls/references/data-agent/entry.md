@@ -1,12 +1,12 @@
 # DataAgent chat
 
-Delegate a task to an SLS DataAgent, or ask the default DataAgent about a business domain, and continue the conversation in the same thread.
+Delegate a task to an SLS DataAgent, or explicitly ask the default DataAgent about a business domain, and continue the conversation in the same thread.
 
 ## When to use
 
-- The user asks a specific DataAgent to analyze data, answer questions or manage models, or to continue an existing Chat thread.
-- The user asks a question about a business domain or [Context Model](../semantic-model/context-model.md) and wants the default DataAgent to answer.
-- Do not use it when the task is a direct query, index, alert, dashboard or other resource operation that the matching capability can do itself.
+- The user explicitly asks a specific DataAgent to analyze data, answer questions or manage models, or to continue an existing Chat thread.
+- The user explicitly asks to use or chat with an SLS DataAgent (including the default DataAgent `system-default`) for a business domain or [Context Model](../semantic-model/context-model.md), without naming a specific DataAgent.
+- Do not use it when the user provides a business domain, Context Model, or Source Model for log analysis, data queries, or definition lookup without explicitly requesting a DataAgent—default to [Semantic model](../semantic-model/entry.md) instead. Also do not use it when the task is a direct query, index, alert, dashboard or other resource operation that the matching capability can do itself.
 
 All operations go through `scripts/data-agent/chat.py`, which wraps `aliyun sls create-thread` and `create-chat`. Follow the shared [CLI installation guide](../cli-installation-guide.md), [profile configuration](../profile-configuration.md) and [region/endpoint guidance](../regions.md), and set the [shared session and User-Agent](../../SKILL.md#observability) first.
 
@@ -26,8 +26,8 @@ These options apply to the script and to the `aliyun sls` commands below.
 | User situation | Use |
 | --- | --- |
 | A DataAgent is specified (resource `name`, display name or description hint) | Named DataAgent: `--name "<agent-name>"` |
-| No DataAgent, but a business domain or Context Model is specified, or the user just wants to ask | Default DataAgent: `--context-model "<model-uuid>"` |
-| Neither is clear | Ask which DataAgent to use, or which business model to ask about |
+| The user explicitly asks a DataAgent (or `system-default`) to analyze or answer questions about a business domain or Context Model without naming a specific DataAgent | Default DataAgent: `--context-model "<model-uuid>"` |
+| DataAgent chat is explicitly requested, but neither a DataAgent nor a Context Model is specified | Ask which DataAgent to use, or which Context Model to ask the default DataAgent about |
 
 ### Named DataAgent
 
