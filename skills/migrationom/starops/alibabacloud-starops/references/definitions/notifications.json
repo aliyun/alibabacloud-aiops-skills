@@ -1,0 +1,44 @@
+{
+  "service": "cms",
+  "api_version": "2024-03-30",
+  "read": [
+    "list-contacts",
+    "list-contact-groups",
+    "list-alert-robots",
+    "list-alert-webhooks"
+  ],
+  "write": [
+    "create-contact",
+    "update-contact",
+    "delete-contacts",
+    "active-contact-channel",
+    "create-contact-group",
+    "update-contact-group",
+    "delete-contact-groups",
+    "create-alert-robot",
+    "update-alert-robot",
+    "delete-alert-robots",
+    "create-alert-webhook",
+    "update-alert-webhook",
+    "delete-alert-webhooks"
+  ],
+  "helps": {
+    "list-contacts": "List notification contacts",
+    "list-contact-groups": "List contact groups",
+    "list-alert-robots": "List alert robots such as DingTalk",
+    "list-alert-webhooks": "List alert Webhooks",
+    "create-contact": "Create a contact",
+    "update-contact": "Update a contact",
+    "delete-contacts": "Delete contacts",
+    "active-contact-channel": "Activate a contact channel",
+    "create-contact-group": "Create a contact group",
+    "update-contact-group": "Update a contact group",
+    "delete-contact-groups": "Delete contact groups",
+    "create-alert-robot": "Create alert robots with credential-file signing keys",
+    "update-alert-robot": "Update an alert robot",
+    "delete-alert-robots": "Delete alert robots",
+    "create-alert-webhook": "Create alert Webhooks with credential-file authenticated URLs",
+    "update-alert-webhook": "Update an alert Webhook",
+    "delete-alert-webhooks": "Delete alert Webhooks"
+  }
+}

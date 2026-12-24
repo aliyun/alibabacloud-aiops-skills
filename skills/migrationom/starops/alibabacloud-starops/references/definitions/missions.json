@@ -1,0 +1,33 @@
+{
+  "service": "starops",
+  "read": [
+    "get-mission",
+    "list-missions",
+    "list-tasks",
+    "get-artifact",
+    "get-artifact-download-url",
+    "list-artifacts"
+  ],
+  "write": [
+    "create-mission",
+    "update-mission",
+    "delete-mission",
+    "run-mission-task"
+  ],
+  "special": {
+    "result": "Query Tasks once and show taskId/threadId",
+    "list-models": "List bundled models and reasoning efforts locally; no account needed"
+  },
+  "helps": {
+    "get-mission": "Query one Mission configuration",
+    "list-missions": "List Missions with pagination",
+    "list-tasks": "List Mission Task executions with pagination",
+    "get-artifact": "Read employee artifacts into local files",
+    "get-artifact-download-url": "Get signed artifact download URLs",
+    "list-artifacts": "List artifacts in an employee directory",
+    "create-mission": "Create a Mission",
+    "update-mission": "Update Mission configuration and schedules",
+    "delete-mission": "Delete a Mission",
+    "run-mission-task": "Trigger one Task; acceptance is not completion"
+  }
+}

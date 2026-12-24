@@ -1,0 +1,556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STAROps check output",
+  "description": "Validates cloud, local, skipped, and failed results; errors may return before scope or group results are produced.",
+  "type": "object",
+  "required": [
+    "status",
+    "command"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "failed",
+        "condition_required"
+      ]
+    },
+    "command": {
+      "const": "check"
+    },
+    "group": {
+      "enum": [
+        "resources",
+        "conversations",
+        "missions",
+        "notifications",
+        "satellited",
+        "knowledge",
+        "practices"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "check_required": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "machine_note": {
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/error"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "exception_type": {
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "group": {
+          "enum": [
+            "knowledge",
+            "practices"
+          ]
+        },
+        "check_required": {
+          "const": false
+        }
+      },
+      "required": [
+        "group",
+        "check_required",
+        "note"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "scope"
+            ]
+          },
+          {
+            "required": [
+              "checks"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "group": {
+          "const": "satellited"
+        }
+      },
+      "required": [
+        "group",
+        "checks",
+        "note"
+      ],
+      "not": {
+        "required": [
+          "scope"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "group": {
+          "enum": [
+            "resources",
+            "conversations",
+            "missions",
+            "notifications",
+            "satellited"
+          ]
+        }
+      },
+      "required": [
+        "group",
+        "checks",
+        "scope",
+        "note"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "enum": [
+            "failed",
+            "condition_required"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "condition_required"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "condition"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "ok"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "required": [
+        "profile",
+        "region",
+        "source"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "profile",
+            "region"
+          ],
+          "properties": {
+            "profile": {
+              "enum": [
+                "explicit",
+                "saved_default",
+                "cli_profile",
+                "default_region"
+              ]
+            },
+            "region": {
+              "enum": [
+                "explicit",
+                "saved_default",
+                "cli_profile",
+                "default_region"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        },
+        "request_state": {
+          "enum": [
+            "not_sent",
+            "response_received",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "kind",
+        "message",
+        "suggestion"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "name",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "cli_version",
+            "plugin_list",
+            "plugin",
+            "api_version",
+            "command_help",
+            "credentials",
+            "machine_environment",
+            "satellited_client",
+            "local_preflight"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "failed"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plugin": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selected_version": {
+          "type": "string"
+        },
+        "supported_versions": {
+          "type": "array"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "arn": {
+          "type": "string"
+        },
+        "identity_type": {
+          "enum": [
+            "Account",
+            "RAMUser",
+            "AssumedRoleUser"
+          ]
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_note": {
+          "type": "string"
+        },
+        "system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "machine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "current_user": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supported_platform": {
+          "type": "boolean"
+        },
+        "curl_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_root": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sudo_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "selected_mode": {
+          "type": "null"
+        },
+        "note": {
+          "type": "string"
+        },
+        "unverified": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "cli_version"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "version"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "plugin"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "plugin",
+              "version"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "api_version"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "service",
+              "selected_version",
+              "supported_versions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "command_help"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command",
+              "parameters"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "credentials"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "account_id",
+              "arn",
+              "identity_type",
+              "request_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "machine_environment"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "system",
+              "machine",
+              "supported_platform",
+              "curl_available",
+              "current_user",
+              "is_root",
+              "sudo_available",
+              "selected_mode",
+              "note"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "satellited_client"
+              },
+              "status": {
+                "const": "ok"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "version",
+              "version_note"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

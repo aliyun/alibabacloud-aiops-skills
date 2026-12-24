@@ -1,0 +1,40 @@
+{
+  "service": "starops",
+  "read": [
+    "get-thread",
+    "list-threads",
+    "get-thread-data",
+    "get-artifact",
+    "get-artifact-download-url",
+    "list-artifacts"
+  ],
+  "write": [
+    "create-thread",
+    "create-chat",
+    "update-thread",
+    "delete-thread",
+    "create-artifact-upload-token"
+  ],
+  "special": {
+    "chat": "Start/continue conversations with models/uploads and streaming",
+    "upload": "Upload local files to employee artifacts without a conversation",
+    "reconnect": "Restore live output and pending confirmation",
+    "interact": "Respond to human confirmation",
+    "stop": "Stop a specified conversation",
+    "history": "Read history by merging get-thread-data pages",
+    "list-models": "List bundled models and reasoning efforts locally; no account needed"
+  },
+  "helps": {
+    "get-thread": "Query one thread's details",
+    "list-threads": "List employee threads with pagination",
+    "get-thread-data": "Read paginated thread messages",
+    "get-artifact": "Read employee artifacts into local files",
+    "get-artifact-download-url": "Get signed conversation artifact download URLs",
+    "list-artifacts": "List artifacts in an employee directory",
+    "create-thread": "Create a thread; use chat for questions",
+    "create-chat": "Native CreateChat stream using 0600 body files",
+    "update-thread": "Update thread title and other fields",
+    "delete-thread": "Delete a thread",
+    "create-artifact-upload-token": "Issue conversation upload credentials into private files"
+  }
+}

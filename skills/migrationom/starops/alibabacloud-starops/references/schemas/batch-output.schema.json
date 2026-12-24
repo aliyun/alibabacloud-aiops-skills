@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STAROps batch output",
+  "description": "Validates fixed fields and statuses in batch JSON results; preserves API data and optional extension fields.",
+  "type": "object",
+  "required": [
+    "status",
+    "command"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "failed",
+        "approval_required",
+        "condition_required"
+      ]
+    },
+    "command": {},
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "approval_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "plan": {
+      "$ref": "#/$defs/plan"
+    },
+    "note": {
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/coreError"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "exception_type": {
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "counts",
+        "items",
+        "approval_digest",
+        "scope",
+        "note"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "approval_required"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "approval_digest",
+        "plan",
+        "scope",
+        "note"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "enum": [
+            "failed",
+            "condition_required"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "counts"
+            ]
+          },
+          {
+            "required": [
+              "plan"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "condition_required"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "condition"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "required": [
+        "profile",
+        "region",
+        "source"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "profile",
+            "region"
+          ],
+          "properties": {
+            "profile": {
+              "enum": [
+                "explicit",
+                "saved_default",
+                "cli_profile",
+                "default_region"
+              ]
+            },
+            "region": {
+              "enum": [
+                "explicit",
+                "saved_default",
+                "cli_profile",
+                "default_region"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "coreError": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        },
+        "request_state": {
+          "enum": [
+            "not_sent",
+            "response_received",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "kind",
+        "message",
+        "suggestion"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "success",
+        "failed",
+        "unknown",
+        "paused"
+      ],
+      "properties": {
+        "success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paused": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "index",
+        "object",
+        "status"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "object": {
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "unknown",
+            "paused"
+          ]
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {},
+        "error": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "suggestion": {
+              "type": "string"
+            },
+            "request_state": {
+              "enum": [
+                "not_sent",
+                "response_received",
+                "unknown"
+              ]
+            }
+          },
+          "additionalProperties": true
+        },
+        "condition": {
+          "type": "string"
+        },
+        "credentials_export": {
+          "type": "object"
+        },
+        "credentials_export_error": {
+          "type": "object"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "success"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "failed",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "group",
+        "command",
+        "common",
+        "items",
+        "independent",
+        "scope"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "common": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object"
+          }
+        },
+        "independent": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        }
+      },
+      "additionalProperties": true
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "Redacted configuration backup saved before writing by the six mandatory pre-read update types; excludes real credentials.",
+      "required": [
+        "file",
+        "read_command",
+        "read_request_id",
+        "changed_fields"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_request_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "recovery_hint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

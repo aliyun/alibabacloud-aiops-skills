@@ -1,0 +1,32 @@
+{
+    "providers": [
+        {
+            "provider": "qwen",
+            "displayName": "Qwen",
+            "models": [
+                {"modelId": "qwen4-max", "displayName": "Qwen 4-Max", "shortName": "4-Max", "reasoningEffort": {"default": "high", "options": ["low", "high", "xhigh"]}},
+                {"modelId": "qwen3.8-max", "displayName": "Qwen 3.8-Max", "shortName": "3.8-Max", "reasoningEffort": {"default": "xhigh", "options": ["low", "medium", "xhigh"]}},
+                {"modelId": "qwen3.8-flash", "displayName": "Qwen 3.8-Flash", "shortName": "3.8-Flash", "reasoningEffort": {"default": "xhigh", "options": ["low", "medium", "xhigh"]}},
+                {"modelId": "qwen3.7-plus", "displayName": "Qwen 3.7-Plus", "shortName": "3.7-Plus", "reasoningEffort": {"default": "medium", "options": ["low", "medium", "high", "xhigh"]}}
+            ]
+        },
+        {
+            "provider": "glm",
+            "displayName": "GLM",
+            "models": [
+                {"modelId": "glm-5.3", "displayName": "GLM 5.3", "shortName": "5.3", "reasoningEffort": {"default": "max", "options": ["low", "high", "max"]}},
+                {"modelId": "glm-5.3-prime", "displayName": "GLM 5.3 Prime", "shortName": "5.3 Prime", "reasoningEffort": {"default": "max", "options": ["low", "high", "max"]}},
+                {"modelId": "glm-5.2", "displayName": "GLM 5.2", "shortName": "5.2", "reasoningEffort": {"default": "high", "options": ["high", "max"]}}
+            ]
+        },
+        {
+            "provider": "deepseek",
+            "displayName": "DeepSeek",
+            "models": [
+                {"modelId": "deepseek-v4.1-flash", "displayName": "DeepSeek V4.1-Flash", "shortName": "V4.1-Flash", "reasoningEffort": {"default": "high", "options": ["low", "high", "max"]}},
+                {"modelId": "deepseek-v4-pro", "displayName": "DeepSeek V4-Pro", "shortName": "V4-Pro", "reasoningEffort": {"default": "high", "options": ["high", "max"]}},
+                {"modelId": "deepseek-v4-flash", "displayName": "DeepSeek V4-Flash", "shortName": "V4-Flash", "reasoningEffort": {"default": "high", "options": ["low", "high", "max"]}}
+            ]
+        }
+    ]
+}
