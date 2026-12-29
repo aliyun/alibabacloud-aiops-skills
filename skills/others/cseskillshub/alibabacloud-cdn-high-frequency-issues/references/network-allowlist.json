@@ -1,0 +1,51 @@
+{
+  "schema": "cdn-network-allowlist/1",
+  "note": "Declared destinations for this read-only CDN diagnosis skill. No destination is used for cloud writes; skills.aliyun.com is display-only portal guidance after automatic download/install removal.",
+  "domains": [
+    {
+      "host": "*.aliyuncs.com",
+      "purpose": "Official Alibaba Cloud OpenAPI endpoints called by the aliyun CLI using registered read-only actions"
+    },
+    {
+      "host": "cdnlog*.oss-*.aliyuncs.com",
+      "purpose": "Read-only HTTPS GET of CDN log objects; bounded size/timeout, no redirects, private IPs rejected"
+    },
+    {
+      "host": "agentexplorer.aliyuncs.com",
+      "purpose": "Read-only specialist catalogue search/detail query with generic keywords only"
+    },
+    {
+      "host": "skills.aliyun.com",
+      "purpose": "Official specialist skill portal address shown to the customer as guidance only; this skill never downloads from it"
+    },
+    {
+      "host": "help.aliyun.com",
+      "purpose": "Official documentation links and authorized documentation probe"
+    },
+    {
+      "host": "api.aliyun.com",
+      "purpose": "Official API documentation links"
+    },
+    {
+      "host": "www.alibabacloud.com",
+      "purpose": "Official documentation anchor links"
+    },
+    {
+      "host": "cdn.console.aliyun.com",
+      "purpose": "Official CDN console link display"
+    },
+    {
+      "host": "dcdn.console.aliyun.com",
+      "purpose": "Official DCDN console link display"
+    },
+    {
+      "host": "json-schema.org",
+      "purpose": "Informative JSON Schema identifier in schema files; never fetched"
+    }
+  ],
+  "public_dns_resolvers": {
+    "declared_in": "SKILL.md Permissions, side effects and network destinations",
+    "purpose": "Read-only public DNS CNAME observation for CNAME diagnosis",
+    "authorized": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "cdn-evidence-sources/1",
+  "sources": {
+    "api": {
+      "provenance": "observed",
+      "confidence_cap": "confirmed",
+      "ttl": 300,
+      "read_only": true
+    },
+    "dns_provider": {
+      "provenance": "observed",
+      "confidence_cap": "confirmed",
+      "ttl": 300,
+      "read_only": true
+    },
+    "dns_public": {
+      "provenance": "observed",
+      "confidence_cap": "probable",
+      "ttl": 60,
+      "read_only": true
+    },
+    "console_observed": {
+      "provenance": "observed",
+      "confidence_cap": "probable",
+      "ttl": 300,
+      "read_only": true
+    },
+    "log_observed": {
+      "provenance": "observed",
+      "confidence_cap": "probable",
+      "ttl": 300,
+      "read_only": true
+    },
+    "screenshot": {
+      "provenance": "user_supplied",
+      "confidence_cap": "probable",
+      "ttl": 300,
+      "read_only": true
+    },
+    "text": {
+      "provenance": "user_supplied",
+      "confidence_cap": "unverified",
+      "ttl": 0,
+      "read_only": true
+    }
+  }
+}

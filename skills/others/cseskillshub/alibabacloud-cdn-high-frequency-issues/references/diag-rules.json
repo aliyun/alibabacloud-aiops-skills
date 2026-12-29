@@ -1,0 +1,488 @@
+{
+ "schema": "diag-rules/2",
+ "verdict_semantics": {
+  "confirmed": "直接读取的事实，或文档化确定性产品规则/能力边界/口径（经官方verified，含无需账号读取的产品规则咨询）。每个账号事实confirmed谓词必须接地于成功且可解析的只读响应；缺失数据≠否定事实。",
+  "probable": "因果归因：事实已读，但症状 linkage 需进一步验证（封顶下线归因/备案拦截）。",
+  "unverified": "数据不足/目标不在本账号/读取失败：不下确定结论，澄清优先。",
+  "guide-only": "不可逆/开通/添加域名类：仅指引，不代做。"
+ },
+ "priority": "带question约束的专用规则在前；仅fact约束的通用规则在后。首条命中即返回。",
+ "rules": [
+  {
+   "id": "quota-refresh",
+   "when": {
+    "question": "刷新配额|预热配额|配额.*剩|刷新.*剩|配额.*多少|配额.*上限|quota",
+    "fact_exists": "refresh_url_quota"
+   },
+   "verdict": "confirmed",
+   "cause": "当前凭证账号刷新/预热配额已实测",
+   "actions": [
+    "URL刷新每日{refresh_url_quota}条、剩余{refresh_url_remain}条",
+    "URL预热每日{preload_quota}条、剩余{preload_remain}条",
+    "目录刷新每日{dir_quota}条、剩余{dir_remain}条",
+    "提额:配额中心→CDN→申请(每日条数);API调用频次平台固定不可单用户调"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+  },
+  {
+   "id": "arrears",
+   "when": {
+    "question": "欠费|停服|售卖校验|无法购买|余额不足",
+    "fact": "arrears"
+   },
+   "verdict": "unverified",
+   "cause": "当前可用额度为零或负；单凭余额不能确认欠费停服。",
+   "actions": [
+    "在费用中心核对欠费账单、停服记录和发生时间。"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/overdue-payments"
+  },
+  {
+   "id": "cert-off",
+   "when": {
+    "question": "https|证书|ssl|tls",
+    "fact": "cert_off"
+   },
+   "verdict": "confirmed",
+   "cause": "当前域名在 CDN 侧的证书配置为关闭；这不单独证明本次访问失败的原因。",
+   "actions": [
+    "CDN控制台→域名管理→目标域名→HTTPS配置→上传/选择覆盖该域名的证书并开启",
+    "保存后回读证书状态;证书服务上传后仍须CDN侧部署"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+  },
+  {
+   "id": "no-cdn-package",
+   "when": {
+    "question": "资源包|抵扣|扣费|流量包",
+    "fact": "no_cdn_package"
+   },
+   "verdict": "confirmed",
+   "cause": "当前凭证账号资源包共{package_total_count}个，其中无CDN/全站加速资源包（已核查清单），该账号CDN用量按量计费、无抵扣",
+   "actions": [
+    "如需抵扣:购下行流量包(中国内地)/海外一口价包,地域匹配",
+    "资源包按账号生效无需绑域名、先到期先抵扣",
+    "静态HTTPS请求数不在流量包抵扣范围"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+  },
+  {
+   "id": "package-region-mismatch",
+   "when": {
+    "question": "资源包|抵扣|扣费|流量包",
+    "fact": "region_mismatch"
+   },
+   "verdict": "probable",
+   "cause": "当前凭证账号资源包地域与域名加速区域不匹配（域名加速区域{scope}），不匹配地域的流量不被抵扣",
+   "actions": [
+    "核对包地域与域名加速区域(控制台→域名管理→加速区域)",
+    "中国内地包仅抵内地下行;海外需非内地一口价包",
+    "静态HTTPS请求数不在流量包抵扣范围"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+  },
+  {
+   "id": "icp-overseas-scope",
+   "when": {
+    "question": "备案|拦截|403|beian",
+    "fact": "scope_overseas"
+   },
+   "verdict": "unverified",
+   "cause": "配置为仅海外加速；仅凭加速区域或 403 不能确认备案拦截。",
+   "actions": [
+    "核对实际响应页面、加速区域与访问地点，再区分源站和节点。"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "handoff-business",
+   "type": "consult",
+   "when": {
+    "question": "商务|合同|催办|加急|客户经理|专员|(退款|退费|退订).*人工"
+   },
+   "verdict": "guide-only",
+   "cause": "商务/合同/催办/专员跟进属非CDN技术诉求，转人工/客户经理渠道",
+   "actions": [
+    "转人工/客户经理:索取联系方式+记录反馈+明确回复时限",
+    "附已核实事实+所需材料;不硬答技术根因"
+   ],
+   "anchor": ""
+  },
+  {
+   "id": "consult-region-granularity",
+   "type": "consult",
+   "when": {
+    "question": "区域封禁|(?:省份|省级|地级市|省|地区|地域).{0,8}(?:限制访问|封禁|白名单|黑名单|只允许|仅允许)|(?:只允许|仅允许|只设置).{0,12}(?:省|地区|地域)|(?:省级|省份).{0,6}(?:选项|设置)"
+   },
+   "verdict": "confirmed",
+   "cause": "CDN区域封禁为国家/大区级粒度，不支持省/市级；省级区域封禁需WAF3.0/ESA（中国境内支持省份，不支持地级市）",
+   "actions": [
+    "省级限制用WAF3.0区域封禁或ESA(CDN仅国家/大区)",
+    "WAF中国境内支持省份、不支持地级市"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-a-region-blacklist-or-whitelist"
+  },
+  {
+   "id": "consult-refresh-quota-fixed",
+   "type": "consult",
+   "when": {
+    "question": "刷新.*次数|API.*次数|次数.*限制|次数.*解除|调用次数|刷新.*上限.*提"
+   },
+   "verdict": "confirmed",
+   "cause": "刷新/预热API调用频次与单次提交上限为平台固定，不支持单用户解除；每日URL刷新/预热条数配额可配额中心申请提额（两者区分）",
+   "actions": [
+    "每日条数提额:配额中心→CDN→申请",
+    "API调用频次/单次上限平台固定,不承诺单用户调整"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/quota-management"
+  },
+  {
+   "id": "consult-refund",
+   "type": "consult",
+   "when": {
+    "question": "退款|退订|退费"
+   },
+   "verdict": "guide-only",
+   "cause": "资源包退订属不可逆，仅指引不代执行；退订类型=未生效退订/未使用全额退/非全额退订，已使用选非全额（退款=实付−已消耗）",
+   "actions": [
+    "费用与成本控制台→订购订单→资源退订→资源包→选类型",
+    "已使用选非全额(退款=实付−已消耗);未使用30天内/生效前全额",
+    "不可逆,确认后自行操作"
+   ],
+   "anchor": "https://help.aliyun.com/zh/user-center/initiate-unsubscribe"
+  },
+  {
+   "id": "consult-real-ip",
+   "type": "consult",
+   "when": {
+    "question": "真实.{0,4}(?:客户端|用户|访客)?IP|客户端.{0,3}IP|X-Forwarded|ali-cdn-real-ip"
+   },
+   "verdict": "confirmed",
+   "cause": "源站取真实客户端IP：读ali-cdn-real-ip头或X-Forwarded-For首个非私网地址",
+   "actions": [
+    "Nginx取$http_ali_cdn_real_ip或X-Forwarded-For首个非私网",
+    "按源站类型配置取头,勿取错代理链地址"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/how-to-obtain-the-real-client-ip-from-the-origin-server"
+  },
+  {
+   "id": "consult-cert-expiry",
+   "type": "consult",
+   "when": {
+    "question": "证书.*过期|证书.*到期|续期|证书.*更换"
+   },
+   "verdict": "probable",
+   "cause": "证书到期/续期后须CDN侧重新部署才生效",
+   "actions": [
+    "证书服务申请/续期覆盖该域名的证书",
+    "CDN控制台→域名管理→HTTPS配置→切换新证书+回读"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+  },
+  {
+   "id": "consult-cert-match",
+   "type": "consult",
+   "when": {
+    "question": "证书.*部署.*失败|上传.*证书.*不能部署|证书.*不匹配|证书.*域名不一致|证书.*无法部署"
+   },
+   "verdict": "probable",
+   "cause": "证书须覆盖加速域名；证书SAN域名与加速/绑定域名不一致致部署失败",
+   "actions": [
+    "核对证书SAN列表含加速域名(证书服务→证书详情)",
+    "不匹配:重新上传/申请覆盖该域名证书并CDN侧部署"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+  },
+  {
+   "id": "consult-bill",
+   "type": "consult",
+   "when": {
+    "question": "账单|扣费|费用明细|计费明细|费用|计费方式"
+   },
+   "verdict": "confirmed",
+   "cause": "账单按地域/计费项聚合;下行流量/静态HTTPS请求数/按峰值带宽为不同计费项",
+   "actions": [
+    "费用中心→账单→按地域/计费项聚合核对",
+    "资源包抵扣范围见抵扣矩阵;出账有延迟属正常"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+  },
+  {
+   "id": "consult-deduction-scope",
+   "type": "consult",
+   "when": {
+    "question": "抵扣范围|哪些.*抵扣|抵扣.*哪些|流量包.*抵|抵.*计费项"
+   },
+   "verdict": "confirmed",
+   "cause": "资源包抵扣按类型×地域×计费项矩阵判定",
+   "actions": [
+    "下行流量包(中国内地)仅抵中国内地下行流量",
+    "海外一口价包仅抵海外下行流量",
+    "静态HTTPS请求数需静态HTTPS请求包;按峰值带宽计费不被流量包抵扣"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+  },
+  {
+   "id": "consult-cname-onboard",
+   "type": "consult",
+   "when": {
+    "question": "CNAME|接入|添加域名|占用|TXT|待配置",
+    "not_question": "(?:流量|用量|资源|带宽|下行).{0,12}占用|占用.{0,12}(?:流量|用量|资源|带宽|多少)|(?:流量|用量).{0,10}明细|拦截|防护|统一防护"
+   },
+   "verdict": "probable",
+   "cause": "CNAME未生效/域名占用归属/TXT验证记录问题致接入失败",
+   "actions": [
+    "云解析DNS→添加CNAME到CDN分配值+dig验证",
+    "占用:归属验证/解绑;TXT:按控制台提示修正重验"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "consult-domain-state",
+   "type": "consult",
+   "when": {
+    "question": "域名状态|offline|下线|configuring|待配置|状态.*offline"
+   },
+   "verdict": "confirmed",
+   "cause": "域名状态机:online生效/offline停用(手动/封顶/欠费)/configuring下发中/awaiting_cname待配置",
+   "actions": [
+    "控制台→域名管理看状态;offline查停用原因(手动/封顶/欠费)",
+    "awaiting_cname:云解析添加CNAME到CDN分配值+dig验证"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "access-throttle-exclude",
+   "when": {
+    "question": "慢|限速|限流|速度|带宽",
+    "fact": "bps_peak_below"
+   },
+   "verdict": "unverified",
+   "cause": "此查询窗口内目标域名的带宽峰值为 {bps_peak_gbps} Gbps；不能据报备阈值排除限流。",
+   "actions": [
+    "对照故障窗口、域名限速配置、命中率及源站延迟。"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+  },
+  {
+   "id": "access-throttle-review",
+   "when": {
+    "question": "慢|限速|限流|速度|带宽",
+    "fact": "bps_peak_above"
+   },
+   "verdict": "probable",
+   "cause": "观测窗口内带宽峰值为 {bps_peak_gbps} Gbps；峰值本身不能证明限流。",
+   "actions": [
+    "带宽峰值实测{bps_peak_gbps}Gbps超10Gbps,核对突发报备",
+    "查封顶/限流配置"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+  },
+  {
+   "id": "access-probe-hijack",
+   "when": {
+    "fact": "probe_hijack"
+   },
+   "verdict": "unverified",
+   "cause": "本地DNS劫持嫌疑(无关域名同IP),本机探测无效",
+   "actions": [
+    "换网络/公共DNS复测",
+    "本机劫持时探测无效,不据此下结论"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+  },
+  {
+   "id": "access-probe-origin",
+   "when": {
+    "fact": "probe_origin"
+   },
+   "verdict": "probable",
+   "cause": "节点直测正常而源站直测失败→责任面在源站",
+   "actions": [
+    "查源站安全组/端口/服务状态",
+    "源站放行CDN回源IP段"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+  },
+  {
+   "id": "access-probe-cdn",
+   "when": {
+    "fact": "probe_cdn"
+   },
+   "verdict": "probable",
+   "cause": "源站直测正常而节点直测异常→责任面在CDN",
+   "actions": [
+    "提CDN支持入口附节点IP/EagleID/时间",
+    "源站正常节点异常=CDN侧"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+  },
+  {
+   "id": "access-probe-tls",
+   "when": {
+    "fact": "probe_tls_fail"
+   },
+   "verdict": "probable",
+   "cause": "TLS握手失败→CDN侧证书未部署/不匹配",
+   "actions": [
+    "CDN控制台→域名管理→HTTPS配置部署覆盖证书",
+    "确认SNI/证书链完整"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+  },
+  {
+   "id": "consult-url-auth",
+   "type": "consult",
+   "when": {
+    "question": "URL.?鉴权|签名URL|签名链接|鉴权(?:方式|配置|类型|如何生成)"
+   },
+   "verdict": "confirmed",
+   "cause": "URL 鉴权由应用服务端生成有效期内的签名 URL，客户端用该地址访问 CDN；密钥留在服务端。",
+   "actions": [
+    "核对 CDN 的鉴权类型、时间与签名参数，将服务端生成的完整 URL 返回给客户端",
+    "用测试资源分别验证有效签名和过期签名的响应，排查编码或时间偏差"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-url-signing"
+  },
+  {
+   "id": "consult-origin-config",
+   "type": "consult",
+   "when": {
+    "question": "回源.{0,10}(?:HOST|协议|端口|配置|方式)|源站.{0,8}(?:端口|host|协议|配置)|(?:配置|调整|修改).{0,10}(?:回源|源站)|origin.{0,5}(?:host|port|protocol)",
+    "not_question": "(?<!\\d)(504|502|522)(?!\\d)"
+   },
+   "verdict": "probable",
+   "cause": "回源协议/端口/Host配置与源站不匹配致回源失败",
+   "actions": [
+    "CDN控制台→域名管理→回源配置核对协议/端口/Host",
+    "绑源站IP直测切割责任面;源站监听与回源配置匹配"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+  },
+  {
+   "id": "consult-filing",
+   "type": "consult",
+   "when": {
+    "question": "备案|ICP|Non-compliance"
+   },
+   "verdict": "probable",
+   "cause": "备案接入/合规拦截;有备案号≠备案接入阿里云",
+   "actions": [
+    "核对备案接入阿里云(有备案号≠接入)",
+    "绑源站直测切责任面;加速区域与备案匹配"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "consult-selection",
+   "type": "consult",
+   "when": {
+    "question": "(?:CDN|ESA|DCDN|全站加速).*(?:选型|区别|对比|怎么选|哪个好)|(?:选型|区别|对比).*(?:CDN|ESA|DCDN|全站加速)"
+   },
+   "verdict": "confirmed",
+   "cause": "CDN/DCDN/ESA能力边界不同:CDN静态加速;DCDN动态+静态;ESA边缘安全+加速",
+   "actions": [
+    "按业务选型:静态CDN/动态DCDN/边缘安全ESA",
+    "省级区域封禁需WAF/ESA;参考官方产品对比文档"
+   ],
+   "anchor": ""
+  },
+  {
+   "id": "filing-responsibility",
+   "when": {
+    "question": "备案|阻断|403",
+    "fact": "probe_beian_origin"
+   },
+   "verdict": "probable",
+   "cause": "源站直测亦返回备案拦截→源站自身合规拦截,非CDN备案接入",
+   "actions": [
+    "源站侧整改合规/备案",
+    "CDN侧无需变更"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "filing-cdn-access",
+   "when": {
+    "question": "备案|阻断|403",
+    "fact": "probe_beian_cdn"
+   },
+   "verdict": "probable",
+   "cause": "节点返回备案拦截而源站直测正常→CDN备案接入/加速区域问题",
+   "actions": [
+    "完成备案接入阿里云+加速区域含中国内地",
+    "接入后恢复访问"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+  },
+  {
+   "id": "consult-ip-block",
+   "type": "consult",
+   "when": {
+    "question": "IP封禁|封禁IP|SetCdnFullDomainsBlockIP|海量IP|拉黑|黑名单IP"
+   },
+   "verdict": "confirmed",
+   "cause": "IP封禁:SetCdnFullDomainsBlockIP账号级全域名生效;海量IP封禁为付费政企能力",
+   "actions": [
+    "控制台→访问控制→IP黑/白名单",
+    "账号级SetCdnFullDomainsBlockIP全域名生效;海量IP需政企付费"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+  },
+  {
+   "id": "invalid-record-clarify",
+   "type": "consult",
+   "when": {
+    "question": "来电咨询\\[新\\]|通话结束|来电时间"
+   },
+   "verdict": "unverified",
+   "cause": "仅电话记录占位,无真实问题内容",
+   "actions": [
+    "请补充:加速域名/URL+现象+开始时间(一项即可)",
+    "无真实问题内容不猜根因"
+   ],
+   "anchor": ""
+  },
+  {
+   "id": "usage-cap-offline",
+   "when": {
+    "fact": "cap_offline"
+   },
+   "verdict": "probable",
+   "cause": "域名状态实测offline且存在用量封顶迹象，可能因封顶阈值触发自动下线",
+   "actions": [
+    "控制台→域名管理→用量封顶核对阈值",
+    "调整/解除封顶后观察状态恢复"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits",
+   "clarify": "请确认是否配置过用量封顶"
+  },
+  {
+   "id": "domain-not-in-account",
+   "when": {
+    "fact": "domain_not_found"
+   },
+   "verdict": "unverified",
+   "cause": "当前账号未找到该加速域名，未核查到配置。",
+   "actions": [
+    "确认域名归属账号(资源包/配置/配额按账号生效)",
+    "跨账号不共用;提供本账号域名再核查"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name",
+   "clarify": "请确认域名所属账号，或提供当前账号下的加速域名"
+  },
+  {
+   "id": "domain-read-error",
+   "when": {
+    "fact": "domain_read_error"
+   },
+   "verdict": "unverified",
+   "cause": "域名只读核查失败（非NotFound：权限/网络/限流），域名状态未知，不下结论",
+   "actions": [
+    "稍后重试;权限问题授RAM CDN只读",
+    "凭证终端自配,本技能不索取AK"
+   ],
+   "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+  }
+ ]
+}

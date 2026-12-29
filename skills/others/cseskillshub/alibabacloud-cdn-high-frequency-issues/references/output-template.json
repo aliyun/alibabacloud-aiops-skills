@@ -1,0 +1,12 @@
+{
+  "schema": "cdn-output-template/1",
+  "sections": [
+    {"key": "result", "title": "诊断结果", "line": "{headline}"},
+    {"key": "checked", "title": "已核查内容", "line": "{checked}"},
+    {"key": "chain", "title": "诊断链路", "line": "{chain}"},
+    {"key": "reason", "title": "原因解释", "line": "{reason}"},
+    {"key": "limits", "title": "限制说明", "line": "{limits}"},
+    {"key": "next_step", "title": "下一步", "line": "{next_step}"},
+    {"key": "details", "title": "诊断详情", "line": "{details}"}
+  ]
+}

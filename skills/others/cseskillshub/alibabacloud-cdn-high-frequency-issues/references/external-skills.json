@@ -1,0 +1,31 @@
+{
+  "schema": "cdn-external-skills/1",
+  "download_url_template": "https://skills.aliyun.com/api/public/skills/{slug}/download",
+  "allowed_hosts": ["skills.aliyun.com"],
+  "skills": [
+    {
+      "slug": "alibabacloud-cdn-refresh-preload",
+      "title": "CDN 刷新预热专项诊断",
+      "version": "reviewed-unpinned",
+      "mode": "read-only",
+      "capabilities": ["refresh", "preload"],
+      "why": "当前技能对刷新/预热失败的诊断能力不完整，需要只读专项技能核验刷新/预热任务记录与边缘缓存状态。",
+      "download": {"method": "platform"},
+      "install": {"policy": "portal_instruction", "requires_restart": true},
+      "integrity": null,
+      "status": "approved"
+    },
+    {
+      "slug": "alibabacloud-cdn-traffic-anomaly",
+      "title": "CDN 流量异常专项诊断",
+      "version": "reviewed-unpinned",
+      "mode": "read-only",
+      "capabilities": ["traffic-anomaly"],
+      "why": "当前技能对流量异常/盗刷的定位能力不完整，需要只读专项技能分析流量与访问日志以定位异常来源。",
+      "download": {"method": "platform"},
+      "install": {"policy": "portal_instruction", "requires_restart": true},
+      "integrity": null,
+      "status": "approved"
+    }
+  ]
+}

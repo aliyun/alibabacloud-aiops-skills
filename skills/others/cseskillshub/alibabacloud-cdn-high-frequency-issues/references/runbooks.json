@@ -1,0 +1,1123 @@
+{
+ "schema": "cdn-runbooks/1",
+ "runbooks": {
+  "证书部署失败": {
+   "verify": [
+    "从原报错网络重试同一 HTTPS 地址，确认主机名、有效期及证书链均匹配。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "cert_off": true
+     },
+     "verdict": "confirmed",
+     "cause": "当前域名在 CDN 侧的证书状态为关闭，尚未部署。",
+     "actions": [
+      "请您进入 CDN 控制台「域名管理 > HTTPS 配置」，上传或选择覆盖该域名的证书并开启。",
+      "在证书服务上传证书后，仍需在 CDN 侧完成部署才会生效。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "单凭 HTTPS 报错不能判定证书部署失败。",
+    "actions": [
+     "核对失败 URL 的实际主机名、错误提示以及客户端收到的证书，再与 CDN 上绑定的证书及有效期比对。",
+     "只在特定地区失败时，对照该地区是否实际经过 CDN 和出示的证书；不要用源站证书替代边缘证据。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+   }
+  },
+  "证书过期续期": {
+   "verify": [
+    "重新查询确认新证书生效。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "证书到期或续期后，需在 CDN 侧重新部署才会生效。",
+     "actions": [
+      "在证书服务续期或申请覆盖该域名的证书。",
+      "在 CDN 侧切换为新证书，并重新查询确认生效。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "您咨询的是证书续期问题；证书续期后需在 CDN 侧重新部署才会生效。",
+    "actions": [
+     "在证书服务续期后，于 CDN 侧切换新证书并重新查询确认生效。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+   }
+  },
+  "源站不可达5xx": {
+   "verify": [
+    "绕过 CDN 直接访问源站测试，确认访问恢复正常。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "probe": "origin"
+     },
+     "verdict": "probable",
+     "cause": "节点访问正常而绕过 CDN 直接访问源站失败，问题环节在源站。",
+     "actions": [
+      "检查源站安全组、监听端口与服务运行状态。",
+      "在源站防火墙或安全组放行 CDN 回源 IP 段。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    },
+    {
+     "when": {
+      "probe": "cdn"
+     },
+     "verdict": "probable",
+     "cause": "绕过 CDN 直接访问源站正常而节点访问异常，问题环节在 CDN 侧。",
+     "actions": [
+      "通过控制台支持入口提交节点 IP、响应头 EagleID 与发生时间，以便进一步核实。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "回源 5xx 还需区分问题出在源站还是 CDN，请按下方步骤核对。",
+    "actions": [
+     "绑定源站 IP 绕过 CDN 直接访问源站测试，以区分问题出在源站还是 CDN。",
+     "检查源站回源 IP 白名单是否放行 CDN 回源 IP 段。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "回源IP白名单": {
+   "verify": [
+    "源站放行后绕过 CDN 直接访问源站测试确认。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "源站拦截了 CDN 回源 IP，导致回源失败。",
+     "actions": [
+      "在源站安全组或防火墙放行 CDN 回源 IP 段。",
+      "核对回源协议、端口与回源 HOST 配置。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题指向源站对 CDN 回源 IP 的放行配置，请按下方步骤核对。",
+    "actions": [
+     "在源站放行 CDN 回源 IP 段后，绕过 CDN 直接访问源站测试确认。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "封顶阈值下线": {
+   "verify": [
+    "解封后确认域名状态为运行中，并复测访问。",
+    "核对触发时段账单，延迟期间消耗仍计费。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "用量封顶任一模式触发即自动下线域名；监控约有 10 分钟延迟，延迟期间消耗正常计费。",
+     "actions": [
+      "核对域名是否触发带宽、流量或 HTTPS 请求数封顶：在控制台用量封顶页面查看阈值与触发时段；监控约有 10 分钟延迟，可能看不到瞬时尖峰。",
+      "带宽封顶按统计周期内带宽是否超阈值判定（速率而非累计）；流量封顶按每 5 分钟、每小时、当天或当月累计判定。",
+      "解封时间可选5 分钟、1 小时、1 天、1 个月或永不解封，到时自动上线；需提前恢复或永不解封时请在域名管理手动启用；同时排除欠费与备案失效。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-usage-cap"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "probable",
+    "cause": "用量封顶任一模式触发即自动下线域名；监控约有 10 分钟延迟，延迟期间消耗正常计费。",
+    "actions": [
+     "核对域名是否触发带宽、流量或 HTTPS 请求数封顶：在控制台用量封顶页面查看阈值与触发时段；监控约有 10 分钟延迟，可能看不到瞬时尖峰。",
+     "带宽封顶按统计周期内带宽是否超阈值判定（速率而非累计）；流量封顶按每 5 分钟、每小时、当天或当月累计判定。",
+     "解封时间可选5 分钟、1 小时、1 天、1 个月或永不解封，到时自动上线；需提前恢复或永不解封时请在域名管理手动启用；同时排除欠费与备案失效。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-usage-cap"
+   }
+  },
+  "解析CNAME未生效": {
+   "verify": [
+    "用 dig 确认 CNAME 解析生效。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "CNAME 解析尚未生效，或未切换到 CDN 分配值。",
+     "actions": [
+      "在云解析添加 CNAME 记录，指向 CDN 分配的 CNAME 值。",
+      "用 dig 验证 CNAME 生效，并排除同名 A 记录冲突。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题属于 CNAME 解析配置范畴，请按下方步骤核对。",
+    "actions": [
+     "在云解析添加 CNAME 指向 CDN 分配值，并用 dig 验证生效。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "缓存命中率慢": {
+   "verify": [
+    "确认缓存命中率回升。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "bps_above": true
+     },
+     "verdict": "probable",
+     "cause": "带宽峰值超过报备阈值，需复核是否触发限流。",
+     "actions": [
+      "确认复测用的是 CDN 加速域名 URL，而不是源站或 OSS 直连地址；两者混用会把源站耗时误判为 CDN 问题。",
+      "核对是否已提交突发带宽报备。",
+      "检查用量封顶与限流配置。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "尚未确认访问延迟来自客户端、边缘缓存还是回源链路。",
+    "actions": [
+     "确认复测用的是 CDN 加速域名 URL，而不是源站或 OSS 直连地址；两者混用会把源站耗时误判为 CDN 问题。",
+     "请提供一个出现延迟的 URL；先比较节点响应头的命中状态，再结合相同时间窗口的回源耗时定位。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "抵扣范围": {
+   "verify": [
+    "在账单中核对抵扣明细。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "资源包抵扣按类型、地域与计费项的矩阵规则判定。",
+     "actions": [
+      "中国内地资源包仅抵扣中国内地用量；海外用量需购买一口价资源包。",
+      "静态 HTTPS 请求数需单独的请求数资源包抵扣。",
+      "按峰值带宽计费的费用不在流量包抵扣范围内。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "资源包抵扣范围按类型、地域与计费项的矩阵规则判定。",
+    "actions": [
+     "核对资源包类型、地域与计费项是否匹配。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "产品选型ESA": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "CDN 适合静态加速，DCDN 支持动态与静态加速，ESA 提供边缘安全与加速；省级区域封禁需 WAF 或 ESA。",
+     "actions": [
+      "按业务的静态、动态或安全需求选择对应产品。",
+      "参考官方产品对比文档；非 CDN 能力请转对应产品处理。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "CDN 适合静态加速，DCDN 支持动态与静态加速，ESA 提供边缘安全与加速。",
+    "actions": [
+     "按业务选型：静态加速选 CDN，动态与静态选 DCDN，边缘安全选 ESA。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "日志监控API": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "离线日志约 8 小时延迟、仅保留 31 天；实时日志需投递到日志服务；运营报表次日生成且需提前开启；真实客户端 IP 取 ali-cdn-real-ip 或 X-Forwarded-For 请求头。",
+     "actions": [
+      "请您进入控制台「日志管理」，按需开启离线日志或实时日志。",
+      "运营报表需提前开启；真实客户端 IP 按源站类型从对应请求头获取。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/download-logs"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "离线日志、实时日志与运营报表的生成时效和保留期各不相同。",
+    "actions": [
+     "离线日志约 8 小时延迟、保留 31 天；实时日志投递到日志服务；运营报表次日生成。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/download-logs"
+   }
+  },
+  "URL鉴权签名": {
+   "verify": [
+    "复测确认签名 URL 可正常访问。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "URL 鉴权需按鉴权类型生成带签名的 URL，并处理有效期与重签。",
+     "actions": [
+      "请您进入控制台「访问控制 > URL 鉴权」，核对鉴权类型与密钥配置。",
+      "在应用侧按官方签名逻辑生成签名 URL，并处理有效期与重签。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "URL 鉴权需按鉴权类型生成带签名的 URL，并处理有效期与重签。",
+    "actions": [
+     "按官方签名逻辑生成签名 URL，处理有效期与重签。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "Referer防盗链": {
+   "verify": [
+    "复测确认白名单内来源可正常访问。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "Referer 白名单或允许空 Referer 的配置可能导致拦截或误放。",
+     "actions": [
+      "核对 Referer 白名单与允许空 Referer 开关是否符合业务预期。",
+      "调整误伤正常来源的白名单条目。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题指向 Referer 防盗链配置，请按下方步骤核对。",
+    "actions": [
+     "核对 Referer 白名单与允许空 Referer 配置。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "IPACL区域封禁": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "IP 黑白名单分账号级与域名级；区域封禁为国家或大区粒度；省级封禁需 WAF 或 ESA。",
+     "actions": [
+      "请您进入控制台「访问控制 > IP 黑白名单」配置。",
+      "省级粒度封禁请使用 WAF 3.0 或 ESA 的区域封禁能力。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "IP 黑白名单分账号级与域名级；区域封禁为国家或大区粒度，省级需 WAF 或 ESA。",
+    "actions": [
+     "核对 IP 黑白名单级别与区域封禁粒度；省级封禁使用 WAF。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "配额提额": {
+   "verify": [
+    "配额中心审批通过后重新查询确认配额生效。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "每日 URL 刷新与预热条数可在配额中心申请提额；接口调用频次与单次上限为平台固定值，无法按单个账号调整。",
+     "actions": [
+      "请您进入配额中心，选择 CDN，申请提高每日刷新或预热条数。",
+      "接口调用频次为平台固定值，无法按单个账号调整。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "每日 URL 刷新与预热条数可在配额中心申请提额；接口调用频次与单次上限为平台固定值。",
+    "actions": [
+     "每日条数可在配额中心提额；接口调用频次为平台固定值。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "商务转交": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "商务、合同、催办与优惠类诉求不属于 CDN 技术排查，需通过商务或客户经理渠道处理。",
+     "actions": [
+      "通过人工客服或客户经理渠道反馈，附上联系方式、已核实的情况与所需材料，并约定回复时限。",
+      "反馈时附上已核实的情况与所需材料。"
+     ],
+     "anchor": ""
+    }
+   ],
+   "default": {
+    "verdict": "guide-only",
+    "cause": "商务、合同、催办与优惠类诉求不属于 CDN 技术排查，需通过商务或客户经理渠道处理。",
+    "actions": [
+     "转商务或客户经理渠道，附上联系方式并约定回复时限。"
+    ],
+    "anchor": ""
+   }
+  },
+  "控制台入口": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "按钮灰色或找不到入口，多为配置未生效或权限不足。",
+     "actions": [
+      "等待配置生效后重试，并核对 RAM 权限是否覆盖该功能。",
+      "请您进入控制台「域名管理」，按对应功能页路径操作。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "按钮灰色或找不到入口，多为配置未生效或权限不足。",
+    "actions": [
+     "等待配置生效、核对 RAM 权限，并按正确功能页路径操作。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "备案接入拦截": {
+   "verify": [
+    "备案接入完成后复测确认访问恢复。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "fact": "probe_beian_origin"
+     },
+     "verdict": "probable",
+     "cause": "绕过 CDN 直接访问源站也被拦截，说明是源站自身合规拦截。",
+     "actions": [
+      "在源站侧完成合规整改与备案接入。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    },
+    {
+     "when": {},
+     "verdict": "unverified",
+     "cause": "仅凭拦截现象不能确认是哪一层返回了页面。",
+     "actions": [
+      "比较同一 URL 的节点和源站响应，并核对加速区域及备案接入状态。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "仅凭拦截现象不能确认是哪一层返回了页面。",
+    "actions": [
+     "比较同一 URL 的节点和源站响应，并核对加速区域及备案接入状态。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "通用访问待探针": {
+   "verify": [
+    "复测确认访问恢复正常。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "probe": "origin"
+     },
+     "verdict": "probable",
+     "cause": "绕过 CDN 直接访问源站失败而节点正常，问题环节在源站。",
+     "actions": [
+      "检查源站安全组、监听端口与服务状态，并放行 CDN 回源 IP 段。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    },
+    {
+     "when": {
+      "probe": "cdn"
+     },
+     "verdict": "probable",
+     "cause": "源站正常而节点异常，问题环节在 CDN 侧。",
+     "actions": [
+      "通过控制台支持入口提交节点 IP 与响应头 EagleID，以便进一步核实。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    },
+    {
+     "when": {
+      "tls_fail": true
+     },
+     "verdict": "probable",
+     "cause": "TLS 握手失败，指向证书未部署或不匹配。",
+     "actions": [
+      "在 CDN 侧部署覆盖该域名的证书，并确认 SNI 配置。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "目前还无法确认访问异常的具体环节，需要进一步核对。",
+    "actions": [
+     "提供完整加速域名或 URL、状态码与发生时间，以便继续核查。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "证书SAN不匹配": {
+   "verify": [
+    "确认新证书 SAN 包含加速域名，并重新查询确认部署生效。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "证书 SAN 不包含加速域名，导致部署或访问失败。",
+     "actions": [
+      "在证书服务核对证书的 SAN 域名列表。",
+      "重新上传或申请覆盖该域名（含泛域名）的证书，并在 CDN 侧部署。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题指向证书 SAN 域名与加速域名不匹配，请按下方步骤核对。",
+    "actions": [
+     "核对 SAN 列表，重新签发覆盖该域名的证书并在 CDN 侧部署。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+   }
+  },
+  "TLS链SNI": {
+   "verify": [
+    "复测确认 TLS 握手成功。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "tls_fail": true
+     },
+     "verdict": "probable",
+     "cause": "TLS 握手失败，指向证书链不全、SNI 配置或证书未部署。",
+     "actions": [
+      "补全证书链，确认 SNI 配置，并在 CDN 侧部署证书。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "还没有目标连接的证书或握手证据，不能认定 TLS 故障。",
+    "actions": [
+     "从报错客户端记录实际握手错误、访问主机名和时间，再与边缘证书部署情况核对。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+   }
+  },
+  "域名占用归属": {
+   "verify": [
+    "确认域名归属验证通过。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "域名被其他账号占用，或归属尚未验证。",
+     "actions": [
+      "按控制台提示完成归属验证、原账号解绑与迁入流程。",
+      "完成 TXT 验证后确认域名迁入。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题指向域名被其他账号占用或归属未验证，请按下方步骤核对。",
+    "actions": [
+     "完成归属验证与原账号解绑。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "TXT验证": {
+   "verify": [
+    "确认 TXT 记录生效且归属验证通过。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "TXT 验证记录被误删或尚未生效。",
+     "actions": [
+      "按控制台提示修正 TXT 记录（主机记录为 verification，记录值为 verify_ 前缀的验证值）。",
+      "用 dig 确认解析生效后重新发起验证。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题指向 TXT 验证记录误删或未生效，请按下方步骤核对。",
+    "actions": [
+     "修正 TXT 记录，用 dig 确认生效后重新验证。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "回源协议端口Host": {
+   "verify": [
+    "用相同 URL 复测回源是否成功，并重新查询回源协议与端口配置确认生效。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "回源协议功能默认关闭时以源站端口推断协议：443 端口走 HTTPS，80 或其他端口走 HTTP。",
+     "actions": [
+      "先确认是否开启回源协议功能：未开启时端口 34075 等非 443 端口按 HTTP 回源；开启后则按指定的 HTTP、HTTPS 或跟随协议执行。",
+      "若源站该端口实际提供 HTTPS，需在回源协议中显式指定 HTTPS 并配置对应自定义端口，否则会按 HTTP 回源导致失败。",
+      "核对回源 HOST与源站监听端口、安全组放行；修改配置属基础可逆操作，修改后必须重新查询确认并复测。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-the-origin-protocol-policy"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "probable",
+    "cause": "回源协议功能默认关闭时以源站端口推断协议：443 端口走 HTTPS，80 或其他端口走 HTTP。",
+    "actions": [
+     "先确认是否开启回源协议功能：未开启时端口 34075 等非 443 端口按 HTTP 回源；开启后则按指定的 HTTP、HTTPS 或跟随协议执行。",
+     "若源站该端口实际提供 HTTPS，需在回源协议中显式指定 HTTPS 并配置对应自定义端口，否则会按 HTTP 回源导致失败。",
+     "核对回源 HOST与源站监听端口、安全组放行；修改配置属基础可逆操作，修改后必须重新查询确认并复测。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-the-origin-protocol-policy"
+   }
+  },
+  "未抵扣延迟": {
+   "verify": [
+    "在后续账期核对抵扣明细。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "unverified",
+     "cause": "尚未确认未抵扣的原因；先核对生效时间、计费项和抵扣明细。",
+     "actions": [
+      "比较用量发生时间和包生效时间，再核对地域、计费项与余额。",
+      "如已匹配而仍未抵扣，请在账单明细核对实际抵扣记录。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "verdict": "unverified",
+    "cause": "尚未确认未抵扣的原因；先核对生效时间、计费项和抵扣明细。",
+    "actions": [
+     "比较用量发生时间和包生效时间，再核对地域、计费项与余额。",
+     "如已匹配而仍未抵扣，请在账单明细核对实际抵扣记录。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "账单异常": {
+   "verify": [
+    "按地域与计费项聚合核对账单。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "confirmed",
+     "cause": "账单按地域与计费项聚合；下行流量、静态 HTTPS 请求数与峰值带宽为不同计费项。",
+     "actions": [
+      "请您进入费用中心，按地域与计费项聚合查看账单。",
+      "核对资源包抵扣范围与计费项。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "verdict": "confirmed",
+    "cause": "账单按地域与计费项聚合；下行流量、静态 HTTPS 请求数与峰值带宽为不同计费项。",
+    "actions": [
+     "按地域与计费项聚合核对账单。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "退订退款": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "退订不可逆，需要您自行操作；已使用的资源包请选择非全额退订（退款金额为实付减去已消耗）。",
+     "actions": [
+      "请您进入「费用与成本 > 资源退订」，选择退订类型。",
+      "未使用且在购买 30 天内或生效前可全额退订；退订不可逆，需要您自行操作。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "verdict": "guide-only",
+    "cause": "退订不可逆，需要您自行操作；已使用的资源包请选择非全额退订（退款金额为实付减去已消耗）。",
+    "actions": [
+     "核对非全额与全额退订的适用口径，并按资源退订路径操作。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "跨境区域慢": {
+   "verify": [],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "跨境或跨区域访问慢与链路距离相关，属链路预期；请核对加速区域与用户地域是否匹配。",
+     "actions": [
+      "核对加速区域与用户地域是否匹配，并对跨境访问时延建立合理预期。",
+      "可评估全球加速 GA 或 ESA 的跨境优化能力。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "跨境或跨区域访问慢与链路距离相关；请核对加速区域与用户地域是否匹配。",
+    "actions": [
+     "核对区域匹配、建立合理时延预期，并评估 GA 或 ESA 跨境优化。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "预热带宽限流": {
+   "verify": [
+    "核对带宽峰值与突发报备情况。"
+   ],
+   "branches": [
+    {
+     "when": {
+      "bps_above": true
+     },
+     "verdict": "probable",
+     "cause": "带宽峰值超过报备阈值，需复核限流与报备情况。",
+     "actions": [
+      "核对是否已提交突发带宽报备（超过 10Gbps 时）。",
+      "检查用量封顶与限流配置。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    },
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "访问慢可能与预热不足、Range 回源或命中率相关。",
+     "actions": [
+      "对大文件提交预热，并核对 Range 回源与 206 响应配置。",
+      "核对缓存命中率、忽略参数与缓存 Key 配置。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+    }
+   ],
+   "default": {
+    "verdict": "probable",
+    "cause": "该问题可能与预热不足、带宽峰值或限流相关，请按下方步骤核对。",
+    "actions": [
+     "提交预热、核对 Range 回源，并确认峰值带宽报备。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/support/faq"
+   }
+  },
+  "离线日志缺段": {
+   "verify": [
+    "对同一域名相邻小时段下载比对，确认缺段是否连续。",
+    "已超延迟窗口且仍在 30 天内仍缺段时，记录域名与缺失小时区间后按日志缺失升级核查。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "离线日志按小时生成且存在延迟，缺段先区分延迟窗口、下载保留期与小时区间。",
+     "actions": [
+      "离线日志按小时颗粒度生成，文件延迟通常在 24 小时之内、也可能超过 24 小时；先确认所查时段是否仍在延迟窗口内。",
+      "在「日志管理 > 离线日志 > 日志下载」页签按日期下载，文件名为加速域名_年_月_日_开始时间_结束时间.gz，按起止小时核对缺失区间是否连续。",
+      "默认只支持下载 30 天内日志；需要更低延迟改用实时日志，超过 30 天需已转存 OSS。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/download-logs"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "probable",
+    "cause": "离线日志按小时生成且存在延迟，缺段先区分延迟窗口、下载保留期与小时区间。",
+    "actions": [
+     "离线日志按小时颗粒度生成，文件延迟通常在 24 小时之内、也可能超过 24 小时；先确认所查时段是否仍在延迟窗口内。",
+     "在「日志管理 > 离线日志 > 日志下载」页签按日期下载，文件名为加速域名_年_月_日_开始时间_结束时间.gz，按起止小时核对缺失区间是否连续。",
+     "默认只支持下载 30 天内日志；需要更低延迟改用实时日志，超过 30 天需已转存 OSS。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/download-logs"
+   }
+  },
+  "用量明细与资源分布": {
+   "verify": [
+    "用同一时段、同一域名、同一地域口径把用量明细或日志合计与账单对照。",
+    "确认所查时段在离线日志 30 天可下载范围内。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "按资源查看用量需用用量查询的明细导出或离线日志，账单只给计费项汇总。",
+     "actions": [
+      "在 CDN 用量查询按域名与时段查询用量，用量汇总或汇总导出看整体，明细导出获取更细数据。",
+      "需要逐次访问明细时下载对应时段离线日志，按 URL 聚合统计流量。",
+      "账单明细反映计费项与地域汇总，定位到具体资源需用量明细或离线日志。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/resource-usage"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "按资源查看用量需用用量查询的明细导出或离线日志，账单只给计费项汇总。",
+    "actions": [
+     "在 CDN 用量查询按域名与时段查询用量，用量汇总或汇总导出看整体，明细导出获取更细数据。",
+     "需要逐次访问明细时下载对应时段离线日志，按 URL 聚合统计流量。",
+     "账单明细反映计费项与地域汇总，定位到具体资源需用量明细或离线日志。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/resource-usage"
+   }
+  },
+  "DCDN控制台入口": {
+   "verify": [
+    "在对应产品控制台确认域名列表与报表页可正常打开。",
+    "核对当前账号 RAM 权限是否覆盖该产品。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "全站加速 DCDN 与 CDN 是不同控制台入口，CDN 路径下看不到 DCDN 域名管理与统计。",
+     "actions": [
+      "改用全站加速 DCDN 控制台的域名管理入口查看该域名。",
+      "统计报表在 DCDN 控制台对应报表页查看；确认报表功能处于开启状态且账号有权限。",
+      "若入口存在但页面空白或按钮灰色，核对 RAM 权限与配置生效状态。"
+     ],
+     "anchor": "https://dcdn.console.aliyun.com/#/domain/list"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "probable",
+    "cause": "全站加速 DCDN 与 CDN 是不同控制台入口，CDN 路径下看不到 DCDN 域名管理与统计。",
+    "actions": [
+     "改用全站加速 DCDN 控制台的域名管理入口查看该域名。",
+     "统计报表在 DCDN 控制台对应报表页查看；确认报表功能处于开启状态且账号有权限。",
+     "若入口存在但页面空白或按钮灰色，核对 RAM 权限与配置生效状态。"
+    ],
+    "anchor": "https://dcdn.console.aliyun.com/#/domain/list"
+   }
+  },
+  "加速区域与覆盖范围": {
+   "verify": [
+    "以控制台该域名加速区域字段为准，核对是否覆盖目标用户所在地域。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "加速范围由添加域名时选择的加速区域决定，不是默认全球。",
+     "actions": [
+      "在 CDN 控制台「域名管理 > 基本信息」查看该域名加速区域（中国内地、全球或全球（不含中国内地））。",
+      "中国内地或全球加速要求域名已办理 ICP 备案；未备案只能选择不含中国内地的区域。",
+      "多个域名可分别设置不同加速区域，请按域名逐一确认。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "加速范围由添加域名时选择的加速区域决定，不是默认全球。",
+    "actions": [
+     "在 CDN 控制台「域名管理 > 基本信息」查看该域名加速区域（中国内地、全球或全球（不含中国内地））。",
+     "中国内地或全球加速要求域名已办理 ICP 备案；未备案只能选择不含中国内地的区域。",
+     "多个域名可分别设置不同加速区域，请按域名逐一确认。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "访问控制能力咨询": {
+   "verify": [
+    "配置后用目标地域或来源 IP 实际测试访问结果，确认命中预期规则。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "CDN 区域封禁为国家或大区级粒度，频率维度与省市级粒度不在其能力范围。",
+     "actions": [
+      "CDN 区域封禁支持国家或大区粒度黑白名单，请在「域名管理 > 访问控制」配置。",
+      "需要省级或市级粒度时，按官方说明需WAF3.0或ESA的区域封禁能力。",
+      "按 IP 访问频率限制属防护类能力，需核对 WAF 或 ESA 对应功能文档；CDN 区域封禁不提供频率维度。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-a-region-blacklist-or-whitelist"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "CDN 区域封禁为国家或大区级粒度，频率维度与省市级粒度不在其能力范围。",
+    "actions": [
+     "CDN 区域封禁支持国家或大区粒度黑白名单，请在「域名管理 > 访问控制」配置。",
+     "需要省级或市级粒度时，按官方说明需WAF3.0或ESA的区域封禁能力。",
+     "按 IP 访问频率限制属防护类能力，需核对 WAF 或 ESA 对应功能文档；CDN 区域封禁不提供频率维度。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-a-region-blacklist-or-whitelist"
+   }
+  },
+  "协议能力与分协议加速": {
+   "verify": [
+    "分别用 http:// 与 https:// 访问同一 URL，核对是否按预期生效。",
+    "在 HTTPS 配置页确认证书状态与开关。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "HTTP 随域名接入生效，HTTPS 需在 CDN 侧部署证书后生效，两者可分别控制。",
+     "actions": [
+      "只走 HTTP：完成域名接入与 CNAME 即可，不在 CDN 侧部署或开启 HTTPS 证书。",
+      "需要HTTPS：域名管理 > HTTPS 配置选择或上传证书并保存；证书服务上传后仍需在 CDN 侧部署或切换。",
+      "证书部署后节点生效有延迟，需等待并复验。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "HTTP 随域名接入生效，HTTPS 需在 CDN 侧部署证书后生效，两者可分别控制。",
+    "actions": [
+     "只走 HTTP：完成域名接入与 CNAME 即可，不在 CDN 侧部署或开启 HTTPS 证书。",
+     "需要HTTPS：域名管理 > HTTPS 配置选择或上传证书并保存；证书服务上传后仍需在 CDN 侧部署或切换。",
+     "证书部署后节点生效有延迟，需等待并复验。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate"
+   }
+  },
+  "资源包抵扣范围与余额": {
+   "verify": [
+    "用同一账期按计费项核对哪一项在扣费，再判断是否属于资源包抵扣范围。",
+    "确认资源包地域与用量地域一致、计费方式为按流量。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "CDN 流量包只抵扣 CDN 侧下行流量，OSS 存储、OSS 下行与 OSS 回源流量不在抵扣范围，余额仍扣减时需按产品与计费项拆分。",
+     "actions": [
+      "在费用中心账单明细按产品与计费项拆分：区分CDN 下行流量、OSS 存储、OSS 外网流出与 CDN 回源流出流量。",
+      "源站类型必须设为 OSS 域名，OSS 才会把来自 CDN 的回源识别为 CDN 回源流出流量并享受优惠；误设为源站域名会按普通外网流出计费。",
+      "若 OSS 为私有读，请开启 OSS 私有 Bucket 回源，避免匿名直接请求 OSS 产生 OSS 下行费用。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "CDN 流量包只抵扣 CDN 侧下行流量，OSS 存储、OSS 下行与 OSS 回源流量不在抵扣范围，余额仍扣减时需按产品与计费项拆分。",
+    "actions": [
+     "在费用中心账单明细按产品与计费项拆分：区分CDN 下行流量、OSS 存储、OSS 外网流出与 CDN 回源流出流量。",
+     "源站类型必须设为 OSS 域名，OSS 才会把来自 CDN 的回源识别为 CDN 回源流出流量并享受优惠；误设为源站域名会按普通外网流出计费。",
+     "若 OSS 为私有读，请开启 OSS 私有 Bucket 回源，避免匿名直接请求 OSS 产生 OSS 下行费用。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+   }
+  },
+  "资源包到期与退订": {
+   "verify": [
+    "退订前核对实例、退订金额与不可恢复风险。",
+    "新购后在资源包管理确认有效期与剩余容量，并核对后续账单是否开始抵扣。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "资源包不支持延期或续费，未用完容量到期自动清零；同类型有效期内重购剩余容量自动叠加。",
+     "actions": [
+      "到期剩余容量需退订时，请通过费用与成本的自助退订入口，按订单 ID 或实例 ID 筛选发起；已使用选非全额退订，退款金额为实付减去已消耗。",
+      "不支持延期或结转到下一年；如需继续使用，请在到期前新购同类型资源包，或设置资源包自动复购。",
+      "重新购买同类型且在有效期内的资源包，剩余容量自动叠加；抵扣顺序为单地域资源包优先于多地域资源包，同地域按先到期先抵扣。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "资源包不支持延期或续费，未用完容量到期自动清零；同类型有效期内重购剩余容量自动叠加。",
+    "actions": [
+     "到期剩余容量需退订时，请通过费用与成本的自助退订入口，按订单 ID 或实例 ID 筛选发起；已使用选非全额退订，退款金额为实付减去已消耗。",
+     "不支持延期或结转到下一年；如需继续使用，请在到期前新购同类型资源包，或设置资源包自动复购。",
+     "重新购买同类型且在有效期内的资源包，剩余容量自动叠加；抵扣顺序为单地域资源包优先于多地域资源包，同地域按先到期先抵扣。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   }
+  },
+  "业务类型变更": {
+   "verify": [
+    "重新添加后核对业务类型与源站配置，并配置 CNAME 后复测访问。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "加速域名的业务类型在添加时选定，配置后不可修改。",
+     "actions": [
+      "官方明确业务类型在配置后不可修改；如需变更，需删除当前加速域名配置后重新添加并选择正确业务类型。",
+      "删除后重新添加会中断该域名加速，属不可逆操作，需要您自行操作；重新添加前请备份源站、缓存与访问控制配置。",
+      "业务类型影响创建时推荐的缓存等配置；若选择ESA 边缘安全加速，需按界面提示前往全站加速控制台添加域名。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "加速域名的业务类型在添加时选定，配置后不可修改。",
+    "actions": [
+     "官方明确业务类型在配置后不可修改；如需变更，需删除当前加速域名配置后重新添加并选择正确业务类型。",
+     "删除后重新添加会中断该域名加速，属不可逆操作，需要您自行操作；重新添加前请备份源站、缓存与访问控制配置。",
+     "业务类型影响创建时推荐的缓存等配置；若选择ESA 边缘安全加速，需按界面提示前往全站加速控制台添加域名。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "上传链路波动": {
+   "verify": [
+    "用同一文件、同一网络分别经 CDN 与直连源站上传各若干次，比较成功率与耗时。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "probable",
+     "cause": "CDN 支持上传但有单文件 300MB 限制，上传波动需先区分 CDN 链路与源站侧。",
+     "actions": [
+      "官方限制：经 CDN 向源站上传单文件不超过 300MB；CDN支持GET、PUT、POST、HEAD、OPTIONS，DELETE 与 PATCH 方法需 ESA。",
+      "先确认上传是否超过 300MB 或使用了不支持的请求方法；再对比直连源站或 OSS 上传与经 CDN 上传的表现，区分问题出在源站还是 CDN。",
+      "若上传目标为 OSS，可直连 OSS 上传以排除 CDN 链路；不能据此认定波动已解决，需同条件复测。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "probable",
+    "cause": "CDN 支持上传但有单文件 300MB 限制，上传波动需先区分 CDN 链路与源站侧。",
+    "actions": [
+     "官方限制：经 CDN 向源站上传单文件不超过 300MB；CDN支持GET、PUT、POST、HEAD、OPTIONS，DELETE 与 PATCH 方法需 ESA。",
+     "先确认上传是否超过 300MB 或使用了不支持的请求方法；再对比直连源站或 OSS 上传与经 CDN 上传的表现，区分问题出在源站还是 CDN。",
+     "若上传目标为 OSS，可直连 OSS 上传以排除 CDN 链路；不能据此认定波动已解决，需同条件复测。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/product-overview/limits"
+   }
+  },
+  "境外访问与源站选型": {
+   "verify": [
+    "按目标地域实际测试访问耗时，并核对域名加速区域是否覆盖该地域。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "境外用户访问境内源站的静态内容，按加速区域与回源方案选型，不是单一开关。",
+     "actions": [
+      "先确认内容是否为静态、目标国家或地区、文件大小与并发量，再区分 CDN 加速、OSS 传输加速与全球加速的适用场景。",
+      "静态文件可存放于 OSS 并以 CDN 回源 OSS，由 CDN 缓存到境外节点；加速区域需覆盖目标用户地域。",
+      "加速区域三档：仅中国内地（海外流量调度至华东电信节点）、全球、全球（不含中国内地）；含中国内地的区域要求域名已办理 ICP 备案。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "境外用户访问境内源站的静态内容，按加速区域与回源方案选型，不是单一开关。",
+    "actions": [
+     "先确认内容是否为静态、目标国家或地区、文件大小与并发量，再区分 CDN 加速、OSS 传输加速与全球加速的适用场景。",
+     "静态文件可存放于 OSS 并以 CDN 回源 OSS，由 CDN 缓存到境外节点；加速区域需覆盖目标用户地域。",
+     "加速区域三档：仅中国内地（海外流量调度至华东电信节点）、全球、全球（不含中国内地）；含中国内地的区域要求域名已办理 ICP 备案。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/cdn/add-a-domain-name"
+   }
+  },
+  "攻击防护产品边界": {
+   "verify": [
+    "确认防护能力落在哪个产品后，用相同攻击特征复测是否被拦截。"
+   ],
+   "branches": [
+    {
+     "when": {},
+     "verdict": "guide-only",
+     "cause": "CDN 与边缘安全防护是不同产品能力，遭受攻击需接入 WAF 时应先明确产品边界。",
+     "actions": [
+      "CDN 侧可用 Referer 防盗链、IP黑白名单、URL鉴权、区域封禁与用量封顶控制盗刷与费用，但不等同于 WAF 应用层防护。",
+      "需要边缘 WAF 或 DDoS 防护时，DCDN（全站加速）节点提供边缘 WAF 与 DDoS 防护，可评估接入；接入涉及解析与证书变更。",
+      "加急诉求请通过人工客服或客户经理渠道反馈，并附上已核实的情况；是否接受迁移接入、是否具备 DNS 解析与证书权限，是决定后续方案的关键澄清信息。"
+     ],
+     "anchor": "https://help.aliyun.com/zh/dcdn/product-overview/what-is-dcdn"
+    }
+   ],
+   "default": {
+    "when": {},
+    "verdict": "guide-only",
+    "cause": "CDN 与边缘安全防护是不同产品能力，遭受攻击需接入 WAF 时应先明确产品边界。",
+    "actions": [
+     "CDN 侧可用 Referer 防盗链、IP黑白名单、URL鉴权、区域封禁与用量封顶控制盗刷与费用，但不等同于 WAF 应用层防护。",
+     "需要边缘 WAF 或 DDoS 防护时，DCDN（全站加速）节点提供边缘 WAF 与 DDoS 防护，可评估接入；接入涉及解析与证书变更。",
+     "加急诉求请通过人工客服或客户经理渠道反馈，并附上已核实的情况；是否接受迁移接入、是否具备 DNS 解析与证书权限，是决定后续方案的关键澄清信息。"
+    ],
+    "anchor": "https://help.aliyun.com/zh/dcdn/product-overview/what-is-dcdn"
+   }
+  }
+ }
+}

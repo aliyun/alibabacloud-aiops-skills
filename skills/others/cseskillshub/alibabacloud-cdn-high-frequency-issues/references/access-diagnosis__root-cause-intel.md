@@ -1,0 +1,91 @@
+# access-diagnosis root-cause intel (per-area source of truth)
+
+> Source annotations: `Source: official anchor <id>` means the frozen official anchor is authoritative; `Source: experience judgment (not an official promise)` means front-line experience, where numbers in customer answers must be hedged with words such as "may" / "expected" (in the customer's language); generic troubleshooting entries without an explicit source tag default to experience judgment (not an official promise).
+
+- video/mp4 served as image after domain change => misconfig: ignore-args cache anomaly | remove "ignore parameters" config then submit directory refresh | verify by re-access after refresh
+- 403 with referer/hotlink => hotlink protection block | check Referer whitelist / allow empty referer | verify hotlink config
+- 403 with URL auth/signature => URL authentication failure | check auth key/timestamp/signature algorithm | verify auth config + recompute signature
+- 502/504/origin timeout => origin unreachable/slow | bind origin IP direct test; check origin security group/port/origin timeout | verify origin direct test | Source: official anchor cdn-access-faq
+- unreachable + no ICP filing => compliance: domain not filed blocked | complete ICP filing / transfer filing | verify filing status
+- slow/high latency => network/node scheduling or low cache hit | check cache config/hit ratio; provide ping/traceroute + local DNS | verify hit ratio + node probe
+- HTTPS ERR_SSL / cert not safe => CDN-side cert not deployed/mismatched | deploy matching cert + confirm SNI | verify certificate info
+- redirect loop 301/302 => origin-protocol / force-HTTPS conflict | check origin protocol vs force-HTTPS | verify redirect config
+- unreachable in some regions/ISPs => local scheduling/DNS | provide local DNS + ping node, compare networks | verify multi-network comparison
+- "domain not mine" on refresh/preload => domain ownership/not added | verify owning account / add domain first | verify domain detail
+- SSO/login-state wrong after redirect => cache session mix | refresh CDN cache after config; check tester/IP/network | verify refresh + multi-network
+- 504 on /admin or some paths => origin blocks CDN back-to-origin nodes | allow CDN back-to-origin IP ranges at origin | verify origin security group/whitelist
+- all links point to homepage / pages missing => security/attack or rewrite | check WAF/CC/DDoS/origin malware/DNS hijack + origin rewrite | verify security walk
+- region restriction => security/attack or region config | check region block / security policy | verify region config | Source: official anchor cdn-region-block
+- many images / private Bucket / OSS origin => permission: private-bucket origin auth | configure private-bucket back-to-origin authorization | verify origin auth | Source: official anchor cdn-private-bucket
+- overseas / global-exclude-mainland / region / VPN / hosts => network: overseas region/client | ask request origin / mainland-VPN / local hosts; re-test overseas nodes; OSS transfer-acceleration suggestion | verify multi-node
+- UA / JS-challenge / app-ok-browser-blocked => product limit: UA block / JS challenge | check browser UA / response headers / custom rules / JS-challenge log; adjust UA block rule | verify UA rule log
+- usage-cap / alert rule / old cap => billing: usage-cap old vs new | delete old cap policy and configure new | verify cap policy
+- probe / dial-test / unstable / fluctuation => network: short origin fluctuation | provide monitor screenshot / probe threshold & tool; adjust probe threshold | verify monitor+probe
+- frontend / slow-load / resource-size / JS-bundle / DOM => performance: frontend loading | analyze resource size / request count / DOM-ready; JS split / dynamic import | verify frontend analysis
+- hotlink whitelist / referer admin => config: hotlink whitelist | check browser Referer, add domain to whitelist or disable hotlink | verify hotlink config
+- private-bucket auth / config-ok-but-unreachable => permission: private-bucket origin auth | toggle private-bucket origin auth off/on / auto auth | verify origin auth
+- preload bandwidth / origin saturated => mechanism: preload back-to-origin | preload per-URL global origin once; large-file preload may saturate origin; check origin bandwidth watermark | verify bandwidth
+- DCDN whitelist / origin-IP / DCDN back-to-origin IP range query / firewall nodes => mechanism: DCDN origin IP | obtain the back-to-origin IP range via the DCDN L2 node IP query API and add it to the origin firewall whitelist | verify official doc
+- cross-account / auth unreachable => permission: cross-account auth | check account/domain auth / cross-account permission; transfer for auth | verify auth
+- CNAME pending / unstable redirect / edge cert / DCV => onboarding: CNAME / edge-cert DCV | verify CNAME record value; ESA edge-cert managed DCV fix | verify dig+cert
+- ICP-filed but still reports Non-compliance ICP => responsibility: origin itself returns ICP interception vs CDN filing access | bind origin for direct test to separate responsibility; having a filing number does not mean filing access to Alibaba Cloud | verify origin direct
+- node historically offline => backend: node offline history | escalate to probe/backend; unverified, do not guess | verify backend
+- timeout/slow: check bandwidth peak first to exclude throttling | self-check with the read-only bandwidth-peak API, then judge throttling | verify peak
+- distinguish single-URL failure vs site access failure; run direct tests on your side | bind origin/node direct test the URL and compare with the homepage | verify direct test
+- 522/back-to-origin connection failure: lock the status code from logs | query offline-log status-code distribution to isolate 522 | verify logs
+- Vary multi-level cache headers cause cache anomalies | check origin response Vary, remove multi-level cache headers | verify response headers
+- OSS origin 403/anomaly when both CDN and OSS are normal | do not bet on CDN config; direct-test with a Host header / validate on the OSS side; do not connect via local hosts | verify direct test
+- resource uncached causing origin fetch every time and slowness: give conclusion + refresh/preload choice | check cache hit, and origin fetch on miss | verify hit
+- favicon/single resource cache miss needs no refresh; the problem is not CDN | check hit | verify
+- CDN+ESA(EAC) both enabled causing CNAME conflict: guide disabling one | identify both products | verify CNAME
+- cloud-security-center vulnerability scanning ranges/web-scan POC traffic is small | clarify the scan is not the main cause | verify
+- mainland users visiting a Hong Kong origin = cross-border back-to-origin; slow/timeout and limited acceleration | expectation management | verify
+- APK/resource uncached causing origin fetch every time and slowness: conclusion + submit the URL for preload | preload action | verify
+- favicon cache miss needs no refresh; when console refresh does not take effect use the cache-refresh API | refresh path | verify
+- CDN+ESA(EAC) both enabled causing CNAME conflict: check both products and disable one | handling path | verify
+- back-to-origin 504: provide the blocked back-to-origin node IP + https://cdn.console.aliyun.com/tool/ip for checking | IP tool | verify | Source: official anchor cdn-ip-tool
+- `no-cache="Set-Cookie"` directive with parameters is not recognized granularly by CDN; change Cache-Control at origin | alternative | verify
+- non-standard port (8080) may be subject to platform port limits (experience value; commonly 80/443; the console configuration prevails) | state the boundary | verify | Source: experience judgment (not an official promise)
+- authoritative IP-ownership check (AS number/non-Alibaba range): clarify it is not CDN back-to-origin | ownership check | verify
+- DCDN dynamic/static separation rule not configured so static content is treated as dynamic: guide configuring static paths | configuration action | verify
+- adopt existing evidence (X-Cache hit / probe normal) confirming CDN is effective, pointing to the client's local network | evidence adoption | verify
+- abuse analysis: offline-log TopURL/Referer/concentrated IP ranges + IP blacklist/Referer whitelist + bandwidth-monitoring bill | analysis + protection | verify
+- 8443 plaintext session recording + origin response headers/transfer-end mechanism; take over existing session records; hand off to human/specialist channel | session record + handoff | verify
+- OSS hit by malicious high-frequency GET/DDoS causing high downlink fees: recommend ESA (WAF/DDoS) instead of plain CDN | alternative | verify
+- DDoS blackhole key data (HTTP Flood/port 80/peak/over-base-protection/blackhole duration) | attack data | verify
+- domain suspended + root domain not on Alibaba Cloud DNS: guide checking resolution with the actual provider | suspension + DNS | verify
+- back-to-origin IP ranges update dynamically with no fixed list; read the Ali-Cdn-Real-Ip header instead of relying on IP whitelists | correct handling | verify | Source: official anchor cdn-real-ip
+- unfiled => acceleration region can only be global (excluding mainland China) => high mainland cross-border TTFB | root cause | verify
+- OSS enters sandbox => CDN back-to-origin 504: buy OSS Anti-DDoS to exit / ECS reverse proxy on the internal network / change account; escalate to backend for verification | handling | verify
+- overseas origin + public bandwidth at spec limit causes throttling and slowness: raise origin bandwidth / optimize bottleneck; clarify acceleration region and origin location | root cause | verify
+- large GIF normal business access causes consumption: judge from logs/URL size/IP/bill; not necessarily abuse | analysis | verify
+- origin firewall/security policy blocks CDN back-to-origin IP causing initial 504 and retry latency: allow the back-to-origin range; not only 80/443 limits | handling | verify
+- OSS default domain and transfer-acceleration domain are both primary origins with the default having high weight => mainland preload back-to-origin to an overseas origin fails; during preload set transfer-acceleration as primary and default as backup, then restore | handling | verify
+- ignore-parameters/parameter filtering causes x-oss-process to be filtered: disable ignore or retain specified parameters, then refresh | handling | verify
+- usage analysis (traffic/requests/bandwidth peak/hit ratio/TopURL/Referer/IP/UA) compiled into sendable text; if data cannot be fetched, hand off to backend | analysis + handoff | verify
+- WAF architecture: choose domain as origin type + fill the WAF CNAME + no spaces + switch DNS to the CDN CNAME; seven-layer proxy order | configuration flow | verify
+- verify origin bypassing CDN / change resolution to the origin IP / suspend or delete CDN; do not mislead about enabling recovery | handling | verify
+- L2 node IP query API (qualification application required) can query L2 back-to-origin IP ranges; only users with daily peak bandwidth >=1Gbps can call it, and eligible users must apply for permission through the human/specialist channel; applies only to domains onboarded via the CDN console, not DCDN; without permission guide qualification application/allowlisting, not a general retirement | query path | verify | Source: official anchor cdn-l2-vips
+- usage cap reaching threshold triggers automatic offline: check/adjust the threshold | root cause | verify
+- URL authentication without valid parameters returns 403: request full response headers and confirm the impact scope | authentication | verify
+- Referer hotlink protection does not allow empty Referer so direct access errors: rule engine excludes the root path / conditional reference without changing the original whitelist | handling | verify
+- back-to-origin protocol/port wrong 80 vs 443 causing 404: change to HTTPS 443 | handling | verify
+- rule-engine extra UA condition falsely blocks search-engine redirects (browser UA): delete/fix the UA rule while keeping extensions | handling | verify
+- carrier DNS hijack/pollution causes back-to-origin resolution to a wrong IP: not a platform issue; align with carrier/DNS troubleshooting | root cause | verify
+- a RequestId alone cannot locate the issue; need full header screenshots/ID; do not assume IP ACL | evidence collection | verify
+- refresh/preload API call frequency and per-submission limits = fixed by the platform and cannot be lifted for a single user; daily URL refresh/preload count quotas can be raised in Quota Center (distinguish the two) | boundary | verify
+- .php is not set to no-cache by default / origin response headers allow caching: distinguish origin suffix vs cache-expiration rules and give the console path | configuration | verify
+- cache expiration 0s / existing cache not cleared / browser-cache interference: incognito verification / URL refresh / whether origin returns stale content | troubleshooting | verify
+- JSON cache 0 conflicts with needing caching but timely updates: keep caching + URL refresh after update | solution | verify
+- whether a custom cache key takes effect: judge with x-swift-savetime/hit status; distinguish business image processing vs cache key | verification | verify
+- use directory refresh for the root path, not URL refresh | handling | verify
+- origin does not support internal-network-address back-to-origin; same-account intranet testing did not trigger back-to-origin because of a cache hit | boundary | verify
+- Vary causes multi-level cache inconsistency: verify Vary/hit/overseas curl -I | root cause | verify
+- newly created domain configuration not yet effective and button greyed out: wait for it to take effect | explanation | verify
+- DNS still an A record not switched to the CDN CNAME, so CDN is not effective / traffic package is not consumed: request DNS evidence | root cause | verify
+- first-download slowness optimization: QUIC/HTTP3/Keep-Alive/HTTP2 multiplexing/re-preload | optimization | verify
+- cross-border high latency / no nodes / ECS cross-region migration limits / custom-image rebuild | solution | verify
+- full abuse handling: Referer whitelist + UA blacklist + hourly bandwidth cap + refresh + configuration steps | handling | verify
+- log Top IP/URL/Referer/UA analysis to judge abuse/crawlers; offline-log retention may be about 1 month and operational reports may be n+1 (experience value; the console's actual behavior prevails) | analysis | verify | Source: experience judgment (not an official promise)
+- error 612: request EagleID + user IP, confirm reproducibility/impact scope, hand off to backend | evidence collection | verify
+- CDN does not support PATCH causing x-swift-error request parse | boundary | verify | Source: official anchor cdn-limits

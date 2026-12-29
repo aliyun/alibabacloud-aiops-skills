@@ -1,0 +1,19 @@
+{
+ "scene": "domain-cert-config",
+ "slots": [
+  "domain",
+  "cert_name",
+  "cname"
+ ],
+ "anti_triggers": [
+  "非CDN产品",
+  "纯转人工无描述"
+ ],
+ "doc_anchor": [
+  {
+   "kind": "T1",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate",
+   "note": "证书部署"
+  }
+ ]
+}

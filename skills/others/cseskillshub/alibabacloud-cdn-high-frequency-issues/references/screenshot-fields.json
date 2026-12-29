@@ -1,0 +1,403 @@
+{
+  "schema": "cdn-screenshot-fields/1",
+  "scenarios": {
+    "cdn.cname": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-dns-record",
+          "ui_path": "云解析 DNS > 域名解析 > 解析设置",
+          "fields": [
+            "host_record",
+            "record_type",
+            "record_value",
+            "status"
+          ],
+          "why": "确认 CNAME 记录是否存在、类型/值是否正确",
+          "validation": {
+            "host_record": {
+              "type": "string",
+              "non_empty": true
+            },
+            "record_type": {
+              "type": "enum",
+              "values": [
+                "CNAME",
+                "A",
+                "AAAA",
+                "TXT"
+              ]
+            },
+            "record_value": {
+              "type": "string",
+              "non_empty": true
+            },
+            "status": {
+              "type": "string",
+              "non_empty": true
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email"
+          ],
+          "fallback": [
+            "cloud_dns_api",
+            "public_dns"
+          ]
+        },
+        {
+          "request_id": "req-cdn-domain-status",
+          "ui_path": "CDN 控制台 > 域名管理 > 域名详情",
+          "fields": [
+            "domain_status",
+            "cname_value",
+            "business_type",
+            "acceleration_region"
+          ],
+          "why": "确认 CDN 域名是否在线、分配 CNAME、业务类型与加速区域",
+          "validation": {
+            "domain_status": {
+              "type": "enum",
+              "values": [
+                "正常运行",
+                "配置中",
+                "已停止",
+                "已删除"
+              ]
+            },
+            "cname_value": {
+              "type": "string",
+              "non_empty": true
+            },
+            "business_type": {
+              "type": "string",
+              "non_empty": true
+            },
+            "acceleration_region": {
+              "type": "string",
+              "non_empty": true
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email"
+          ],
+          "fallback": [
+            "cdn_api"
+          ]
+        }
+      ]
+    },
+    "cdn.access-control": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-access-overview",
+          "ui_path": "CDN 控制台 > 域名管理 > 访问控制：分别截 Referer、URL 鉴权、IP 黑白名单配置与开关",
+          "fields": [
+            "referer_type",
+            "url_auth_type",
+            "ip_list_type"
+          ],
+          "why": "快速核对三类访问控制的类型与开关，定位误拦截方向；未配置或未开启时按对应枚举值填写",
+          "validation": {
+            "referer_type": {
+              "type": "enum",
+              "values": [
+                "白名单",
+                "黑名单",
+                "未配置"
+              ]
+            },
+            "url_auth_type": {
+              "type": "enum",
+              "values": [
+                "A 型",
+                "B 型",
+                "C 型",
+                "未开启"
+              ]
+            },
+            "ip_list_type": {
+              "type": "enum",
+              "values": [
+                "白名单",
+                "黑名单",
+                "未配置"
+              ]
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params",
+            "auth_key"
+          ],
+          "fallback": [
+            "cdn_api",
+            "manual_review"
+          ]
+        },
+        {
+          "request_id": "req-access-referer-detail",
+          "ui_path": "CDN 控制台 > 域名管理 > 访问控制 > Referer 防盗链：截规则与空 Referer 选项",
+          "fields": [
+            "referer_rules",
+            "allow_empty_referer"
+          ],
+          "why": "核对具体 Referer 规则与空 Referer 策略是否误拦请求；仅在防盗链已配置时需要本截图",
+          "validation": {
+            "referer_rules": {
+              "type": "string",
+              "non_empty": true
+            },
+            "allow_empty_referer": {
+              "type": "enum",
+              "values": [
+                "允许",
+                "不允许"
+              ]
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params"
+          ],
+          "fallback": [
+            "cdn_api",
+            "manual_review"
+          ]
+        }
+      ]
+    },
+    "cdn.http-code": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-http-response-headers",
+          "ui_path": "浏览器开发者工具（F12）> Network（网络）> 选中失败请求 > Headers（标头）> Response Headers（响应头）区域",
+          "fields": [
+            "status_code",
+            "eagleid",
+            "via",
+            "x_cache"
+          ],
+          "why": "确认失败请求的状态码与 CDN 节点链路标识，区分 CDN 侧与源站侧问题；响应头缺少某字段时如实标注缺失，不要猜测",
+          "validation": {
+            "status_code": {
+              "type": "string",
+              "non_empty": true
+            },
+            "eagleid": {
+              "type": "string",
+              "non_empty": true
+            },
+            "via": {
+              "type": "string",
+              "non_empty": true
+            },
+            "x_cache": {
+              "type": "string",
+              "non_empty": true
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params"
+          ],
+          "fallback": [
+            "cdn_api",
+            "log_observed"
+          ]
+        }
+      ]
+    },
+    "cdn.cert": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-cert-https-config",
+          "ui_path": "CDN 控制台 > 域名管理 > 目标加速域名 > HTTPS 配置：截证书状态、到期时间与绑定域名区域",
+          "fields": [
+            "cert_status",
+            "cert_expire_at",
+            "cert_bound_domains"
+          ],
+          "why": "核对 HTTPS 证书状态、是否到期、绑定域名是否覆盖加速域名；证书未开启导致字段缺失时按协议重截或改用 API 核验",
+          "validation": {
+            "cert_status": {
+              "type": "enum",
+              "values": [
+                "已开启",
+                "未开启",
+                "已过期"
+              ]
+            },
+            "cert_expire_at": {
+              "type": "string",
+              "non_empty": true
+            },
+            "cert_bound_domains": {
+              "type": "string",
+              "non_empty": true
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params"
+          ],
+          "fallback": [
+            "cdn_api"
+          ]
+        }
+      ]
+    },
+    "cdn.origin": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-origin-config",
+          "ui_path": "CDN 控制台 > 域名管理 > 目标加速域名 > 回源配置：截源站信息（类型、地址、端口）与回源 HOST、回源协议区域",
+          "fields": [
+            "origin_type",
+            "origin_address",
+            "origin_port",
+            "origin_host",
+            "origin_protocol"
+          ],
+          "why": "核对回源目标、端口与回源 HOST、协议是否与源站实际服务一致；源站地址仅用于回源核对，截图时遮挡无关账号信息",
+          "validation": {
+            "origin_type": {
+              "type": "enum",
+              "values": [
+                "OSS 域名",
+                "IP",
+                "源站域名",
+                "函数计算域名"
+              ]
+            },
+            "origin_address": {
+              "type": "string",
+              "non_empty": true
+            },
+            "origin_port": {
+              "type": "string",
+              "non_empty": true
+            },
+            "origin_host": {
+              "type": "string",
+              "non_empty": true
+            },
+            "origin_protocol": {
+              "type": "enum",
+              "values": [
+                "HTTP",
+                "HTTPS",
+                "跟随"
+              ]
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params"
+          ],
+          "fallback": [
+            "cdn_api",
+            "manual_review"
+          ]
+        }
+      ]
+    },
+    "cdn.dns": {
+      "status": "draft",
+      "requests": [
+        {
+          "request_id": "req-dns-zone-record",
+          "ui_path": "云解析 DNS 控制台 > 域名解析 > 解析设置：截目标主机记录所在行的记录类型、记录值与状态区域",
+          "fields": [
+            "host_record",
+            "record_type",
+            "record_value",
+            "status"
+          ],
+          "why": "核对解析记录是否存在、类型与值是否正确、是否启用，并与 CDN 分配的 CNAME 比对",
+          "validation": {
+            "host_record": {
+              "type": "string",
+              "non_empty": true
+            },
+            "record_type": {
+              "type": "enum",
+              "values": [
+                "CNAME",
+                "A",
+                "AAAA",
+                "TXT"
+              ]
+            },
+            "record_value": {
+              "type": "string",
+              "non_empty": true
+            },
+            "status": {
+              "type": "string",
+              "non_empty": true
+            }
+          },
+          "redaction": [
+            "account_id",
+            "phone",
+            "email",
+            "password",
+            "ak_sk",
+            "private_key",
+            "cookie",
+            "authorization",
+            "signature_params"
+          ],
+          "fallback": [
+            "cloud_dns_api",
+            "public_dns"
+          ]
+        }
+      ]
+    }
+  }
+}

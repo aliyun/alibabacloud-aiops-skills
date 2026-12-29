@@ -1,0 +1,217 @@
+{
+  "schema": "cdn-condition-registry/1",
+  "conditions": {
+    "access.multiple": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "field": "AccessMultiple",
+      "op": "equals",
+      "value": true
+    },
+    "access.single_category": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "field": "AccessControlCount",
+      "op": "equals",
+      "value": 1
+    },
+    "billing.balance_arrears": {
+      "status": "reviewed",
+      "api_ref": "bssopenapi:QueryAccountBalance",
+      "field": "AvailableAmountNonpositive",
+      "op": "equals",
+      "value": true
+    },
+    "billing.balance_positive": {
+      "status": "reviewed",
+      "api_ref": "bssopenapi:QueryAccountBalance",
+      "field": "AvailableAmountNonpositive",
+      "op": "equals",
+      "value": false
+    },
+    "cert.deployed": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "ServerCertificateStatus",
+      "op": "in",
+      "value": [
+        "on"
+      ]
+    },
+    "cert.not_deployed": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "ServerCertificateStatus",
+      "op": "in",
+      "value": [
+        "off",
+        "missing",
+        ""
+      ]
+    },
+    "cname.cdn_cname_present": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "Cname",
+      "op": "exists",
+      "value": true
+    },
+    "cname.cdn_domain_present": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "DomainName",
+      "op": "exists",
+      "value": true
+    },
+    "cname.cdn_offline": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "DomainStatus",
+      "op": "in",
+      "value": [
+        "offline",
+        "stopped",
+        "deleted"
+      ]
+    },
+    "cname.cdn_online": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "DomainStatus",
+      "op": "equals",
+      "value": "online"
+    },
+    "cname.dns_conflict_none": {
+      "status": "reviewed",
+      "field": "Conflict",
+      "op": "equals",
+      "value": false,
+      "api_ref": "alidns:DescribeDomainRecords"
+    },
+    "cname.dns_record_enabled": {
+      "status": "reviewed",
+      "field": "RecordEnabled",
+      "op": "equals",
+      "value": true,
+      "api_ref": "alidns:DescribeDomainRecords"
+    },
+    "cname.dns_record_exists": {
+      "status": "reviewed",
+      "field": "RecordExists",
+      "op": "equals",
+      "value": true,
+      "api_ref": "alidns:DescribeDomainRecords"
+    },
+    "cname.dns_type_cname": {
+      "status": "reviewed",
+      "field": "RecordType",
+      "op": "equals",
+      "value": "CNAME",
+      "api_ref": "alidns:DescribeDomainRecords"
+    },
+    "cname.public_chain_match": {
+      "status": "reviewed",
+      "source_type": "dns_public",
+      "field": "ChainMatches",
+      "op": "equals",
+      "value": true
+    },
+    "cname.public_chain_present": {
+      "status": "reviewed",
+      "source_type": "dns_public",
+      "field": "CnamePresent",
+      "op": "equals",
+      "value": true
+    },
+    "cname.value_match": {
+      "status": "reviewed",
+      "field": "RecordValue",
+      "op": "eq_other",
+      "other_api_ref": "cdn:DescribeCdnDomainDetail",
+      "other_field": "Cname",
+      "api_ref": "alidns:DescribeDomainRecords"
+    },
+    "domain.status_offline": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "DomainStatus",
+      "op": "in",
+      "value": [
+        "offline",
+        "stopped",
+        "deleted",
+        "locked"
+      ]
+    },
+    "domain.status_online": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "DomainStatus",
+      "op": "equals",
+      "value": "online"
+    },
+    "http_code.403_dominant": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeDomainHttpCodeData",
+      "field": "Http403Dominant",
+      "op": "equals",
+      "value": true
+    },
+    "http_code.403_not_dominant": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeDomainHttpCodeData",
+      "field": "Http403Dominant",
+      "op": "equals",
+      "value": false
+    },
+    "ip_acl.configured": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "field": "IpAclConfigured",
+      "op": "equals",
+      "value": true
+    },
+    "origin.not_online_without_sources": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "OnlineWithoutSources",
+      "op": "equals",
+      "value": false
+    },
+    "origin.online_without_sources": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "field": "OnlineWithoutSources",
+      "op": "equals",
+      "value": true
+    },
+    "quota.refresh_url_exhausted": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnUserQuota",
+      "field": "RefreshUrlRemain",
+      "op": "lt",
+      "value": 1
+    },
+    "quota.refresh_url_positive": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnUserQuota",
+      "field": "RefreshUrlRemain",
+      "op": "gt",
+      "value": 0
+    },
+    "referer.configured": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "field": "RefererConfigured",
+      "op": "equals",
+      "value": true
+    },
+    "url_auth.configured": {
+      "status": "reviewed",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "field": "UrlAuthConfigured",
+      "op": "equals",
+      "value": true
+    }
+  }
+}

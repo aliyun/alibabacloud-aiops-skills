@@ -1,0 +1,460 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-access-control",
+  "title": "CDN 访问控制诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnDomainConfigs": "域名访问控制配置（Referer/URL鉴权/IP/区域/远程鉴权）",
+    "cdn:DescribeDomainHttpCodeData": "近期 HTTP 状态码统计"
+  },
+  "boundaries": [
+    "区域封禁仅支持国家/大区粒度；不声称 CDN 具备省级区域封禁能力，省级封禁需借助 WAF/ESA。",
+    "访问控制结论均为 probable（配置存在不等于命中），ABSENT 与 URL_AUTH_PRESENT_NO_403 为 unverified；不把配置或 403 统计当作确定根因。",
+    "has_url_auth 以 aliauth 且 auth_type != no_auth 判定；access_control_count 按 Referer/URL鉴权/IP/区域/远程鉴权五类计数，同类黑白名单合并为一类。",
+    "URL 鉴权主密钥只保留存在性布尔（url_auth_key_configured），不读取/不保存明文；sign/time 参数只保留短参数名/枚举形态值，疑似密钥/长随机串不保留。",
+    "Referer 非法条目只判协议头前缀与显式端口两种明确形态，不推断通配符等其他形态；allow_empty 未知值不推断。",
+    "IP ACL 与 URL 鉴权参数语义按阿里云官方文档核验：ip_acl_xfwd 仅在显式配置 on 时判定为按 X-Forwarded-For 最左侧 IP 判断（字段缺失不推断）；IP 列表 IPv6 使用双冒号缩写格式时可能不生效；时间/签名参数仅在 F 型鉴权有效且时间格式仅支持 dec/hex。",
+    "只读诊断，不执行任何访问控制配置修改。"
+  ],
+  "conclusions": [
+    {
+      "id": "ACCESS_CONTROL_REFERER_EMPTY_DENIED",
+      "priority": 340,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "referer_allow_empty_denied",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_403_present",
+            "op": "truthy"
+          }
+        ],
+        "any": [
+          {
+            "fact": "has_referer_whitelist",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_referer_blacklist",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "Referer 防盗链拒绝空 Referer，且近期存在 403，403 可能由空 Referer 请求命中。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > Referer 防盗链」先记录当前配置，再按业务需要选择允许空 Referer 或为该路径配置规则豁免，保存后刷新页面并用同请求复测。",
+      "result": "Referer 防盗链拒绝了空 Referer 请求，近期 403 可能由此产生。",
+      "report": {
+        "finding": "域名配置了拒绝空 Referer 的防盗链规则，且核查窗口内存在 403。",
+        "basis": "拒绝空 Referer 的配置与 403 统计同时存在，故 403 可能由空 Referer 请求命中。",
+        "reason": "不带 Referer 的请求（如直接访问、部分客户端）会被拒绝空 Referer 的设置拦截并返回 403。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_REFERER_INVALID_ENTRY",
+      "priority": 330,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "referer_invalid_entry",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "Referer 白/黑名单中存在含协议头或显式端口的条目，可能导致规则匹配不符合预期。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > Referer 防盗链」检查名单条目，去掉协议头与端口，按控制台要求填写纯域名格式，保存后刷新页面并复测。",
+      "report": {
+        "finding": "Referer 名单中存在含协议头或显式端口的条目。",
+        "basis": "名单条目格式与纯域名要求不符，故规则匹配可能不符合预期。",
+        "reason": "名单条目要求纯域名格式，含协议头或端口时匹配可能不符合预期。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_IP_XFF_ONLY",
+      "priority": 325,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "ip_acl_xfwd_on",
+            "op": "truthy"
+          }
+        ],
+        "any": [
+          {
+            "fact": "has_ip_blacklist",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_ip_whitelist",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "IP 黑白名单配置为按 X-Forwarded-For 请求头最左侧 IP 判断；若前置链路未清洗或覆盖该请求头，客户端可伪造来源 IP，导致 ACL 绕过或误拦截。",
+      "next_step": "请您核对 CDN 前的代理或负载均衡是否清洗或覆盖 X-Forwarded-For；如需仅按真实建连 IP 判断，可在控制台「访问控制 > IP 黑白名单」将该选项调整为关闭或同时校验，保存后复测。",
+      "result": "IP 黑白名单按 X-Forwarded-For 最左侧 IP 判断，存在被伪造来源绕过或误拦截的风险。",
+      "report": {
+        "finding": "IP 黑白名单配置为按 X-Forwarded-For 最左侧 IP 判断。",
+        "basis": "该判断方式依赖前置链路清洗请求头，故存在伪造来源绕过或误拦截的风险。",
+        "reason": "若 CDN 前的代理链路未清洗或覆盖该请求头，客户端可伪造来源 IP，使名单判断失真。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_IP_IPV6_FORMAT",
+      "priority": 318,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "ip_acl_ipv6_abbrev",
+            "op": "truthy"
+          }
+        ],
+        "any": [
+          {
+            "fact": "has_ip_blacklist",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_ip_whitelist",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "IP 黑白名单的 IP 列表中存在使用双冒号缩写格式的 IPv6 地址；CDN 文档说明 IPv6 地址不支持缩写格式，可能导致规则匹配不符合预期。",
+      "next_step": "请您在控制台「访问控制 > IP 黑白名单」将缩写格式的 IPv6 地址改写为完整展开格式（字母大小写均可），保存后刷新页面并用该 IPv6 来源复测。",
+      "report": {
+        "finding": "IP 名单中存在双冒号缩写格式的 IPv6 条目。",
+        "basis": "缩写格式不在支持范围，故该条目可能无法按预期匹配。",
+        "reason": "CDN 的 IPv6 名单不支持双冒号缩写格式，缩写条目可能无法按预期匹配。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_URL_AUTH_TIME_MISMATCH",
+      "priority": 315,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_url_auth",
+            "op": "truthy"
+          },
+          {
+            "fact": "url_auth_time_mismatch",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "URL 鉴权的时间/签名参数配置与鉴权类型要求不符：这些参数仅在 F 型鉴权中生效，且时间戳格式仅支持十进制或十六进制。",
+      "next_step": "请您在控制台「访问控制 > URL 鉴权」核对鉴权类型与参数：F 型将时间戳格式调整为十进制或十六进制；其他类型移除不生效参数或按类型重新配置，保存后复测。",
+      "report": {
+        "finding": "URL 鉴权的时间或签名参数配置与鉴权类型要求不符。",
+        "basis": "参数仅在 F 型鉴权生效且时间格式受限，故配置不符会导致校验异常。",
+        "reason": "时间与签名参数仅在 F 型鉴权生效，时间戳格式只支持十进制或十六进制，配置不符会校验异常。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_URL_AUTH_KEY_MISSING",
+      "priority": 320,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_url_auth",
+            "op": "truthy"
+          },
+          {
+            "fact": "url_auth_key_configured",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "URL 鉴权处于开启状态，但未读取到有效的主密钥配置。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > URL 鉴权」核对并重新配置主密钥，保存后刷新页面并用同参数请求复测；请勿在对话中发送密钥内容。",
+      "result": "URL 鉴权处于开启状态，但未查到有效的主密钥配置，签名校验可能失败。",
+      "report": {
+        "finding": "URL 鉴权处于开启状态，但未读取到有效主密钥。",
+        "basis": "开启状态与缺失主密钥的观测并存，故签名校验可能失败。",
+        "reason": "缺少有效主密钥时，签名请求无法通过校验。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_URL_AUTH_PRESENT_NO_403",
+      "priority": 310,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_url_auth",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_403_zero",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "URL 鉴权处于开启状态，但近期状态码统计中没有 403；不能据此证明鉴权命中或未命中（可能无访问或为其他状态码）。",
+      "next_step": "请您核对请求签名参数、时间戳与鉴权类型是否匹配，并用相同参数复测。",
+      "result": "URL 鉴权处于开启状态，近期统计中未见 403，鉴权是否命中暂无法确认。",
+      "report": {
+        "basis": "开启鉴权但状态码统计未见 403，两项观测不足以判断鉴权是否命中。",
+        "limits": "状态码统计为聚合数据，无 403 不等于鉴权未生效。",
+        "reason": "没有 403 可能是没有触发校验的访问，也可能请求都通过了校验，不能据此判断鉴权生效与否。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_MULTIPLE",
+      "priority": 300,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_multiple",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "检测到多项访问控制配置（Referer/URL 鉴权/IP/区域/远程鉴权中的两项及以上），403 可能命中其中一项。",
+      "next_step": "请您逐项核对各访问控制配置与请求特征（Referer、签名、客户端 IP、来源区域），确认具体命中哪一项。",
+      "report": {
+        "finding": "检测到两项及以上访问控制配置，且核查窗口内存在 403。",
+        "basis": "多项控制与 403 统计并存，故 403 可能命中其中任意一项。",
+        "reason": "多项控制同时存在时，403 可能命中其中任意一项，需结合请求特征逐项确认。",
+        "limits": "配置与统计只能提示方向，具体命中项需逐项核对。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_REFERER",
+      "priority": 290,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 1
+          }
+        ],
+        "any": [
+          {
+            "fact": "has_referer_whitelist",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_referer_blacklist",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名仅配置了 Referer 防盗链（白名单/黑名单），403 可能由 Referer 校验命中。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > Referer 防盗链」核对名单是否包含请求来源、是否允许空 Referer，以及是否忽略 scheme 与泛域名匹配。",
+      "report": {
+        "finding": "域名仅配置了 Referer 防盗链，且核查窗口内存在 403。",
+        "basis": "单一 Referer 控制与 403 统计并存，故 403 可能由 Referer 校验命中。",
+        "reason": "请求来源不在白名单或命中黑名单时会被拦截并返回 403。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_URL_AUTH",
+      "priority": 280,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "fact": "has_url_auth",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名仅开启了 URL 鉴权，403 可能由鉴权签名校验失败导致。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > URL 鉴权」核对鉴权类型、签名算法、有效期、时间偏差以及 URL 编码与参数顺序是否符合要求。",
+      "report": {
+        "finding": "域名仅开启了 URL 鉴权，且核查窗口内存在 403。",
+        "basis": "单一鉴权控制与 403 统计并存，故 403 可能由签名校验失败导致。",
+        "reason": "签名算法、有效期或参数格式不符合要求时，鉴权校验会失败并返回 403。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_IP",
+      "priority": 270,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 1
+          }
+        ],
+        "any": [
+          {
+            "fact": "has_ip_blacklist",
+            "op": "truthy"
+          },
+          {
+            "fact": "has_ip_whitelist",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名仅配置了 IP 黑白名单，403 可能由客户端 IP 命中 ACL。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 访问控制 > IP 黑白名单」核对客户端真实 IP（含 X-Forwarded-For 透传）与名单条目，确认是否被拦截或未被放行。",
+      "report": {
+        "finding": "域名仅配置了 IP 黑白名单，且核查窗口内存在 403。",
+        "basis": "单一 IP 控制与 403 统计并存，故 403 可能由客户端 IP 命中名单。",
+        "reason": "客户端真实 IP 命中黑名单或不在白名单内时会被拦截并返回 403。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_REGION",
+      "priority": 260,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "fact": "has_region_block",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名仅配置了区域封禁，403 可能由请求来源区域命中封禁。",
+      "next_step": "请您核对封禁的国家或大区与请求来源区域是否重合。",
+      "report": {
+        "finding": "域名仅配置了区域封禁，且核查窗口内存在 403。",
+        "basis": "单一区域封禁与 403 统计并存，故 403 可能由来源区域命中封禁。",
+        "reason": "请求来源区域命中封禁范围时会返回 403。",
+        "limits": "CDN 区域封禁仅支持国家/大区粒度，省级封禁需借助 WAF 或 ESA。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_REMOTE_AUTH",
+      "priority": 250,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "fact": "has_remote_auth",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名仅开启了远程鉴权，403 可能由远程鉴权服务返回拒绝或超时。",
+      "next_step": "请您核对远程鉴权服务的可用性、鉴权超时与失败响应码配置，确认鉴权服务是否正常返回。",
+      "report": {
+        "finding": "域名仅开启了远程鉴权，且核查窗口内存在 403。",
+        "basis": "远程鉴权服务拒绝或超时会被 CDN 按配置拦截，故 403 可能由此产生。",
+        "reason": "远程鉴权服务返回拒绝或超时时，CDN 会按配置拦截请求。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_ABSENT",
+      "priority": 240,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "configs_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "access_control_count",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "fact": "http_403_present",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "未读取到域名级访问控制配置，但近期存在 403；403 可能来自 WAF、备案拦截或源站，而非 CDN 域名级访问控制。",
+      "next_step": "请您核对源站是否返回 403，并检查 WAF 拦截记录与备案状态。",
+      "result": "未查到域名级访问控制配置，但近期存在 403，拦截可能来自 WAF、备案或源站。",
+      "report": {
+        "basis": "域名级访问控制配置为空而 403 统计存在，故拦截可能来自 WAF、备案或源站等其他环节。",
+        "reason": "域名级配置为空不能排除其他环节的拦截，403 也可能由源站直接返回。",
+        "followup": "为便于进一步判断，请问您能否提供 403 响应体与响应头、WAF 拦截记录及备案状态？"
+      },
+      "missing": []
+    },
+    {
+      "id": "ACCESS_CONTROL_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断访问控制问题：配置读取失败、字段不足，或无配置且无 403 证据。",
+      "next_step": "请您确认相关读取权限后再次发起排查。",
+      "result": "目前信息不足，暂无法确认访问控制相关问题。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断是否存在拦截及具体原因。",
+        "followup": "为便于进一步判断，请问您能否提供域名访问控制配置截图与近期状态码统计？"
+      },
+      "missing": [
+        "域名访问控制配置或状态码统计"
+      ]
+    }
+  ]
+}

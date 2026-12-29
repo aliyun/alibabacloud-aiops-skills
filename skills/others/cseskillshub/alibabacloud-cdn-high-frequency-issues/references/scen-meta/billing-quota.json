@@ -1,0 +1,19 @@
+{
+ "scene": "billing-quota",
+ "slots": [
+  "billing_cycle",
+  "resource_package_id",
+  "domain"
+ ],
+ "anti_triggers": [
+  "非CDN产品",
+  "纯转人工无描述"
+ ],
+ "doc_anchor": [
+  {
+   "kind": "T1",
+   "url": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans",
+   "note": "资源包抵扣范围"
+  }
+ ]
+}

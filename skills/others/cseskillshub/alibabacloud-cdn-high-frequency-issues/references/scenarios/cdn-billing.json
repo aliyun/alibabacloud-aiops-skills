@@ -1,0 +1,178 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-billing",
+  "title": "CDN 计费资源诊断",
+  "evidence_labels": {
+    "bssopenapi:QueryAccountBalance": "账户可用余额",
+    "bssopenapi:QueryResourcePackageInstances": "资源包清单",
+    "bssopenapi:QueryBill": "当月账单摘要",
+    "cdn:DescribeCdnDomainDetail": "CDN 域名加速区域"
+  },
+  "boundaries": [
+    "不做金额计算，不猜测账单金额、折扣或退款。",
+    "账单只保留账期/条目数/分页完整性最小摘要，不据此判断账单异常（无已核验异常判据），不输出账单异常结论。",
+    "资源包结论以读取成功为前提；分页不完整时不确认没有 CDN 资源包。",
+    "资源包到期判断以到期时间可明确解析为前提；临期/过期为存在性结论，分页不完整不阻断，读取失败/字段不足不产出。",
+    "region 内地判定使用显式标记集（china/cn/domestic/mainland/中国内地/内地/中国大陆 及 cn- 前缀），未知取值不视为内地。",
+    "只读诊断，不执行充值/购买等写操作。"
+  ],
+  "conclusions": [
+    {
+      "id": "BILLING_ARREARS",
+      "priority": 300,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "arrears",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "账户可用余额为零或负数，账号存在欠费，CDN 服务可能因欠费受影响。",
+      "next_step": "请您充值并核对欠费账单，确认账户可用余额恢复为正后再复测。",
+      "report": {
+        "finding": "账户可用额度为非正数，欠费标记成立。",
+        "basis": "可用额度观测非正，故判定账户欠费，CDN 服务可能因此受限。",
+        "reason": "账户欠费时 CDN 服务可能受限或停服，余额恢复后服务才能正常。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_NO_CDN_PACKAGE",
+      "priority": 290,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "packages_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "packages_complete",
+            "op": "truthy"
+          },
+          {
+            "fact": "cdn_empty",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "资源包清单读取成功，但没有适用于 CDN/DCDN 的资源包，按量计费部分不会被资源包抵扣。",
+      "next_step": "请您购买适用于 CDN/DCDN 的资源包，或核对已购资源包的产品类型与适用范围；如刚完成购买，可能存在 3-4h 抵扣延迟（经验值），请以账单抵扣明细为准。",
+      "result": "当前没有适用于 CDN/DCDN 的资源包，按量计费部分不会被资源包抵扣。",
+      "report": {
+        "finding": "资源包清单读取成功，其中没有适用于 CDN 或 DCDN 的资源包。",
+        "basis": "清单中无适用资源包，故按量计费部分不会被抵扣。",
+        "reason": "资源包按产品类型与适用范围抵扣，缺少适用资源包时费用按量结算。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_PACKAGE_EXHAUSTED",
+      "priority": 280,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "package_exhausted",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "存在余量为零或负的 CDN 资源包，资源包已用尽，超出部分按量计费。",
+      "next_step": "请您核对资源包余量与到期时间，按需续购或升级资源包，并核对账单抵扣明细。",
+      "report": {
+        "finding": "存在余量为零或负的 CDN 资源包，余量百分比观测为 0%。",
+        "basis": "余量观测为零，故资源包用尽，超出部分按量计费。",
+        "reason": "资源包余量用尽后，超出部分按量计费。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_REGION_MISMATCH",
+      "priority": 270,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "scope_overseas",
+            "op": "truthy"
+          },
+          {
+            "fact": "region_mismatch",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名加速范围为海外，但已读取的 CDN 资源包均适用于中国内地，海外流量可能无法被资源包抵扣。",
+      "next_step": "请您核对资源包的适用区域是否覆盖域名加速范围，必要时购买适用海外或全球的资源包。",
+      "report": {
+        "finding": "域名加速范围为海外，而已读取的 CDN 资源包均适用于中国内地。",
+        "basis": "加速区域与资源包适用区域不一致，故海外流量可能无法被抵扣。",
+        "reason": "资源包按适用区域抵扣，中国内地资源包通常无法抵扣海外流量。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_PACKAGE_EXPIRED",
+      "priority": 268,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "package_expired",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "存在到期时间早于当前时间的 CDN 资源包，过期资源包的余量可能无法继续抵扣。",
+      "next_step": "请您核对资源包到期时间与余量，按需续购或购买新的资源包，并核对账单抵扣明细。",
+      "report": {
+        "finding": "存在到期时间早于核查时点的 CDN 资源包。",
+        "basis": "到期日观测早于当前时点，故过期余量可能无法继续抵扣。",
+        "reason": "过期资源包的余量一般无法继续抵扣，费用会转为按量结算。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_PACKAGE_EXPIRING",
+      "priority": 266,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "package_expiring",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "存在 30 天内到期的 CDN 资源包，到期后按量计费部分可能不再被资源包抵扣。",
+      "next_step": "请您核对资源包到期时间与余量，提前续购或升级资源包，避免到期后抵扣中断。",
+      "report": {
+        "finding": "存在 30 天内到期的 CDN 资源包。",
+        "basis": "到期日观测临近，故到期后按量计费部分可能不再被抵扣。",
+        "reason": "资源包到期后按量计费部分不再被抵扣，提前续购可避免抵扣中断。"
+      },
+      "missing": []
+    },
+    {
+      "id": "BILLING_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断计费资源问题：读取失败、字段不足，或余额与资源包未见明显异常。",
+      "next_step": "请您核对账户余额与资源包情况后再次发起排查。",
+      "result": "目前信息不足，暂无法确认计费资源相关问题。",
+      "report": {
+        "reason": "本次可用的核查信息有限，余额与资源包未见明显异常或信息不完整，还不足以判断。",
+        "followup": "为便于进一步判断，请问您能否提供账户余额、资源包清单（产品类型、适用区域、余量、到期时间）与账单明细截图？"
+      },
+      "missing": [
+        "账户余额或资源包清单"
+      ]
+    }
+  ]
+}

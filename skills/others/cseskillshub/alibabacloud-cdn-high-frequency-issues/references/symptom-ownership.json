@@ -1,0 +1,58 @@
+{
+  "schema": "cdn-symptom-ownership/1",
+  "core_package": "alibabacloud-cdn-high-frequency-issues",
+  "rule": "One symptom scenario, exactly one owner. owner=core:<area> means shipped by this package; external:<target> means offer as a guidance-only A/B card (A = official portal self-service guidance; no download or install by the skill); human means human/business channel.",
+  "families": {
+    "访问异常": {
+      "owner": "core:access-diagnosis"
+    },
+    "访问慢": {
+      "owner": "core:access-diagnosis"
+    },
+    "回源": {
+      "owner": "core:access-diagnosis"
+    },
+    "HTTPS证书": {
+      "owner": "core:domain-cert-config"
+    },
+    "域名接入": {
+      "owner": "core:domain-cert-config"
+    },
+    "鉴权防盗链": {
+      "owner": "core:domain-cert-config"
+    },
+    "计费流量": {
+      "owner": "core:billing-quota"
+    },
+    "配额与开通": {
+      "owner": "core:billing-quota"
+    },
+    "API日志": {
+      "owner": "core:consult-compliance-log"
+    },
+    "备案合规": {
+      "owner": "core:consult-compliance-log"
+    },
+    "使用咨询": {
+      "owner": "core:consult-compliance-log"
+    },
+    "控制台操作": {
+      "owner": "core:consult-compliance-log"
+    },
+    "其他": {
+      "owner": "core:consult-compliance-log"
+    },
+    "缓存与刷新": {
+      "owner": "external:alibabacloud-cdn-refresh-preload"
+    },
+    "流量盗刷": {
+      "owner": "external:alibabacloud-cdn-traffic-anomaly"
+    },
+    "无效/描述不清": {
+      "owner": "human:support"
+    },
+    "商务与合同": {
+      "owner": "human:business"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# consult-compliance-log root-cause intel (per-area source of truth)
+
+> Source annotations: `Source: official anchor <id>` means the frozen official anchor is authoritative; `Source: experience judgment (not an official promise)` means front-line experience, where numbers in customer answers must be hedged with words such as "may" / "expected" (in the customer's language); generic troubleshooting entries without an explicit source tag default to experience judgment (not an official promise).
+
+- province/city-level region blocking requires WAF3.0/ESA; CDN region blocking is only country/region level | boundary | verify | Source: official anchor cdn-region-block / waf-region-block
+- real client IP behind CDN => mechanism: IP pass-through | read ali-cdn-real-ip or the first non-private X-Forwarded-For; Nginx $http_ali_cdn_real_ip | verify origin request headers | Source: official anchor cdn-real-ip
+- offline log / log download / push to OSS => mechanism: log feature config | configure offline log / real-time push + RAM authorization | verify log config | Source: official anchor cdn-offline-log / cdn-realtime-log
+- CDN vs ESA/DCDN / selection => selection: product comparison | provide comparison anchors | verify official comparison doc
+- filing/violation/block/unblock => compliance: filing/content | filing / rectify / appeal flow | verify filing/compliance status
+- monitor/API => mechanism: CloudMonitor / OpenAPI | provide monitor/OpenAPI anchors | verify API doc
+- L2 node IP query API (qualification required) => product limit: the API is not retired; only users with daily peak bandwidth >=1Gbps can call it, qualified users must apply through the human/specialist channel; 40 calls/s per user; applies only to domains onboarded via the CDN console, not DCDN | first verify the account's daily peak bandwidth, onboarded product and permission state, then explain per official wording or guide the application | verify official doc | Source: official anchor cdn-l2-vips
+- ESA block / slider / rate-limit => ESA security: smart rate-limit/slider | check security level / request ID / client network | verify ESA security config
+- ESA origin / cross-border / VM load => ESA origin: cross-border link / VM load | check origin unreachable / short cache TTL / VM load; suggest GA; free tier has no SLA | verify origin probe
+- OSS+ESA combo => selection: OSS+ESA | enable OSS + buy ESA plan; mainland access needs ICP filing; billing/origin-traffic note | verify official doc
+- business/contract/expedite/account-manager => commercial: non-CDN-technical | hand off to account manager/human expedite channel; do not force a technical root cause | verify handoff
+- DCDN/whole-site acceleration log fields/request_id/node IP => product-boundary: DCDN is not CDN | identify the product first, hand off / provide DCDN anchors, do not assert CDN fields | verify product
+- WebSocket => product-capability: CDN does not support WebSocket | recommend DCDN/ESA; not a configuration error | verify official
+- third-party bucket back-to-origin auth => product-capability: private-bucket auth is OSS-only | third-party requires public-read or ESA | verify
+- historical traffic/operational reports/log fields => fine-grained: operational reports must be enabled in advance; offline-log delay is usually within 24h and may exceed 24h | guide enabling reports/offline logs | verify | Source: official anchor cdn-offline-log
+- sub-account order without permission => RAM: missing AliyunBSSOrderAccess | grant the order policy | verify
+- free-trial campaign restrictions => commercial/activity: campaign period/eligibility limits | verify campaign configuration, escalate | verify
+- EdgeScript/UA blocking: provide code following built-in variable syntax | give a correct EdgeScript example | verify configuration
+- time-range separator uses a hyphen (-); docs still show tilde (~) | rely on the configuration UI / customer screenshot; may report a documentation fix | verify UI
+- CDN has no overall elapsed-time / download speed-test monitoring (speed-test tasks are retired) | use CloudMonitor/probing instead | verify official
+- CDN region blocking is country/region level and does not support province/city level; province-level blocking requires WAF3.0/ESA (mainland China supports provinces, not prefecture-level cities) | state the capability boundary | verify | Source: official anchor cdn-region-block / waf-region-block
+- HTML optimization works by response Content-Type, not file suffix | correct the customer's understanding | verify
+- reopening operational reports after closing defaults to counting all domains | simplest fix = close and reopen | verify
+- DCDN console entry (not the CDN domain-management path) | provide the DCDN entry | verify
+- internal edge-script functions such as ratelimit do not support self-service publishing; CDN engineers must review and publish network-wide | escalate | verify
+- suspected IPv6 entry-validation defect looks like a product issue: hand off to human/specialist channel | escalate | verify
+- rule-engine regex matching does not support self-service; backend operations must configure it in a maintenance window | hand off to backend + ask for the business requirement + provide alternatives | verify
+- block root cause (domain not renewed and taken over / still bound while involved in fraud): delete the violating domain + submit materials + engineer unblock | main remediation path | verify
+- cache-expiration configuration options; recommendation for static-resource caching: enable the second option and disable the others | configuration suggestion | verify
+- conceptual difference between client IP vs back-to-origin IP / origin IP | concept clarification | verify
+- operational reports can self-serve Top URL/IP (when real-time logs are off / offline logs are not yet generated) | guide to operational reports | verify
+- SMS templates cannot be edited; create a new one and re-review; SMS/OSS purchases are arranged with the business manager | hand off to business | verify
+- blocking deletes all second-level domains under the domain + DCDN/ESA remnants + contact security-compliance/engineers to unblock + business explanation/business license | main remediation path | verify
+- hot URIs may show only Top20 (experience value; the page's actual display prevails); province/ISP figures are full-volume; dispersed URIs make Top20 total < full volume | rule explanation | verify | Source: experience judgment (not an official promise)
+- business expedite escalation to dedicated manager/supervisor + clear reply deadline | escalation deadline | verify
+- free DNS plan allows 100k queries/day per domain; exceeding it may cause dynamic throttling (experience value; official docs/console prevail); query volume != PV (resources/crawlers/health checks) | explanation + escalation or self-check | verify | Source: experience judgment (not an official promise)
+- per-request rate limiting caps only a single request's downlink rate; it does not reduce total traffic/bandwidth; Range-slice independent rate limiting may not take effect | explanation + verify per slice | verify
+- "global" acceleration region includes mainland China + overseas | state coverage | verify
+- anti-fraud/risk-control source disputes: explain accurately + reassure; verify the unblock state | explanation | verify
+- EdgeScript rule names do not support hyphens/Chinese (InvalidArgValue.Malformed): provide runnable 301 rewrite or an alternative | configuration example | verify
+- RAM sub-account creation steps + grant AliyunCDNFullAccess/ECSFullAccess | steps + docs | verify
+- when configuration UI and docs disagree, the UI prevails (hyphen -); give an executable conclusion | UI prevails | verify
+- ICP filing recently completed: system synchronization delay; suggest enabling CDN the next day; this is not manual-review unblocking | correct conclusion | verify
+- DCDN offline block logs have no request_id; CDN online logs may last about half a month and offline logs about a month (experience value; the console's actual retention prevails); an indexable field such as client IP is required | rule | verify | Source: experience judgment (not an official promise)
+- rule-engine/conditional-origin URI wildcard * and ? support: official documentation prevails; do not assert it must go to backend | documentation basis | verify
+- after domain deletion offline logs are unavailable / default 30 days / offline-log query API | boundary | verify | Source: official anchor cdn-offline-log
+- currently effective VIP node IP query API: check node IP; dynamic nslookup is incomplete | query | verify
+- offline-log transfer storage defaults to Shanghai only; other regions use OSS cross-region replication or hand off to backend | boundary | verify
+- CDN is acceleration, not backup; pay-as-you-go charges nothing when unused | explanation | verify
+- domain not in this account: switch to the corresponding CDN account via the human/specialist channel | handoff | verify
+- DCDN offline after filing expiry: view and delete in the DCDN console | remediation | verify
+- full-domain IP-blocking API requires purchasing massive-IP blocking (paid enterprise edition); no alternative | boundary | verify
+- operational reports n+1: self-service path to each day's hot URLs | path | verify
+- plain CDN cannot disable acceleration by region; alternatives are invalid DNS addresses, WAF or ESA region blocking | alternative | verify
+- IPv6 black/white list support + format example | boundary | verify

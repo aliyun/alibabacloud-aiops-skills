@@ -1,0 +1,515 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cname",
+  "title": "CNAME 诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnDomainDetail": "CDN 加速域名状态与分配 CNAME",
+    "alidns:DescribeDomains": "云解析域名列表",
+    "alidns:DescribeDomainRecords": "云解析解析记录",
+    "dns_public": "公共 DNS 解析"
+  },
+  "conclusions": [
+    {
+      "id": "CDN_DOMAIN_NOT_PRESENT",
+      "priority": 300,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_not_found",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "当前账号的 CDN 列表中没有找到该域名，或未返回可用的分配 CNAME。",
+      "next_step": "请您核对当前登录账号、产品类型（CDN/DCDN/ESA），并确认域名是否在其他账号下接入。",
+      "report": {
+        "basis": "域名列表与分配 CNAME 观测缺失，故当前账号侧未见接入，归属需进一步核对。",
+        "reason": "当前账号的 CDN 域名列表中未看到该域名或可用的分配 CNAME；这不代表域名不属于您，也可能接入在其他账号或其他产品下。",
+        "limits": "仅覆盖当前账号的 CDN 侧信息，其他账号或产品的接入需进一步核对。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_DOMAIN_OFFLINE",
+      "priority": 290,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_status",
+            "op": "in",
+            "value": [
+              "offline",
+              "stopped",
+              "deleted",
+              "locked"
+            ]
+          }
+        ]
+      },
+      "cause": "CDN 加速域名当前处于离线/停用状态，请求不会正常经过 CDN。",
+      "next_step": "请您在 CDN 控制台启用该加速域名，确认状态为正常运行后再复测；启用后可能产生流量费用。",
+      "report": {
+        "finding": "加速域名当前处于停用状态。",
+        "basis": "域名状态观测为停用，故访问请求不会经过 CDN 加速。",
+        "reason": "查询到的域名状态为离线/停用，此状态下访问请求不会经过 CDN 加速。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_DOMAIN_CONFIGURING",
+      "priority": 285,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_status",
+            "op": "eq",
+            "value": "configuring"
+          }
+        ]
+      },
+      "cause": "CDN 加速域名仍在配置下发中，当前状态不足以判断解析是否可用。",
+      "next_step": "请您稍候待配置下发完成后，按同一域名复测 CDN 状态与公共 DNS 解析。",
+      "report": {
+        "finding": "加速域名仍在配置下发中。",
+        "basis": "配置下发尚未完成，故暂不适合判断解析是否可用。",
+        "reason": "域名状态显示配置仍在下发中，此时解析与访问表现可能不稳定，暂不适合下结论。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CNAME_MISSING",
+      "priority": 280,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "cdn_cname_present",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "CDN 没有返回该域名的分配 CNAME，无法完成解析接入。",
+      "next_step": "请您在 CDN 控制台确认加速域名已添加成功，并复制其分配的 CNAME 用于解析配置。",
+      "report": {
+        "finding": "CDN 未返回该域名的分配 CNAME。",
+        "basis": "分配 CNAME 观测缺失，故解析接入缺少指向目标。",
+        "reason": "查询结果中没有该域名的分配 CNAME，解析接入缺少指向目标，通常与域名未添加成功有关。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_CONFLICT",
+      "priority": 270,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_conflict",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "同一主机记录存在多条解析，或 A/AAAA 与 CNAME 并存，解析结果不确定。",
+      "next_step": "请您在同一主机记录下只保留一条 CNAME，暂停或删除冲突的 A/AAAA 或重复记录后再复测。",
+      "report": {
+        "finding": "同一主机记录存在多条解析，或 A 与 AAAA 记录同 CNAME 并存。",
+        "basis": "记录冲突观测成立，故解析结果不确定。",
+        "reason": "同一主机记录按规范只能保留一条 CNAME；多条记录或与 A/AAAA 并存时，解析结果会不确定。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_RECORD_MISSING_CONFIRMED",
+      "priority": 260,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_exists",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "DNS 服务商处没有该主机记录的 CNAME 解析记录。",
+      "next_step": "请您在 DNS 服务商控制台添加 CNAME 记录，主机记录按访问域名填写，记录值使用 CDN 控制台分配的 CNAME，保存后等待 TTL 生效再复测。",
+      "report": {
+        "finding": "云解析中未查到该主机记录的 CNAME 记录。",
+        "basis": "解析记录存在性观测为缺失，故访问无法指向 CDN。",
+        "reason": "云解析中未查到该主机记录的 CNAME 记录，访问无法指向 CDN。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_TYPE_WRONG",
+      "priority": 255,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_exists",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "该主机记录存在，但记录类型不是 CNAME。",
+      "next_step": "请您将该主机记录改为 CNAME 类型；如业务必须保留 A/AAAA 记录，建议改用其他子域名接入 CDN。",
+      "report": {
+        "finding": "该主机记录存在，但解析记录类型不是 CNAME。",
+        "basis": "记录类型观测与 CNAME 接入要求不符，故访问无法指向 CDN 分配地址。",
+        "reason": "该主机记录存在但类型不是 CNAME，无法把访问指向 CDN 分配的地址。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_DISABLED",
+      "priority": 250,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_enabled",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "CNAME 解析记录当前处于暂停或禁用状态。",
+      "next_step": "请您在 DNS 控制台启用该解析记录，等待生效后复测。",
+      "report": {
+        "finding": "CNAME 解析记录处于暂停或禁用状态。",
+        "basis": "记录启用状态观测为禁用，故解析不会生效。",
+        "reason": "解析记录处于暂停或禁用状态时不会生效，访问无法指向 CDN。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_VALUE_MISMATCH",
+      "priority": 245,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "truthy"
+          },
+          {
+            "fact": "value_match",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "CNAME 记录值与 CDN 当前分配的 CNAME 不一致。",
+      "next_step": "请您将记录值改为 CDN 控制台当前分配的 CNAME，修改后等待 TTL 生效并复测公共 DNS。",
+      "report": {
+        "finding": "解析记录值与 CDN 分配值不一致。",
+        "basis": "记录值一致性观测为不一致，故访问会被指向错误目标。",
+        "reason": "解析记录指向的地址与 CDN 当前分配的 CNAME 不一致，访问会被指向错误的目标。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_CHAIN_OK",
+      "priority": 200,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "truthy"
+          },
+          {
+            "fact": "value_match",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_match",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "未发现 CNAME 故障：CDN 域名在线、分配了 CNAME，DNS 记录类型和值与 CDN 分配值一致，公共 DNS 也能看到该 CNAME。",
+      "next_step": "请您用同一域名、同一解析器复测；如仍无法访问，请核对源站、证书或缓存配置。",
+      "result": "CNAME 解析链路核查正常，未发现接入故障。",
+      "report": {
+        "basis": "域名在线、记录类型与值一致、公共 DNS 可解析三项观测相互印证，故判定 CNAME 接入环节无异常。",
+        "finding": "CDN 域名在线且已分配 CNAME，解析记录类型与值同分配值一致，公共 DNS 也能解析到该 CNAME。",
+        "reason": "配置层与公网解析层相互印证，CNAME 接入环节无异常。",
+        "limits": "本结果基于当前时刻的配置与解析，不覆盖后续变化或源站、证书、缓存等环节。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_PROPAGATION_OR_STALE",
+      "priority": 195,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "truthy"
+          },
+          {
+            "fact": "value_match",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_match",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "DNS 配置看起来正确，但公共 DNS 看到的 CNAME 与 CDN 分配值不一致。",
+      "next_step": "请您等待 TTL 生效后复测；如持续不一致，再核对 DNS 服务商处的记录是否保存正确。",
+      "report": {
+        "finding": "配置层记录正确，而公共 DNS 解析链与 CDN 分配值不一致。",
+        "basis": "配置层与公网观测不一致，故常见于解析仍在传播或本地缓存未更新。",
+        "reason": "配置层记录正确而公网结果不一致，常见于解析仍在传播或本地 DNS 缓存未更新。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CNAME_PUBLIC_UNVERIFIED",
+      "priority": 189,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "truthy"
+          },
+          {
+            "fact": "value_match",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_ok",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "DNS 配置看起来正确，但公共 DNS 没有返回可核对的结果。",
+      "next_step": "请您稍后按同一域名、同一解析器复测。",
+      "report": {
+        "finding": "配置层记录正确，公共 DNS 未返回可核对结果。",
+        "basis": "公网复核观测缺失，故暂无法确认公网解析是否一致。",
+        "reason": "配置层记录正确，但本次公共 DNS 查询未返回可核对的结果，暂无法确认公网解析是否一致。",
+        "followup": "为便于进一步判断，请问您能否提供公共 DNS 的解析结果或解析记录截图？"
+      },
+      "missing": [
+        "公共 DNS 结果"
+      ]
+    },
+    {
+      "id": "CNAME_PROPAGATION_PENDING",
+      "priority": 190,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "record_type_cname",
+            "op": "truthy"
+          },
+          {
+            "fact": "value_match",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_present",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "DNS 配置看起来正确，但公共 DNS 尚未看到该 CNAME。",
+      "next_step": "请您等待一段时间后复测；如长时间未生效，请检查 DNS 服务商处记录是否保存成功。",
+      "report": {
+        "finding": "配置层记录正确，公共 DNS 尚未解析到该 CNAME。",
+        "basis": "配置层正常而公网观测缺失，故可能仍在 TTL 或传播窗口内。",
+        "reason": "配置层记录正确，公网尚未解析到该 CNAME，可能仍在 TTL 或传播窗口内。",
+        "followup": "为便于进一步判断，请问您能否提供公共 DNS 的解析结果截图？"
+      },
+      "missing": [
+        "公共 DNS 尚无可核对的 CNAME 结果"
+      ]
+    },
+    {
+      "id": "CNAME_VALUE_MISMATCH_PUBLIC_ONLY",
+      "priority": 185,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "falsy"
+          },
+          {
+            "fact": "public_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_match",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "cause": "当前只能确认公共 DNS 的 CNAME 链没有指向 CDN 分配值；尚未读取 DNS 服务商配置。",
+      "next_step": "请您核对 DNS 服务商处该主机记录的记录值是否为 CDN 分配的 CNAME。",
+      "result": "公共 DNS 解析未指向 CDN 分配的 CNAME，记录配置需进一步核对。",
+      "report": {
+        "finding": "公共 DNS 解析链与 CDN 分配值不一致，尚未读取 DNS 服务商配置。",
+        "basis": "仅有公网观测不一致，故记录值有误或修改仍在传播均有可能。",
+        "reason": "仅核对公共 DNS 解析，结果与分配值不一致；可能是记录值有误或修改仍在传播。",
+        "limits": "DNS 服务商处的记录配置需您补充确认后才能区分原因。",
+        "followup": "为便于判断，请问您能否提供 DNS 服务商解析记录截图（主机记录、类型、记录值）？"
+      },
+      "missing": [
+        "DNS 服务商解析记录"
+      ]
+    },
+    {
+      "id": "CNAME_CHAIN_OK_PUBLIC_ONLY",
+      "priority": 184,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "falsy"
+          },
+          {
+            "fact": "public_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_match",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "公共 DNS 已能看到与 CDN 分配值一致的 CNAME，但尚未读取 DNS 服务商配置。",
+      "next_step": "请您按同一域名复测访问；如需确认配置层无异常，请补充解析记录截图。",
+      "result": "公共 DNS 已能解析到与 CDN 分配值一致的 CNAME，公网解析链路正常。",
+      "report": {
+        "finding": "公共 DNS 可解析到与 CDN 分配值一致的 CNAME。",
+        "basis": "公网解析一致性观测成立，故公网解析链路正常；配置层还需补充确认。",
+        "reason": "公网解析与 CDN 分配值一致，访问已可指向 CDN；配置层记录还需补充确认。",
+        "limits": "仅覆盖公网解析链路，配置层记录需补充截图确认。",
+        "followup": "为便于完整确认，请问您能否提供 DNS 服务商解析记录截图（主机记录、类型、记录值）？"
+      },
+      "missing": [
+        "DNS 服务商解析记录"
+      ]
+    },
+    {
+      "id": "CNAME_RECORD_MISSING_PUBLIC_ONLY",
+      "priority": 183,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "provider_ok",
+            "op": "falsy"
+          },
+          {
+            "fact": "public_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "public_present",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "当前只能确认公共 DNS 没有看到该 CNAME；尚未读取 DNS 服务商配置，不能断定记录一定不存在。",
+      "next_step": "请您在 DNS 服务商控制台打开该域名的解析记录页，核对是否已添加对应 CNAME。",
+      "result": "公共 DNS 暂未解析到该 CNAME，解析记录是否存在还需进一步核对。",
+      "report": {
+        "finding": "公共 DNS 暂未解析到该 CNAME，尚未读取 DNS 服务商配置。",
+        "basis": "仅有公网观测缺失，故记录未添加与修改仍在传播均有可能，目前无法区分。",
+        "reason": "公网解析未看到该 CNAME，可能是记录未添加，也可能是修改仍在传播中，目前无法区分。",
+        "followup": "为便于进一步判断，请问您能否提供解析记录截图（主机记录、类型、记录值、状态）？"
+      },
+      "missing": [
+        "DNS 服务商解析记录"
+      ]
+    },
+    {
+      "id": "CNAME_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以确定 CNAME 根因。",
+      "next_step": "请您确认域名所在账号与产品类型后再次发起排查。",
+      "result": "目前信息不足，暂无法确认 CNAME 解析问题的具体原因。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断问题出在哪一环。",
+        "followup": "为便于进一步判断，请问您能否提供域名、CDN 控制台域名详情截图与 DNS 解析记录截图（主机记录、类型、记录值、状态）？"
+      },
+      "missing": [
+        "CDN 详情或 DNS 证据"
+      ]
+    }
+  ]
+}

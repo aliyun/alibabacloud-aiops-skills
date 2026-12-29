@@ -1,0 +1,55 @@
+{
+  "schema": "cdn-v2-handoffs/1",
+  "handoffs": [
+    {
+      "id": "handoff-d-business-transfer",
+      "sub_scenario": "商务转交",
+      "card_kind": "handoff",
+      "title": "商务类诉求转交",
+      "result": "合同、报价、采购等商务诉求属于商务渠道处理范围，不在技术排查内。",
+      "answer": "商务类诉求由商务渠道跟进处理，技术排查范围无法覆盖合同与报价等事项。",
+      "next_steps": [
+        "整理订单编号、商品名称、购买时间与诉求说明。",
+        "通过控制台支持入口或客户经理渠道提交商务诉求，并保留沟通记录。"
+      ],
+      "limits": [
+        "折扣、报价与合同结果以商务渠道答复为准。"
+      ],
+      "action_class": "guide-only"
+    },
+    {
+      "id": "handoff-d-compliance-rectification",
+      "sub_scenario": "违规整改与内容合规",
+      "card_kind": "handoff",
+      "title": "违规整改与内容合规转交",
+      "result": "内容合规与违规整改的认定由合规流程处理，加速侧无法自行解除或变更认定结果。",
+      "answer": "认定与解除需经合规审核流程，技术侧无法跳过该流程。",
+      "next_steps": [
+        "核对通知中的资源、违规类型与整改要求。",
+        "整理整改说明与证明材料，通过控制台支持入口提交并跟进审核进度。"
+      ],
+      "limits": [
+        "解封、恢复访问或审核结果以合规流程为准。",
+        "申诉材料需您自行整理并提交。"
+      ],
+      "action_class": "guide-only"
+    },
+    {
+      "id": "handoff-d-refund-unsubscribe",
+      "sub_scenario": "退订退款",
+      "card_kind": "handoff",
+      "title": "退订与退款指引",
+      "result": "退订与退款需通过费用与成本控制台的自助退订入口或人工渠道处理。",
+      "answer": "退款条件与金额以官方规则和订单页展示为准，需按订单实际情况核对。",
+      "next_steps": [
+        "在费用与成本控制台核对订单与商品是否支持自助退订。",
+        "按页面提示自行提交，或准备订单信息后通过控制台支持入口联系人工渠道。"
+      ],
+      "limits": [
+        "退款金额、手续费与到账时间以官方规则和订单页为准。",
+        "退订可能影响已有服务，操作前请确认影响范围。"
+      ],
+      "action_class": "guide-only"
+    }
+  ]
+}

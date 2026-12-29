@@ -1,0 +1,128 @@
+{
+  "id": "cap-cdn-cname-active-0001",
+  "version": "0.2.2",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "cname_diagnosis"
+  ],
+  "request_kinds": [
+    "cname_failure"
+  ],
+  "positive_patterns": [
+    "CNAME 不生效",
+    "解析未生效",
+    "CNAME 未配置",
+    "域名打不开"
+  ],
+  "negative_patterns": [
+    "纯源站故障",
+    "非 CDN 产品故障"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-cdn",
+      "purpose": "只读读取 CDN 域名状态与分配 CNAME",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus",
+        "Cname",
+        "DomainName"
+      ]
+    },
+    {
+      "id": "ev-dns",
+      "purpose": "只读读取云解析记录并判断类型/值/状态/冲突",
+      "api_ref": "alidns:DescribeDomainRecords",
+      "when": "always",
+      "collects": [
+        "RecordExists",
+        "RecordType",
+        "RecordValue",
+        "RecordEnabled",
+        "Conflict"
+      ]
+    },
+    {
+      "id": "ev-public-dns",
+      "purpose": "只读查询公共 DNS 的 CNAME 链（两个解析器）",
+      "source_type": "dns_public",
+      "when": "always",
+      "collects": [
+        "CnamePresent",
+        "ChainMatches"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-cname-ok",
+      "claim": "CNAME 链路正常",
+      "support_conditions": [
+        "cname.cdn_domain_present",
+        "cname.cdn_online",
+        "cname.cdn_cname_present",
+        "cname.dns_record_exists",
+        "cname.dns_type_cname",
+        "cname.dns_record_enabled",
+        "cname.dns_conflict_none",
+        "cname.value_match",
+        "cname.public_chain_present",
+        "cname.public_chain_match"
+      ],
+      "refute_conditions": [
+        "cname.cdn_offline"
+      ],
+      "unknown_conditions": [
+        "cname.cdn_offline"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非 CNAME/解析类故障不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读 CDN 详情与云解析记录；不执行写操作",
+    "symptom_check": "同域名、同解析器复测",
+    "cannot_verify_path": "缺 DNS 记录级证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "CNAME/DNS changes guide-only",
+    "public DNS is observed evidence; mismatch downgrades conclusion",
+    "do not claim confirmed without authoritative CDN/DNS evidence"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:cname-gold-0001"
+    },
+    {
+      "type": "case",
+      "ref": "case:cname-gold-0002"
+    },
+    {
+      "type": "case",
+      "ref": "case:cname-gold-set-20261212"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 30
+  },
+  "valid_from": "2026-12-11",
+  "valid_to": null,
+  "noise_flags": []
+}

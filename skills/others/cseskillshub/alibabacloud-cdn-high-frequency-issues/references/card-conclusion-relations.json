@@ -1,0 +1,80 @@
+{
+  "schema": "cdn-card-conclusion-relations/1",
+  "policy": {
+    "runtime_conclusion_source": "scenario-spec",
+    "card_hypothesis_role": "evidence-observation-contract",
+    "duplicate_rule": "scenario spec 是唯一运行时对客结论来源；卡片 hypothesis 仅作证据级观察与离线契约校验，不生成第二份对客结论"
+  },
+  "relations": [
+    {
+      "card_id": "cap-cdn-billing-active-0001",
+      "goal": "billing_diagnosis",
+      "hypothesis_id": "h-billing-arrears",
+      "scenario_spec": "cdn-billing",
+      "conclusion_id": "BILLING_ARREARS"
+    },
+    {
+      "card_id": "cap-cdn-cert-active-0001",
+      "goal": "cert_diagnosis",
+      "hypothesis_id": "h-cert-not-deployed",
+      "scenario_spec": "cdn-cert",
+      "conclusion_id": "CDN_CERT_NOT_DEPLOYED"
+    },
+    {
+      "card_id": "cap-cdn-cname-active-0001",
+      "goal": "cname_diagnosis",
+      "hypothesis_id": "h-cname-ok",
+      "scenario_spec": "cname",
+      "conclusion_id": "CNAME_CHAIN_OK"
+    },
+    {
+      "card_id": "cap-cdn-domain-state-active-0001",
+      "goal": "domain_state_diagnosis",
+      "hypothesis_id": "h-domain-offline",
+      "scenario_spec": "cdn-domain-state",
+      "conclusion_id": "CDN_DOMAIN_OFFLINE"
+    },
+    {
+      "card_id": "cap-cdn-http-403-404-active-0001",
+      "goal": "http_code_diagnosis",
+      "hypothesis_id": "h-http-403-dominant",
+      "scenario_spec": "cdn-http-code",
+      "conclusion_id": "HTTP_403_DOMINANT"
+    },
+    {
+      "card_id": "cap-cdn-ip-region-active-0001",
+      "goal": "ip_region_diagnosis",
+      "hypothesis_id": "h-ip-acl-configured-single",
+      "scenario_spec": "cdn-access-control",
+      "conclusion_id": "ACCESS_CONTROL_IP"
+    },
+    {
+      "card_id": "cap-cdn-origin-active-0001",
+      "goal": "origin_diagnosis",
+      "hypothesis_id": "h-origin-source-missing",
+      "scenario_spec": "cdn-origin",
+      "conclusion_id": "ORIGIN_SOURCE_MISSING"
+    },
+    {
+      "card_id": "cap-cdn-quota-active-0001",
+      "goal": "quota_throttle_diagnosis",
+      "hypothesis_id": "h-quota-refresh-exhausted",
+      "scenario_spec": "cdn-quota-throttle",
+      "conclusion_id": "QUOTA_REFRESH_EXHAUSTED"
+    },
+    {
+      "card_id": "cap-cdn-referer-active-0001",
+      "goal": "referer_diagnosis",
+      "hypothesis_id": "h-referer-configured-single",
+      "scenario_spec": "cdn-access-control",
+      "conclusion_id": "ACCESS_CONTROL_REFERER"
+    },
+    {
+      "card_id": "cap-cdn-url-auth-active-0001",
+      "goal": "url_auth_diagnosis",
+      "hypothesis_id": "h-url-auth-configured-single",
+      "scenario_spec": "cdn-access-control",
+      "conclusion_id": "ACCESS_CONTROL_URL_AUTH"
+    }
+  ]
+}

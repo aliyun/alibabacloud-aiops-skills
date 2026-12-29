@@ -1,0 +1,147 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-cert",
+  "title": "CDN 证书部署诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnDomainDetail": "CDN 域名证书部署状态",
+    "cdn:DescribeDomainCertificateInfo": "域名证书详情（到期时间）"
+  },
+  "boundaries": [
+    "证书到期判断以证书详情读取成功且到期时间可明确解析为前提；读取失败/字段不足/时间不可解析不判断到期，落证据不足。",
+    "SAN/绑定域名覆盖不做判断：证书详情响应无已核验 SAN 语义（核查时账号未部署证书），不猜测、不输出 SAN 不匹配结论。",
+    "不输出证书私钥/完整证书内容；到期结论只使用固定文案，不回显证书原始字段。",
+    "ssl_protocol 仅为兼容次要字段，不作为证书是否部署的判断依据。",
+    "只读诊断，不执行证书上传/部署等写操作。"
+  ],
+  "conclusions": [
+    {
+      "id": "CDN_DOMAIN_OFFLINE",
+      "priority": 300,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "domain_offline",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "CDN 加速域名当前处于离线/停用状态，请求不会正常经过 CDN。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 状态操作」中启用该加速域名，确认状态为正常运行后再复测 HTTPS 访问；启用后可能产生流量费用。",
+      "report": {
+        "finding": "加速域名当前处于停用状态。",
+        "basis": "域名状态观测为停用，故请求不会经过 CDN，HTTPS 访问也会受影响。",
+        "reason": "域名处于离线/停用状态时请求不会经过 CDN，HTTPS 访问也会受影响。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CERT_NOT_DEPLOYED",
+      "priority": 290,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cert_off",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "CDN 侧未部署 HTTPS 证书，HTTPS 访问会受影响。",
+      "next_step": "请您在证书服务侧上传或申请覆盖该域名的有效证书，再到 CDN 控制台「域名管理 > 目标加速域名 > HTTPS 配置」选择该证书并开启，保存后刷新页面查看部署状态，并用 HTTPS 地址复测。",
+      "report": {
+        "finding": "CDN 侧证书部署状态观测为未部署。",
+        "basis": "未部署观测成立，故域名无法提供正常的 HTTPS 访问。",
+        "reason": "域名未绑定 HTTPS 证书时无法提供正常的 HTTPS 访问。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CERT_EXPIRED",
+      "priority": 285,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cert_expired",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "证书详情读取成功，证书到期时间早于当前时间，证书已过期，HTTPS 访问会受影响。",
+      "next_step": "请您在证书服务侧更新为有效期内的证书，再到 CDN 控制台「域名管理 > 目标加速域名 > HTTPS 配置」切换新证书并保存，刷新页面核对部署状态，用 HTTPS 地址复测并核对新证书到期时间与绑定域名。",
+      "result": "域名绑定的 HTTPS 证书已过期，HTTPS 访问会受影响。",
+      "report": {
+        "basis": "证书到期日观测早于核查时点，故判定证书过期，HTTPS 访问会受影响。",
+        "finding": "证书到期时间早于当前时间。",
+        "reason": "过期证书无法通过客户端校验，HTTPS 访问会报错或中断。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CERT_EXPIRING",
+      "priority": 283,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cert_expiring",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "证书详情读取成功，证书将在 30 天内到期，到期后 HTTPS 访问可能中断。",
+      "next_step": "请您尽快在证书服务侧更新为有效期内的证书，再到 CDN 控制台「域名管理 > 目标加速域名 > HTTPS 配置」切换新证书并保存，刷新页面核对部署状态并复测。",
+      "result": "域名绑定的 HTTPS 证书将在 30 天内到期，到期后 HTTPS 访问可能中断。",
+      "report": {
+        "finding": "证书将在 30 天内到期。",
+        "basis": "到期日观测临近而部署状态正常，故到期后 HTTPS 访问可能中断。",
+        "reason": "证书到期后客户端校验会失败，建议提前更新避免中断。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CERT_DEPLOYED_NEEDS_DETAIL",
+      "priority": 280,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cert_on",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "CDN 侧证书状态为开启；证书是否过期、是否覆盖当前域名（SAN）无法仅凭部署状态判断。",
+      "next_step": "请您在证书服务或 CDN 控制台 HTTPS 配置页核对证书到期时间与绑定域名。",
+      "result": "CDN 侧证书处于开启状态，但是否过期、是否覆盖当前域名还需进一步核对。",
+      "report": {
+        "finding": "CDN 侧证书部署状态观测为开启。",
+        "basis": "仅有部署状态观测，缺少到期日与域名覆盖信息，故不足以判断证书有效性。",
+        "reason": "仅凭部署状态无法判断证书有效期与域名覆盖范围（SAN），需要证书详情才能确认。",
+        "followup": "为便于进一步判断，请问您能否提供证书详情（到期时间、绑定域名/SAN）或 CDN HTTPS 配置页截图？"
+      },
+      "missing": [
+        "证书详情（到期时间/SAN）"
+      ]
+    },
+    {
+      "id": "CDN_CERT_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断证书部署状态：读取失败或字段不足。",
+      "next_step": "请您确认相关读取权限后再次发起排查。",
+      "result": "目前信息不足，暂无法确认证书的部署状态。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断证书是否部署、是否有效。",
+        "followup": "为便于进一步判断，请问您能否提供 CDN 控制台 HTTPS 配置页截图？"
+      },
+      "missing": [
+        "CDN 域名详情（证书状态）"
+      ]
+    }
+  ]
+}

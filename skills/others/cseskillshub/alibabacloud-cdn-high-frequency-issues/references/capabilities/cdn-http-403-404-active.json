@@ -1,0 +1,102 @@
+{
+  "id": "cap-cdn-http-403-404-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "http_code_diagnosis"
+  ],
+  "request_kinds": [
+    "http_code_failure"
+  ],
+  "positive_patterns": [
+    "访问返回 403",
+    "访问返回 404",
+    "页面提示 forbidden",
+    "资源 not found",
+    "访问被拒绝"
+  ],
+  "negative_patterns": [
+    "纯源站故障无 CDN 介入",
+    "非 CDN 产品故障",
+    "证书过期问题"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-httpcode",
+      "purpose": "只读读取近期 HTTP 状态码统计，判断 403/404/5xx 分布",
+      "api_ref": "cdn:DescribeDomainHttpCodeData",
+      "when": "always",
+      "collects": [
+        "Code",
+        "Count",
+        "Proportion"
+      ]
+    },
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与基本信息",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus",
+        "Cname"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-http-403-dominant",
+      "claim": "近期状态码统计中 403 数量最多，且高于 404 与 5xx",
+      "support_conditions": [
+        "http_code.403_dominant"
+      ],
+      "refute_conditions": [
+        "http_code.403_not_dominant"
+      ],
+      "unknown_conditions": [
+        "http_code.403_not_dominant"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非状态码类故障不适用",
+    "纯源站故障无 CDN 介入不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读近期状态码统计与域名基本信息；不执行任何写操作",
+    "symptom_check": "同域名、同 URL、同现象复测",
+    "cannot_verify_path": "缺状态码统计等关键证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不宣称无证据的确定根因",
+    "状态码统计只提示方向，不作确定根因",
+    "窗口内未见异常不代表特定 URL 正常",
+    "不执行任何配置修改"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:http-403-404-gold-set-20261214"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 53
+  },
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "noise_flags": []
+}

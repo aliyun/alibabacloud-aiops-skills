@@ -1,0 +1,20 @@
+{
+ "scene": "access-diagnosis",
+ "slots": [
+  "domain",
+  "url",
+  "status_code",
+  "time_window"
+ ],
+ "anti_triggers": [
+  "非CDN产品",
+  "纯转人工无描述"
+ ],
+ "doc_anchor": [
+  {
+   "kind": "T1",
+   "url": "https://help.aliyun.com/zh/cdn/support/faq",
+   "note": "访问异常排查"
+  }
+ ]
+}

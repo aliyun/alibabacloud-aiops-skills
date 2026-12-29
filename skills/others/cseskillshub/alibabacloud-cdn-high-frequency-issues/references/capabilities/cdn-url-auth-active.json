@@ -1,0 +1,111 @@
+{
+  "id": "cap-cdn-url-auth-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "url_auth_diagnosis"
+  ],
+  "request_kinds": [
+    "url_auth_failure"
+  ],
+  "positive_patterns": [
+    "URL 鉴权签名过期",
+    "auth_key 校验失败",
+    "鉴权 URL 返回 403",
+    "签名不生效"
+  ],
+  "negative_patterns": [
+    "与鉴权无关的源站故障",
+    "非 CDN 产品故障",
+    "CNAME 解析问题"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-configs",
+      "purpose": "只读读取域名功能配置，判断 URL 鉴权类型与开关",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "when": "always",
+      "collects": [
+        "FunctionName",
+        "FunctionArgs"
+      ]
+    },
+    {
+      "id": "ev-httpcode",
+      "purpose": "只读读取近期 HTTP 状态码统计，核对是否存在 403",
+      "api_ref": "cdn:DescribeDomainHttpCodeData",
+      "when": "always",
+      "collects": [
+        "Code",
+        "Count",
+        "Proportion"
+      ]
+    },
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与基本信息",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-url-auth-configured-single",
+      "claim": "域名仅开启了 URL 鉴权",
+      "support_conditions": [
+        "url_auth.configured",
+        "access.single_category"
+      ],
+      "refute_conditions": [
+        "access.multiple"
+      ],
+      "unknown_conditions": [
+        "access.multiple"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非 URL 鉴权类故障不适用",
+    "与鉴权无关的源站故障不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读 URL 鉴权配置与近期状态码统计；不执行任何写操作",
+    "symptom_check": "同域名、同鉴权 URL、同现象复测",
+    "cannot_verify_path": "缺鉴权配置或状态码证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不宣称无证据的确定根因",
+    "配置存在不等于命中，结论仅为 probable",
+    "鉴权密钥等敏感参数不回显",
+    "不执行鉴权配置修改"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:url-auth-gold-set-20261214"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 37
+  },
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "noise_flags": []
+}

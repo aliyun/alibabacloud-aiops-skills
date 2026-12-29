@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "capability-card/1",
+  "title": "CDN 场景卡片（capability card）说明性 schema",
+  "description": "场景卡片人读契约。权威校验器是内置校验器（标准库实现，不依赖 jsonschema）；本文件与校验器不一致时以校验器为准。封闭契约：任何层级出现未登记字段一律拒绝。official 出处必须命中已核验文档锚点表的已核验 URL 集合（anchors 中 status=verified 的 url，加上 verified_citations 的 url），这一外部集合约束无法用 JSON Schema 表达，见 source_refs 描述。条件表达式（support/refute/unknown/when）只做结构与非空校验，不做语义解析；语义充分性由人工审核负责；运行时 label_audit 仅保留 sample_size 与可选中性 note。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "status",
+    "product",
+    "object_types",
+    "supported_goals",
+    "request_kinds",
+    "positive_patterns",
+    "negative_patterns",
+    "required_slots",
+    "evidence_plan",
+    "hypotheses",
+    "exclusion_checks",
+    "action_refs",
+    "verification",
+    "boundaries",
+    "source_refs",
+    "confidence",
+    "label_audit",
+    "valid_from",
+    "valid_to",
+    "noise_flags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "description": "卡片唯一标识，小写字母/数字/短横线，3-64 字符。目录内跨文件唯一，重复即拒绝。"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "卡片版本号，非空字符串（如 1.0.0）。"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "active",
+        "retired"
+      ],
+      "description": "draft/reviewed 可缺审核；active 必须满足第 7 条审核门槛；retired 永不被 --resolve-goal 返回。"
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "description": "官方产品名（如 Cdn / Dcdn），与 API 注册表 product 口径一致。"
+    },
+    "object_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "适用对象类型（非空数组）。写明这张卡对什么对象生效。"
+    },
+    "supported_goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "所求结果（goal id）列表。--resolve-goal <id> 只在本字段内精确匹配 active 卡。"
+    },
+    "request_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "适用的请求 kinds（非空数组）。"
+    },
+    "positive_patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "正向命中模式，任何状态都非空。"
+    },
+    "negative_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "反例模式。active 卡至少 2 条；draft/reviewed/retired 可为空数组。"
+    },
+    "required_slots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "必需槽位名列表，可为空数组。"
+    },
+    "evidence_plan": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/evidence_step"
+      },
+      "description": "证据计划，非空。证据步骤一律视为只读：api_ref 必须是 API 注册表中 kind=read 的接口 id；引用写接口即拒绝。写动作只能走 action_refs。"
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/hypothesis"
+      },
+      "description": "候选根因，非空。每项的支持/反证/未知三组条件都必须非空——禁止无条件根因。"
+    },
+    "exclusion_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "排除性检查列表，可为空数组。"
+    },
+    "action_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "动作引用（已废弃）。本套件已取消全部代客操作，action_refs 必须为空数组；任何非空引用一律拒绝。"
+    },
+    "verification": {
+      "$ref": "#/definitions/verification"
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "边界声明列表，可为空数组（语义充分性由人工审核）。"
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/source_ref"
+      },
+      "description": "出处，至少 1 条。case 引用必须匹配 case:[a-z0-9][a-z0-9-]{7,}；official 引用必须以 https://help.aliyun.com/ 或 https://api.aliyun.com/ 开头，且精确命中已核验文档锚点集合（已发布外部技能清单是技能名目录，不作为 URL 核验依据）。"
+    },
+    "confidence": {
+      "enum": [
+        "verified",
+        "inferred",
+        "unknown"
+      ],
+      "description": "active 卡不得为 unknown。"
+    },
+    "label_audit": {
+      "$ref": "#/definitions/label_audit"
+    },
+    "valid_from": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "生效起始日（ISO YYYY-MM-DD，必填且必须是真实日期）。active 卡不得晚于今天。"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "失效日，可空（null=长期有效）。非空时必须 >= valid_from；非 retired 卡不得早于今天（过期即拒绝）。"
+    },
+    "noise_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "噪声标记列表，可为空数组。"
+    }
+  },
+  "definitions": {
+    "evidence_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "purpose",
+        "when",
+        "collects"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "步骤 id，卡内唯一。"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "本步要回答什么。"
+        },
+        "api_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "API 注册表接口 id，且必须 kind=read；与 source_type 二选一。"
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "执行条件：'always' 或条件表达式字符串（不解析语义）。"
+        },
+        "collects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "本步收集的事实名，非空。"
+        },
+        "source_type": {
+          "enum": [
+            "dns_provider",
+            "dns_public",
+            "console_observed",
+            "log_observed",
+            "screenshot",
+            "text"
+          ],
+          "description": "非 API 证据来源；与 api_ref 二选一。"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "api_ref"
+          ]
+        },
+        {
+          "required": [
+            "source_type"
+          ]
+        }
+      ]
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "claim",
+        "support_conditions",
+        "refute_conditions",
+        "unknown_conditions",
+        "next_checks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "假设 id，卡内唯一。"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "description": "候选根因陈述。"
+        },
+        "support_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "支持条件，非空。空=无条件根因，拒绝。"
+        },
+        "refute_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "反证条件，非空。"
+        },
+        "unknown_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "未知分支条件，非空。缺未知分支=拒绝。"
+        },
+        "next_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "落入未知分支时的后续检查，可为空数组。"
+        }
+      }
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ref"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "official",
+            "case",
+            "handling"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "case: 必须匹配 ^case:[a-z0-9][a-z0-9-]{7,}$（合成或脱敏标识）；official: 必须命中已核验文档锚点集合中的 URL；handling: 非空字符串（处理经验出处，不做格式约束）。任何字符串值都过 PII 扫描。"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "config_check",
+        "symptom_check",
+        "cannot_verify_path"
+      ],
+      "properties": {
+        "config_check": {
+          "type": "string",
+          "minLength": 1,
+          "description": "配置侧如何验证。"
+        },
+        "symptom_check": {
+          "type": "string",
+          "minLength": 1,
+          "description": "症状侧如何验证。"
+        },
+        "cannot_verify_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "无法验证时如何如实告知（不得声称成功）。校验器拒绝空值与占位符（TODO/TBD/N/A 等）；语义充分性由人工审核。"
+        }
+      }
+    },
+    "label_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_size"
+      ],
+      "properties": {
+        "sample_size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "标注样本量。active 卡 >= 30。"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "可选的中性说明；不含长编号、测试域名、日期或审核元数据。"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "negative_patterns": {
+            "minItems": 2
+          },
+          "confidence": {
+            "enum": [
+              "verified",
+              "inferred"
+            ]
+          },
+          "label_audit": {
+            "properties": {
+              "sample_size": {
+                "minimum": 30
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "cap-cdn-billing-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "account"
+  ],
+  "supported_goals": [
+    "billing_diagnosis"
+  ],
+  "request_kinds": [
+    "billing_failure"
+  ],
+  "positive_patterns": [
+    "资源包没有抵扣",
+    "账单扣费异常",
+    "账户余额不足/欠费",
+    "用量明细与计费口径疑问",
+    "资源包用尽/剩余量查询"
+  ],
+  "negative_patterns": [
+    "非 CDN 产品的计费问题",
+    "纯购买/售前咨询"
+  ],
+  "required_slots": [],
+  "evidence_plan": [
+    {
+      "id": "ev-balance",
+      "purpose": "只读读取账户可用余额，判断是否欠费",
+      "api_ref": "bssopenapi:QueryAccountBalance",
+      "when": "always",
+      "collects": [
+        "AvailableAmount"
+      ]
+    },
+    {
+      "id": "ev-packages",
+      "purpose": "只读读取资源包实例清单，核对 CDN/DCDN 适用性与剩余量",
+      "api_ref": "bssopenapi:QueryResourcePackageInstances",
+      "when": "always",
+      "collects": [
+        "TotalCount",
+        "RemainingAmount",
+        "ApplicableProducts",
+        "Status"
+      ]
+    },
+    {
+      "id": "ev-bill",
+      "purpose": "只读读取当月账单概览，核对扣费记录是否存在；不计算金额",
+      "api_ref": "bssopenapi:QueryBill",
+      "when": "always",
+      "collects": [
+        "Items"
+      ]
+    },
+    {
+      "id": "ev-quota",
+      "purpose": "只读读取账号刷新/预热与域名配额，排除配额类计费疑问",
+      "api_ref": "cdn:DescribeCdnUserQuota",
+      "when": "always",
+      "collects": [
+        "RefreshUrlQuota",
+        "RefreshUrlRemain",
+        "PreloadQuota",
+        "PreloadRemain",
+        "RefreshDirQuota",
+        "RefreshDirRemain",
+        "DomainQuota"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-billing-arrears",
+      "claim": "账户可用余额为零或负数（欠费观察）",
+      "support_conditions": [
+        "billing.balance_arrears"
+      ],
+      "refute_conditions": [
+        "billing.balance_positive"
+      ],
+      "unknown_conditions": [
+        "billing.balance_positive"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非计费/资源包类故障不适用",
+    "非 CDN 产品计费不适用",
+    "纯购买/售前咨询不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读账户余额、资源包清单、当月账单与账号配额；不执行任何写操作",
+    "symptom_check": "同账号复测余额与资源包抵扣",
+    "cannot_verify_path": "缺余额或资源包清单等关键证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不计算金额、不猜账单金额/折扣",
+    "退款/退订仅指引，不执行",
+    "不宣称无证据的确定根因"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:a-class-billing-auto-gold-20261215"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 51
+  },
+  "valid_from": "2026-12-15",
+  "valid_to": null,
+  "noise_flags": []
+}

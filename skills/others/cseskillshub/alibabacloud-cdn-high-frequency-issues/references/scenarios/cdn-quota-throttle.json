@@ -1,0 +1,233 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-quota-throttle",
+  "title": "CDN 配额与限流诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnUserQuota": "账号刷新预热与域名配额",
+    "cdn:DescribeUserDomains": "账号 CDN 域名列表",
+    "cdn:DescribeDomainBpsData": "近期带宽峰值",
+    "cdn:DescribeCdnDomainDetail": "CDN 域名状态与封顶信息",
+    "cdn:DescribeCdnDomainConfigs": "域名封顶/限流相关配置"
+  },
+  "boundaries": [
+    "配额耗尽/域名满为 confirmed，前提是配额与域名列表读取成功；缺失/读取失败落 UNKNOWN，不猜测剩余数值。",
+    "限流/封顶/带宽相关结论仅为 probable 或 unverified，不作为确定根因；带宽峰值低不能排除限流。",
+    "带宽峰值超过 10 Gbps 才触发突发报备口径；等于 10 Gbps 不触发报备结论；bps_peak_gbps 缺失时不下带宽结论。",
+    "cap_offline 由域名状态+封顶信号接地注入，缺失时不声称封顶下线。",
+    "只读诊断，不执行提额/配额修改/封顶调整等写操作。"
+  ],
+  "conclusions": [
+    {
+      "id": "QUOTA_DOMAIN_FULL",
+      "priority": 300,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "quota_domain_full",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "当前账号的 CDN 加速域名数量已达到域名配额上限，无法再添加新域名。",
+      "next_step": "请您到配额中心提交域名配额提升申请，或清理不再使用的加速域名后重试。",
+      "report": {
+        "finding": "账号 CDN 加速域名数量已达到域名配额上限。",
+        "basis": "域名数量与配额上限观测相等，故添加新域名会被拒绝。",
+        "reason": "域名数量达到配额上限时，添加新域名会被拒绝。"
+      },
+      "missing": []
+    },
+    {
+      "id": "QUOTA_REFRESH_EXHAUSTED",
+      "priority": 290,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "refresh_exhausted",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "账号的 URL 刷新剩余次数已用尽（剩余为零或负），新的刷新任务无法提交。",
+      "next_step": "请您等待配额周期重置，或到配额中心申请提升 URL 刷新次数配额。",
+      "report": {
+        "finding": "URL 刷新配额剩余观测为零或负。",
+        "basis": "刷新余量观测用尽，故新的刷新任务无法提交。",
+        "reason": "刷新次数配额用尽后，新的刷新任务无法提交，需等待重置或提升配额。"
+      },
+      "missing": []
+    },
+    {
+      "id": "QUOTA_PRELOAD_EXHAUSTED",
+      "priority": 280,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "preload_exhausted",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "账号的 URL 预热剩余次数已用尽，新的预热任务无法提交。",
+      "next_step": "请您等待配额周期重置，或到配额中心申请提升 URL 预热次数配额。",
+      "report": {
+        "finding": "URL 预热配额剩余观测为零或负。",
+        "basis": "预热余量观测用尽，故新的预热任务无法提交。",
+        "reason": "预热次数配额用尽后，新的预热任务无法提交，需等待重置或提升配额。"
+      },
+      "missing": []
+    },
+    {
+      "id": "QUOTA_DIR_EXHAUSTED",
+      "priority": 270,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "dir_exhausted",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "账号的目录刷新剩余次数已用尽，新的目录刷新任务无法提交。",
+      "next_step": "请您等待配额周期重置，或到配额中心申请提升目录刷新次数配额。",
+      "report": {
+        "finding": "目录刷新配额剩余观测为零或负。",
+        "basis": "目录刷新余量观测用尽，故新的目录刷新任务无法提交。",
+        "reason": "目录刷新次数配额用尽后，新的目录刷新任务无法提交，需等待重置或提升配额。"
+      },
+      "missing": []
+    },
+    {
+      "id": "THROTTLE_CAP_OFFLINE",
+      "priority": 260,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cap_offline",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名已离线/停用，且检测到封顶相关信号，较可能因带宽封顶被下线。",
+      "next_step": "请您核对带宽封顶阈值与近期带宽峰值，确认是否触发封顶下线；如需恢复，请按控制台指引调整封顶配置或启用域名。",
+      "report": {
+        "finding": "加速域名处于停用状态，且检测到封顶相关信号。",
+        "basis": "停用状态与封顶信号并存，故较可能因带宽封顶被下线。",
+        "reason": "带宽达到封顶阈值时域名会被下线，当前信号与封顶表现相符。"
+      },
+      "missing": []
+    },
+    {
+      "id": "THROTTLE_OFFLINE_REVIEW",
+      "priority": 255,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "offline_without_cap_signal",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名处于离线/停用状态，但当前只读信息未确认封顶信号；可能由封顶、平台限流、欠费、违规或后台操作等原因导致，现有证据不能确定根因。",
+      "next_step": "请您在控制台核对域名状态、下线原因、费用与合规通知及封顶/限流记录；如仍无法确认，请整理域名与发生时间后通过控制台支持入口联系人工支持。",
+      "result": "域名处于离线/停用状态，具体下线原因目前无法确认。",
+      "report": {
+        "finding": "加速域名处于停用状态，未确认封顶信号。",
+        "basis": "仅有停用状态观测，故下线原因尚不足以区分。",
+        "reason": "可能由带宽封顶、平台限流、欠费、违规或后台操作等原因导致，现有信息不足以区分。",
+        "followup": "为便于进一步判断，请问您能否提供下线时间、控制台显示的下线原因或相关通知截图？"
+      },
+      "missing": [
+        "后台下线原因或封顶/限流记录"
+      ]
+    },
+    {
+      "id": "THROTTLE_BANDWIDTH_HIGH",
+      "priority": 250,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "bps_high",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "近期带宽峰值超过突发带宽报备阈值，可能触发限流/报备策略。",
+      "next_step": "请您核对突发带宽报备状态与限流/封顶配置。",
+      "report": {
+        "finding": "近期带宽峰值超过突发带宽报备阈值。",
+        "basis": "峰值观测超过报备阈值，故可能触发限流或报备策略。",
+        "reason": "突发带宽未报备时可能触发限流或报备策略。"
+      },
+      "missing": []
+    },
+    {
+      "id": "QUOTA_AVAILABLE",
+      "priority": 240,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "quota_available",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "账号 URL 刷新、URL 预热、目录刷新配额均仍有剩余，未见配额耗尽。",
+      "next_step": "请您在刷新或预热任务仍失败时，核对任务记录、URL 格式与域名状态。",
+      "report": {
+        "finding": "URL 刷新、URL 预热与目录刷新配额均有剩余。",
+        "basis": "三类配额余量观测均为正，故未见配额耗尽；任务失败还需核对任务本身。",
+        "reason": "配额充足不代表任务必然成功，任务失败还需核对任务本身。"
+      },
+      "missing": []
+    },
+    {
+      "id": "THROTTLE_BANDWIDTH_LOW",
+      "priority": 230,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "bps_low",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "近期带宽峰值低于突发报备阈值；但峰值较低本身不能排除限流，可能命中其他限流/封顶策略。",
+      "next_step": "请您在仍怀疑限流时，核对具体限流/封顶配置、单 IP 与单 URL 限速及节点调度情况。",
+      "result": "近期带宽峰值低于突发报备阈值，但仅凭峰值不能排除限流。",
+      "report": {
+        "finding": "近期带宽峰值低于突发报备阈值。",
+        "basis": "峰值观测较低，故不能据此排除其他限流或封顶策略。",
+        "reason": "限流可能来自单 IP/单 URL 限速或其他封顶策略，与整体带宽峰值无直接关系。"
+      },
+      "missing": []
+    },
+    {
+      "id": "QUOTA_THROTTLE_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断配额/限流问题：读取失败、字段不足，或未见配额耗尽与限流信号。",
+      "next_step": "请您确认相关读取权限后再次发起排查。",
+      "result": "目前信息不足，暂无法确认配额或限流相关问题。",
+      "report": {
+        "reason": "本次可用的核查信息有限，未见配额耗尽与限流信号，还不足以判断。",
+        "followup": "为便于进一步判断，请问您能否提供配额剩余、域名数量、近期带宽峰值与封顶/限流配置截图？"
+      },
+      "missing": [
+        "配额剩余或带宽/封顶配置"
+      ]
+    }
+  ]
+}

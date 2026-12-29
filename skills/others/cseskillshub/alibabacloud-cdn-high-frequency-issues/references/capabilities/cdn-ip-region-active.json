@@ -1,0 +1,111 @@
+{
+  "id": "cap-cdn-ip-region-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "ip_region_diagnosis"
+  ],
+  "request_kinds": [
+    "ip_region_failure"
+  ],
+  "positive_patterns": [
+    "IP 黑名单拦截了正常访问",
+    "IP 白名单外的客户端被拒",
+    "区域封禁导致 403",
+    "地域封禁误拦截"
+  ],
+  "negative_patterns": [
+    "与 IP/地域封禁无关的源站故障",
+    "非 CDN 产品故障",
+    "证书部署问题"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-configs",
+      "purpose": "只读读取域名功能配置，判断 IP 黑白名单与区域封禁",
+      "api_ref": "cdn:DescribeCdnDomainConfigs",
+      "when": "always",
+      "collects": [
+        "FunctionName",
+        "FunctionArgs"
+      ]
+    },
+    {
+      "id": "ev-httpcode",
+      "purpose": "只读读取近期 HTTP 状态码统计，核对是否存在 403",
+      "api_ref": "cdn:DescribeDomainHttpCodeData",
+      "when": "always",
+      "collects": [
+        "Code",
+        "Count",
+        "Proportion"
+      ]
+    },
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与基本信息",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-ip-acl-configured-single",
+      "claim": "域名仅配置了 IP 黑白名单",
+      "support_conditions": [
+        "ip_acl.configured",
+        "access.single_category"
+      ],
+      "refute_conditions": [
+        "access.multiple"
+      ],
+      "unknown_conditions": [
+        "access.multiple"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非 IP/地域封禁类故障不适用",
+    "与 IP/地域封禁无关的源站故障不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读 IP 黑白名单与区域封禁配置、近期状态码统计；不执行任何写操作",
+    "symptom_check": "同域名、同客户端 IP/来源区域、同现象复测",
+    "cannot_verify_path": "缺访问控制配置或状态码证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不宣称无证据的确定根因",
+    "配置存在不等于命中，结论仅为 probable",
+    "区域封禁仅支持国家/大区粒度，省级封禁需借助 WAF/ESA",
+    "不执行访问控制配置修改"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:ip-region-gold-set-20261214"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 39
+  },
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "noise_flags": []
+}

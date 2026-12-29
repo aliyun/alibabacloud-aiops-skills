@@ -1,0 +1,126 @@
+{
+  "id": "cap-cdn-quota-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "quota_throttle_diagnosis"
+  ],
+  "request_kinds": [
+    "quota_throttle_failure"
+  ],
+  "positive_patterns": [
+    "刷新预热配额用完了",
+    "提交刷新提示超出配额",
+    "域名数量达到上限加不了新域名",
+    "带宽被限流了",
+    "域名因封顶被停用"
+  ],
+  "negative_patterns": [
+    "账单扣费争议",
+    "非 CDN 产品故障",
+    "证书部署问题"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-quota",
+      "purpose": "只读读取账号刷新/预热/目录刷新与域名配额剩余",
+      "api_ref": "cdn:DescribeCdnUserQuota",
+      "when": "always",
+      "collects": [
+        "RefreshUrlQuota",
+        "RefreshUrlRemain",
+        "PreloadQuota",
+        "PreloadRemain",
+        "RefreshDirQuota",
+        "RefreshDirRemain",
+        "DomainQuota"
+      ]
+    },
+    {
+      "id": "ev-domains",
+      "purpose": "只读读取账号 CDN 域名列表，核对域名配额占用",
+      "api_ref": "cdn:DescribeUserDomains",
+      "when": "always",
+      "collects": [
+        "DomainName",
+        "DomainStatus",
+        "TotalCount"
+      ]
+    },
+    {
+      "id": "ev-bps",
+      "purpose": "只读读取近期带宽峰值，核对限流/突发报备阈值",
+      "api_ref": "cdn:DescribeDomainBpsData",
+      "when": "always",
+      "collects": [
+        "Value"
+      ]
+    },
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与封顶/停用描述",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus",
+        "Description"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-quota-refresh-exhausted",
+      "claim": "账号的 URL 刷新剩余次数已用尽（剩余为零或负）",
+      "support_conditions": [
+        "quota.refresh_url_exhausted"
+      ],
+      "refute_conditions": [
+        "quota.refresh_url_positive"
+      ],
+      "unknown_conditions": [
+        "quota.refresh_url_positive"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非配额/限流类故障不适用",
+    "账单扣费争议不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读账号配额剩余、域名列表与近期带宽统计；不执行任何写操作",
+    "symptom_check": "同账号、同域名、同刷新/预热操作复测",
+    "cannot_verify_path": "缺配额剩余或域名列表等关键证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不宣称无证据的确定根因",
+    "配额耗尽/域名满以读取成功为前提",
+    "限流/封顶/带宽结论仅为 probable 或 unverified",
+    "不执行提额/配额修改/封顶调整等写操作"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:quota-gold-set-20261214"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 74
+  },
+  "valid_from": "2026-12-14",
+  "valid_to": null,
+  "noise_flags": []
+}

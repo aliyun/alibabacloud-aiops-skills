@@ -1,0 +1,270 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-domain-state",
+  "title": "CDN 域名状态诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnDomainDetail": "CDN 加速域名状态与分配 CNAME",
+    "cdn:DescribeCdnDomainConfigs": "域名跳转/重定向配置",
+    "alidns:DescribeDomains": "账号云解析托管域名列表",
+    "alidns:DescribeDomainRecords": "托管域名解析记录（类型/主机记录，不含记录值）"
+  },
+  "boundaries": [
+    "TXT 归属验证只判断记录存在性与值形态布尔，不保留记录值明文；期望值对比（MISMATCH）未启用：运行时未接入期望值读取，不猜测。",
+    "TXT 检查仅对目标域名等于 zone 顶点的已核验形态启用；子域名场景的根域名 TXT 布置本轮不启用。",
+    "强制 HTTP/HTTPS 跳转按阿里云官方文档核验：两项互斥（即使开关关闭也属于存在配置），仅判断配置存在、开关与冲突；不把跳转异常归因于单一配置。",
+    "归属无法确认时只输出证据不足口径，不得把未知归属判定为被其他账号占用。"
+  ],
+  "conclusions": [
+    {
+      "id": "DOMAIN_REDIRECT_CONFLICT",
+      "priority": 310,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "redirect_conflict",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名同时存在强制 HTTP 跳转与强制 HTTPS 跳转两项互斥配置（即使其中一项开关关闭也属于存在配置），可能导致跳转不生效或循环跳转。",
+      "next_step": "请您在 CDN 控制台协议重定向页只保留一项跳转配置，删除另一项后清除缓存，并分别用 HTTP 与 HTTPS 地址复测。",
+      "result": "域名同时配置了强制 HTTP 与强制 HTTPS 两项互斥跳转，可能导致跳转不生效或循环跳转。",
+      "report": {
+        "finding": "域名同时存在强制 HTTP 与强制 HTTPS 两项互斥跳转配置。",
+        "basis": "两项互斥配置并存，故跳转可能不生效或形成循环。",
+        "reason": "两项跳转方向相反，同时存在时即使其中一项开关关闭也可能相互干扰。"
+      },
+      "missing": []
+    },
+    {
+      "id": "DOMAIN_TXT_MISSING",
+      "priority": 305,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_not_found",
+            "op": "truthy"
+          },
+          {
+            "fact": "dns_zone_hosted",
+            "op": "truthy"
+          },
+          {
+            "fact": "txt_check_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "dns_records_complete",
+            "op": "truthy"
+          },
+          {
+            "fact": "txt_verification_present",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "该域名未在当前账号的 CDN 中找到；当前账号的云解析托管了该域名，但解析记录中未找到主机记录为 verification 的 TXT 归属验证记录。",
+      "next_step": "请您按控制台指引在云解析补充归属验证 TXT 记录（记录值以验证页为准）后重新验证；若已在其他账号接入请核对账号。",
+      "result": "该域名未在当前账号接入 CDN，云解析缺少归属验证 TXT 记录。",
+      "report": {
+        "basis": "云解析托管该域名而归属验证 TXT 记录缺失，故新账号接入无法通过归属验证。",
+        "finding": "云解析托管该域名，但缺少主机记录为 verification 的归属验证 TXT 记录。",
+        "reason": "新账号接入 CDN 需先完成归属验证，缺少该记录无法通过。"
+      },
+      "missing": []
+    },
+    {
+      "id": "DOMAIN_OWNERSHIP_UNCONFIRMED",
+      "priority": 302,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_not_found",
+            "op": "truthy"
+          },
+          {
+            "fact": "dns_zone_hosted",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "该域名的 DNS 解析由当前账号托管，但当前账号的 CDN 中没有该加速域名；仅凭现有证据无法确认该域名是否已在其他账号接入或被占用。",
+      "next_step": "请您核对实际接入 CDN 的账号与产品类型（CDN/DCDN/ESA）。",
+      "result": "该域名的接入归属暂无法确认，需要进一步核对实际接入的账号。",
+      "report": {
+        "basis": "云解析托管观测成立而当前账号 CDN 无该域名，故接入归属需进一步核对。",
+        "finding": "当前账号的云解析托管了该域名，但当前账号的 CDN 中没有该加速域名。",
+        "reason": "域名可能在其他账号或产品下接入，现有信息不足以判断归属，不能据此认定被占用。",
+        "followup": "为便于确认，请问您能否提供域名添加与归属验证的控制台截图？"
+      },
+      "missing": [
+        "域名实际接入账号的 CDN 域名详情"
+      ]
+    },
+    {
+      "id": "CDN_DOMAIN_NOT_PRESENT",
+      "priority": 300,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_not_found",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "当前账号的 CDN 列表中没有找到该域名。",
+      "next_step": "请您核对当前登录账号、产品类型（CDN/DCDN/ESA），并确认域名是否在其他账号下接入。",
+      "report": {
+        "finding": "当前账号的 CDN 域名列表中未找到该域名。",
+        "basis": "域名列表观测不含该域名，故其可能接入在其他账号或其他产品下。",
+        "reason": "这并不等于域名不属于您，也可能是接入在其他账号或其他产品下。",
+        "limits": "仅覆盖当前账号的 CDN 侧信息，其他账号或其他产品的接入情况需进一步核对。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_DOMAIN_OFFLINE",
+      "priority": 290,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_status",
+            "op": "in",
+            "value": [
+              "offline",
+              "stopped",
+              "deleted",
+              "locked"
+            ]
+          }
+        ]
+      },
+      "cause": "CDN 加速域名当前处于离线/停用状态，请求不会正常经过 CDN。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 状态操作」中启用该域名，确认状态为正常运行后再复测；启用后可能产生流量费用。",
+      "report": {
+        "finding": "加速域名当前处于停用状态。",
+        "basis": "域名状态观测为停用，故访问请求不会经过 CDN 加速。",
+        "reason": "查询到的域名状态为离线/停用，此状态下访问请求不会经过 CDN 加速。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_DOMAIN_CONFIGURING",
+      "priority": 285,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_status",
+            "op": "eq",
+            "value": "configuring"
+          }
+        ]
+      },
+      "cause": "CDN 加速域名仍在配置下发中。",
+      "next_step": "请您待配置下发完成后，按同一域名复测 CDN 状态与解析。",
+      "report": {
+        "finding": "加速域名仍在配置下发中。",
+        "basis": "配置下发尚未完成，故当前状态与解析表现可能不稳定。",
+        "reason": "域名配置仍在下发中，此时状态与解析表现可能不稳定。"
+      },
+      "missing": []
+    },
+    {
+      "id": "CDN_CNAME_MISSING",
+      "priority": 280,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "cdn_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "cdn_cname_present",
+            "op": "falsy"
+          }
+        ]
+      },
+      "cause": "CDN 没有返回该域名的分配 CNAME，无法完成解析接入。",
+      "next_step": "请您在 CDN 控制台确认加速域名已添加成功，并复制其分配的 CNAME 用于解析配置。",
+      "report": {
+        "finding": "CDN 未返回该域名的分配 CNAME。",
+        "basis": "分配 CNAME 观测缺失，故解析接入缺少指向目标。",
+        "reason": "查询结果中没有该域名的分配 CNAME，解析接入缺少指向目标，通常与域名未添加成功有关。"
+      },
+      "missing": []
+    },
+    {
+      "id": "DOMAIN_FORCE_HTTPS_CONFIGURED",
+      "priority": 275,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "redirect_https_enabled",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名配置了强制 HTTPS 跳转；若仍出现跳转异常或循环，需结合回源协议与源站跳转核对。",
+      "next_step": "请您在控制台协议重定向页核对跳转方向与回源协议、源站是否再次跳回 HTTP；排查后清缓存，用 HTTP/HTTPS 复测。",
+      "report": {
+        "finding": "域名配置了强制 HTTPS 跳转。",
+        "basis": "CDN 侧跳转方向已明确，故需与源站跳转核对以排除循环。",
+        "reason": "CDN 侧跳转方向已明确，源站若再跳回 HTTP 会形成循环，需两侧核对。",
+        "followup": "为便于判断，请问您能否提供回源协议与源站跳转的核对结果？"
+      },
+      "missing": [
+        "回源协议与源站跳转核验"
+      ]
+    },
+    {
+      "id": "DOMAIN_FORCE_HTTP_CONFIGURED",
+      "priority": 274,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "redirect_http_enabled",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名配置了强制 HTTP 跳转；若仍出现跳转异常或循环，需结合回源协议与源站跳转核对。",
+      "next_step": "请您在控制台协议重定向页核对跳转方向与回源协议、源站是否再次跳回 HTTPS；排查后清缓存，用 HTTP/HTTPS 复测。",
+      "report": {
+        "finding": "域名配置了强制 HTTP 跳转。",
+        "basis": "CDN 侧跳转方向已明确，故需与源站跳转核对以排除循环。",
+        "reason": "CDN 侧跳转方向已明确，源站若再跳回 HTTPS 会形成循环，需两侧核对。",
+        "followup": "为便于判断，请问您能否提供回源协议与源站跳转的核对结果？"
+      },
+      "missing": [
+        "回源协议与源站跳转核验"
+      ]
+    },
+    {
+      "id": "CDN_DOMAIN_STATE_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断 CDN 域名状态。",
+      "next_step": "请您确认域名所在账号与产品类型后再次发起排查。",
+      "result": "目前信息不足，暂无法确认 CDN 域名的当前状态。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断域名状态。",
+        "followup": "为便于进一步判断，请问您能否提供 CDN 控制台域名管理页的截图？"
+      },
+      "missing": [
+        "CDN 域名详情"
+      ]
+    }
+  ]
+}

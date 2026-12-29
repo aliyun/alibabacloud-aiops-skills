@@ -1,0 +1,30 @@
+{
+ "schema": "staleness-registry/1",
+ "package": "alibabacloud-cdn-high-frequency-issues",
+ "entries": [
+  {
+   "id": "cdn-refresh-quota",
+   "area": "access-diagnosis",
+   "level": "W3",
+   "ttl_days": 30,
+   "verified_at": "2026-11-26",
+   "t1": [
+    "https://help.aliyun.com/zh/cdn/user-guide/refresh-and-prefetch-resources"
+   ],
+   "status": "verified",
+   "note": "URL刷新10000条/日；目录刷新每次100条、单域名每分钟100条；正则刷新20条/日；预热1000条/日。T1已核(2026-11-26)；账号实际配额以只读查询结果为准，文档值为默认上限"
+  },
+  {
+   "id": "cdn-resource-package-deduction",
+   "area": "billing-quota",
+   "level": "W2",
+   "ttl_days": 90,
+   "verified_at": "2026-11-26",
+   "t1": [
+    "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans"
+   ],
+   "status": "verified",
+   "note": "T1已核(2026-11-26)：下行流量包仅按流量计费可抵扣；地域隔离；不抵HTTPS请求数等其他计费项；购买即生效但抵扣延迟3~4小时"
+  }
+ ]
+}

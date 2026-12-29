@@ -1,0 +1,489 @@
+{
+ "schema": "doc-anchors/1",
+ "anchors": [
+  {
+   "id": "preload-quota",
+   "kind": "T1",
+   "area": "external-refresh",
+   "url": "https://help.aliyun.com/zh/cdn/developer-reference/api-cdn-2018-05-10-pushobjectcache",
+   "rule": "URL 预热配额每日默认 1000 条；日带宽峰值>200Mbps 可配额中心提额",
+   "keywords": [
+    "预热",
+    "preload",
+    "推送",
+    "缓存预热"
+   ],
+   "verified": "2026-11-26",
+   "status": "verified"
+  },
+  {
+   "id": "refresh-quota",
+   "kind": "T1",
+   "area": "external-refresh",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/refresh-and-prefetch-resources",
+   "rule": "URL刷新10000条/日；目录刷新每次100条、单域名每分钟100条；正则刷新20条/日；预热1000条/日（日带宽峰值>200Mbps可申请提额）",
+   "per_account_override": "以账号实际配额查询结果为准；文档值为默认上限，账号实际配额可能不同。",
+   "keywords": [
+    "刷新",
+    "refresh",
+    "目录刷新",
+    "正则刷新",
+    "预热"
+   ],
+   "verified": "2026-11-26",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-real-ip",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/cdn/support/how-to-obtain-the-real-client-ip-from-the-origin-server",
+   "rule": "CDN源站获取真实客户端IP：X-Forwarded-For（或 ali-cdn-real-ip 头），按源站类型配置",
+   "keywords": [
+    "真实ip",
+    "真实IP",
+    "客户端ip",
+    "客户端IP",
+    "源站ip",
+    "real ip",
+    "获取ip",
+    "ali-cdn-real-ip",
+    "x-forwarded-for"
+   ],
+   "verified": "2026-11-26",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-realtime-log",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://www.alibabacloud.com/help/zh/cdn/user-guide/fields-in-real-time-logs",
+   "rule": "CDN实时日志字段说明（投递SLS）；离线日志见日志管理文档",
+   "keywords": [
+    "日志",
+    "实时日志",
+    "离线日志",
+    "log",
+    "日志字段",
+    "报表",
+    "运营报表"
+   ],
+   "verified": "2026-11-26",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-https-cert",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-an-ssl-certificate",
+   "rule": "CDN部署HTTPS证书：域名管理→HTTPS配置→修改配置选新证书保存；上传证书服务后仍需在CDN侧部署/切换；节点生效有延迟",
+   "keywords": [
+    "证书",
+    "HTTPS",
+    "SSL",
+    "过期",
+    "部署",
+    "certificate"
+   ],
+   "verified": "2026-12-01",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-add-domain",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/add-a-domain-name",
+   "rule": "添加加速域名：加速区域/业务类型/源站；中国内地或全球需ICP备案；占用需归属验证；添加后配CNAME生效",
+   "keywords": [
+    "添加域名",
+    "接入",
+    "开通",
+    "占用",
+    "绑定",
+    "CNAME",
+    "备案"
+   ],
+   "verified": "2026-12-01",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-cname",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/add-a-cname-record-for-a-domain-name",
+   "rule": "配置CNAME把加速域名指向CDN分配地址，生效后域名online开始加速",
+   "keywords": [
+    "CNAME",
+    "解析",
+    "接入",
+    "生效"
+   ],
+   "verified": "2026-12-01",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-access-faq",
+   "kind": "T1",
+   "area": "access-diagnosis",
+   "url": "https://help.aliyun.com/zh/cdn/support/faq",
+   "rule": "访问异常FAQ：504回源超时/源站不可达、403鉴权/备案拦截、404回源端口；先切责任面(CDN vs 源站)再定位",
+   "keywords": [
+    "504",
+    "502",
+    "403",
+    "404",
+    "打不开",
+    "无法访问",
+    "回源",
+    "源站",
+    "慢",
+    "状态码"
+   ],
+   "verified": "2026-12-01",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-domain-occupied",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/domain-name-transfer",
+   "rule": "域名被其他账号占用或需跨账号迁移：控制台域名管理→迁入域名，按DNS解析(TXT)或文件方式完成域名归属校验后再确认",
+   "keywords": [
+    "占用",
+    "解绑",
+    "绑定",
+    "迁入",
+    "归属"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "e96e6b2af97c10caed1f2b1399767083090b764b6676dfa66b5c1166bc91a715"
+  },
+  {
+   "id": "cdn-billing-arrears",
+   "kind": "T1",
+   "area": "billing-quota",
+   "url": "https://help.aliyun.com/zh/cdn/product-overview/overdue-payments",
+   "rule": "欠费停服/售卖校验未通过:先结清欠费再重试;资源包自动顺延",
+   "keywords": [
+    "欠费",
+    "售卖",
+    "购买",
+    "结清",
+    "资源包"
+   ],
+   "verified": "2026-12-02",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-report",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/resource-usage",
+   "rule": "CDN用量查询提供用量汇总、汇总导出与明细导出，按域名与时段查询用量",
+   "keywords": [
+    "用量",
+    "用量查询",
+    "明细导出",
+    "汇总导出",
+    "用量明细",
+    "流量明细"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "70a1af262c2c18dfb39d884579f9d75a4bc2702dfd04581569f1769dab887360"
+  },
+  {
+   "id": "dcdn-console",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://dcdn.console.aliyun.com/#/domain/list",
+   "rule": "DCDN域名管理入口(非CDN路径)",
+   "keywords": [
+    "DCDN",
+    "全站加速",
+    "入口"
+   ],
+   "verified": "2026-12-02",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-ip-tool",
+   "kind": "T1",
+   "area": "access-diagnosis",
+   "url": "https://cdn.console.aliyun.com/tool/ip",
+   "rule": "CDN回源节点IP核查工具",
+   "keywords": [
+    "回源节点",
+    "IP",
+    "拦截"
+   ],
+   "verified": "2026-12-02",
+   "status": "verified"
+  },
+  {
+   "id": "cdn-region-block",
+   "kind": "T1",
+   "area": "access-diagnosis",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-a-region-blacklist-or-whitelist",
+   "rule": "CDN区域封禁为国家/大区级粒度;省/市级需WAF3.0/ESA区域封禁",
+   "keywords": [
+    "区域封禁",
+    "地区",
+    "省",
+    "粒度",
+    "只允许"
+   ],
+   "verified": true,
+   "status": "active"
+  },
+  {
+   "id": "waf-region-block",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/configure-region-blacklist-rules-to-block-requests-from-specific-regions",
+   "rule": "WAF3.0区域封禁:中国境内支持省份(不支持地级市);非中国境内支持国家/一级区域",
+   "keywords": [
+    "区域封禁",
+    "省",
+    "WAF",
+    "省级"
+   ],
+   "verified": true,
+   "status": "active"
+  },
+  {
+   "id": "cdn-refund",
+   "kind": "T1",
+   "area": "billing-quota",
+   "url": "https://help.aliyun.com/zh/user-center/initiate-unsubscribe",
+   "rule": "资源包退订:未生效退订/未使用全额退/非全额退订;已使用选非全额(退款=实付−已消耗);不可逆仅指引",
+   "keywords": [
+    "退款",
+    "退订",
+    "退费",
+    "资源包",
+    "非全额"
+   ],
+   "verified": true,
+   "status": "active"
+  },
+  {
+   "id": "cdn-offline-log",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/download-logs",
+   "rule": "离线日志按小时颗粒度记录域名全网访问日志；延迟通常24小时内、也可能超过24小时；默认支持下载30天内日志，更长需转存OSS；需要更低延迟参考实时日志",
+   "keywords": [
+    "离线日志",
+    "日志下载",
+    "日志缺段",
+    "日志缺失",
+    "24小时",
+    "30天"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "4a70b4eb8a70ebc4ecf08c2a2254e0a98f6234db0ab5d1022f910fd3b0718821"
+  },
+  {
+   "id": "cdn-package-deduction",
+   "kind": "T1",
+   "area": "billing-quota",
+   "url": "https://help.aliyun.com/zh/cdn/product-overview/rules-for-applying-resource-plans",
+   "rule": "资源包按账号生效而非按域名生效；同账号多个加速域名共用同一资源包，无需手动绑定或指定域名；地域优先级相同时先到期的资源包先抵扣",
+   "keywords": [
+    "资源包",
+    "抵扣",
+    "流量包",
+    "绑定",
+    "到期",
+    "抵扣顺序"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "d1c1c0f5ab6e3f7569548d7adb0c4d74b072f4ab005e51ae9a6931875ba4e33e"
+  },
+  {
+   "id": "cdn-usage-cap",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-usage-cap",
+   "rule": "用量封顶含带宽/流量/HTTPS请求数三种模式，任一触发即自动下线域名；监控数据约10分钟延迟，延迟期间消耗正常计费；带宽封顶解封时间可选5分钟/1小时/1天/1月/永不解封，到时自动上线；按单域名限制，不支持账户级",
+   "keywords": [
+    "封顶",
+    "用量封顶",
+    "带宽封顶",
+    "流量封顶",
+    "自动下线",
+    "解封",
+    "阈值"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "86654eef1041f12d153ac920561b06c8e89ab4ec59051a48c75595d32f039ca7"
+  },
+  {
+   "id": "cdn-enable-service",
+   "kind": "T1",
+   "area": "domain-cert-config",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/enable-acceleration-service",
+   "rule": "恢复加速服务：欠费不超一个月结清后自动恢复，超一个月需手动重新配置；加速区域为中国内地时备案失效需重新备案；违规封禁需提交工单解除；需提前恢复或永不解封时在域名管理手动启用",
+   "keywords": [
+    "恢复加速",
+    "启用",
+    "欠费",
+    "备案失效",
+    "封禁",
+    "手动启用"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "2971d44ca3a1908ad50b551fae3329236716174ec23ca713b7fd5657adaf50b5"
+  },
+  {
+   "id": "cdn-private-bucket",
+   "kind": "T1",
+   "area": "access-diagnosis",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/grant-alibaba-cloud-cdn-access-permissions-on-private-oss-buckets",
+   "rule": "源站为OSS且Bucket私有时，建议开启OSS私有Bucket回源；开启后CDN回源自动携带Authorization（基于授权的STS临时令牌），避免非授权请求盗刷流量",
+   "keywords": [
+    "私有Bucket",
+    "私有回源",
+    "OSS私有",
+    "盗刷",
+    "Authorization",
+    "回源鉴权"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "6efa4f8a79a74084635b3d7954df0e45ba944faf0844133665b24b29cdc42acb"
+  },
+  {
+   "id": "cdn-origin-protocol",
+   "kind": "T1",
+   "area": "access-diagnosis",
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-the-origin-protocol-policy",
+   "rule": "回源协议功能默认关闭，关闭时以源站回源端口为准：443以HTTPS回源，80或其他端口以HTTP回源；开启后可指定HTTP/HTTPS/跟随，并支持自定义协议端口",
+   "keywords": [
+    "回源协议",
+    "回源端口",
+    "443",
+    "80",
+    "跟随",
+    "自定义端口"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "4758b618aba1317aabd6345cb01553b28e879b5d93010447c2dbcbd391314843"
+  },
+  {
+   "id": "cdn-limits",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/cdn/product-overview/limits",
+   "rule": "CDN支持GET/PUT/POST/HEAD/OPTIONS，DELETE/PATCH需ESA；经CDN向源站上传单文件不超过300MB；节点可缓存文件最大500GB；源站类型须设为OSS域名才识别为CDN回源流出流量并享优惠，误设为源站域名则按普通外网流出计费",
+   "keywords": [
+    "上传",
+    "300MB",
+    "请求方式",
+    "PUT",
+    "POST",
+    "回源流出流量",
+    "源站类型",
+    "使用限制"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "3128f905669e72e58df96fa08c04e67d955fb36698acc49c77aa51f80dc96df5"
+  },
+  {
+   "id": "dcdn-overview",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/dcdn/product-overview/what-is-dcdn",
+   "rule": "DCDN为全站加速方案，节点提供边缘WAF与DDoS防护等边缘安全能力；与CDN为不同产品与控制台入口",
+   "keywords": [
+    "DCDN",
+    "全站加速",
+    "边缘WAF",
+    "DDoS",
+    "边缘安全",
+    "产品区别"
+   ],
+   "verified": "2026-12-08",
+   "status": "verified",
+   "body_hash": "02f5002f1ca00ce76860f7c72c99b6bb0938336f25b2acd88015acdc560be0cd"
+  },
+  {
+   "id": "cdn-l2-vips",
+   "kind": "T1",
+   "area": "consult-compliance-log",
+   "url": "https://help.aliyun.com/zh/cdn/developer-reference/api-cdn-2018-05-10-describel2vipsbydomain",
+   "rule": "DescribeL2VipsByDomain 接口未下线；仅日峰值带宽≥1Gbps用户可调用，符合条件需提交工单申请权限；单用户40次/秒；仅 CDN 控制台接入域名适用，DCDN 不适用",
+   "keywords": [
+    "DescribeL2VipsByDomain",
+    "L2节点IP",
+    "L2回源IP",
+    "节点IP",
+    "日峰值带宽",
+    "1Gbps",
+    "工单申请",
+    "DCDN 不适用"
+   ],
+   "verified": "2026-12-24",
+   "status": "verified",
+   "body_hash": "ff19e03865ebd7172223b1bd3860eee9834dbbb74dce3cc8db9a541c08f4cb0b"
+  }
+ ],
+ "verified_citations": [
+  {
+   "url": "https://cdn.console.aliyun.com/domain/list",
+   "title": "官方控制台入口",
+   "verified": "2026-12-08",
+   "kind": "console"
+  },
+  {
+   "url": "https://dcdn.console.aliyun.com/",
+   "title": "官方控制台入口",
+   "verified": "2026-12-08",
+   "kind": "console"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/developer-reference/api-cdn-2018-05-10-describecdndomainlogs",
+   "title": "调用DescribeCdnDomainLogs查询域名的离线日志下载地址-CDN-阿里云-CDN(CDN)-阿里云帮助中心",
+   "verified": "2026-12-08",
+   "body_hash": "296936914be3201c84ce209eb21d86d41e03795ac16735063f9dc372c58fea72"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/developer-reference/api-cdn-2018-05-10-overview",
+   "title": "全部API接口功能速查列表-CDN-阿里云-CDN(CDN)-阿里云帮助中心",
+   "verified": "2026-12-08",
+   "body_hash": "923cd51c694019a06e47d1d6243cafad65e1a1e2e556fee2692ef3c20d334757"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/configure-url-signing",
+   "title": "配置URL鉴权-CDN(CDN)-阿里云帮助中心",
+   "verified": "2026-12-08",
+   "body_hash": "554bd489643b4f57c584e939eacffa53ff7815cbe7459694ffffcfcd0cf1b93b"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/fields-in-real-time-logs",
+   "title": "实时日志推送字段说明-CDN(CDN)-阿里云帮助中心",
+   "verified": "2026-12-08",
+   "body_hash": "c06e477b9a1b68570430f001a1c056acecf461a694684b38a775ab4088ed3ea1"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/query-ip-addresses-of-pops-for-a-cdn-domain",
+   "title": "获取CDN回源节点IP地址用于配置白名单-CDN-阿里云-CDN(CDN)-阿里云帮助中心",
+   "verified": "2026-12-08",
+   "body_hash": "326893edf3f113397b42b59ce2e3723863b8490c5169ac958fce89bff55cb182"
+  },
+  {
+   "url": "https://help.aliyun.com/zh/cdn/user-guide/quota-management",
+   "title": "配额管理功能介绍与操作指南-CDN-阿里云",
+   "verified": "2026-12-08",
+   "body_hash": "e1c3ac63755c0fd80c1b18447bfd4ce001297e6af31063089b6b79a16bfef27a"
+  }
+ ]
+}

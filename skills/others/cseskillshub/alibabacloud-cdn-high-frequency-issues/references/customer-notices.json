@@ -1,0 +1,166 @@
+{
+  "schema": "cdn-customer-notices/1",
+  "notices": [
+    {
+      "code": "credential_missing",
+      "severity": "action_required",
+      "template": "需要先在您的本地终端完成凭证录入，才能继续为您核查账号数据。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "credential_expired",
+      "severity": "action_required",
+      "template": "本地凭证已过期，需要您重新录入后才能继续。请在本地终端重新录入凭证后再试。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "credential_denied",
+      "severity": "action_required",
+      "template": "凭证授权被拒绝或权限不足，需要您确认授权范围后重新发起。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "cli_missing",
+      "severity": "action_required",
+      "template": "本机缺少所需的命令行工具，需要您先在本地安装并配置该工具后再试。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "credential_setup_required",
+      "severity": "action_required",
+      "template": "如弹窗不可用，请按技能固定凭证指引在本机真实终端完成单命令录入；切勿将任何密钥或凭证发送到对话中。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "host_unverified",
+      "severity": "blocked",
+      "template": "当前环境暂未完成安全适配，该操作暂时无法进行。请先完成适配后再发起。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "capability_gap",
+      "severity": "info",
+      "template": "该能力不在当前服务范围内，无法为您完成对应操作。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "specialist_offer",
+      "severity": "info",
+      "template": "检测到专项技能 {slug} 可覆盖当前需求，即将为您展示专项指引卡；您可以选择拒绝，拒绝后继续在当前范围内处理。",
+      "required_params": ["slug"],
+      "action_required": false
+    },
+    {
+      "code": "specialist_declined",
+      "severity": "info",
+      "template": "已按您的选择继续在当前范围内处理；相关专项能力可能不完整。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "specialist_instruction",
+      "severity": "action_required",
+      "template": "请按以下步骤自行获取专项技能：1）使用您的 Agent 或浏览器打开官方门户地址 https://skills.aliyun.com/api/public/skills/{slug}/download 查看并下载技能包；2）按门户页面指引自行安装到本机技能目录；3）安装完成后重启对话生效。下载与安装需要您自行完成。",
+      "required_params": ["slug"],
+      "action_required": true
+    },
+    {
+      "code": "specialist_install_failed",
+      "severity": "action_required",
+      "template": "专项技能需按官方门户指引自行下载与安装。您可以稍后重试，或继续在当前范围内处理。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "catalog_unpinned",
+      "severity": "info",
+      "template": "专项技能尚未锁定摘要，只能为您提供官方门户下载指引，需要您自行下载安装。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "no_active_capability",
+      "severity": "blocked",
+      "template": "当前没有可用能力，暂时无法给出结论。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "unsupported_action",
+      "severity": "blocked",
+      "template": "该操作不在支持范围内，无法为您进行。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "action_refused",
+      "severity": "blocked",
+      "template": "该操作不符合安全规则，无法进行。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "action_consent_expired",
+      "severity": "action_required",
+      "template": "操作确认已过期或已被使用，请您重新发起确认后再执行。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "action_submitted_unverified",
+      "severity": "action_required",
+      "template": "操作请求已发出，但结果尚未核验；请勿默认生效，建议您人工复核确认。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "verification_unavailable",
+      "severity": "action_required",
+      "template": "结果核验能力当前不可用，无法确认操作是否生效，请您人工复核。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "irreversible_guide_only",
+      "severity": "info",
+      "template": "该操作不可逆，需要您自行在控制台操作，并确认影响后再进行。",
+      "required_params": [],
+      "action_required": false
+    },
+    {
+      "code": "target_or_account_changed",
+      "severity": "action_required",
+      "template": "检测到操作目标或账号发生变化，先前的批准已失效，请您重新确认。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "partial_completion",
+      "severity": "action_required",
+      "template": "部分步骤因依赖阻塞未能继续，请您先处理依赖后重新发起。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "evidence_insufficient_decisive_question",
+      "severity": "action_required",
+      "template": "当前证据不足以定位根因，需要您补充一项决定性证据后再继续诊断。",
+      "required_params": [],
+      "action_required": true
+    },
+    {
+      "code": "probe_skipped",
+      "severity": "info",
+      "template": "本次未进行主动探测，相关结论仅基于已有证据。",
+      "required_params": [],
+      "action_required": false
+    }
+  ]
+}

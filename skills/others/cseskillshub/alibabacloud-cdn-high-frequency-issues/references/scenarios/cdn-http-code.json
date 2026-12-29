@@ -1,0 +1,126 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-http-code",
+  "title": "CDN HTTP 返回码诊断",
+  "evidence_labels": {
+    "cdn:DescribeDomainHttpCodeData": "近期 HTTP 状态码统计"
+  },
+  "boundaries": [
+    "状态码统计只用于提示方向（probable），不作为 403/404/5xx 的确定根因。",
+    "Count 可解析时按数量比较；仅有 Proportion 时按占比比较；两者皆无或无数据则落 UNKNOWN。",
+    "窗口内未见 4xx/5xx 集中异常不代表特定 URL 一定正常。",
+    "只读诊断，不执行任何配置修改。"
+  ],
+  "conclusions": [
+    {
+      "id": "HTTP_403_DOMINANT",
+      "priority": 300,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "dom_403",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "近期状态码统计中 403 数量最多，且高于 404 与 5xx，访问被拒集中在 403。",
+      "next_step": "请您逐项核对 Referer 防盗链、URL 鉴权、IP 黑白名单、区域封禁、WAF 与备案状态。",
+      "report": {
+        "finding": "核查窗口内 403 计数高于 404 与 5xx，为占比最高的错误类别。",
+        "basis": "403 占比观测最高，故访问被拒集中在拦截类环节。",
+        "reason": "403 表示访问被拒绝，常见于访问控制或拦截类配置命中。",
+        "limits": "状态码统计只能提示方向，不能确定具体根因。"
+      },
+      "missing": []
+    },
+    {
+      "id": "HTTP_404_DOMINANT",
+      "priority": 290,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "dom_404",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "近期状态码统计中 404 数量最多，且高于 403 与 5xx，请求路径未命中资源。",
+      "next_step": "请您核对请求路径与文件名、源站是否存在该资源，以及回源端口与 Host 配置。",
+      "report": {
+        "finding": "核查窗口内 404 计数高于 403 与 5xx，为占比最高的错误类别。",
+        "basis": "404 占比观测最高，故异常集中在请求路径未命中资源。",
+        "reason": "404 表示请求路径未命中资源，常见于路径或文件名错误、源站缺少该资源。",
+        "limits": "状态码统计只能提示方向，不能确定具体根因。"
+      },
+      "missing": []
+    },
+    {
+      "id": "HTTP_5XX_DOMINANT",
+      "priority": 280,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "dom_5xx",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "近期状态码统计中 5xx 数量最多，源站或回源链路可能存在异常。",
+      "next_step": "请您核对源站健康状态、回源协议与端口，并查看源站错误日志。",
+      "report": {
+        "finding": "核查窗口内 5xx 计数高于 403 与 404，为占比最高的错误类别。",
+        "basis": "5xx 占比观测最高，故异常可能来自源站或回源链路。",
+        "reason": "5xx 通常来自源站或回源链路异常，需要结合源站状态进一步确认。",
+        "limits": "状态码统计只能提示方向，不能确定具体根因。"
+      },
+      "missing": []
+    },
+    {
+      "id": "HTTP_ERRORS_ABSENT",
+      "priority": 270,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "http_data_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "errors_absent",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "已读取到状态码总量，但统计窗口内未见 4xx/5xx 集中异常。",
+      "next_step": "请您提供具体异常地址与发生时间，或扩大统计窗口后再次核对。",
+      "result": "统计窗口内未见 4xx/5xx 集中异常，但这不代表特定地址一定正常。",
+      "report": {
+        "basis": "状态码总量观测存在而 4xx 与 5xx 未见集中异常，故聚合层面未见故障，但个别地址仍可能异常。",
+        "reason": "状态码统计是聚合数据，个别地址的异常可能被整体数据掩盖。",
+        "followup": "为便于进一步判断，请问您能否提供异常 URL、发生时间点与响应体或响应头？"
+      },
+      "missing": []
+    },
+    {
+      "id": "HTTP_CODE_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断状态码分布：读取失败、无数据或字段不足。",
+      "next_step": "请您提供具体异常地址与发生时间后再次发起排查。",
+      "result": "目前信息不足，暂无法确认状态码分布情况。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断异常集中在哪类状态码。",
+        "followup": "为便于进一步判断，请问您能否提供近期状态码统计截图，或具体异常 URL 与时间点？"
+      },
+      "missing": [
+        "近期状态码统计"
+      ]
+    }
+  ]
+}

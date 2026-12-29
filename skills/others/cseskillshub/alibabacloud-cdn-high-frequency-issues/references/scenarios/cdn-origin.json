@@ -1,0 +1,374 @@
+{
+  "schema": "cdn-scenario-spec/1",
+  "id": "cdn-origin",
+  "title": "CDN 回源配置诊断",
+  "evidence_labels": {
+    "cdn:DescribeCdnDomainDetail": "CDN 域名详情与源站配置",
+    "cdn:DescribeCdnDomainConfigs": "域名回源相关配置（HOST/协议）",
+    "cdn:DescribeDomainHttpCodeData": "近期 HTTP 状态码统计"
+  },
+  "boundaries": [
+    "不声称 5xx/回源超时的确定根因：HTTP 状态码统计仅用于提示方向（probable），确定根因仍需回源日志/源站证据。",
+    "回源 HOST/协议按阿里云官方文档核验：默认回源 HOST 与回源协议/自定义端口只做配置存在与方向提示；不输出 HOST 原文或端口值，配置存在不等于故障，5xx 根因仍需源站日志。",
+    "cert_status 仅作边界说明：证书部署问题请使用 cdn-cert 场景，不在本场景下结论。",
+    "只读诊断，不执行任何配置修改。"
+  ],
+  "conclusions": [
+    {
+      "id": "ORIGIN_5XX_NONSTANDARD_PORT",
+      "priority": 320,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "nonstandard_port",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_5xx_present",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名在线，源站使用非标准端口，且近期状态码统计存在 5xx；回源端口/协议与源站监听不一致可能导致 5xx，但缺少日志/源站证据，不能确定根因。",
+      "next_step": "请您核对源站实际监听端口、CDN 回源端口与协议、安全组或防火墙放行情况，并查看源站错误日志，用具体异常 URL 复测。",
+      "result": "域名在线，源站使用非标准端口且近期存在 5xx，回源端口或协议与源站监听不一致是可能方向。",
+      "report": {
+        "finding": "域名在线，源站使用非标准端口，且核查窗口内存在 5xx。",
+        "basis": "非标准端口与 5xx 统计并存，故回源端口或协议与源站监听不一致是可能方向。",
+        "reason": "回源端口、协议与源站实际监听不匹配时容易出现 5xx。",
+        "limits": "目前缺少源站侧信息，具体原因需结合源站监听与日志进一步确认。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ORIGIN_5XX_HOST_OVERRIDE",
+      "priority": 316,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_5xx_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "origin_host_configured",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名在线且已读取到源站配置，近期状态码统计存在 5xx；同时配置了单独的默认回源 HOST，若与源站虚拟主机、证书或域名校验要求不一致，可能触发 5xx/403，缺少源站日志时不能确定根因。",
+      "next_step": "请您在控制台「源站信息/回源配置」核对源站要求的 Host 与默认回源 HOST，结合源站错误日志与异常 URL 确认。",
+      "result": "域名在线且近期有 5xx，单独设置的默认回源 HOST 与源站要求不一致是可能方向。",
+      "report": {
+        "finding": "域名在线且配置了单独的默认回源 HOST，核查窗口内存在 5xx。",
+        "basis": "单独回源 HOST 与 5xx 统计并存，故 HOST 与源站要求不一致是可能方向。",
+        "reason": "回源携带该 Host，与源站虚拟主机、证书或域名校验要求不一致时可能触发 5xx/403。",
+        "limits": "缺少源站日志，具体原因需进一步确认。",
+        "followup": "为便于判断，请问您能否提供回源或源站错误日志的相关记录？"
+      },
+      "missing": [
+        "回源日志或源站错误日志"
+      ]
+    },
+    {
+      "id": "ORIGIN_5XX_SCHEME_CUSTOM",
+      "priority": 314,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_5xx_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "origin_scheme_custom_port",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名在线且已读取到源站配置，近期状态码统计存在 5xx；同时回源协议配置了自定义回源端口，若源站未按对应协议和端口监听或防火墙未放行，可能触发 5xx，缺少日志时不能确定根因。",
+      "next_step": "请您在控制台「回源配置」核对回源协议、自定义回源端口与源站实际监听端口及安全组放行情况，用异常 URL 复测。",
+      "result": "域名在线且近期存在 5xx，自定义回源端口与源站监听或防火墙放行不匹配是可能方向。",
+      "report": {
+        "finding": "域名在线且回源协议配置了自定义端口，核查窗口内存在 5xx。",
+        "basis": "自定义回源端口与 5xx 统计并存，故端口与源站监听或防火墙放行不匹配是可能方向。",
+        "reason": "源站未按对应协议和端口监听、或防火墙未放行时，回源会失败并表现为 5xx。",
+        "limits": "目前缺少源站侧日志，具体原因需进一步确认。",
+        "followup": "为便于进一步判断，请问您能否提供回源日志或源站错误日志中的相关记录？"
+      },
+      "missing": [
+        "回源日志或源站错误日志"
+      ]
+    },
+    {
+      "id": "ORIGIN_5XX_SOURCES_PRESENT",
+      "priority": 310,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "http_5xx_present",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "域名在线且已读取到源站配置，近期状态码统计存在 5xx（如 502/504）；可能来自源站自身或回源链路，缺少日志/源站证据，不能确定根因。",
+      "next_step": "请您核对源站健康状态、回源协议/端口/Host 配置、源站安全组与回源 IP 白名单，结合源站错误日志与具体异常 URL 复测。",
+      "result": "域名在线且近期存在 5xx（如 502/504），问题可能来自源站自身或回源链路。",
+      "report": {
+        "finding": "域名在线且已读取到源站配置，核查窗口内存在 5xx。",
+        "basis": "源站配置存在而 5xx 统计异常，故问题可能来自源站自身或回源链路，尚不足以区分。",
+        "reason": "现有信息只能确认异常存在，还不足以区分源站故障与回源链路问题。",
+        "followup": "为便于进一步判断，请问您能否提供回源日志或源站错误日志中的相关记录？"
+      },
+      "missing": [
+        "回源日志或源站错误日志"
+      ]
+    },
+    {
+      "id": "CDN_DOMAIN_OFFLINE",
+      "priority": 300,
+      "status": "confirmed",
+      "when": {
+        "all": [
+          {
+            "fact": "domain_offline",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "CDN 加速域名当前处于离线/停用状态，请求不会正常经过 CDN，回源也就无从谈起。",
+      "next_step": "请您在 CDN 控制台启用该加速域名，确认状态为正常运行后再复测回源。",
+      "report": {
+        "finding": "加速域名当前处于停用状态。",
+        "basis": "域名状态观测为停用，故请求不会经过 CDN，回源无从谈起。",
+        "reason": "域名处于离线/停用状态时请求不会经过 CDN，回源也就无从谈起。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ORIGIN_SOURCE_MISSING",
+      "priority": 290,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_empty",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "CDN 域名在线，但域名详情没有返回任何源站配置，回源可能无法进行。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 源站信息」核对源站类型、地址、端口，补充配置后再复测。",
+      "result": "CDN 域名在线，但未查到任何源站配置，回源可能无法进行。",
+      "report": {
+        "finding": "加速域名在线，但源站列表为空。",
+        "basis": "在线状态与空源站观测并存，故 CDN 无法回源获取内容。",
+        "reason": "没有源站信息时 CDN 无法回源获取内容，访问会受影响。",
+        "followup": "为便于进一步判断，请问您能否提供源站配置页截图？"
+      },
+      "missing": [
+        "源站配置"
+      ]
+    },
+    {
+      "id": "ORIGIN_NONSTANDARD_PORT",
+      "priority": 280,
+      "status": "probable",
+      "when": {
+        "all": [
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "nonstandard_port",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "存在源站端口不是标准端口（80/443），回源协议/端口与源站监听可能不匹配。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 源站信息/回源配置」核对回源协议、回源端口与源站实际监听端口是否一致，并确认安全组或防火墙放行该端口。",
+      "report": {
+        "finding": "源站端口不是标准端口 80 或 443。",
+        "basis": "非标准端口观测成立，故回源协议或端口与源站监听可能不匹配。",
+        "reason": "回源协议或端口与源站实际监听不一致时，回源会失败。"
+      },
+      "missing": []
+    },
+    {
+      "id": "ORIGIN_HOST_CONFIGURED",
+      "priority": 276,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "origin_host_configured",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "已读取到默认回源 HOST 配置；回源请求会携带单独设置的 Host，配置存在不等于故障，需与源站虚拟主机、证书和域名校验要求核对。",
+      "next_step": "请您在控制台「源站信息/回源配置」核对源站要求的 Host 与默认回源 HOST 是否一致，并检查源站访问日志中的 Host。",
+      "result": "域名设置了单独的默认回源 HOST；配置存在不等于故障，需与源站要求核对。",
+      "report": {
+        "finding": "域名设置了单独的默认回源 HOST。",
+        "basis": "配置存在不等于故障，故需与源站虚拟主机和域名校验要求核对后才能判断。",
+        "reason": "回源请求会携带该 Host，只有与源站虚拟主机、证书和域名校验要求一致时才正常。",
+        "followup": "为便于进一步判断，请问您能否提供源站对 Host 的要求或源站访问日志中的相关记录？"
+      },
+      "missing": [
+        "源站 Host 要求或源站访问日志"
+      ]
+    },
+    {
+      "id": "ORIGIN_SCHEME_CONFIGURED",
+      "priority": 275,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "detail_ok",
+            "op": "truthy"
+          },
+          {
+            "fact": "domain_online",
+            "op": "truthy"
+          },
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "origin_scheme_configured",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "已读取到单独的回源协议配置；回源协议或端口与源站实际监听不一致时可能影响回源，配置存在不等于故障。",
+      "next_step": "请您在 CDN 控制台「域名管理 > 目标加速域名 > 回源配置」核对回源协议、自定义回源端口与源站实际监听协议/端口、安全组放行及源站证书配置。",
+      "result": "域名单独配置了回源协议；配置存在不等于故障，需与源站实际监听核对。",
+      "report": {
+        "finding": "域名单独配置了回源协议。",
+        "basis": "配置存在不等于故障，故需与源站实际监听核对后才能判断。",
+        "reason": "回源协议或端口与源站实际监听不一致时可能影响回源。",
+        "followup": "为便于进一步判断，请问您能否提供源站实际监听的协议与端口信息？"
+      },
+      "missing": [
+        "源站协议/端口核验"
+      ]
+    },
+    {
+      "id": "ORIGIN_CONFIG_PRESENT",
+      "priority": 270,
+      "status": "unverified",
+      "when": {
+        "all": [
+          {
+            "fact": "sources_present",
+            "op": "truthy"
+          },
+          {
+            "fact": "standard_ports",
+            "op": "truthy"
+          }
+        ]
+      },
+      "cause": "已读取源站配置，回源端口均为标准端口，未发现明显配置异常；5xx/回源超时的根因仍需状态码与回源日志证据。",
+      "next_step": "请您补充近期状态码统计与回源日志后再次发起排查。",
+      "result": "源站配置未见明显异常，回源端口均为标准端口；如仍有 5xx 或超时，需进一步核对。",
+      "report": {
+        "finding": "源站配置未见明显异常，回源端口均为标准端口。",
+        "basis": "配置层观测正常，故如仍有 5xx 或超时，需状态码与日志证据进一步确认。",
+        "reason": "配置层未见异常不代表回源一定正常，具体原因还需状态码与日志信息确认。",
+        "followup": "为便于进一步判断，请问您能否提供近期状态码统计、回源日志或源站监听与防火墙配置截图？"
+      },
+      "missing": [
+        "近期状态码统计或回源日志"
+      ]
+    },
+    {
+      "id": "ORIGIN_STATE_UNKNOWN",
+      "priority": 0,
+      "status": "unverified",
+      "when": {
+        "all": []
+      },
+      "cause": "当前证据不足以判断回源配置：缺少 CDN 详情、字段不足或读取失败。",
+      "next_step": "请您确认相关读取权限后再次发起排查。",
+      "result": "目前信息不足，暂无法确认回源配置情况。",
+      "report": {
+        "reason": "本次可用的核查信息有限，还不足以判断回源配置是否正常。",
+        "followup": "为便于进一步判断，请问您能否提供 CDN 控制台域名详情与源站配置截图？"
+      },
+      "missing": [
+        "CDN 域名详情（含源站配置）"
+      ]
+    }
+  ]
+}

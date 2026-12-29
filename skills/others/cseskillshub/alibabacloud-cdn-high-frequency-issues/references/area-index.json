@@ -1,0 +1,19 @@
+{
+ "access-diagnosis": {
+  "scope": "无法访问解析/状态码/访问慢/回源",
+  "chain": "DNS→CNAME→节点→回源→证书→缓存"
+ },
+ "domain-cert-config": {
+  "scope": "域名接入/HTTPS证书CDN部署缺口/鉴权访问控制",
+  "chain": "接入→CNAME→证书部署→鉴权配置"
+ },
+ "billing-quota": {
+  "scope": "流量计费资源包/配额限制",
+  "chain": "账单→资源包抵扣→配额→限流"
+ },
+ "consult-compliance-log": {
+  "scope": "产品咨询选型/备案合规/日志监控API",
+  "chain": "规则锚点→备案状态→日志/API"
+ },
+ "routing_priority": "billing > domain-cert > consult > access; object/config intent outranks access symptoms"
+}

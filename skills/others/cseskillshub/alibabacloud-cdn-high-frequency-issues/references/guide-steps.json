@@ -1,0 +1,52 @@
+{
+  "schema": "cdn-guide-steps/1",
+  "steps": [
+    {
+      "step_id": "cdn.cname.dns-record",
+      "title": "核对并修改域名的 CNAME 解析",
+      "ui_path": "云解析 DNS > 域名解析 > 解析设置",
+      "fields": [
+        "主机记录",
+        "记录类型",
+        "记录值",
+        "TTL"
+      ],
+      "expected": "主机记录与访问域名一致，类型为 CNAME，记录值等于 CDN 分配的 CNAME",
+      "rollback": "恢复原记录前先备份；如业务受影响，暂停修改并回滚原记录",
+      "doc_ref": null,
+      "status": "draft",
+      "last_verified": "2026-12-11"
+    },
+    {
+      "step_id": "cdn.cname.cdn-domain",
+      "title": "核对 CDN 加速域名状态与 CNAME 分配值",
+      "ui_path": "CDN 控制台 > 域名管理 > 域名详情",
+      "fields": [
+        "加速域名",
+        "域名状态",
+        "CNAME",
+        "源站信息"
+      ],
+      "expected": "域名状态为正常运行，CNAME 值已分配，源站信息与实际一致",
+      "rollback": "如配置错误，先在控制台停用域名或恢复原配置，再重新核对",
+      "doc_ref": null,
+      "status": "draft",
+      "last_verified": "2026-12-11"
+    },
+    {
+      "step_id": "cdn.cache.refresh",
+      "title": "刷新 CDN 缓存并验证",
+      "ui_path": "CDN 控制台 > 刷新预热 > 刷新",
+      "fields": [
+        "刷新类型",
+        "URL/目录",
+        "任务状态"
+      ],
+      "expected": "刷新任务成功，复测返回新内容或预期状态码",
+      "rollback": "刷新不可回滚；如误刷新，等待回源或重新预热",
+      "doc_ref": "https://help.aliyun.com/zh/cdn/user-guide/refresh-and-prefetch-resources",
+      "status": "draft",
+      "last_verified": "2026-12-11"
+    }
+  ]
+}

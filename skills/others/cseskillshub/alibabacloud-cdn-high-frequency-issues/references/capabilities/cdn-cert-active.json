@@ -1,0 +1,92 @@
+{
+  "id": "cap-cdn-cert-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "cert_diagnosis"
+  ],
+  "request_kinds": [
+    "cert_failure"
+  ],
+  "positive_patterns": [
+    "证书过期/续期",
+    "证书部署失败",
+    "SAN/通配符证书与域名不匹配",
+    "TLS/SNI 握手异常"
+  ],
+  "negative_patterns": [
+    "纯证书购买/售前咨询",
+    "DCDN/ESA/VOD 等非 CDN 产品证书问题"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与证书开启状态",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus",
+        "ServerCertificateStatus",
+        "DomainName"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-cert-not-deployed",
+      "claim": "CDN 侧未部署 HTTPS 证书（证书状态为 off/missing），且域名不在离线/停用状态",
+      "support_conditions": [
+        "cert.not_deployed"
+      ],
+      "refute_conditions": [
+        "cert.deployed",
+        "domain.status_offline"
+      ],
+      "unknown_conditions": [
+        "cert.deployed",
+        "domain.status_offline"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非证书类故障不适用",
+    "DCDN/ESA/VOD 等跨产品证书问题不适用",
+    "纯证书购买咨询不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读域名详情中的域名状态与证书状态字段；不执行任何写操作",
+    "symptom_check": "同域名复测 HTTPS 访问与证书状态",
+    "cannot_verify_path": "缺域名详情或证书状态等关键证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不判断证书过期/SAN 匹配（除非有对应证据）",
+    "不执行证书上传/部署",
+    "不宣称无证据的确定根因"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:a-class-cert-auto-gold-20261215"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 51
+  },
+  "valid_from": "2026-12-15",
+  "valid_to": null,
+  "noise_flags": []
+}

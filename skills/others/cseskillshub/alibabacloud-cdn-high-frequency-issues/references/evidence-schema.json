@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "cdn-evidence/1",
+  "title": "CDN 证据记录（evidence）说明性 schema",
+  "description": "证据记录封闭契约。权威校验器是内置校验器（标准库实现，不依赖 jsonschema）；本文件与校验器不一致时以校验器为准。任何层级出现未登记字段一律拒绝。JSON Schema 无法表达的外部约束：api_ref 必须命中 API 注册表且 kind=read；全部字符串（含 fields 的键）过密钥/PEM/AK/PII 形态扫描（命中即拒绝，值不回显）；valid_until 不得早于 collected_at；字符串长度 <= 2000。本 schema 只覆盖单条证据记录；谓词条件/假设/验证请求/读取计划的契约见内置校验器说明。可选 source_type/source_ref；api_ref 可为 null（仅非 API 证据）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "api_ref",
+    "target",
+    "collected_at",
+    "valid_until",
+    "status",
+    "pagination",
+    "fields",
+    "provenance",
+    "request_id",
+    "error_code",
+    "redactions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "description": "证据唯一标识，小写字母/数字/短横线，3-64 字符。EvidenceStore 内重复 id 一律拒绝（store/duplicate-id），不做静默覆盖。"
+    },
+    "api_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "API 注册表接口 id（api/dns_provider 必填），或 null（仅非 API 证据：dns_public/console_observed/log_observed/screenshot/text）。"
+    },
+    "target": {
+      "$ref": "#/definitions/target"
+    },
+    "collected_at": {
+      "type": "string",
+      "description": "采集时间：ISO 日期 YYYY-MM-DD 或 ISO 时间 YYYY-MM-DDTHH:MM:SS[.fff|.ffffff][Z|±HH:MM]。日期-only 按当日 00:00:00 UTC；无时区时间按 UTC。晚于 now 判 collected_in_future 不可用。"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "有效期截止，格式同 collected_at；null = 未声明有效期（仍受 status/分页/归属约束）。日期-only 按当日 23:59:59.999999 UTC（含当日）。不得早于 collected_at（schema/expiry-before-collection）。now > valid_until 判 expired 不可用。"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "denied",
+        "missing",
+        "timeout",
+        "not_found",
+        "parse_error",
+        "partial"
+      ],
+      "description": "采集结果。仅 ok 可能可用；denied/missing/timeout/not_found/parse_error/partial 一律不可用，其下游谓词一律 UNKNOWN，绝不当 FALSE（缺数据不等于否定事实）。"
+    },
+    "pagination": {
+      "$ref": "#/definitions/pagination"
+    },
+    "fields": {
+      "type": "object",
+      "description": "从 API 响应抽取的结构化字段（事实名 -> JSON 值）。顶层键 <= 64；嵌套深度 <= 4（fields 自身为第 1 层）；数组长度 <= 100；任何字符串长度 <= 2000；不允许 NaN/Infinity。键与值都过密钥/PII 扫描。字段缺失或值为 null 按『无值』处理：比较谓词得 UNKNOWN；exists 只在完整成功读取下给出确定 TRUE/FALSE。"
+    },
+    "provenance": {
+      "enum": [
+        "observed",
+        "user_supplied",
+        "official_rule"
+      ],
+      "description": "证据来源。observed = 经登记只读接口回读/复测；user_supplied = 用户提供（非观测事实）；official_rule = 官方规则文本。config_verified / symptom_restored 验证只认 observed 的回读/复测证据。"
+    },
+    "request_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "API RequestId（合成或脱敏值），可 null。非空时不得为空白串。"
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "采集失败错误码，可 null。非空时不得为空白串。"
+    },
+    "redactions": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "脱敏标记列表（只记录字段路径/类别，不记录原值），可 null 或空数组。"
+    },
+    "source_type": {
+      "enum": [
+        "api",
+        "dns_provider",
+        "dns_public",
+        "console_observed",
+        "log_observed",
+        "screenshot",
+        "text"
+      ],
+      "description": "证据来源类型；缺省时若 api_ref 非空按 api 处理。screenshot/text 的 provenance 必须是 user_supplied；console/log/dns_public 必须是 observed。"
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "非 API 证据的来源引用：screenshot 必须是 sha256:<64hex>；console/log/dns_public 记录查询/页面引用；不得含密钥/PII。"
+    }
+  },
+  "definitions": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "account_binding"
+      ],
+      "properties": {
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "目标域名（不含空白字符）；null = 账号级证据，可匹配任意请求目标。非 null 时必须与请求 target 完全相等，否则 target_mismatch 不可用。"
+        },
+        "account_binding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "账号归属标签（不透明字符串，与账号标签口径一致；是本地标签，不构成云端身份核验）。精确匹配：非 null 必须与请求值相等；null 只匹配 null（fail-closed，不猜测），否则 account_mismatch 不可用。"
+        }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "page_count"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean",
+          "description": "分页是否完整。false = 部分读取：即使 status=ok 也不可用（pagination_incomplete）；『不存在』类结论绝不来自部分读取。"
+        },
+        "page_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "已读取页数，>= 0 整数；null = 未知。"
+        }
+      }
+    }
+  }
+}

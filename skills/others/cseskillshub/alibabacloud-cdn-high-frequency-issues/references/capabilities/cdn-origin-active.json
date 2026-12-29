@@ -1,0 +1,91 @@
+{
+  "id": "cap-cdn-origin-active-0001",
+  "version": "0.1.0",
+  "status": "active",
+  "product": "Cdn",
+  "object_types": [
+    "accelerated_domain"
+  ],
+  "supported_goals": [
+    "origin_diagnosis"
+  ],
+  "request_kinds": [
+    "origin_failure"
+  ],
+  "positive_patterns": [
+    "回源 Host 配置错误",
+    "回源端口/协议异常",
+    "源站不可达",
+    "回源返回 502/504",
+    "回源 IP 白名单拦截"
+  ],
+  "negative_patterns": [
+    "纯源站应用自身故障",
+    "非 CDN 产品故障"
+  ],
+  "required_slots": [
+    "domain"
+  ],
+  "evidence_plan": [
+    {
+      "id": "ev-detail",
+      "purpose": "只读读取域名状态与源站配置（类型/地址/端口）",
+      "api_ref": "cdn:DescribeCdnDomainDetail",
+      "when": "always",
+      "collects": [
+        "DomainStatus",
+        "SourceModels",
+        "DomainName"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-origin-source-missing",
+      "claim": "CDN 域名在线，但域名详情没有返回任何源站配置",
+      "support_conditions": [
+        "origin.online_without_sources"
+      ],
+      "refute_conditions": [
+        "origin.not_online_without_sources"
+      ],
+      "unknown_conditions": [
+        "origin.not_online_without_sources"
+      ],
+      "next_checks": [
+        "retest"
+      ]
+    }
+  ],
+  "exclusion_checks": [
+    "非回源类故障不适用",
+    "纯源站应用自身故障不适用",
+    "非 CDN 产品故障不适用"
+  ],
+  "action_refs": [],
+  "verification": {
+    "config_check": "只读回读域名详情中的源站配置与域名状态；不执行任何写操作",
+    "symptom_check": "同域名复测回源与访问状态",
+    "cannot_verify_path": "缺域名详情或源站配置等关键证据时输出 probable/unverified，不宣称 confirmed"
+  },
+  "boundaries": [
+    "read-only",
+    "no write actions",
+    "不登录源站",
+    "复杂条件源站/规则引擎仅指引",
+    "不宣称无证据的确定根因"
+  ],
+  "source_refs": [
+    {
+      "type": "case",
+      "ref": "case:a-class-origin-auto-gold-20261215"
+    }
+  ],
+  "confidence": "inferred",
+  "label_audit": {
+    "sample_size": 36
+  },
+  "valid_from": "2026-12-15",
+  "valid_to": null,
+  "noise_flags": []
+}

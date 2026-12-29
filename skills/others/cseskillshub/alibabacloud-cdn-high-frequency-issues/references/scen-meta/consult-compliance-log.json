@@ -1,0 +1,19 @@
+{
+ "scene": "consult-compliance-log",
+ "slots": [
+  "domain",
+  "time_window",
+  "api_name"
+ ],
+ "anti_triggers": [
+  "非CDN产品",
+  "纯转人工无描述"
+ ],
+ "doc_anchor": [
+  {
+   "kind": "T1",
+   "url": "https://help.aliyun.com/zh/cdn/support/how-to-obtain-the-real-client-ip-from-the-origin-server",
+   "note": "真实IP/日志"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "cdn-routing/1",
+ "routes": [
+  {
+   "area": "billing-quota",
+   "priority": 1
+  },
+  {
+   "area": "domain-cert-config",
+   "priority": 2
+  },
+  {
+   "area": "consult-compliance-log",
+   "priority": 3
+  },
+  {
+   "area": "access-diagnosis",
+   "priority": 4
+  }
+ ],
+ "external_handoff": [
+  "EXTERNAL-refresh→cdn-refresh-preload",
+  "EXTERNAL-traffic→cdn-traffic-anomaly",
+  "EXTERNAL-transfer→qianwenai-support/support"
+ ],
+ "note": "语义主诉求路由,优先级billing>domain-cert>consult>access;词法fallback;外部卡片交接。traj待实机补。"
+}

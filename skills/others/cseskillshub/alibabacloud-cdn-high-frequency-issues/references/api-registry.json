@@ -1,0 +1,358 @@
+{
+  "schema": "cdn-api-registry/1",
+  "conventions": {
+    "id": "产品:API，产品用小写 plugin 产品名（与 related_apis.yaml 一致），API 用 PascalCase 官方 Action 名",
+    "product": "官方产品名（PascalCase）：Cdn / Dcdn / BssOpenApi / Alidns",
+    "cli_product_cli_op": "当前代码实际使用的 plugin-mode 小写短横线写法；与官方 Action 的对应关系尚未在线验证（离线核对）",
+    "call_sites": "代码中只读调用该接口的行（file:line）。本套件已取消全部代客操作，注册表只登记只读接口；写入接口禁止调用、禁止授予权限。",
+    "dead_paths": "scripts/areas/access_diagnosis.py、domain_cert_config.py、billing_quota.py、consult_compliance_log.py 未被任何入口导入；其字面量调用点计入 call_sites 以保持全量覆盖，但不可达，不作为登记依据",
+    "verified_at": "离线核对（仓库调用点），不含任何在线验证或真实调用；写接口登记已取消"
+  },
+  "apis": [
+    {
+      "id": "cdn:DescribeCdnDomainDetail",
+      "product": "Cdn",
+      "action": "DescribeCdnDomainDetail",
+      "cli_product": "cdn",
+      "cli_op": "describe-cdn-domain-detail",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/_outcomes.py:58",
+        "scripts/areas/access_diagnosis.py:7",
+        "scripts/areas/domain_cert_config.py:7",
+        "scripts/evidence.py:8",
+        "scripts/evidence.py:9",
+        "scripts/evidence.py:11",
+        "scripts/evidence.py:180"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "可达调用点：evidence.py 读取表与分发器、_outcomes.py:58；areas/access_diagnosis.py:7 与 areas/domain_cert_config.py:7 属未导入死路径。只读，不执行任何写操作。"
+    },
+    {
+      "id": "cdn:DescribeCdnDomainConfigs",
+      "product": "Cdn",
+      "action": "DescribeCdnDomainConfigs",
+      "cli_product": "cdn",
+      "cli_op": "describe-cdn-domain-configs",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:8",
+        "scripts/evidence.py:9",
+        "scripts/evidence.py:182"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "evidence.py:8/9 为 access-diagnosis/domain-cert-config 读取表，:182 为分发器字面量调用；只读配置核验，不执行任何写操作。"
+    },
+    {
+      "id": "cdn:DescribeDomainHttpCodeData",
+      "product": "Cdn",
+      "action": "DescribeDomainHttpCodeData",
+      "cli_product": "cdn",
+      "cli_op": "describe-domain-http-code-data",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:8",
+        "scripts/evidence.py:184",
+        "scripts/log_monitor.py:763"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "仅在 access-diagnosis 读取表；属 DOMAIN_APIS，evidence.py 的 DOMAIN_APIS 分发判断要求必须有 --domain-name 才发起。log_monitor.py cloud_monitor_summary 只读复用（状态码聚合腿）。"
+    },
+    {
+      "id": "cdn:DescribeDomainBpsData",
+      "product": "Cdn",
+      "action": "DescribeDomainBpsData",
+      "cli_product": "cdn",
+      "cli_op": "describe-domain-bps-data",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:8",
+        "scripts/evidence.py:11",
+        "scripts/evidence.py:186",
+        "scripts/log_monitor.py:764"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "仅在 access-diagnosis 读取表；属 DOMAIN_APIS，需 --domain-name。facts.py 未对其抽取事实字段（仅接地状态）。log_monitor.py cloud_monitor_summary 只读复用（带宽聚合腿）。"
+    },
+    {
+      "id": "cdn:DescribeCdnDomainLogs",
+      "product": "Cdn",
+      "action": "DescribeCdnDomainLogs",
+      "cli_product": "cdn",
+      "cli_op": "describe-cdn-domain-logs",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/log_monitor.py:207"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "read-only CLI verification",
+      "notes": "只读 CLI 核验（测试域名已脱敏）：log_monitor.py query_log_index 单页读取离线日志索引。响应 DomainLogDetails.DomainLogDetail[].LogInfos.LogInfoDetail[]（LogName/LogPath/LogSize/StartTime/EndTime）+ PageInfos（PageIndex/PageSize/Total）；时间 ISO8601 UTC，page-size 1~1000（默认300）。LogPath 为带签名 query 的公共 OSS 下载地址（无 scheme，下载时补 https），仅内部使用；对客摘要不含 URL/签名。下载仅内存聚合（限公共日志域名/公网IP/文件数/大小/超时/不跟随重定向），不落原始日志。"
+    },
+    {
+      "id": "cdn:DescribeDomainHitRateData",
+      "product": "Cdn",
+      "action": "DescribeDomainHitRateData",
+      "cli_product": "cdn",
+      "cli_op": "describe-domain-hit-rate-data",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/log_monitor.py:765"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "read-only CLI verification",
+      "notes": "只读 CLI 核验（测试域名已脱敏）：log_monitor.py cloud_monitor_summary 字节命中率腿。响应 HitRateInterval.DataModule[]（Value/HttpsValue/TimeStamp，Value 为百分比）+ DataInterval；interval 支持 300/3600/86400。"
+    },
+    {
+      "id": "cdn:DescribeDomainQpsData",
+      "product": "Cdn",
+      "action": "DescribeDomainQpsData",
+      "cli_product": "cdn",
+      "cli_op": "describe-domain-qps-data",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/log_monitor.py:766"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "read-only CLI verification",
+      "notes": "只读 CLI 核验（测试域名已脱敏）：log_monitor.py cloud_monitor_summary QPS 腿。响应 QpsDataInterval.DataModule[]（Value/AccValue/TimeStamp 及国内/海外/HTTPS 细分）+ DataInterval；支持最近90天，interval 300/3600/86400。"
+    },
+    {
+      "id": "cdn:DescribeCdnUserQuota",
+      "product": "Cdn",
+      "action": "DescribeCdnUserQuota",
+      "cli_product": "cdn",
+      "cli_op": "describe-cdn-user-quota",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:10",
+        "scripts/evidence.py:11",
+        "scripts/evidence.py:188"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "billing-quota 读取表；evidence.py 在配额/提额类问题只保留该读。账号级读，不需域名。"
+    },
+    {
+      "id": "cdn:DescribeDomainCertificateInfo",
+      "product": "Cdn",
+      "action": "DescribeDomainCertificateInfo",
+      "cli_product": "cdn",
+      "cli_op": "describe-domain-certificate-info",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:9",
+        "scripts/evidence.py:190"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "offline audit + repo call sites",
+      "notes": "evidence.py:9/190 为 domain-cert-config 读取表与分发器调用点（DOMAIN_APIS 追加 --domain-name）。响应形状经只读 CLI 核验：CertInfos.CertInfo[]（含 CertExpireTime/CertDomainName/ServerCertificateStatus 等；核验账号未部署证书，相应值为空）。只读，不执行证书部署或写操作。"
+    },
+    {
+      "id": "cdn:DescribeUserDomains",
+      "product": "Cdn",
+      "action": "DescribeUserDomains",
+      "cli_product": "cdn",
+      "cli_op": "describe-user-domains",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:11",
+        "scripts/evidence.py:159",
+        "scripts/evidence.py:192"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "仅在域名读全 NotFound 时用于澄清账号实际域名（--page-size 50），不得替换客户指定域。_guardrails.py:40 的同名 PascalCase 串是内部 token 黑名单，不是调用。evidence.py 的 clarify 调用点已随归属补充读取调整，调用本身不变。"
+    },
+    {
+      "id": "dcdn:DescribeDcdnUserDomains",
+      "product": "Dcdn",
+      "action": "DescribeDcdnUserDomains",
+      "cli_product": "dcdn",
+      "cli_op": "describe-dcdn-user-domains",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:9",
+        "scripts/evidence.py:194"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "domain-cert-config 读取表中的 DCDN 域名列表，用于区分 CDN/DCDN 归属；非 DOMAIN_APIS，不带 --domain-name。"
+    },
+    {
+      "id": "bssopenapi:QueryResourcePackageInstances",
+      "product": "BssOpenApi",
+      "action": "QueryResourcePackageInstances",
+      "cli_product": "bssopenapi",
+      "cli_op": "query-resource-package-instances",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/areas/billing_quota.py:7",
+        "scripts/evidence.py:10",
+        "scripts/evidence.py:196"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "可达调用点 evidence.py:10/196（带 --page-size 100）；areas/billing_quota.py:7 属未导入死路径。facts.py 用 ApplicableProducts.Product[] + CommodityCode 过滤并校验分页完整性（无顶层 ProductCode）。"
+    },
+    {
+      "id": "bssopenapi:QueryBill",
+      "product": "BssOpenApi",
+      "action": "QueryBill",
+      "cli_product": "bssopenapi",
+      "cli_op": "query-bill",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:10",
+        "scripts/evidence.py:198"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "evidence.py:198 分发器在调用时动态追加 --billing-cycle 当月（YYYY-MM），表内字面量只有产品与 op。"
+    },
+    {
+      "id": "bssopenapi:QueryAccountBalance",
+      "product": "BssOpenApi",
+      "action": "QueryAccountBalance",
+      "cli_product": "bssopenapi",
+      "cli_op": "query-account-balance",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:10",
+        "scripts/evidence.py:200"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-10",
+      "source": "offline audit + repo call sites",
+      "notes": "billing-quota 读取表；facts.py:77-82 抽取 AvailableAmount/AvailableCashAmount/CreditAmount。"
+    },
+    {
+      "id": "alidns:DescribeDomains",
+      "product": "Alidns",
+      "action": "DescribeDomains",
+      "cli_product": "alidns",
+      "cli_op": "describe-domains",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:61",
+        "scripts/evidence.py:99"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "CNAME collector + ownership reads",
+      "notes": "CNAME 场景只读列出账号 DNS zone，用于定位目标域名的 zone；不写配置。只读 CLI 核验：domain-cert-config 有域名时经 _ownership_reads 补充列出 zone（evidence.py:99），用于域名归属/TXT 验证方向；响应 Domains.Domain[] + TotalCount/PageNumber/PageSize，事实层只保留 zone 名单与分页完整性；该组读取不参与 credential_state 判定。"
+    },
+    {
+      "id": "alidns:DescribeDomainRecords",
+      "product": "Alidns",
+      "action": "DescribeDomainRecords",
+      "cli_product": "alidns",
+      "cli_op": "describe-domain-records",
+      "kind": "read",
+      "action_class": "auto-read",
+      "readback": null,
+      "call_sites": [
+        "scripts/evidence.py:75",
+        "scripts/evidence.py:115"
+      ],
+      "declared_in": [
+        "related_apis.yaml",
+        "ram-declaration"
+      ],
+      "verified_at": "2026-12-17",
+      "source": "CNAME collector + ownership reads",
+      "notes": "CNAME 场景只读读取 zone 内记录；按目标主机记录抽取类型/值/状态/冲突。只读 CLI 核验：_ownership_reads 对最长匹配 zone 读取记录（evidence.py:115），响应 DomainRecords.Record[] + TotalCount；事实层只保留 RR/Type/Status 与值形态布尔（verify_+32 位小写十六进制），不保留记录值明文；核验域名存在 RR=verification 的 TXT 归属验证记录，与 DescribeVerifyContent.Content 逐字一致（该 API 仅核验用，未接入运行时）。"
+    }
+  ]
+}
