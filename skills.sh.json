@@ -1,3 +1,3 @@
 {
-  "hidden" : [ "alibabacloud-ecs-windows-os-troubleshooting" ]
+  "hidden" : [ "alibabacloud-ecs-windows-os-troubleshooting", "alibabacloud-ecs-linux-os-troubleshooting" ]
 }
