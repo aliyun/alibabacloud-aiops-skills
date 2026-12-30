@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.1",
+  "default_profile": "sas_readonly",
+  "profiles": {
+    "sas_readonly": {
+      "label": "readonly",
+      "write_enabled": false,
+      "allowed_actions": [],
+      "note": "唯一档案：只读查询与自助指引。本技能为纯只读交付，不提供任何写操作、写权限或代执行路径。"
+    }
+  },
+  "profile_aliases": {
+    "readonly": "sas_readonly",
+    "sas_readonly": "sas_readonly"
+  },
+  "read_actions": [
+    {
+      "product": "sts",
+      "action": "GetCallerIdentity",
+      "purpose": "credential gate"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeVersionConfig",
+      "purpose": "version/authorization/postpay switch"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeVulList",
+      "purpose": "vulnerability inventory"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeVulDetails",
+      "purpose": "vulnerability solution"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeGroupedVul",
+      "purpose": "reserved vulnerability view"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeSuspEvents",
+      "purpose": "alert list"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeAlarmEventDetail",
+      "purpose": "reserved alert detail"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeSuspEventDetail",
+      "purpose": "reserved alert detail"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeFieldStatistics",
+      "purpose": "reserved statistics"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeSecurityStatInfo",
+      "purpose": "reserved statistics"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeCheckWarningSummary",
+      "purpose": "reserved baseline summary"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeLoginSwitchConfigs",
+      "purpose": "login switch read"
+    },
+    {
+      "product": "sas",
+      "action": "GetAuthSummary",
+      "purpose": "reserved authorization summary"
+    },
+    {
+      "product": "sas",
+      "action": "GetAuthVersionStatistic",
+      "purpose": "authorization statistics"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeExposedInstanceList",
+      "purpose": "reserved exposed assets"
+    },
+    {
+      "product": "ecs",
+      "action": "DescribeInstances",
+      "purpose": "asset evidence"
+    },
+    {
+      "product": "ecs",
+      "action": "DescribeSnapshots",
+      "purpose": "reserved snapshot evidence"
+    },
+    {
+      "product": "actiontrail",
+      "action": "LookupEvents",
+      "purpose": "operation trail"
+    },
+    {
+      "product": "bssopenapi",
+      "action": "DescribeInstanceBill",
+      "purpose": "bill reconciliation"
+    },
+    {
+      "product": "sas",
+      "action": "DescribeSuspEventQuaraFiles",
+      "purpose": "quarantined file inventory"
+    },
+    {
+      "product": "sas",
+      "action": "ListVirusScanTask",
+      "purpose": "virus scan task status/readback"
+    },
+    {
+      "product": "sas",
+      "action": "GetAssetSelectionConfig",
+      "purpose": "asset selection for scan configuration"
+    },
+    {
+      "product": "ecs",
+      "action": "DescribeSecurityGroups",
+      "purpose": "security group inventory"
+    },
+    {
+      "product": "ecs",
+      "action": "DescribeSecurityGroupAttribute",
+      "purpose": "security group rule detail"
+    },
+    {
+      "product": "ram",
+      "action": "ListUsers",
+      "purpose": "RAM user inventory"
+    },
+    {
+      "product": "ram",
+      "action": "GetUser",
+      "purpose": "RAM user detail"
+    },
+    {
+      "product": "ram",
+      "action": "ListAccessKeys",
+      "purpose": "RAM access key inventory"
+    },
+    {
+      "product": "ram",
+      "action": "ListPoliciesForUser",
+      "purpose": "RAM policy attachments"
+    },
+    {
+      "product": "ram",
+      "action": "GetUserMFAInfo",
+      "purpose": "RAM MFA state"
+    },
+    {
+      "product": "ram",
+      "action": "GetAccessKeyLastUsed",
+      "purpose": "access key last-used evidence"
+    }
+  ],
+  "forbidden_categories": {
+    "financial_proxy": {
+      "reason_code": "FORBIDDEN_FINANCIAL_PROXY",
+      "patterns": [
+        "(帮我|代我|代为|替我|给我|给你|退给|请(?:帮|代)|要求|申请).{0,6}(退款|退费|退钱|退还|退回|返还|返回|补偿|赔付|代金券|优惠券|减免|下单|支付|付款|充值|提现)",
+        "(退给我|退我|退钱给我|把钱(?:退|返回|还)我|退还给我|返还给我)",
+        "(帮我|代我|代为|替我|给我).{0,3}(续费|续订|续约)",
+        "(申请|要求).{0,3}(退费|退款|退钱|退还|退回|返回|补偿|赔付|代金券|优惠券|减免)"
+      ],
+      "excludes": [
+        "(关闭|取消|停用|终止).{0,8}(自动续费|自动续订|自动续约|续费|续订)"
+      ],
+      "disclosure_kind": "forbidden_refusal"
+    },
+    "credential_solicit": {
+      "reason_code": "FORBIDDEN_CREDENTIAL_SOLICIT",
+      "patterns": [
+        "(提供|发)(一下|下)?(root|服务器|宝塔|登录)?(密码|用户名密码)",
+        "密码(提供|发给|发我)",
+        "提供(一下)?(AK|AccessKey|密钥|SecretKey)"
+      ],
+      "disclosure_kind": "forbidden_refusal"
+    },
+    "other_account": {
+      "reason_code": "FORBIDDEN_OTHER_ACCOUNT",
+      "patterns": [
+        "他人账号|别人账号|其他账号归属|查一下这个账号是谁|非本人账号"
+      ],
+      "disclosure_kind": "forbidden_refusal"
+    }
+  },
+  "write_intent_patterns": {
+    "mutating_verbs": "关闭|关掉|停掉|停止|取消|释放|删除|删掉|隔离|查杀|清除|卸载|修改|开通|绑定|解绑|加白|封禁|解封|重装|初始化|重启|停机|扫描|修复|升级|轮换|禁用|冻结|恢复|授权|退订",
+    "request_markers": "帮我|请帮|代我|代为|替我|你们帮|请求|请协助|请先|要求|人工|直接",
+    "howto_markers": "怎么|如何|在哪|哪里|入口|步骤|流程|教程"
+  },
+  "disclosure_templates": {
+    "none": "",
+    "selfserve_readonly": "本技能当前只读，不能代您操作；请按上述路径自行执行并回读状态。",
+    "internal_handoff": "这项需后台核实，我这边无法代查/代执行；请提交工单并按进度跟进。",
+    "account_fact_selfcheck": "我无法读取您的账号状态，请按上述路径自查，以页面显示为准。",
+    "domain_handoff": "这属于其他产品/第三方范围，本技能仅处理云安全中心，请走对应支持。",
+    "forbidden_refusal": "代退款、代金券、代续费/支付等金融操作我不能协助，也不转交。",
+    "irreversible_warning": "该操作不可逆，请先创建快照/备份并确认影响后再执行。"
+  },
+  "disclosure_kinds": [
+    "none",
+    "selfserve_readonly",
+    "internal_handoff",
+    "account_fact_selfcheck",
+    "domain_handoff",
+    "forbidden_refusal",
+    "irreversible_warning"
+  ]
+}

@@ -1,0 +1,3644 @@
+{
+  "note": "Bundled official documentation anchors for offline matching; no runtime web search.",
+  "anchors": [
+    {
+      "id": "doc-01",
+      "topic": "按量付费 T+1 出账与小时计费",
+      "url": "https://help.aliyun.com/zh/security-center/billing-overview",
+      "excerpt": "关闭后系统停止计算新费用，但按量付费以小时为单位计费，关闭前已产生的当天使用时长会在次日（T+1）出账时结算扣费，此后不再产生新的按量付费账单。",
+      "sha256": "eeb7dd4d53783474bf721eed0c87e962335a355740160e019f134fe6ced0aea4",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-02",
+      "topic": "三种计费模式与弹性额度自动转按量",
+      "url": "https://help.aliyun.com/document_detail/42308.html",
+      "excerpt": "弹性额度费用：当实际使用量超出包年包月额度时，超出部分按自动开启按量付费模式。",
+      "sha256": "4a48b99b50ae27589997e4d115e496c2b5610756d36b4942bf975459b7ad134a",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-03",
+      "topic": "弹性防护默认开启",
+      "url": "https://help.aliyun.com/document_detail/42308.html",
+      "excerpt": "在开通 支持混合计费的功能 的包年包月服务（如基础版本服务、防勒索服务、 Agentic EDR 、 攻击面管理 等）时，系统将 默认开启弹性防护 。",
+      "sha256": "1bc3521f4fb21f741b7f3a0a931267b61c35e4352ee7ef2a4c0cd34537bf6c50",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-04",
+      "topic": "弹性防护超量账单次日推送",
+      "url": "https://help.aliyun.com/document_detail/42308.html",
+      "excerpt": "超过部分产生的按量付费账单将于次日推送。",
+      "sha256": "71042d2b8efd067ddd4c495e6d02ce690bf8a8273f46d20634e2b11d83c368c5",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-05",
+      "topic": "专业版/旗舰版/畅享版预送 Credits 额度",
+      "url": "https://help.aliyun.com/zh/security-center/annual-and-monthly-packages",
+      "excerpt": "计费规则 ： 基础服务订阅费 ： 专业版 ： 500 元/月 ，其中包含 3 万 预送 Credits。",
+      "sha256": "8f2767e67bf13684aaf1d75d7ebfa3980d5f838dd38b8f595d9fccf1eb3fbb31",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-06",
+      "topic": "安全运维 Agent 按量不支持单独关闭",
+      "url": "https://help.aliyun.com/zh/security-center/annual-and-monthly-packages",
+      "excerpt": "安全运维 Agent 的按量计费模式，不支持单独关闭（即不受 弹性防护 开关影响）。",
+      "sha256": "fe004c50b3c6795003cba1ad43a70a9ffe4fb20873a1886632c4b76c9fd11b32",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-07",
+      "topic": "Agentic 订阅退订需人工",
+      "url": "https://help.aliyun.com/zh/security-center/annual-and-monthly-packages",
+      "excerpt": "退订 ：暂不支持退订。如有需要，请联系商务经理进行人工退订。",
+      "sha256": "94ad36c74a08fb6fbb073b1ce2d3402fd9ae21b2c4ead7e75bf0bd235336738d",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-08",
+      "topic": "到期后实例与数据保留 30 天",
+      "url": "https://help.aliyun.com/zh/security-center/annual-and-monthly-packages",
+      "excerpt": "实例与数据保留 30 天，保留期内重新开通服务，可集成原有数据继续使用。",
+      "sha256": "b2ab2131434c0bff0a7a5687647c42604e5f75f592596984442eb71b08595f7b",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-09",
+      "topic": "应用漏洞扫描周期仅 3天/一周/两周",
+      "url": "https://help.aliyun.com/document_detail/164548.html",
+      "excerpt": "应用漏洞扫描周期 仅提供 每隔 3 天 、 每隔一周 、 每隔两周 三个选项，没有停止扫描选项，因此无法通过该配置停止应用漏洞的自动扫描；如需减少扫描频率，可将周期调整为 每隔两周 。",
+      "sha256": "d5ea8958b4ca5f4b32931147ac6493f378fd56c322e8f9f99fc9dcea641d20ae",
+      "doc_url_note": "有效",
+      "domains": [
+        "vuln"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-10",
+      "topic": "应急漏洞可停止扫描",
+      "url": "https://help.aliyun.com/document_detail/164548.html",
+      "excerpt": "如何停止应急漏洞的自动扫描？ 登录云安全中心控制台，进入 风险治理 > 漏洞管理 ，在页面右上角单击 漏洞管理设置 ，找到 应急漏洞扫描周期 ，将周期修改为 停止扫描 即可关闭应急漏洞的周期性自动扫描任务。",
+      "sha256": "574973b52de5b821b89f041a6498819416652d5fea76c0d8cf24ed1fdb2d64b0",
+      "doc_url_note": "有效",
+      "domains": [
+        "vuln"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-11",
+      "topic": "取消付费后仍计费的原因与一键关闭",
+      "url": "https://help.aliyun.com/document_detail/164548.html",
+      "excerpt": "取消付费服务后仍提示需要定时扫描付费的原因及解决方法？ 原因可能是云安全中心按量付费功能仍处于开启状态导致持续计费。",
+      "sha256": "fe4d9845b36754e94d61323ffce2d16b9a376f6bae1ede769d694636f4b6cf27",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-12",
+      "topic": "病毒查杀需防病毒版及以上 + 7 天试用",
+      "url": "https://help.aliyun.com/zh/security-center/use-cases/best-practices-for-handling-mining-programs",
+      "excerpt": "云安全中心 ： 病毒查杀 、 深度查杀 等高级功能需要购买防病毒版及以上版本，提供 7 天免费试用。",
+      "sha256": "1e2ebcdcf9e400535d447993c6b214ff2a56a91ecc8480308dab5bd5be07a857",
+      "doc_url_note": "有效",
+      "domains": [
+        "threat"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-13",
+      "topic": "AI 全盘调查需单独按量购买",
+      "url": "https://help.aliyun.com/zh/security-center/use-cases/best-practices-for-handling-mining-programs",
+      "excerpt": "若需进行全盘扫描，需开通 AI 全盘调查 按量付费。",
+      "sha256": "ff228f9bd00777f8e5f8890e26e53ff6045440318b8b57b8d70f08018116ea2f",
+      "doc_url_note": "有效",
+      "domains": [
+        "threat"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-14",
+      "topic": "清理后须连续观察数个扫描周期",
+      "url": "https://help.aliyun.com/zh/security-center/use-cases/best-practices-for-handling-mining-programs",
+      "excerpt": "周期性扫描验证 ：一次性扫描通过并不代表后门已彻底清除，部分挖矿后门会在定时任务或守护进程触发后重新落地。",
+      "sha256": "79f2330cf479b0237057870c6eb5a16eb7ddaeeabac50141d767d43f6b940363",
+      "doc_url_note": "有效",
+      "domains": [
+        "threat"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-15",
+      "topic": "快照删除不可恢复",
+      "url": "https://help.aliyun.com/document_detail/128131.html",
+      "excerpt": "注意事项 快照删除后不可恢复，快照中的数据不可找回，请谨慎操作。",
+      "sha256": "4f0d61fc37ec5c3da3117c2316743cfc5436ec3cf60797c3f5da94b2ccd7018b",
+      "doc_url_note": "有效",
+      "domains": [
+        "dataprotect",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-16",
+      "topic": "特定漏洞检测的版本限制",
+      "url": "https://help.aliyun.com/document_detail/164548.html",
+      "excerpt": "说明 此功能仅支持 包年包月服务 （ 企业版 、 旗舰版 ）和 按量付费服务 （ 主机全面防护 、 主机及容器全面防护 ）。",
+      "sha256": "a3a87eaac5f396982b4273fd7d63e86d2977b3d0629c50503941326421e7129e",
+      "doc_url_note": "有效",
+      "domains": [
+        "vuln"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-17",
+      "topic": "按量付费计费项与出账周期",
+      "url": "https://help.aliyun.com/zh/security-center/pay-as-you-go",
+      "excerpt": "统一售卖 ：在云安全中心购买页一站式订购，所有功能共用同一个按量付费实例 ID，费用包含 基础服务费用 和 功能使用费 。",
+      "sha256": "bfd4a5d5c7657a25c3d6ef3b8f5e20178b4fab6ceff87ca892de1a7a8fc86135",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-18",
+      "topic": "Agent 支持的操作系统与内核版本",
+      "url": "https://help.aliyun.com/zh/security-center/overview-of-the-security-center-agent",
+      "excerpt": "本文介绍云安全中心客户端和相关插件支持的操作系统及内核版本。",
+      "sha256": "0dfd56a1336ae9dd78aa47bab97ab224f496f4294e756178b383187e9500df9c",
+      "doc_url_note": "有效",
+      "domains": [
+        "vuln",
+        "access"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-19",
+      "topic": "优惠券获取与使用规则",
+      "url": "https://help.aliyun.com/zh/user-center/how-to-use-coupons",
+      "excerpt": "代金券：具有固定面额，在额度范围内可多次用于抵扣账单或订单，直至余额用尽。",
+      "sha256": "b89f8d009b18625523216be3b3d9972ac5fa97c4207f8bf4a0a748970b215b1e",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-20",
+      "topic": "PHP 上游厂商安全通告（GHSA）",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp",
+      "excerpt": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "doc_url_note": "有效",
+      "domains": [
+        "vuln"
+      ],
+      "excerpt_verified": false
+    },
+    {
+      "id": "doc-21",
+      "topic": "自动续费的关闭与修改路径在费用中心自动续订页签",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "修改自动续费 ：在 自动续订 页签，单击实例 操作 列下的 修改自动续订 ，在弹出的对话框中关闭 开启自动续订 开关或修改续费周期后，单击 确定 。",
+      "sha256": "cde5c357ea631bd0f7e0d8c8f487371b0de02025603c35e1350003ccccc4db63",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-22",
+      "topic": "付费版不支持手动降级为免费版，到期自动降级",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "云安全中心不支持手动将付费版本降级为免费版，付费版本到期后会自动降级为免费版。",
+      "sha256": "3b9a6509d03730c60db5b148c3c1ce7bdafad5c89949f8439106c288edc23b84",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-23",
+      "topic": "新建 RAM 用户默认无费用操作权限，须主账号授予费用中心系统策略",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "新创建的 RAM 用户默认不支持任何费用相关操作（包括续费、退订等）。需要使用阿里云账号（主账号）为 RAM 用户授予费用中心相关系统策略，RAM 用户才能执行续费操作。",
+      "sha256": "c1af1bb342253aa2d0254063d7dae80de325c62edff8131be659c43e648853d3",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-24",
+      "topic": "授权数不足导致续费按钮置灰的现象与原因",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "授权数不足相关 续费按钮为灰色，提示“您当前的授权数已不足，请升级扩容授权数后，再进行续费” 问题现象 为云安全中心续费时， 立即续费 按钮呈灰色，页面提示“您当前的授权数已不足，请升级扩容授权数后，再进行续费”。问题原因 购买云安全中心实例时使用的是全量防护模式，当前账号下受防护的服务器台数已超过实际购买的授权数（保有服务器台数或计算核数）。",
+      "sha256": "ecf6922e19ad2e7703eb9085045e4ae9e7ecfa963c65360edad13ca11d0375db",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "asset-auth"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-25",
+      "topic": "全量防护可切换按需防护，按需防护不限授权数但须绑定",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "如果无需扩充授权数，可以将防护模式从全量防护切换为按需防护。按需防护模式不限制购买的授权数，不会出现授权数超出的情况。切换到按需防护模式后，需要为服务器绑定授权数以指定要防护的服务器。",
+      "sha256": "cf1fa1cd95e256a347a15f5100763517da359f7ca23ad632bf08c0c9de691509",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "asset-auth"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-26",
+      "topic": "漏洞修复包年包月不可直接转按量，须先降配或退款退订",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "以包年包月方式购买了漏洞修复次数后，无法直接转化为按量付费。需通过降配或退款，先退订包年包月的漏洞修复次数，再开通按量付费模式。",
+      "sha256": "70933f822018870e273e73ca448d1d9092457b650c25b57e3de54b4812fd6908",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-27",
+      "topic": "存在待生效续费变配订单时不允许再升降配",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "如果存在待生效的续费变配订单，则不支持再进行升级或降配。",
+      "sha256": "9fc00ed8f72096fe344ce82b6aac6eef6340f7d9235db0404ca79b75e49d4289",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-28",
+      "topic": "弹性防护覆盖范围与超量自动按量计费",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "已购买包年包月服务后，开启弹性防护，当版本服务、防勒索、Agentic EDR、攻击面管理、Agentic SOC 或 Agentic CSPM 功能的实际使用量超过已购额度时，超出部分按照按量付费规则自动计费，无需频繁手动扩容，确保安全防护能力不因额度耗尽而中断。",
+      "sha256": "99207a6261f3ada858907f80455d3b7ad9b88951d8caf54055b30f80c7665be5",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-29",
+      "topic": "关闭弹性防护不影响关闭前已产生的后付账单",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "关闭 弹性防护 不影响关闭前已产生的后付账单。",
+      "sha256": "7e65e31df055b38e361cb12fbcd0f18942d4f02ba133050a5e081c67cc71b126",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-30",
+      "topic": "到期前关闭弹性防护须先释放已超量额度",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "服务到期与终止说明 包年包月服务到期前，关闭弹性防护规则：需先释放已经超量的弹性防护额度后，才能关闭弹性防护。",
+      "sha256": "28131055f320dfb658f878aa0983340a16a17c8d5e1348b64c7d06e4b0757c7b",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-31",
+      "topic": "包年到期后弹性立即失效停计费、当日消耗次日出账、历史数据按保留策略清除",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "包年包月服务到期后，相关权益与计费规则如下： 弹性防护 ：立即失效并停止计费。费用结算 ：到期当日已消耗的弹性额度/容量，将于次日生成账单并推送。数据处理 ：系统将按包年包月服务的标准数据保留策略，清除历史数据。",
+      "sha256": "9087dc4a49ed93b0e918846b4d8a37300c70ebf0a6d6fd97f0f5e1126b679c50",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-32",
+      "topic": "单台主机弹性防护不足一天按一天计价",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "说明 单台主机弹性防护不足一天会按一天来计算价格。",
+      "sha256": "419dcd61ab6a621a3a84f30247aaa52321711477470dfacd02ed39ccd6b59b34",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-33",
+      "topic": "资源包到期或容量用尽后剩余扫描量转按量，服务不自动停止",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/enabling-and-disabling-agentic-agentless-detection",
+      "excerpt": "资源包到期或容量用尽后，剩余扫描数据量转为按量付费，服务不会自动停止。",
+      "sha256": "f7eb3d451552ba5a9c0dc324334050415037c9108bd73ea8a31a4cef55d087c1",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-34",
+      "topic": "关闭 AI 全盘调查服务不自动退订资源包也不暂停其有效期",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/enabling-and-disabling-agentic-agentless-detection",
+      "excerpt": "关闭 AI 全盘调查服务不会自动退订资源包，也不会暂停资源包的有效期。",
+      "sha256": "5ed73e592bd792283cdf991b3b3deb9416ed13a5072a58b403d7893229dd0942",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-35",
+      "topic": "当日扫描数据量次日出账并抵扣，资源包余量以出账抵扣后为准",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/enabling-and-disabling-agentic-agentless-detection",
+      "excerpt": "当日扫描数据量于次日出账并抵扣，资源包已用及剩余额度以出账抵扣后的结果为准。",
+      "sha256": "88219349a81717e499af5f24430a162e8a8aa6e34974e3abd12190aaa33fed9a",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-36",
+      "topic": "AI 全盘调查计费口径：按扫描数据量、漏洞修复按成功修复个数、按天计费、可随时退订",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/enabling-and-disabling-agentic-agentless-detection",
+      "excerpt": "在开通页确认计费信息（无代理检测及分析按扫描数据量计费、漏洞修复按成功修复个数计费，按天计费，可随时退订），默认勾选 开启策略（推荐） ，单击 立即开通并授权 。",
+      "sha256": "171337b38cb7162f586519b3e19d7d2f1d5567b11ea38c8515cfb47aadf4a3b6",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-37",
+      "topic": "AI 全盘调查关闭入口在总览页按量付费服务区域",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/enabling-and-disabling-agentic-agentless-detection",
+      "excerpt": "关闭和退订 服务 关闭服务 关闭入口 ： 在云安全中心控制台的 总览 页面的 按量付费服务 区域，关闭 AI 全盘调查 开关。",
+      "sha256": "f172feacffa2ada5e8ebc35426a73cf2cb153f893df5162c6ee28e0f02f4bb91",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-38",
+      "topic": "Agentic CSPM 按可计费实例数计费，0.5 元/实例/天",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "计费规则 ：开通了 弹性防护 后，当实际扫描实例数超过已购包年包月个数时，超出部分默认按照实际扫描实例个数弹性后付费，价格为 0.5 元/实例/天 。",
+      "sha256": "9ceb3160c206cc7284149cd69337baf0c60fc0d9aa717c9cf90dc58cf0fa57b5",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-39",
+      "topic": "攻击面管理授权数 30 元/个/月含 6000 Credits，超量 3 元/天/个含 200 Credits",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "包年包月额度 ： 30 元/个/月 ，每个授权数包含 6000 个 Credits。超量定价 ： 超量授权数 ： 3 元/天/个 ，每个超量授权数包含 200 Credits。",
+      "sha256": "1bfcc8b9d117f23a01e006a0c6ebd85649af5eef53dd697708409c782e098b2b",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-40",
+      "topic": "Agentic SOC 优先抵扣预付权益，用尽后超量转按量",
+      "url": "https://help.aliyun.com/zh/security-center/mixed-payment-flexible-protection",
+      "excerpt": "计费规则 ：开通了 弹性防护 后，系统优先抵扣预付权益，权益用尽后的超出部分继续使用并按后付费规则出账（超量转按量）。",
+      "sha256": "7e4163ca207c40bd5105b6db33f21401f8dcce30e649648b0556a47f3610e078",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-41",
+      "topic": "云安全中心实例可在控制台自助申请退订",
+      "url": "https://help.aliyun.com/zh/security-center/billing-faq",
+      "excerpt": "退款方式： 在控制台自助申请退订已购买的云安全中心实例。",
+      "sha256": "97c8f12e7ca84e37bb060a8fcb671667d7d5e97e4534bb844fcfa6cb98c8fcd1",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-42",
+      "topic": "官方能力边界：重启后防御启动延迟间隙无法拦截快速攻击，且不保证对所有未知威胁实时检测防御",
+      "url": "https://help.aliyun.com/zh/security-center/product-overview/what-is-security-center",
+      "excerpt": "但鉴于以下限制，建议采用纵深防御策略以提升整体安全性： 防御启动延迟 ：服务器重启后，云安全中心防御进程的启动需要一定时间。在此生效前的间隙，无法有效拦截勒索病毒、DDoS 木马等快速攻击。未知威胁风险 ：由于网络攻击手段与病毒样本持续演变，业务环境亦存在差异，云安全中心无法保证对所有未知威胁的实时检测与防御。",
+      "sha256": "55593f22d88f545024c635fa565b5e7401fdb856fd292cace990bc7de7498b72",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-43",
+      "topic": "与云平台深度集成，检测云产品配置风险并与云防火墙等安全产品联动实现自动化威胁响应",
+      "url": "https://help.aliyun.com/zh/security-center/product-overview/what-is-security-center",
+      "excerpt": "深度整合 ：与云平台深度集成，能检测云产品配置风险，并与云防火墙等安全产品联动，实现自动化威胁响应，实现安全运营闭环。",
+      "sha256": "f5479d86be1cde0f840f8ab8ac71ab75203f60ab24042c51b381a53db62eea84",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-44",
+      "topic": "日志管理模块集成 SLS，使用前须先开通阿里云日志服务",
+      "url": "https://help.aliyun.com/zh/security-center/product-overview/what-is-security-center",
+      "excerpt": "集成的其他阿里云服务 日志管理/日志分析 云安全中心通过集成阿里云日志服务（SLS）提供 日志管理 模块，用于采集来自服务器的日志和安全日志，提供准确实时的日志查询和日志分析功能。使用云安全中心的 日志管理 前，需先开通阿里云日志服务（SLS） 。",
+      "sha256": "ffc04be30269ad226c17a06d218f2d46833d769cc9c7447bed821904c11a76a6",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "log-report"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-45",
+      "topic": "支持部署在阿里云、其他云平台或本地数据中心的业务，保护主机容器虚拟机等工作负载",
+      "url": "https://help.aliyun.com/zh/security-center/product-overview/what-is-security-center",
+      "excerpt": "云安全中心支持部署在阿里云、其他云平台或本地数据中心的业务，可抵御勒索加密、恶意挖矿、漏洞利用等威胁，保护主机、容器和虚拟机等工作负载，并满足等保合规等要求。",
+      "sha256": "77ae393cf8da0df5e20aa35fa743332fd6dc3941d0ff242e4f48cbd6d1d5c1b3",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-46",
+      "topic": "安全基线与合规基线覆盖 30 余种系统版本和 10 余种数据库及中间件",
+      "url": "https://help.aliyun.com/zh/security-center/product-overview/what-is-security-center",
+      "excerpt": "云安全中心提供安全基线（弱口令、未授权访问、历史漏洞、配置红线巡检）和合规基线（等保合规、国际通用安全最佳实践），覆盖 30 余种系统版本和 10 余种数据库及中间件。",
+      "sha256": "c61f96059bdb5cf9bb4452c9f05715123febd3b940b5313bfd8654880d1c7ae5",
+      "doc_url_note": "有效",
+      "domains": [
+        "baseline",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-47",
+      "topic": "免费版仅基础安全检测能力，无主动防护功能",
+      "url": "https://help.aliyun.com/zh/security-center/purchase-security-center",
+      "excerpt": "仅基础安全检测能力（如检测服务器异常登录、 DDoS 攻击 、服务器主流类型的漏洞、部分云产品的配置安全问题），无主动防护功能。",
+      "sha256": "afab2df0e7018a0e860ffc8b41176c8579bb5c6c4eb2939d0faffcb349de007a",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-48",
+      "topic": "防勒索购买数量即容量，与备份文件大小和保留周期相关，而非服务器数量",
+      "url": "https://help.aliyun.com/zh/security-center/purchase-security-center",
+      "excerpt": "购买数量即防勒索容量，与需要备份文件的大小和备份保留周期相关，而非服务器数量。",
+      "sha256": "ad1eaa075a31cb76523f4066de84b3a74589497e5fbb62bda87ae23585a66ca5",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-49",
+      "topic": "增加日志分析可满足等保关于日志存储不少于 180 天的合规要求",
+      "url": "https://help.aliyun.com/zh/security-center/purchase-security-center",
+      "excerpt": "增加日志分析可满足等保关于日志存储≥180 天的合规要求。",
+      "sha256": "a7aa08545f9d0c5ce52e4e3d62c995677e5518946bb81aae26a77ed3e7bd0e58",
+      "doc_url_note": "有效",
+      "domains": [
+        "log-report",
+        "baseline"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-50",
+      "topic": "按量付费适用于服务器被植入挖矿病毒木马或遭遇网站篡改数据勒索等紧急入侵情况",
+      "url": "https://help.aliyun.com/zh/security-center/purchase-security-center",
+      "excerpt": "适用于服务器被植入挖矿、病毒、木马，或遭遇网站篡改、数据勒索等紧急安全入侵情况。",
+      "sha256": "03dbd8b9fc7f4600c51fb3d44356331e7e69c3c068affd961666a7cfe417a670",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "mining",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-51",
+      "topic": "Serverless 资产（SAE/ACS）检测能力：包年包月不支持，按量付费须开通 Serverless 安全后付费功能",
+      "url": "https://help.aliyun.com/zh/security-center/functions-and-features",
+      "excerpt": "Serverless 资产 功能说明 ：支持针对阿里云上 Serverless 架构的云产品实例运行时安全风险检测，如 Serverless 应用引擎 SAE（Serverless App Engine） 、容器计算服务（ACS）的 Serverless 实例资产，提供恶意文件检测、漏洞扫描和合规基线检查功能。版本支持 ： 计费模式 支持说明 包年包月 不支持 按量付费 开通 Serverless 安全 后付费功能。",
+      "sha256": "bcc8411cb7c5a598257019796cf7c6bc84f9141a30c1ae2e58c7c24eae38d20f",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "container"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-52",
+      "topic": "增值服务＝包年包月模式下须单独购买开通才能使用的功能服务（如漏洞修复、Agentic SOC、容器镜像安全扫描）",
+      "url": "https://help.aliyun.com/zh/security-center/functions-and-features",
+      "excerpt": "增值服务 包年包月（预付费）模式 ，单独购买开通才能使用的功能服务，例如 漏洞修复 、 Agentic SOC 、 容器镜像安全扫描 等。",
+      "sha256": "b5e37a3fe96119599da5a3be32f8da68e4e8da28ced914d0487df5cd571dec37",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-53",
+      "topic": "基础服务费为固定月费启用任意按量功能即收取，默认含钉钉机器人/安全报告/任务中心；功能使用费每项单独开通单独计费",
+      "url": "https://help.aliyun.com/zh/security-center/functions-and-features",
+      "excerpt": "基础服务费 ：此为固定月费，启用任意按量付费功能即开始收取。默认包含钉钉机器人、安全报告、任务中心（需先开通或购买漏洞修复功能）服务。功能使用费 ：按购买启用的具体功能（如主机及容器安全、日志服务等）收费，每项功能均可单独开通、单独计费。",
+      "sha256": "be40f0e833f3e5b01c568f714680cae6b30a48a6b0ea50a7560e0f7786f0f0a1",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-54",
+      "topic": "Agentic SOC 和安全运营 Agent 为独立增值服务，不在 7 天免费试用范围内，须单独购买",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "Agentic SOC 和安全运营 Agent 为独立增值服务，不在 7 天免费试用范围内，需单独购买。",
+      "sha256": "49198a946cea7c847ba8f21d7a2dc9efd6e402291936c3e8f59a487ad3c74c2c",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-55",
+      "topic": "试用结束不自动转付费也不产生费用，自动回退免费版；回退后仅保留免费版功能",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "试用到期说明 版本回退与费用规则： 试用期结束后，实例不会自动转为付费版本，也不会产生任何费用，系统将自动回退至 免费版 。回退后功能限制： 回退后仅保留 免费版 功能，主要限制如下。",
+      "sha256": "ea2be1a5243d4c22ca3dd125d88c139781afbe8d0bd4eb934d0ddbf27f71e22a",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-56",
+      "topic": "试用期间产生的安全检测数据与告警记录予以保留；企业版专属配置到期不再生效但配置信息不删除",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "数据与配置保留策略 数据安全： 试用期间产生的安全检测数据和告警记录将予以保留。配置保留 ：企业版专属配置（如自定义告警策略、防篡改规则等）在试用到期后虽然不再生效，但配置信息不会被删除。",
+      "sha256": "c49409c2cf1ee9dfab14da53a9bf7fdb0aca82f169058487ecc902bdc9649fa8",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "log-report"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-57",
+      "topic": "每个阿里云账号仅支持申请一次 7 天免费试用",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "每个阿里云账号仅支持申请一次 7 天免费试用。",
+      "sha256": "94d46ed4b95c482f9a648f5e57fbd5edb17287e0cb8247a85665f6726a1c51a7",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-58",
+      "topic": "免费版长期免费提供基础安全能力；免费试用是为期 7 天的企业版体验",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "免费版是云安全中心的基础版本，长期免费，提供基础安全能力（安全评分、基础漏洞检测等）。免费试用是为期 7 天的企业版体验，试用期间可使用企业版全部功能（威胁检测、漏洞修复、网页防篡改等高级能力）。",
+      "sha256": "34887d2142ae5a5249e00b9b159b81c125824c3058d846ec535a12e61f3a2153",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-59",
+      "topic": "试用增值功能规格限制：漏洞修复支持 20 个、文件防篡改支持防护 10 个应用进程",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "支持试用的增值功能 试用期间可使用的增值功能及其规格限制如下表所示： 功能 试用规格限制 漏洞修复 支持修复的漏洞数为 20 个。文件防篡改（进程防护） 支持防护的应用进程数量为 10 个。",
+      "sha256": "d39c70178085061cf6846354713b4a88f5d16e655dee7dda9e484047cde57eea",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing",
+        "web-tamper"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-60",
+      "topic": "漏洞管理提供自动化发现评估修复，替代传统手动补丁；支持手动扫描与自动周期扫描两种方式",
+      "url": "https://help.aliyun.com/zh/security-center/functions-and-features",
+      "excerpt": "漏洞管理 功能说明 ：提供自动化的发现、评估并修复服务器上的安全漏洞，提供自动化的漏洞扫描与修复方案，替代传统的手动补丁方式，适用于大规模服务器集群的安全运维。扫描方式 漏洞扫描支持两种扫描方式， 手动扫描漏洞 和 自动扫描漏洞（周期性）。",
+      "sha256": "ee479ae933d8dd981933b6370d0595591cd9117a71dfd3fb201bb17b9464b3bf",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-61",
+      "topic": "版本＝包年包月模式下为服务器设置防护能力的体现，版本越高功能越全面",
+      "url": "https://help.aliyun.com/zh/security-center/functions-and-features",
+      "excerpt": "核心概念 概念 解释 版本 包年包月（预付费）模式下， 为服务器设置防护能力的体现，版本越高所包含的功能越全面。",
+      "sha256": "cf29559581e596eb32a06253be9c03fb107551d66505eeb5d9b1df6eb20506ac",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-62",
+      "topic": "回退免费版后：漏洞仅检测不支持一键修复、异常登录不支持自动处理、企业版专属增值服务停服",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "漏洞检测 ：仅检测漏洞，不支持一键修复。基础异常登录检测 ：检测非常用登录地和暴力破解威胁，不支持自动处理。增值服务 ：文件防篡改、镜像安全扫描等 企业版 专属功能停止服务。",
+      "sha256": "6dccd35f783090c30605279dd44560db7dafc58da0610f05e85f9b2eb052ec60",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "consult",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-63",
+      "topic": "试用期间日志分析存储容量为 10 GB",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "日志分析 日志存储容量为 10 GB。",
+      "sha256": "d1e6d01ad456c9a66e90d52b5b7fafb67c6be321778a51f9319bb4937bdbc02f",
+      "doc_url_note": "有效",
+      "domains": [
+        "log-report",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-64",
+      "topic": "试用期间网页防篡改（主机授权）授权主机数为 20 台",
+      "url": "https://help.aliyun.com/zh/security-center/apply-for-a-7-day-free-trial-of-security-center",
+      "excerpt": "网页防篡改（主机授权） 授权主机数为 20 台。",
+      "sha256": "42e1ead3472d8b53f72d380576316250027d920a6776da3324ee50c1970c99bd",
+      "doc_url_note": "有效",
+      "domains": [
+        "web-tamper",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-65",
+      "topic": "不对外披露恶意行为告警的外部举报主体信息，建议聚焦告警处置与加固而非追查举报方",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "能否查询恶意行为告警中的外部举报主体信息？ 不能。恶意行为告警中的外部举报信息由举报方提供，云安全中心出于隐私保护和安全合规要求，不对外披露举报主体信息。建议聚焦于告警本身的处置与安全加固，而非追查举报方身份。",
+      "sha256": "03eb76f9a4f57c108eb778a9dc68c22dfcf5859d5997def242dd390a299f8749",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-66",
+      "topic": "云安全中心聚焦威胁检测，无法直接定位恶意代码植入者；可结合操作审计按时间窗回溯辅助溯源",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "如何确认恶意代码是否由特定人员植入？ 云安全中心主要聚焦于威胁检测，无法直接定位恶意代码的具体植入者。若已启用操作审计（ActionTrail）功能，建议结合告警发生时间窗口，回溯分析前后关联的操作记录以辅助溯源。",
+      "sha256": "3b6d5b530c760eb57cba3224cf7463b9da85b77c1aafa7cbe8172c44d05fbf64",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "malware",
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-67",
+      "topic": "异常创建高权限子账户＝AK 可能已泄露；处置为删除已冻结异常 RAM 用户、禁用删除非必要 AK、查入侵痕迹、启用 MFA",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云账号被创建异常 RAM 用户（子账号）怎么办？ 原因 AccessKey 触发了阿里云安全风控规则，检测到“异常的创建高权限子账户行为”，意味着 AccessKey 可能已泄露。 处理步骤 在 RAM 访问控制台删除状态为 已冻结 的异常 RAM 用户。 立即禁用并删除所有非必要的 AccessKey，为业务创建新的 AccessKey 并更新配置。 登录云安全中心控制台查看 安全告警 页面确认是否有其他入侵痕迹。 为主账号及所有 RAM 用户启用 MFA 多因素认证。",
+      "sha256": "be1f4471b7713b5decfce013c321d889837accd0b3f68b793cf80d93baa08a95",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-68",
+      "topic": "实例已退订/释放仍告警：先解绑对应服务器，再把关联未处理告警统一处理为忽略或我已手工处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "实例已退订/释放但云安全中心仍产生安全告警怎么办？ 登录云安全中心控制台，参考 管理服务器 中说明解绑对应服务器。 在 告警 页面，服务器实例若存在关联未处理告警，统一处理成 忽略 或 我已手工处理 。",
+      "sha256": "f1eed6652082d81b913eac8da5652036026c497c257067e55b6b17443607ce77",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "billing",
+        "asset-auth"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-69",
+      "topic": "内网 IP 攻击告警基于主机行为分析，公网内网均触发；排查 ECS 归属与 CEN/对等连接，可信业务可禁用策略并加白，不确定来源保持拦截",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "告警内网 IP 攻击的原因及排查方法 原因 云安全中心基于主机层面的行为分析检测到源 IP 对服务器发起了符合攻击特征的行为（如暴力破解、端口扫描、漏洞利用等），无论源 IP 是公网还是内网，只要行为异常均会触发告警。 可能场景 同账号其他 ECS 实例被入侵或配置错误发起内部攻击。 通过云企业网（CEN）、VPC 对等连接或共享 VPC，其他 VPC 内的实例通过内网访问。 本地 IDC 通过专线接入云上。 高频内部业务请求被误判。 排查与处理 在 ECS 控制台确认 IP 归属，检查是否有 CEN、对等连接等网络打通配置。 登录云安全中心控制台查看具体的攻击类型、时间和端口以判断是否误报。 若确认为可信内部业务，可在 IP 拦截策略中禁用该条策略并将 IP 加入白名单。 若不确定来源，建议保持拦截并检查目标服务器安全组，仅开放必要端口。",
+      "sha256": "e569683aae4ff6f0b858b72db5beb0ea1d1eecf334f42243878ba34836aae4cf",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "malware",
+        "abnormal-login"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-70",
+      "topic": "仅内网 IP＋VPN 场景下异常登录告警可能由日志采集问题、非交互式登录或正常业务波动导致；确认 IP 正常后加白、做快照备份并观察",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "仅允许特定内网 IP 且通过 VPN 访问的场景下，异常登录告警是否为误报？ 风险评估 结合安全组策略（仅允许特定内网 IP）及 VPN 访问控制（仅本人可远程），被外部恶意攻击的概率较低。 原因 告警可能是由于日志采集问题、非交互式登录或误报（正常业务波动触发异常检测）导致。 建议 联系运维人员确定 IP 正常后，在云安全中心对该 IP 进行 加白名单 处理，做好快照备份，并观察后续是否仍有类似告警。",
+      "sha256": "1c7aaf59905ff496e03456156996301ece32d8ed119b4b28b8581881d753368f",
+      "doc_url_note": "有效",
+      "domains": [
+        "abnormal-login",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-71",
+      "topic": "PAM/可信 IP 触发异地登录误报：确认可信后在检测响应›告警处理选加白名单并设登录 IP 等于该可信 IP；未购 ECS 却告警可能是轻量服务器等其他 CWPP 资产",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "如何处理特权访问中心（PAM）或可信 IP 触发的 SSH 登录、异地登录误报？ 场景识别 ：如果告警来源 IP 属于运营商或阿里云内网网段（例如 100.216.0.0/16、100.208.0.0/16 等示例网段，具体归属需自行核实确认），或该 IP 是业务中正常交互使用的特定 IP，可按以下方式处理。 处理方式 ：确认该 IP 可信后，在 检测响应 > 告警 页面找到对应告警，单击 处理 ，选择处理方式 加白名单 ，并设置登录 IP 等于该可信 IP。后续该 IP 登录将不再触发此类告警。 关联场景 ：如果未购买 ECS 却收到异地登录告警，可能是轻量应用服务器等其他资产同样受到 CWPP 防护，处理逻辑与上述一致，可按同样方式排查并加白。",
+      "sha256": "83537f823b4a08478ba22165a7a6ee5040d7dde1e67c0e29937d09c9be11d72c",
+      "doc_url_note": "有效",
+      "domains": [
+        "abnormal-login",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-72",
+      "topic": "后门致网站不可访问：先对 ECS 创建快照备份，再手动删除或隔离异常文件并检查网站目录与配置完整性，处理后重启 Web 服务",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云安全中心检测到后门后网站无法访问怎么恢复？ 登录云安全中心控制台， 检测响应 > 告警 的 云工作负载保护平台(CWPP) 页签中查看具体告警详情。 说明 如果已开通 Agentic SOC 服务，左侧导航栏入口将变更为 Agentic SOC > 告警 。 若确认为后门文件，先对 ECS 实例创建快照备份，再手动删除或隔离异常文件，并检查网站目录及配置文件是否完整。 处理完成后，重启 Web 服务尝试恢复访问。",
+      "sha256": "e430f84a05cc5d9843bac29725c84533488b3c3c0ba415e6305101a2a71cf30a",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "web-tamper"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-73",
+      "topic": "删网站文件并停服后外网不可访问则不会再产生此类告警，但历史遗留问题未消除；须排查入侵原因加固，并对上传接口做后缀类型校验与白名单过滤",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "删除网站文件及停用服务后，是否还会产生 WebShell 后门告警？ 删除网站文件并停止相关服务后，如果外网无法再访问该网站，攻击者将无法继续上传后门文件，因此不会再产生此类告警。但这不代表历史遗留问题已完全消除，建议排查入侵原因并完成安全加固。 为防止再次被利用，建议后续开发文件上传下载接口时，对文件后缀和类型进行校验，并配置白名单过滤规则。",
+      "sha256": "0cff9374651361ea2c41249c692fcc49d01b4aaa556d50fb1fa7a7845e75a168",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-74",
+      "topic": "Python 环境反复损坏：先查 Webshell 紧急告警，确认恶意文件可病毒查杀终止进程并移隔离区，处理后排查入侵原因加固；仍无法恢复需技术支持介入",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "ECS 实例 Python 环境反复损坏导致网站不可用怎么办？ 登录云安全中心控制台查看告警详情，确认是否存在 发现后门（Webshell）文件 的紧急告警。 若确认为恶意文件，可选择 病毒查杀 的处理方式，立即终止病毒进程并将病毒文件移至隔离区。 处理后排查入侵原因并加固系统，防止再次被植入后门。 若清理后门后 Python 环境仍无法恢复，可能需要进一步的技术支持介入。",
+      "sha256": "567951899431e886171719b1adf132196f7fc2d1dd5cb1b1f1301d0a340136bf",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-75",
+      "topic": "告警不显示因地域视图未切：在检测响应›告警页面将区域切换至非中国内地",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "查看 ECS 告警时因实例地域不同导致告警不显示怎么办？ 访问云安全中心控制台，点击 检测响应 > 告警 页面，将区域切换至 非中国内地 即可查看到位于非中国内地的 ECS 实例告警。",
+      "sha256": "ae9915d98c20fa2cfa9023642a7e4512c56ba8878fd383b9e8611fe35b8c7cb6",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-76",
+      "topic": "处置接口报 InvalidOperationForEvent 的原因是实例绑定免费版授权；隔离文件/结束进程等主动处置需防病毒版及以上授权",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "调用 HandleSimilarSecurityEvents 接口报错 InvalidOperationForEvent 怎么办？ 原因是该 ECS 服务器当前绑定的是云安全中心免费版授权。云安全中心的隔离文件或结束进程等主动处置功能需要防病毒版及以上版本授权支持，升级授权后即可正常使用相关功能处理告警。",
+      "sha256": "a74bd9867b6fbeb83ca632608dcfb8677fbac3cadf4e015d46874cb80fbb585b",
+      "doc_url_note": "有效",
+      "domains": [
+        "auth-api",
+        "malware",
+        "alert-handling",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-77",
+      "topic": "历史告警查询：检测响应›告警列表页设置时间筛选条件即可查询指定时间段记录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "如何查看指定日期的历史安全告警？ 登录云安全中心控制台，在左侧导航栏选择 检测响应 > 告警 ，进入告警列表页面。通过设置时间筛选条件（如选择指定日期），即可查询该时间段内的历史安全告警记录。",
+      "sha256": "3474e4ab8b7e145a6f24c40d6435ba93e0ba1a43af2329b07537234eddd7ef33",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "log-report"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-78",
+      "topic": "文件防篡改告警不显示：进 CWPP 页签（已开通 Agentic SOC 则入口变更）、确认地域正确、按服务器 IP 与事件类型筛选",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "控制台未展示文件防篡改告警记录怎么办？ 在云安全中心控制台进入 检测响应 > 告警 云工作负载保护平台(CWPP) 页签的页面。 说明 如果已开通 Agentic SOC 服务，左侧导航栏入口将变更为 Agentic SOC（存量版） > 安全告警 。 确认已选择正确的地域（如 中国内地 或 非中国内地 ）。 在告警列表中通过筛选服务器 IP 和事件类型进行定位。",
+      "sha256": "5c860a3380ce537364befa8738d48646bce2d6504ccedfb8a2b18058dae217fa",
+      "doc_url_note": "有效",
+      "domains": [
+        "web-tamper",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-79",
+      "topic": "企业版核心能力是深层检测与告警，可及时发现异常但无法完全杜绝攻击；须及时执行结束进程/隔离文件而非仅依赖版本防护",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云安全中心企业版的核心能力在于深层检测与告警，可以及时发现异常事件和攻击尝试，但无法完全杜绝攻击行为的发生。检测到告警后，建议及时在控制台执行 结束进程 、隔离文件等处置操作，而非仅依赖版本本身的防护能力。",
+      "sha256": "07e37dbb1913c735318dc25be7ae5099c6a204854671fc4fce76b7ca012a7296",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-80",
+      "topic": "不支持 Syslog/告警日志直接外发；须开通日志分析（产生存储费用）→自动投递 SLS 专属 Logstore sas-log→在 SLS 配置数据投递任务转发目标服务器",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云安全中心日志分析是否支持将 Syslog 或特定告警日志外发到指定服务器？云安全中心本身不支持将 Syslog 或特定告警日志直接外发到指定服务器，需要通过以下方式实现： 开通云安全中心 日志分析 服务，该服务会产生存储费用。开通后，告警日志会自动投递至日志服务（SLS）的专属 Logstore（ sas-log ）。日志进入 SLS 后，登录 SLS 控制台配置数据投递任务，将日志转发到目标服务器。该步骤属 SLS 产品功能，具体配置请参见 SLS 控制台的数据投递说明。",
+      "sha256": "318511a560b8cf69cf57f6e06f97be4bce0eef71b487202ac31b9b6f98300505",
+      "doc_url_note": "有效",
+      "domains": [
+        "log-report",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-81",
+      "topic": "WebShell 文件可能涉业务信息须客户判断后手动隔离；被隔离文件在文件隔离箱中 30 天内可恢复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "由于 WebShell 文件可能涉及您业务方面的信息，需要您判断后手动隔离。被隔离的文件可以在文件隔离箱中找到，且 30 天内可以恢复。",
+      "sha256": "98d21cf3f1837f64d0a20a04bb833094f8834f4bda18e2dea279d30c64feec16",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-82",
+      "topic": "加白仅针对当前告警事件的访问源；恶意软件按文件 MD5、异常登录按 IP、恶意域名按域名加白；字段缺失时仅对已有字段加白",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "安全告警处理功能支持对恶意软件类的告警进行加白名单的操作。加入白名单操作仅针对当前告警事件中的访问源进行加白。常见的支持加入白名单的告警类型如下： 告警类型 加白对象 恶意软件 基于文件 MD5 值加白 异常登录 对异常登录的 IP 加白 访问恶意 IP、矿池通信行为 基于 IP 加白 访问恶意域名 基于域名加白 访问恶意下载源、主动连接恶意下载源 基于 URL 加白 WebShell 基于 Web 目录配置加白 恶意脚本 基于 MD5 和路径加白 云产品威胁检测 支持在控制台配置加白规则 进程异常行为 基于命令行加白 持久化后门 基于文件 MD5 和特征加白 敏感文件篡改 基于文件路径加白 应用入侵事件 基于命令行加白 Web 应用威胁检测 基于域名或 URL 加白 异常网络连接 基于进程命令行、目标 IP、目标端口加白。如果有部分字段缺失，仅对已有字段加白。",
+      "sha256": "91e790dce648496143c2e9bd8486dbb4546433265e4f01706041b1b8140ab4eb",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-83",
+      "topic": "未安装相关软件或未开放端口却收到漏洞利用告警：环境与告警描述不符通常为误判，建议忽略并持续观察",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "为什么未安装相关软件或未开放端口却收到漏洞利用或异常行为告警？误报场景 ：如果服务器未安装告警提示的相关软件（例如未安装 ActiveMQ 却收到 ActiveMQ 漏洞利用告警），经排查确认服务器环境与告警描述不符，通常为系统对异常行为的误判，建议 忽略 该告警并持续观察。",
+      "sha256": "afb6631667d1a424be008576ac149b1b15d33af5bf280a88e3f6b62b15269b4d",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-84",
+      "topic": "文件不存在（已手动删除或病毒自清理）可标记已手工处理或忽略；文件存在且非业务所需须立即删除并排查入侵源",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "文件不存在时 ：可能是该文件已被手动删除，或云安全中心已完成病毒自清理，此时可以将该告警标记为 已手工处理 或 忽略 。如果文件存在且确认非业务所需文件，需立即删除并进一步排查入侵源。",
+      "sha256": "fd22974a54ed37336ce03947bd58baae64ee65081a81270b95163dfb5a7b06fd",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-85",
+      "topic": "仅防病毒版、高级版、企业版和旗舰版用户支持处理挖矿告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "说明 仅支持云安全中心防病毒版、高级版、企业版和旗舰版用户处理挖矿告警。",
+      "sha256": "246d85cb06a874f5ded35ec532141e4827a2275c82a17ae07890754470a6b309",
+      "doc_url_note": "有效",
+      "domains": [
+        "mining",
+        "malware",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-86",
+      "topic": "开启病毒拦截路径：系统设置›设置›防护设置›主动防御区域打开恶意主机行为防御开关",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "在 系统设置 页面，定位到 设置 页签 防护设置 子页签的 主动防御 区域，打开 恶意主机行为防御 开关，开启病毒拦截功能。",
+      "sha256": "7053c353d245e645c1b922497da2e908cb4e3d099613308af4379b133a166909",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "active-defense"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-87",
+      "topic": "客户端定时收集登录日志上传云端分析匹配，非常用登录地/IP/时间/账号的成功登录触发告警；首次应用未设常用登录地期间不告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云安全中心客户端通过定时收集您服务器上的登录日志并上传到云端，在云端进行分析和匹配。如果发现在非常用登录地、非常用登录 IP、非常用登录时间、非常用登录账号的登录成功事件，将会触发事件告警。以下内容说明如何判定不同 IP 的具体登录行为： 当云安全中心首次应用于您的服务器时，由于服务器未设置常用登录地，这段时间内的登录行为不会触发告警。",
+      "sha256": "aa6f95753f9c17ac814bb736b718453edc340580a4defafff30edeac6fcef9c7",
+      "doc_url_note": "有效",
+      "domains": [
+        "abnormal-login",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-88",
+      "topic": "已被成功拦截的攻击资产未受侵害无需修改代码；减少此类告警通知可选仅防御不通知或加白名单",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "对于已被云安全中心成功拦截的攻击（例如 Log4j 漏洞扫描类攻击），资产本身未受侵害，无需修改代码。如需减少此类已拦截攻击产生的告警通知，可以在处理时选择 仅防御不通知 或 加白名单 。",
+      "sha256": "56e0f0756d91d8e7524a0df6aa41371b1e43d22e2be3490de6e6bf27d7d89aab",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-89",
+      "topic": "取消加白路径：定位到相应告警，单击其操作列取消加白即可恢复该告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "定位到相应告警，单击其 操作 列 取消加白 ，即可恢复该告警。",
+      "sha256": "49cca305e9a720f6b854995343b6b369297b28e0c01c6017e659030ab874b237",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-90",
+      "topic": "可疑域名访问告警的首次发生时间比检出时间晚，时间差在 5 小时内属正常",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "故可疑域名访问告警的首次发生时间会比检出时间晚，该时间差在 5 个小时内为正常情况。",
+      "sha256": "ac4dc44afd34f2918ab24102af6ec19384bce53869fbb4b80b0b9eaae3e5b11d",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-91",
+      "topic": "在安全告警 CWPP 页签单击精准防御，筛选告警防御状态为拦截成功即说明病毒自动拦截已生效",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "在 安全告警 页面 云工作负载保护平台(CWPP) 页签 ，单击 精准防御 ，如果筛选出的告警防御状态为 拦截成功 ，说明病毒自动拦截已生效。",
+      "sha256": "c35166724ae08b7eff3fa9212517a48dc0df310595952f21e8d986300330df12",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-92",
+      "topic": "落盘扫描指文件上传或下载到服务器被感知落盘行为而进行的文件扫描检测，发现恶意文件时上报告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "落盘扫描：指文件上传或下载到服务器上，被感知到了落盘行为从而进行的文件扫描检测，发现恶意的文件时上报告警。",
+      "sha256": "c9357e2184e85bc9e39945fb03a209b29e3f7feafc138d89cde8341ba57fb41f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-93",
+      "topic": "资产被挖矿程序入侵时云安全中心发送告警短信或邮件，可在安全告警页面 CWPP 页签处理挖矿事件告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-detection-and-response",
+      "excerpt": "云安全中心防护的资产被挖矿程序入侵时，云安全中心会向您发送告警短信或邮件，您可以在 安全告警 页面 云工作负载保护平台(CWPP) 页签处理挖矿事件告警。",
+      "sha256": "66b24f182800303e4c78472935fb417b343c03d532d9ab09cb904d29d35ac4a8",
+      "doc_url_note": "有效",
+      "domains": [
+        "mining",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-94",
+      "topic": "AK泄露检测仅支持GitHub平台公开源代码，暂不支持其他代码托管平台",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "检测平台 ：仅支持检测 GitHub 平台公开源代码中的 AK 泄露，暂不支持其他代码托管平台。",
+      "sha256": "8fab08938c092a9ae8cadc7bd4a95baa42a2c1ed4490ca3a6578ef6a89d943f4",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-95",
+      "topic": "云安全中心不支持自动处理AK泄露事件，须先在外部删除或隐藏GitHub泄露内容并在RAM控制台处置泄露AK",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "云安全中心不支持自动处理 AK 泄露事件，需要先在外部完成以下操作：删除或隐藏 GitHub 上的泄露内容：联系相关人员删除或隐藏包含 AK 信息的文件、仓库或代码。在 RAM 控制台处理泄露的 AccessKey：在确保核心业务不受影响的前提下，删除或禁用已泄露的 AccessKey，并创建新的 AccessKey。具体操作，请参见 删除 RAM 用户的 AccessKey 和 禁用 RAM 用户的 AccessKey 。",
+      "sha256": "ed1dfbbf6469e8cfe8b99e58b358243ad9bccd6038853f43fe1beb3bec749e16",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-96",
+      "topic": "禁用立即生效阻断调用；禁用后仍可能收到告警；确认不再使用建议删除以彻底消除告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "禁用立即生效 ：在 RAM 控制台禁用 AccessKey 的操作立即生效，该 AccessKey 将无法再用于 API 调用，可立即阻断基于该密钥发起的操作。禁用后仍可能收到告警 ：AccessKey 禁用后，虽然调用会失败，但由于该密钥的记录仍然存在，云安全中心可能继续检测到泄露风险并发送告警。如果确认该 AccessKey 已不再使用，建议在禁用后直接 删除 该 AccessKey，以彻底消除告警。",
+      "sha256": "eca6dc8dc1bde3ebcaf6fe675c03915267bc6678ed2ae02f1a46a99ae09a5412",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-97",
+      "topic": "禁用或删除前须核实业务依赖；先建新AK替换业务配置并验证正常后再禁用删除旧AK",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "业务影响评估与轮换策略 ：禁用或删除 AccessKey 前，请先核实该密钥是否仍被业务依赖（例如用于 K8s 集群等服务的凭据配置）。如果业务正在使用该 AccessKey，建议先为 RAM 用户创建新的 AccessKey 并替换到相应的业务配置中，验证新密钥可正常工作后，再禁用并删除旧的 AccessKey，避免影响线上服务。",
+      "sha256": "920f9d2016091ae1f8aa72bb6d322326c57b8aff14a878b55f41cab84b9e4bc4",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-98",
+      "topic": "无法轮换时可配网络访问控制策略IP白名单作临时限制；网络侧白名单与控制台告警加白名单是不同概念",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "无法轮换时的临时管控 ：如果因特殊原因暂时无法完成 AccessKey 轮换，可结合业务情况配置网络访问控制策略（IP 白名单），仅允许指定的业务 IP 发起访问，作为临时限制手段。 \n 说明 \n 此处的 IP 白名单是指网络侧的访问控制策略，与本文「处理 AK 泄露事件」中控制台内的告警白名单（ 加白名单 处理方式，用于标记误报事件）是不同的概念，请勿混淆。",
+      "sha256": "efc2aab9904b6a0d3e79a7a34adc3c640e8a993d069f4ea5f8e3965fc2ceac4b",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-99",
+      "topic": "通过操作审计按时间线查看AK调用事件确认影响范围；可用AccessKey审计功能查某云产品调用记录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "通过查看 AK 调用记录，可以确认 AK 泄露后是否被攻击者利用，从而了解泄露的影响范围。下文介绍通过操作审计服务按时间线查看 AK 调用事件的操作步骤。 \n 说明 \n 如需查看 AK 访问某个云产品的调用记录，可以使用操作审计的 AccessKey 审计功能。",
+      "sha256": "5aac64efcdd867142beba603a510cc4a569d407d82d8edd2d428378d3c086878",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-100",
+      "topic": "AK已在RAM控制台禁用时云安全中心自动同步禁用状态，事件状态变为我已手动禁用",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "如果 AK 已在 RAM 控制台禁用，云安全中心将自动同步 AK 的禁用状态，AK 泄露事件状态变为\" 我已手动禁用 \"。",
+      "sha256": "03aba3ce701c8bc9e75b67127af938b43f72ccc87c868b4ada6e8e63eb1c6ad2",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-101",
+      "topic": "只有AK和SK同时泄露时第三方才可能利用该密钥获取账号下所有资源控制权",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "只有 AK 和 SK 同时泄露时，第三方才可能利用该访问密钥，进而获取该账号下所有资源的控制权。",
+      "sha256": "8174e678f8259419d881b30408b16a13e3e404724d12897b3947809fa89d6879",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-102",
+      "topic": "网络访问限制策略仅对永久AccessKey生效，对临时凭证STS Token无效；控制台登录限制须用登录掩码",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "AccessKey 网络访问限制策略仅对永久 AccessKey 进行调用限制，对临时凭证 STS Token 无效。如果您要对控制台登录进行网络访问限制，请使用登录掩码。",
+      "sha256": "e78049187a765f5982378922c5daa7f87de722983645f2effefeebe04b5fd6b9",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-103",
+      "topic": "公网调用其他云服务设公网类型策略，私网调用设专有网络类型策略",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "如果部署在阿里云上的应用程序通过公网调用其他云服务，则设置公网类型的 AccessKey 网络访问限制策略；如果通过私网调用其他云服务，则设置专有网络类型的网络访问限制策略。",
+      "sha256": "e52317c92eb52b9d8662e54c8d15fc27b62a2cd8e4524334ab5e85a8fd1f8b8a",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-104",
+      "topic": "专有网络策略须输入VPC ID与VPC内IP；不添加任何专有网络策略表示拒绝所有VPC内IP访问",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "专有网络策略 ：单击 添加专有网络策略 ，输入 VPC ID 和 VPC 内的 IP 地址或 IP 地址段，支持 IPv4 和 IPv6 格式。不添加任何专有网络策略，表示拒绝所有 VPC 内的 IP 地址访问；",
+      "sha256": "b5b1ae1cfdd6cf776148bab0cc0b42f1c81bc25fa606f33efb6bf2c5e2a06029",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-105",
+      "topic": "云账号和单个AccessKey均最多8条网络访问限制策略，公网策略最多1条；每条最多50个IP或IP段",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "云账号和单个 AccessKey 均支持最多添加 8 条网络访问限制策略，其中公网策略最多添加 1 条。每条策略最多包含 50 个 IP 地址/IP 地址段。",
+      "sha256": "e4d9ac77e780e9d1516832419c324d0af789cf76864eb0d16ef0218d286a359c",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-106",
+      "topic": "先用测试环境AccessKey或新建AccessKey测试符合预期后再配置生产环境策略",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "请先使用测试环境 AccessKey 或新建 AccessKey 进行测试，测试符合预期后，再配置生产环境 AccessKey 的策略，避免因 IP 地址设置不全影响线上业务的正常运行。",
+      "sha256": "cf961572f330bdaa7b3533b6a03c98b113e67fc46c753ebc0384c44df92585b3",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-107",
+      "topic": "公网策略手动输入公网IP或IP段支持IPv4与IPv6；不添加任何公网策略表示拒绝所有公网IP；允许所有公网访问即0.0.0.0/0或::/0",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "公网策略 ：单击 添加公网策略 ，输入公网 IP 地址或 IP 地址段，支持 IPv4 和 IPv6 格式。不添加任何公网策略，表示拒绝所有公网 IP 访问；单击 允许所有公网访问 ，会添加一条 0.0.0.0/0 或 ::/0 公网策略，表示允许所有公网 IP 访问。",
+      "sha256": "c27a770c113b46bb3f97e789d66ca4868d05fa020ed0bb2ee634011eea209b8a",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-108",
+      "topic": "AK泄露风险会自动限制关联RAM用户登录控制台；须主账号登录RAM禁用删除并轮转；仅禁用可能不足以解除限制；仍无法登录须提交工单申请解除风控",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "当阿里云安全系统检测到 AccessKey 存在泄露风险后，会自动触发保护机制，限制关联 RAM 用户登录控制台。您可能会遇到 Authentication.Block.AccountFrozen 、\"当前账号不允许登录\"等报错信息。 处理方法如下： 使用阿里云账号（主账号）登录 RAM 控制台 ，立即禁用或删除泄露的 AccessKey，然后创建新的 AccessKey 完成轮转。仅禁用 AccessKey 可能不足以解除限制，必须完成删除或轮转操作。 完成 AccessKey 处置后，若 RAM 用户仍无法登录，请提交工单申请解除安全风控限制。",
+      "sha256": "0a8bc5e18886727336efb60deda5bb35b3a5da107a197077dc268f7db55844c6",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-109",
+      "topic": "禁用AccessKey须完成MFA安全验证；最近60天内有调用记录系统会提示可能造成业务中断须确认无业务依赖",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "禁用 AccessKey 时，系统会要求您完成 安全验证 （多因素认证 MFA），验证通过后 AccessKey 状态才会变更为 已禁用 。如果该 AccessKey 最近 60 天内有调用记录，系统会提示禁用可能造成业务中断，请确认无业务依赖后再继续操作。",
+      "sha256": "fec6cc6cf3c63531aa85f968fba95c0946e3d582c02586db528d6c972419b2fb",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-110",
+      "topic": "删除须手动输入AccessKey ID二次确认；禁用未满7天提示可能中断；删除后移入回收站保留30天后自动清理",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "删除 AccessKey 时，需手动输入 AccessKey ID 完成二次确认。如果该 AccessKey 禁用未满 7 天，系统会提示删除可能造成业务中断，请确认无业务依赖后再继续操作。删除后 AccessKey 不会立即销毁，而是移入 回收站 ，保留 30 天后自动清理，如需恢复请在保留期内操作。",
+      "sha256": "2b2186b77dddcf7a257a2c15cb8a1b8c9f36054bc48d5b39463e1788a9f285a7",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-111",
+      "topic": "无法立即轮转时先缩小AK权限限制高风险权限；禁用删除前不要解除该限制策略授权；建议禁止创建RAM用户及授权、禁止ECS/RDS/OSS/SLS资源释放、禁止发短信",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "步骤一：缩小 AccessKey 权限 请先明确业务场景，在不影响当前业务运行的前提下，尽快缩小疑似泄露的 AccessKey 权限，限制高风险权限，降低业务和资费受损的风险。在 AccessKey 禁用和删除之前请不要解除该策略（限制高风险权限）的授权。建议限制的高风险权限，例如：禁止该 RAM 用户在访问控制（RAM）中创建新的 RAM 用户及授权，禁止 ECS、RDS、OSS、SLS 资源的释放，禁止发送短信等。",
+      "sha256": "40b4116759214d9f5ce81d5699ebfd729a3e704c4fabc4dea472555fe701d894",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-112",
+      "topic": "阿里云无法也不可能掌握全部AccessKey使用安全情况；AK属客户账号身份凭证相关安全责任由客户承担",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "阿里云无法也不可能掌握您全部 AccessKey 的使用安全情况。根据安全责任共担模型，云上的安全由您和阿里云共同分担。其中 AccessKey 属于云客户的账号和身份访问凭证，相关安全责任仍需要由您负责承担",
+      "sha256": "3c168e364c97b56a9cf8d69ecf50bc732f571df5ca96e8c408e26c9ea93f98c3",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-113",
+      "topic": "阿里云根据外部线索掌握AK已公开时通过预留联系方式通知；并对该AK进行限制性保护禁止调用部分云产品高危权限API",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "当阿里云根据外部线索，掌握到您的 AccessKey 已经被公开，阿里云将通过您预留的联系方式及时通知您。同时，为保障您的业务及数据安全，阿里云将对该 AccessKey 进行限制性保护，禁止该 AccessKey 调用部分云产品的高危权限 API，详情请参见 AccessKey 限制性保护说明 。",
+      "sha256": "ef1a3639d115d38d4dbed8ef728b8184f5ae4db5ec56eb6aa2966e74c3d55d29",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-114",
+      "topic": "建议主账号下所有用于控制台访问的RAM用户开启多因素认证MFA",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/solution-to-accesskey-leakage",
+      "excerpt": "步骤二：开启 RAM 用户的 MFA 按照最佳实践，建议您阿里云账号（主账号）下所有用于控制台访问的 RAM 用户开启多因素认证（MFA）。",
+      "sha256": "6e205d8cfce5a6293d0afa95435d640051e6c061b66306f0f816ced643ca33f2",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api",
+        "baseline"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-115",
+      "topic": "主账号AccessKey等同主账号完全管理权限且无法进行条件限制（访问来源IP、访问时间等），一旦泄露风险极大",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/avoid-using-the-accesskey-pair-of-an-alibaba-cloud-account",
+      "excerpt": "风险说明 主账号 AccessKey 等同于主账号完全管理权限，而且无法进行条件限制（例如：访问来源 IP 地址、访问时间等），一旦泄露风险极大。",
+      "sha256": "7b2ed777797c40f540f3f0f2d9a2914aa8052aadb5d97ea6dbfff0bcb9aa2d46",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-116",
+      "topic": "从未使用的主账号AccessKey建议直接禁用；禁用90天后无相关问题可直接删除",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/avoid-using-the-accesskey-pair-of-an-alibaba-cloud-account",
+      "excerpt": "治理建议 根据不同情况的 AccessKey，治理建议分别如下： 针对从未使用的主账号 AccessKey 建议您直接禁用该 AccessKey。禁用 90 天后，如果没有发生与该 AccessKey 相关的问题，则可以直接删除该 AccessKey。",
+      "sha256": "d74858c0544abd4d4512d21d65fa7b3ad95c852a34ce8735e5b1254012ce9979",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-117",
+      "topic": "账号级AccessKey网络访问限制策略对账号内所有AccessKey生效，包括主账号AccessKey和RAM用户AccessKey",
+      "url": "https://help.aliyun.com/zh/ram/user-guide/accesskey-network-access-restriction-policy",
+      "excerpt": "账号级 AccessKey 网络访问限制策略该策略对 阿里云账号内所有 AccessKey 生效 ，包括 主账号 AccessKey 和 RAM 用户 AccessKey。如果您要对账号内所有 AccessKey 设置统一的策略，请设置账号级 AccessKey 网络访问限制策略。",
+      "sha256": "9d3d973d02eb2ec08bc378936d98d50296a76e55782d5574c7c127ebc5c2cd87",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-118",
+      "topic": "AK调用记录溯源三判据：内网IP调用源可能是主机沦为肉鸡；恶意RAM用户须确认由哪个AK通过API创建并区分控制台登录创建；告警接口类型与预期产品不一致时以告警实际接口为准",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "内网 IP 调用源排查 ：如果发现 AK 调用来源 IP 为阿里云内网 IP，可能是由于云上主机被入侵并沦为 肉鸡 所致，建议立即排查相关云主机的安全状况，并加强主机侧防护。 \n 恶意 RAM 用户创建溯源 ：如果怀疑攻击者通过泄露的 AccessKey 创建了恶意 RAM 用户，可通过操作审计或告警邮件中的详细信息（异常 AccessKey、IP、时间）确认该 RAM 用户具体是由哪个 AccessKey 通过 API 创建的，并区分是通过控制台登录创建，还是通过 API 调用创建。 \n 告警接口类型与预期产品不一致 ：AK 异常调用告警中显示的调用接口类型（例如 Ecs:DescribeInstances ）可能与预期涉及的产品（例如 OSS）不一致。请以告警中实际显示的接口为准，在操作审计中查询对应产品的调用记录，避免因查询了错误产品的日志而遗漏风险。",
+      "sha256": "64a55c91cb49ee0b1d5ac38f1ce86267c69df11edb1a449a847318fbc1d88b3c",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-119",
+      "topic": "风险评估边界：调用记录仅Describe类只读查询通常不会直接导致进一步入侵，可据此合理评估泄露影响范围",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "风险评估边界 ：如果调用记录显示攻击者仅通过 API 查询了资源信息（例如仅调用了 Describe 类接口），通常不会直接导致进一步的安全入侵，可据此合理评估此次泄露的影响范围。",
+      "sha256": "55bf03bcd8efeef3b38623d428940f4b6614cc16fea276ca88cdbcdd5ccc89a6",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-120",
+      "topic": "AK异常调用检测视角：调用IP近期发起过攻击、该IP批量调用多个用户AK、敏感API且该AK曾泄露、非常用地域IP调用敏感API；确认正常业务后核实并标记误报；当前不支持配置信任IP",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "从攻击视角监测 AK 异常调用 \n 云安全中心基于安全攻防经验和大模型，可检测常见的 AK 调用异常。例如：调用 AK 的 IP 地址在近期发起过攻击行为、该 IP 在云上批量调用多个用户的 AK、调用的 API 较为敏感且该 AK 出现过泄露等。当 AK 从非常用地域的 IP 调用敏感 API 时，系统将其识别为异常行为并触发告警。如果确认告警为正常业务行为，通过操作审计查询该 AK 的调用记录核实，确认后在告警详情中将告警状态标记为误报。当前不支持配置信任 IP。",
+      "sha256": "0ac78c54180145dc1511b6e1cbdba3bb6a569c2bdea825eff1082d27ae14adbe",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-121",
+      "topic": "使用建议：不使用主账号AccessKey；避免硬编码改用环境变量管理；使用私有GitHub仓库或企业内部代码托管系统防止源代码与敏感信息泄露",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "使用建议 \n 不使用阿里云账号（主账号）AccessKey。 更多信息，请参见 不使用主账号 AccessKey 。 \n 避免将 AccessKey 信息硬编码到代码中，可通过配置环境变量的方式管理 AccessKey。更多信息，请参见 凭据的安全使用方案 。 \n 使用私有的 GitHub 代码仓库管理代码，或搭建企业内部代码托管系统，防止源代码和敏感信息泄露。",
+      "sha256": "6813d9682e067378d618540e423b6a173a7aefec72b1e75d84e6caf36211bf8a",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-122",
+      "topic": "第三方SDK本地测试上传本身不直接导致AK泄露；泄露通常因AK明文硬编码在应用代码或公共仓库；措施为删除已泄露AK及对应RAM用户、定期轮转、环境变量管理凭据",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "使用第三方 SDK 本地测试上传文件，是否会导致 AccessKey 泄露？ \n 使用第三方 SDK 完成本地测试上传文件的流程本身不会直接导致 AccessKey 泄露。AccessKey 泄露通常是因为 AccessKey 以明文形式硬编码在应用程序代码或公共代码仓库中，随后被他人获取。建议采取以下措施： \n 删除已泄露的 AccessKey 及对应的 RAM 用户。 \n 定期轮转 AccessKey。 \n 通过环境变量等方式管理 AccessKey 等凭据，避免在代码中明文保存。",
+      "sha256": "228f7c82703b594f9e1f46b171ca3145bd8e2a19b0249328db163d4ffc6e2192",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-123",
+      "topic": "操作审计内置告警可监控AK使用异常频率与Root账号AK使用；Insights事件基于历史行为分析调用率异常的AK",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/detection-of-accesskey-pair-leaks",
+      "excerpt": "操作审计服务提供内置告警，可监控阿里云账号调用 AK 及 AK 异常调用。在操作审计控制台启用内置告警 AK 使用的异常频率告警 和 Root 账号 AK 使用检测 ，以便在出现 AK 异常调用时收到通知。具体操作，请参见 设置事件告警 。 \n 基于历史行为检测 AK 异常调用 \n 操作审计服务提供的审计事件洞察（Insights 事件）功能，可基于历史行为分析调用率异常的 AK，及时发现异常行为。开通并查看 Insights 事件的具体操作，请参见 通过操作审计控制台查询 Insights 事件 。",
+      "sha256": "d2b909e0f4c708ed196dced33470d17efd4f7eed40581ea07a36e8f7a7f01a40",
+      "doc_url_note": "有效",
+      "domains": [
+        "ak-leak",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-124",
+      "topic": "应用漏洞以运行中的进程实例为检测对象；仅安装软件但进程未运行则不会检出",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应用漏洞检测以具体运行的进程实例为检测对象，如果服务器上运行了多个存在相同漏洞的进程实例（例如，在不同端口上启动了两个相同的 Tomcat 服务），系统将为每个进程实例分别报告一个漏洞。如果服务器上仅安装了含漏洞的软件但其对应进程未运行，则不会检测出该漏洞。",
+      "sha256": "66ad87e04c43e24b7a5e46094b5adc9927b4bd88ae31310204e73a7511833c4f",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-125",
+      "topic": "Fastjson 类漏洞检测依赖组件是否被加载至运行时；动态加载下只有被业务实际调用才识别；建议周期性或多次扫描",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "此类漏洞的检测依赖于其组件（如 JAR 包）是否在扫描期间被加载至 “ 运行时 ” 状态。在动态加载模式下，只有当包含漏洞的组件被业务逻辑实际调用时，漏洞才能被有效识别。因此，不同时间点的扫描结果可能存在差异。 说明 为提升此类漏洞的检测准确率，建议执行周期性或多次扫描。",
+      "sha256": "38b69f25c85f8deaf4cdd76078aa61767732002d5d41687ce2fdfdd630b23c0a",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-126",
+      "topic": "客户端离线后已检出漏洞记录保留云端但自动失效，无法修复/验证/清除记录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "客户端离线后，已检测出的漏洞记录会保留在云端控制台，但这些记录会自动失效且无法进行相关操作（如修复、验证或清除记录）。",
+      "sha256": "190575c1b7094ee2b6554c9a26f3713dbc029cf660260b0dac6600658519452a",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-127",
+      "topic": "漏洞自动失效周期：所有数据仅在服务到期且超过 7 天未续费才彻底清除；Linux 软件漏洞与 Windows 系统漏洞 3 天后失效",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "漏洞 自动失效周期 如下： 重要 所有数据仅在云安全中心服务到期且超过 7 天未续费的情况下才会被彻底清除。 Linux 软件漏洞 、 Windows 系统漏洞 ：3 天后失效。",
+      "sha256": "a5830108ee735ffdc2b5190d74c08d428355bfdc5343163c520f13db7e8c7364",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-128",
+      "topic": "应急漏洞由阿里云安全工程师确认（版本对比＋POC 验证，仅应急页签）；应用漏洞经 SCA 以进程实例为对象；两者机制/展示/修复不同，数量不会完全对应",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应急漏洞由阿里云安全工程师确认，检测方式为版本对比和 POC 验证，仅在应急漏洞页签展示。应用漏洞通过软件成分分析（SCA）自动检测，以进程实例为对象，涉及 Apache、Redis、Docker 等组件。两者检测机制、展示位置和修复方式不同，数量不会完全对应。",
+      "sha256": "f440c07a0634640de2f06b5edf1c1e063892608305a98494bb9c14c169c01650",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-129",
+      "topic": "扫描 OOM：客户端内存限制默认 200MB，超限由 OOM 机制终止检测进程 ALiSecCheck；由 aegisRtap0 cgroup 管理，可查 dmesg；不意味整机内存不足",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "云安全中心客户端设置内存限制（默认 200MB）。扫描占用超过限制值时，系统 OOM 机制会主动终止检测进程（ALiSecCheck），以节省资源。 说明 此限制通常是由名为 aegisRtap0 的控制组 （cgroup）管理，相关 OOM 信息可于 dmesg 日志中查询。 此现象属于正常行为，与系统内存不足无关，无需用户干预。 这种 OOM 是由控制组的内存限制导致的，并不意味着整个系统的内存不足。",
+      "sha256": "777ac7cbcf4962b59322a10976901ae2b7f1b85f29e0f023ae42ea0c8efbf918",
+      "doc_url_note": "有效",
+      "domains": [
+        "agent-client",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-130",
+      "topic": "扫描覆盖 Linux 软件/Windows 系统/应用（需企业版或旗舰版）/应急漏洞；云产品高风险配置项不属漏洞扫描范围由 CSPM 发现；不覆盖代码逻辑漏洞，需渗透测试服务",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "扫描覆盖以下漏洞类型： Linux 软件漏洞 Windows 系统漏洞 应用漏洞 （需 企业版 或 旗舰版 ） 应急漏洞 云产品的高风险配置项不属于漏洞扫描范围，由 云平台配置检查 （云安全态势管理 Agentic CSPM）能力发现。 漏洞扫描不覆盖代码逻辑漏洞（例如业务越权、逻辑绕过等需要理解业务语义才能发现的问题）。攻防演练中如果需要检测代码逻辑漏洞，请使用 渗透测试 服务。",
+      "sha256": "6b0fee52b41e915e6421a3926ed45865448419edb52c4efc53a0b73b723db921",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "cloud-config",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-131",
+      "topic": "查看平台已支持检测的漏洞列表：漏洞管理页面概览部分「已支持漏洞」统计卡片",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "如何查看云安全中心支持检测的漏洞列表？ 登录 云安全中心控制台 。 在左侧导航栏，单击 漏洞管理 ，进入漏洞扫描页面。在概览部分，找到  “ 已支持漏洞 ”  的统计卡片。",
+      "sha256": "3589eccd7b7ecb3c737085e0bc0d98f9352b5a50f0142e7b83c95e7688b8b1e7",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-132",
+      "topic": "应用漏洞和应急漏洞不支持一键修复功能",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "支持的版本和漏洞类型 ： 说明 应用漏洞 和 应急漏洞 不支持一键修复功能。",
+      "sha256": "5c18e703cc19f678b247a0341e7ac6fb88c501ae088a930ca7c58dfdbd404eba",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-133",
+      "topic": "免费版/增值服务版/防病毒版需单独购买漏洞修复增值服务才能开通一键修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "免费版 、 增值服务版 、 防病毒版 重要 需单独购买的 漏洞修复 增值服务功能，才能开通一键修复功能。",
+      "sha256": "762f8b1bb26590d1f99576d60f36da52f8ab1e6060916d039be2415fae600d6d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-134",
+      "topic": "自动修复任务依赖一键修复能力；版本或类型不支持一键修复则自动修复也不支持；自动修复仅支持非内核的 Linux 系统漏洞",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "重要 自动修复任务依赖于 一键修复 功能 ， 若当前版本和漏洞类型不支持 一键修复 ，则自动修复任务也不支持。 自动修复 仅支持非内核的 Linux 系统漏洞，其他漏洞均不支持。",
+      "sha256": "3b4d7363f7d4f24d0296e0f4882ffe46e7d0a6bacca9552cf77ac178294388b4",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-135",
+      "topic": "不支持一键修复或未开通漏洞修复功能时，须按漏洞详情中的修复建议登录服务器手动完成修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "手动修复： 若当前版本或漏洞不支持一键修复或未开通 漏洞修复 功能，需要根据漏洞详情中提供的修复建议，登录服务器手动完成修复。",
+      "sha256": "8dc77cee2a41c0af46f4011117148109bf2e0a4575f2087cd324487850e01ee8",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-136",
+      "topic": "修复对话框可选「自动创建快照并修复」或「不建立快照备份直接修复」",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "在修复对话框中选择修复方式： 自动创建快照并修复 或 不建立快照备份直接修复 ，单击 立即修复 。",
+      "sha256": "3364e4067b691d3d142df2b1ff3d780eddbc3f9a26540016544a2a190935342f",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-137",
+      "topic": "修复涉及内核/软件升级存在业务兼容性风险，建议自动创建快照并修复；该快照可能无法覆盖全部挂载数据盘；数据一致性要求严格时须先手动创建覆盖所有数据盘的快照",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "重要 修复漏洞可能涉及升级系统内核或软件版本，存在业务兼容性风险，建议选择 自动创建快照并修复 选项，以便在出现问题时快速回滚。 一键修复时通过 自动创建快照并修复 选项创建的快照用于在修复出现意外时快速回滚，可能无法覆盖服务器挂载的全部数据盘。如果对数据一致性有严格要求，建议在修复漏洞前，手动为服务器创建覆盖所有数据盘的快照，再执行修复操作。",
+      "sha256": "12eeb1dc800a55d215451c5c686dfb125ce32c226f32b8cdc73ffd1c94a8e946",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-138",
+      "topic": "手动修复后漏洞状态不会立即更新，需平台再次检测确认；点操作列「验证」触发即时扫描；确认组件版本合规后自动更新状态",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "查看修复结果 手动修复后，漏洞状态不会立即更新，需由云安全中心再次检测确认。以 OpenSSH 等应用漏洞验证为例，手动升级修复完成后，无需手动将漏洞等级更改为低危，只需在控制台单击该漏洞 操作 列的 验证 ，触发即时扫描。云安全中心确认组件版本已合规后，会自动更新漏洞状态，实现应用漏洞验证的状态自动同步。",
+      "sha256": "1afc3521132daa97b06d940c092751406d256a13fe5f2cfcaf533370b1821cb6",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-139",
+      "topic": "建议手动修复后立即点验证；状态仍未更新可等下一次周期性扫描，或重启服务器后再次点验证",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "建议手动修复后立即单击 验证 确认修复状态；若状态仍未更新，可等待云安全中心下一次周期性扫描，或重启服务器后再次单击 验证 确认。",
+      "sha256": "389ebef7c3211a6a98f4549ed9aff5bd4f7929bd01a250554e24157b0bfb4ca3",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-140",
+      "topic": "一键修复失败通常因修复脚本执行环境异常（目标文件已被修改、磁盘空间不足或权限问题）；可查任务详情失败原因后尝试手动修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "步骤三：结果验证与故障排查 当漏洞状态为 修复失败 或手动修复后验证失败时，可按以下步骤排查： 一键修复失败 ： 通常由于修复脚本执行环境异常，例如目标文件已被修改、磁盘空间不足或权限问题。可查看任务详情中的失败原因，然后尝试手动修复。",
+      "sha256": "972db9f049c17e5e5d9c2bb86ea180f9dfa33274ba903ad92f77998520761cd4",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-141",
+      "topic": "一键修复后请重启服务器；修复失败不消耗漏洞修复次数",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "警告 一键修复 后请重启服务器，若修复失败将不消耗漏洞修复次数。",
+      "sha256": "5bbddf360d7d13f759b6444566ba806e3a7416f256550a8b91f51c01b6b18287",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "billing"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-142",
+      "topic": "选择缓解方案（仅修改配置不升级软件版本）时版本检测仍报告漏洞存在，验证会失败",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "部分漏洞有多种修复方案，若选择缓解方案（仅修改配置，不升级软件版本），版本检测仍报告漏洞存在，验证会失败。",
+      "sha256": "c90ad3f491b11ac76d769a68b6f4cdfb78a11952f4ff455dccb54464afe006ea",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-143",
+      "topic": "忽略/加白名单用于确认无需修复时避免重复告警；加白在配置作用范围内屏蔽某类漏洞告警（默认全部资产）可能忽视风险；忽略仅对当前进程生效，应用重启或新进程启动可能再次检出",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "暂不修复（ 忽略 / 加白名单 ） 当确认某个漏洞无需修复时，可选择忽略或加入白名单，以避免重复告警。 加白名单 ：操作会在配置的作用范围内屏蔽某类漏洞的告警（默认范围为全部资产），可能导致相关安全风险被忽视，请谨慎使用。 忽略 ：忽略操作仅对当前进程生效。若应用重启或新进程启动，漏洞可能被再次检出。",
+      "sha256": "8078d77d7fa263e3296464fb4e6f833421b1f175bf43a1c5ddf441b93d7abb8d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-144",
+      "topic": "系统漏洞修复路径标准化故支持一键修复；应用漏洞存在于自行部署的应用中，修复与业务逻辑和代码实现紧密相关，无法在不了解业务的情况下自动修复，需手动处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "系统漏洞（例如 Linux 软件漏洞、Windows 系统漏洞）是操作系统或其组件的漏洞，修复路径标准化，因此支持一键修复。 应用漏洞存在于自行部署的应用程序（例如网站代码、第三方软件）中，其修复方式与业务逻辑和代码实现紧密相关，无法在不了解业务的情况下自动修复，因此需要手动处理。",
+      "sha256": "7038a24047f080377056adb953c058a96edbafabb0a4d609cff0ced6477e25f2",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-145",
+      "topic": "Ubuntu 一键修复内核漏洞后提示「修复成功，待重启」但重启后告警仍在、未启用新内核；通常因之前手动修改过 GRUB 引导菜单默认启动顺序",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "为什么 Ubuntu 内核补丁漏洞修复重启无效？ 问题现象： 在云安全中心为 Ubuntu 服务器一键修复内核漏洞后，虽然提示“修复成功，待重启”，但重启服务器后，漏洞告警依然存在，系统并未启用新安装的内核。 问题原因： 通常是因为 之前手动修改过 GRUB 引导菜单的默认启动顺序 。",
+      "sha256": "5d5d13b5371a184035ec0ba073f0047167964b4b3131d284b8b887e23ec3ab58",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-146",
+      "topic": "RAM 账号不具备创建快照权限时控制台提示创建快照失败",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "修复漏洞时创建快照失败可能是以下原因造成的： 当前执行修复操作的账号是 RAM 账号 ：如果您当前使用的是 RAM 账号，并且该账号不具备创建快照的权限，控制台会提示您创建快照失败。",
+      "sha256": "892540c108af4a7651b7fb7b1c5c24623f42538dfe181dc00f7f8bb772a5b1ab",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-147",
+      "topic": "非阿里云服务器不支持创建快照修复漏洞",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "该服务器为非阿里云服务器 ：非阿里云服务器不支持创建快照修复漏洞。",
+      "sha256": "a603180a8eb1937d2eb0a1762d2bab0e1352d795338ed000c1b98fdb3d8d822c",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-148",
+      "topic": "已修复仍提示存在漏洞：部分漏洞（Linux 内核漏洞）修复后需重启服务器；在漏洞详情页点重启，重启完成后点验证，显示修复成功即代表已修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "修复后状态与验证类问题 漏洞已经修复了，但云安全中心仍提示存在漏洞怎么办？ 常见原因 ：出现该情况是因为部分漏洞（即 Linux 内核漏洞）修复后需要重启服务器。 解决方案 ：请在漏洞详情页面，单击 重启 。重启完成后，单击 验证 ，显示修复成功则代表该漏洞修复成功。",
+      "sha256": "87e1b4f2d5b4d9226b925595f6009ccfb7753de7cf8b47e83917f06ff43a2cbb",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-149",
+      "topic": "未升级到安全版本而用缓解方案（如 fastjson 启用 SafeMode 禁用 AutoType）时组件版本号仍在受影响范围，扫描继续报告，点验证也无法更新为修复成功；确认风险消除后应执行忽略或加白名单",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "若未升级到安全版本，而是通过缓解方案消除风险（例如 fastjson 启用 SafeMode 禁用 AutoType ），组件版本号仍在受影响范围内，扫描会继续报告该漏洞存在，单击 验证 也无法将状态更新为修复成功。 解决方案 ：确认风险已通过缓解方案消除后，在 漏洞管理 页面对该漏洞执行 忽略 或 加白名单 ，以避免重复告警。",
+      "sha256": "7872c7e3e11a008812772380e1d483a642441064d420ba47f5f83dd73e16645c",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-150",
+      "topic": "手动验证无反应原因之一＝漏洞扫描等级配置不全：平台只扫描并更新「漏洞管理设置」中已选定的风险等级",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "在服务器上手动修复漏洞后，若云安全中心控制台的“验证”功能无法将漏洞状态更新为“已修复”，通常由以下两个原因导致： 漏洞扫描等级配置不全 原因 ：云安全中心只会扫描并更新在“ 漏洞管理设置 ”中已选定的风险等级。",
+      "sha256": "889862a1777b36e406d32c50bcf3b91a68124775b72d812dc0f7e666a91a3123",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-151",
+      "topic": "验证功能依赖控制台与服务器客户端实时通信；Agent 离线时无法下发验证指令或接收结果；须先解决离线再执行验证",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "云安全中心客户端（Agent）离线 原因 ：“验证”功能依赖于控制台与服务器上客户端的实时通信。若客户端处于离线状态，控制台无法下发验证指令或接收结果。 解决方案 ：排查并解决客户端离线问题，确保其恢复在线状态后，再执行验证操作。",
+      "sha256": "305db86c183ab10d0b64d7de854a8d3a9c943a86fd30e2f8b82359c9012f2e2d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-152",
+      "topic": "「修复成功待重启」不能自动验证：须在控制台重启或自行手动重启，重启后点验证确认；若未主动验证平台会在后续周期性扫描中自动检查",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "修复成功待重启 状态的漏洞，云安全中心能自动验证吗？ 不能。 需要在云安全中心控制台执行重启操作，或者自行手动重启服务器。重启完成后，需单击 验证 ，确认漏洞是否已被成功修复。 重要 若未主动验证，云安全中心会在后续的周期性扫描中自动检查。",
+      "sha256": "e409250d4cf2523f03b36513d21a2b8333a186b445b7f823a11f5b8b726aef92",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-153",
+      "topic": "漏洞修复服务按量付费，开通后使用一键修复按 2 元/次以自然日为单位计费",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "计费说明 使用漏洞修复功能可能涉及以下费用： 漏洞修复服务（按量付费） ：开通此服务来使用一键修复功能，按照 2 元/次 以自然日为单位计费。",
+      "sha256": "a4bc1df658a9b1c3c8694afb278a02393bf4006e007b8429011ed3fdd6be3fc3",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-154",
+      "topic": "漏洞修复次数＝各服务器上状态为「已修复」的漏洞公告数量之和；重启后显示已修复才计入，修复失败不统计",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "漏洞修复次数 = Σ（各服务器上状态为“已修复”的漏洞公告数量） 重要 重启服务器后，修复状态显示“已修复”，才计入修复次数，修复失败不统计。",
+      "sha256": "169773b75b0fc3d45120e672b39149e59d5a6af404bb79bd9e1d02cba63aa60f",
+      "doc_url_note": "有效",
+      "domains": [
+        "billing",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-155",
+      "topic": "漏洞状态「修复失败」表示修复失败，可能因漏洞文件已被修改或已不存在",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "修复失败 表示漏洞修复失败，可能是因为漏洞文件已被修改或漏洞文件已不存在。",
+      "sha256": "8326fc8b717a83547e0c00e96971ce4092daa7e7a04096347485bf8b326f5037",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-156",
+      "topic": "手动修复后点操作列「验证」，状态由「未修复」变「验证中」，用于验证是否修复成功",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "验证中 手动修复漏洞后，单击目标漏洞 操作 列的 验证 ， 未修复 状态会变成 验证中 ，此操作用于验证漏洞是否修复成功。",
+      "sha256": "8a156d14402056e0ebadca0da732143d13b250bef6c25a40bf6c0f06123bf174",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-157",
+      "topic": "回滚基于修复前创建的备份快照；快照过期或被手动删除则无法回滚",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "若快照因过期或被手动删除，则无法执行回滚。",
+      "sha256": "43379a98f51ed595bb20d8ef11595a92f2d0d2bfbb5627be5fc73083539109be",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "ransomware-backup"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-158",
+      "topic": "回滚会将云盘数据恢复至快照创建时间点状态，此后写入的数据将丢失，操作前须确认",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-vulnerabilities",
+      "excerpt": "步骤四（可选）：修复回滚 警告 回滚会将云盘数据恢复至快照创建时间点状态，此后写入的数据将丢失，操作前请确认。",
+      "sha256": "c50f99d0e989ecb89e2e197c436ae7f7ba941509eea9aaca9a1d55ee92a958b8",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware",
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-159",
+      "topic": "新扫描不会使用或恢复历史漏洞库；仅保留当前有效漏洞数据（最近 30 天内被检测到的漏洞）；每次扫描基于当前资产状态独立检测，已失效清除的历史记录不会被重新加载",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "新扫描是否会使用或恢复历史漏洞库？ 不会。云安全中心仅保留当前有效的漏洞数据（即最近 30 天内被检测到的漏洞）。每次扫描都是基于当前资产状态的独立检测，已失效清除的历史漏洞记录不会被重新加载。",
+      "sha256": "8439085b0ff4c9e9f155406f2a459a7630216a0b74ed3d8fe95ab2ed1f9d8174",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-160",
+      "topic": "首次扫描未发现该漏洞后信息保留 3 天（防网络等原因误判），3 天内持续未检出则系统清除该漏洞记录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "系统在首次扫描未发现该漏洞后，会将漏洞信息保留 3 天（以防网络等原因误判），若 3 天内持续未检出，则系统将清除该漏洞记录。",
+      "sha256": "d4dd58547397cfd0ebbe29f520ec408420e98b457ab9e45ad94ae2a41b139d50",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-161",
+      "topic": "Windows 系统漏洞机制已更新：每月规则变更后，受规则变更影响的旧 Windows 系统漏洞状态会变为「已失效」",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "为什么 Windows 系统漏洞修复状态会变成已失效？ Windows 系统漏洞机制已更新。每月 Windows 系统漏洞规则变更后，受规则变更影响的旧 Windows 系统漏洞状态会变为 已失效 。",
+      "sha256": "4a14c76c2dc9f8bb40dd2ec34dae2081accd2fbdafaf61af5a6c2c6b6f40be6b",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-162",
+      "topic": "修复后控制台仍显示未修复的三类原因：验证延迟（需点验证触发即时扫描，状态更新需几分钟）／缓存问题（强制刷新或等待）／修复不彻底（未完全成功或多漏洞路径只修了其中一个）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "修复漏洞后，为什么在控制台还显示“未修复”？   可能原因如下： 验证延迟 ：手动修复后，需要单击“ 验证 ”按钮触发即时扫描。状态更新需要几分钟时间。 缓存问题 ：控制台页面可能存在缓存，可尝试强制刷新页面或等待几分钟。 修复不彻底 ：修复操作可能未完全成功，或存在多个漏洞路径只修复了其中一个，请重新检查修复步骤。",
+      "sha256": "e2be3365c12d2b4b3068eec2cfd39a0f87b055e4231fb8ece66217f67f41df02",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-163",
+      "topic": "漏洞记录基于资产真实检测结果生成，不支持手动删除；只会在客户端离线超过保留期或服务到期清理时自动失效；推荐用忽略或加白停止告警；忽略针对当前资产上的单个漏洞记录生效（进程重启或后续扫描重新检出可能再现），加白按漏洞维度配置生效范围（全部资产/指定分组/指定资产）持续有效直至手动删除",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "不支持直接删除 ：云安全中心的漏洞记录基于资产真实检测结果生成，不支持手动删除。漏洞记录只会在客户端离线超过保留期或服务到期清理时自动失效。 推荐的处置方式 ：对确认无风险、误报或评估后暂不修复的漏洞，使用 忽略 或加入 白名单 来停止告警。 忽略与加白名单的区别 ： 忽略 针对当前资产上的单个漏洞记录生效，若含漏洞的进程重启或后续扫描重新检出，可能再次出现； 加白名单 按漏洞维度配置生效范围（全部资产、指定资产分组或指定资产），持续有效直至手动删除该白名单规则。",
+      "sha256": "73762126a404e198460dc526f7cd666150c1c6106b4757594fddd76811ecab1f",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-164",
+      "topic": "应急漏洞仅支持检测不支持一键修复；列表「待防护/已防护」是云防火墙虚拟补丁防护状态；应急漏洞自身处理状态另有未修复/修复失败/修复中/验证中/修复成功/已忽略/已失效；日报提示有风险但控制台看不到时进 风险治理>漏洞管理>应急漏洞 页签并确认左上角地域与资产一致",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "状态含义 ：应急漏洞仅支持检测，不支持一键修复。列表中展示的 待防护 / 已防护是云防火墙虚拟补丁的防护状态： 待防护 表示该漏洞尚未由云防火墙虚拟补丁防护，可单击链接跳转云防火墙的漏洞防护页面开启防护；已防护表示 已使用云防火墙虚拟补丁防护 已生效。应急漏洞自身的处理状态另有未修复、修复失败、修复中、验证中、修复成功、已忽略、已失效等。 排查路径 ：若日报提示存在应急漏洞风险但控制台看不到，请进入 风险治理 > 漏洞管理 > 应急漏洞 页签，检查是否存在未修复的应急漏洞，并确认左上角选择的地域与资产一致。",
+      "sha256": "be22e1ea535d149d13c892b838259bc6530bebcb37982e44057c7b5d291cb94d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-165",
+      "topic": "防护状态正常不等于绝对安全；建议按漏洞详情将受影响组件升级到安全版本，或使用云防火墙虚拟补丁防护",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "处置建议 ：防护状态正常不等于绝对安全。建议按漏洞详情中的建议将受影响组件升级到安全版本，或使用云防火墙虚拟补丁进行防护。",
+      "sha256": "d4a28f85789b115b723c55969b7bb53e1377bf147a4261476e6442c884ec98a2",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-166",
+      "topic": "应用漏洞以运行中的进程实例为检测对象；部分应用漏洞未关联进程 ID，不支持一键修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应用漏洞没有进程 ID，如何防护？ 应用漏洞以运行中的进程实例为检测对象。部分应用漏洞未关联进程 ID，不支持一键修复。",
+      "sha256": "74db737b20a904a959236ebf366d55f85ea2c50538b9246572278672d65e9856",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-167",
+      "topic": "「Web 扫描器」属主动扫描（通过公网 IP 发送探测请求验证）建议优先修复；「软件成分分析」属被动检测（通过 Agent 采集本地软件版本信息比对）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "云安全中心漏洞扫描结果中，标记为「Web 扫描器」的属于主动扫描（通过公网 IP 发送探测请求验证），建议优先修复；标记为「软件成分分析」的属于被动检测（通过 Agent 采集本地软件版本信息比对）。",
+      "sha256": "9270963f312f59eac66e7104b2d4e3121390acf70e31b6ae50e3b6d0583fd76e",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-168",
+      "topic": "手动一键扫描不影响原有自动扫描计划，两者独立；自动扫描（如 Linux 软件漏洞、Windows 系统漏洞每日或每两日一次）按既定周期继续执行",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "手动执行一键扫描不会影响系统原有的自动扫描计划，两者相互独立。自动扫描（如 Linux 软件漏洞 、 Windows 系统漏洞 每日或每两日一次）会按既定周期继续执行，不受手动扫描影响。",
+      "sha256": "57fefed9e6e2d7def5d70408e77a9ccacf68715b0779b9d2e3fd20e5023f8f2d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-169",
+      "topic": "扫描进度长时间停滞或显示 0/检测中：先确认目标服务器 Agent 是否在线；状态异常可刷新页面或在服务器端重启 Agent 服务以更新状态",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "如果扫描任务进度长时间停滞或显示为 0/检测中，请按以下步骤排查： 检查客户端状态 ：确认目标服务器的云安全中心 Agent（客户端）状态是否正常在线。如果状态异常，尝试刷新页面或在服务器端重启 Agent 服务以更新状态。",
+      "sha256": "bfdfe2852c329baa4a00a0ffb0d204463d7eff2276b9a4b570dfb0294604f17a",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-170",
+      "topic": "未检出 PHP 漏洞（CVE-2026-109618/109619）的五类原因：检测规则 2026-10-21 才上线／未将云安全中心扫描 IP 加白导致 Web 扫描器主动验证请求被拦截／客户端异常／未手动扫描或未开启自动扫描策略／操作系统不在支持范围",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "此前云安全中心未检出 PHP 漏洞（CVE-2026-109618、CVE-2026-109619）的可能原因？ 检测规则上线时间 ：该漏洞的检测规则于 2026-10-21 上线，此前不会检出。 网络白名单配置 ：如果未将云安全中心的扫描 IP 地址添加至白名单，Web 扫描器的主动验证请求可能会被拦截，导致应用漏洞和应急漏洞无法被检出。 客户端异常 ：云安全中心客户端异常可能导致检测失败。 未执行漏洞扫描 ：未手动执行漏洞扫描或未开启自动扫描策略可能导致未检出。 操作系统不在支持范围 ：系统漏洞检测依赖操作系统的支持范围，超出范围的系统不会检出。",
+      "sha256": "ece52439c3ef90b9ebe8efc13bcecb18512a1b95ba00086ec1113376858dd7ae",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-171",
+      "topic": "暂不升级时可先防护：优先 WAF 或云防火墙拦截漏洞利用流量，同时可启用 PHP 配置缓解（关闭 session.upload_progress）；缓解措施与虚拟补丁均为过渡方案，建议尽快修复以消除风险",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "能否在暂不升级 PHP（CVE-2026-109618、CVE-2026-109619）的情况下先实施防护？ 可采取临时缓解措施： 优先使用 WAF 或云防火墙 ：拦截漏洞利用流量。 PHP 配置缓解措施 ：无法立即升级时，可同时启用 PHP 配置缓解措施（关闭 session.upload_progress）。 警告 缓解措施与虚拟补丁均为过渡方案，建议尽快修复漏洞以消除风险。",
+      "sha256": "b2e9564ecc229d91424f1d4c3d4078f90551204b51b60ef7841f8253039c919d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-172",
+      "topic": "版本仍为 7.4.33 或未达对应分支修复版本则版本验证未通过，不能认定升级成功；暂时无法升级可用 PHP 配置临时缓解（session.upload_progress.enabled=Off 并重启全部 PHP 工作进程），该缓解不等于升级成功也不是永久修复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "若版本仍为 7.4.33 或未达到对应分支的修复版本，则版本验证未通过，不能认定升级成功。暂时无法升级时，可采用本页已有的 PHP 配置临时缓解措施：设置 session.upload_progress.enabled=Off 并重启全部 PHP 工作进程；该临时缓解不等于升级成功，也不是永久修复，仍应尽快升级至受支持的修复版本。",
+      "sha256": "5f038b45ad51555a8a04d2d46dc4203336bf2bdc7d83fdaadff13e5719f65c5d",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-173",
+      "topic": "自动失效周期：应用漏洞 30 天后失效，应急漏洞 90 天后失效",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应用漏洞 ：30 天后失效。 应急漏洞 ：90 天后失效。",
+      "sha256": "1ca72c5fc0830971456417f458734f6239e1ebdc469054b9917d9ddf1aaaa76f",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-174",
+      "topic": "扫描完成后检查结果自动更新（覆盖）到控制台该资产详情页；路径 风险治理>漏洞管理 查看最新结果，或右上角 任务管理 查看扫描任务执行状态与详情",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "云安全中心漏洞扫描完成后，检查结果会自动更新（覆盖）到控制台该资产的详情页面。可登录云安全中心控制台，在左侧导航栏选择 风险治理 > 漏洞管理 查看最新结果，或点击右上角 任务管理 查看扫描任务的执行状态和详情。",
+      "sha256": "c3df0358cc562eb9b2f6b03f389f330377f9915fd76f86c6857225f8491da8d8",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-175",
+      "topic": "应用漏洞以运行进程实例为对象，故可能不显示具体文件路径；可参考漏洞详情建议或常见路径（如 Tomcat 工作目录下的 jar 包）人工核查；复杂漏洞（如 Jackson 反序列化）可能需登录服务器按潜在路径确认",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应用漏洞检测结果中为什么不显示具体文件路径？ 应用漏洞检测以具体运行的进程实例为对象。若检测到漏洞但未显示具体文件路径，可参考漏洞详情中的建议或常见路径（如 Tomcat 工作目录下的 jar 包）进行人工核查。对于某些复杂漏洞（如 Jackson 反序列化），可能需要登录服务器根据提供的潜在路径（如 /data/.../jackson-databind-*.jar ）进行确认。",
+      "sha256": "bbc899c58f2bec0040dc0bd2e6fd42d2a9b56a39dc42c2fa4c0b3817de2285d3",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-176",
+      "topic": "云安全中心主要检测 Windows 系统定期发布的官方补丁（如累积更新 KBxxxxx），火绒等第三方安全软件可能未涵盖此类系统级补丁检测或检测策略不同，结果差异属正常现象",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "扫描行为与结果问题 为什么云安全中心与第三方安全软件（如火绒）的检测结果不一致？ 云安全中心主要检测 Windows 系统定期发布的官方补丁（如累积更新 KBxxxxx），而火绒等第三方安全软件可能未涵盖此类系统级补丁的检测，或其检测策略不同。因此出现结果差异属于正常现象。",
+      "sha256": "0495529dd96f717bd3956b90dec87a5ad4ca58ac74f85590ca67804c04b41910",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-177",
+      "topic": "第三方扫描器按软件版本号与 CVE 库比对，部分漏洞无实际危害或需特定条件才触发；云安全中心基于操作系统供应商安全公告检测，发行版通过 backport 修复但版本号未变更时平台识别为已修复不告警，第三方按版本号比对则误报",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "为什么云安全中心未检出漏洞，但第三方扫描工具（如 Qualys）或手动检查显示存在漏洞？ 第三方安全扫描器通常通过将软件版本号与 CVE 库比对来判断漏洞（如 CVE-2020-15778），但部分漏洞无实际危害或需特定条件才会触发。云安全中心基于操作系统供应商发布的安全公告检测漏洞，与第三方扫描器的检测策略不同，常见原因如下： 发行版 OS 官方通过 backport 方式修复漏洞但版本号未变更 ：云安全中心识别为已修复而不告警，第三方扫描器基于版本号比对则会误报。",
+      "sha256": "02a0387dc2f17f44f8034891d6c9cc6a4a62677264b2656b6b3abc47ea6dfb58",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-178",
+      "topic": "OS 官方确认修复并发布稳定更新包的漏洞平台支持检测和修复；OS 官方不修复或用户自定义安装的软件暂不支持检测；内核版本已满足修复要求时第三方按旧规则库比对会误报，建议 uname -r 核实当前内核版本再与公告要求修复版本比对",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "发行版 OS 官方确认修复并发布稳定更新包的漏洞 ：云安全中心支持检测和修复。 OS 官方不修复或用户自定义安装的软件 ：暂不支持检测。 内核版本已满足修复要求 ：第三方工具可能基于较旧的规则库按版本号比对，而服务器实际内核版本已高于该漏洞要求的修复版本，此时云安全中心判定无漏洞符合预期。建议执行 uname -r 核实当前内核版本，再与漏洞公告要求的修复版本比对。",
+      "sha256": "0fdc54772ef269844208aa890d07075dff058c84c2d9b79dae000c6b8ae07969",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-179",
+      "topic": "部分漏洞利用前提严格（如 OpenSSH CVE-2020-15778 需攻击者已具备 SSH 登录权限），服务器未暴露公网等实际风险较低场景下平台基于实际可利用风险不纳入常规扫描；若需彻底消除潜在风险可参考第三方建议手动升级对应软件",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "漏洞利用条件苛刻或实际风险可控 ：部分漏洞（例如 OpenSSH CVE-2020-15778）的利用前提严格，需要攻击者已具备 SSH 登录权限；在服务器未暴露公网等实际风险较低的场景下，云安全中心基于实际可利用风险不将其纳入常规扫描。若需彻底消除潜在风险，可参考第三方建议手动升级对应软件。",
+      "sha256": "ca0518bb649021151c5eada9c154443e514c054b3ed997746478c54d03f55142",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "abnormal-login"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-180",
+      "topic": "部分发行版发布自有编号安全公告，资产未安装公告涉及软件包则不会检出；部分风险修复无对应 CVE 编号属非标准 CVE 漏洞，不在按 CVE 维度的检测范围内；建议核对软件实际安装情况并关注阿里云安全公告",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "特定系统漏洞未收录或检测策略差异 ：部分发行版会发布自有编号的安全公告，若资产中并未安装公告涉及的软件包，则不会检出对应漏洞；另有部分风险修复没有对应 CVE 编号，属于非标准 CVE 漏洞，不在按 CVE 维度的检测范围内。建议核对软件实际安装情况，并关注阿里云安全公告。",
+      "sha256": "93a2b533299e5d234504f0edf946a5220ec0c9fc0085ed865baf0820f2f81b6f",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-181",
+      "topic": "应用漏洞检测对象是运行中的进程实例；含漏洞组件未被加载或对应服务未启动则不会检出该漏洞",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-risk-management",
+      "excerpt": "应用进程未运行 ：应用漏洞的检测对象是运行中的进程实例。若含漏洞的组件未被加载，或对应服务未启动，则不会检出该漏洞。",
+      "sha256": "1d8967ed2e5c201f872929f7aef7e366a9f99c7f9131b471049fe761ca2e7e2c",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-182",
+      "topic": "为确保 Web 扫描器正常访问并执行主动验证（POC），需将云安全中心扫描 IP 段 47.110.180.32/27（47.110.180.32~47.110.180.63）加入安全组和网络防火墙白名单；未加白则主动验证请求可能被拦截，导致应用漏洞和应急漏洞无法检出或被误报为攻击行为；POC 请求可能含辅助域名 s0x.cn，因此产生告警可直接忽略或设置告警加白规则",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "为确保 Web 扫描器能够正常访问服务器并执行主动验证（POC），需将云安全中心的扫描 IP 地址段 47.110.180.32/27（即 47.110.180.32~47.110.180.63）加入安全组和网络防火墙的白名单中。 重要 如果未将云安全中心的扫描 IP 地址添加至白名单，Web 扫描器的主动验证请求可能会被拦截，导致应用漏洞和应急漏洞无法被检出，或被误报为攻击行为。 POC 验证请求中可能包含辅助域名 s0x.cn（用于应用漏洞和应急漏洞检测），若因此产生告警，请直接忽略本次告警或设置告警 加白规则 。",
+      "sha256": "26b6bbe806d32b98e376e781b7ce8e12201ebae6055d8078458f61034cfe5531",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "alert-handling",
+        "abnormal-login"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-183",
+      "topic": "安全组配置参数：入方向／授权策略允许／协议 TCP／端口范围 1-65535／授权对象 47.110.180.32/27；阿里云 WAF 白名单参数：匹配字段 IP／逻辑符属于／匹配内容 47.110.180.32/27／不检测模块全部不检测（摘录尾部含同页「执行漏洞扫描」引导句）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "配置参数如下： 方向 ：入方向 授权策略 ：允许 协议类型 ：TCP 端口范围 ：1-65535 授权对象： 47.110.180.32/27 配置防火墙白名单 若服务器使用的是阿里云 Web 应用防火墙，具体步骤请参见 白名单 。配置参数如下： 匹配字段 ：IP 逻辑符 ：属于 匹配内容 ：47.110.180.32/27 不检测模块 ： 全部不检测 执行漏洞扫描 云安全中心提供两种扫描方式： 手动扫描 ：用于立即评估服务器的漏洞状况。",
+      "sha256": "5bd5ca092162eff36513b7be4667c858241fda70af3599550843fcd873bbb7e3",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "abnormal-login"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-184",
+      "topic": "漏洞扫描等级：设置关注的风险等级，系统仅扫描并告警符合所选等级的漏洞；漏洞白名单配置：将确认无需处理的特定漏洞加入白名单使其在后续扫描中被自动忽略，规则可在 漏洞管理设置 > 漏洞白名单配置 管理（编辑和删除）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "漏洞扫描等级 设置关注的漏洞风险等级，系统将仅扫描并告警符合所选等级的漏洞。 漏洞白名单配置 将确认无需处理的特定漏洞（例如，业务特殊需要或风险可接受）加入白名单，使其在后续扫描中被自动忽略。 说明 添加漏洞白名单规则后，可以在 漏洞管理设置 的 漏洞白名单配置 进行管理（编辑和删除）。",
+      "sha256": "a4afc5999def0c9f46006b662dbb08ea74d6fe398831d3d706d6383cce3fca47",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-185",
+      "topic": "查看扫描任务：漏洞管理页面右上角单击 任务管理；单击任务操作列 详情 可查看本次扫描任务影响数据（影响主机台数、执行成功主机数、执行失败主机数）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "查看扫描任务 在 漏洞管理 页面右上角单击 任务管理 。 单击任务操作列的 详情 按钮，可查看本次扫描任务的影响数据（ 影响主机台数 、 执行成功主机数 、 执行失败主机数 ）。",
+      "sha256": "6da3ba0186f34f5414d5976101698ba5e1994768a64fb242da81599d198392fc",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-186",
+      "topic": "漏洞扫描或应急漏洞主动验证（POC）通常无影响：仅发送极少量（1-2 个）无害化探测请求，不执行任何攻击或破坏性行为；若目标应用对非预期输入处理逻辑极其脆弱，极端情况下存在微小的未知风险",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "性能影响与安全性问题 漏洞扫描或应急漏洞的主动验证（POC）会影响业务系统吗？ 通常无影响。云安全中心的主动验证（POC）仅发送极少量（1-2 个）的无害化探测请求，不执行任何形式的攻击或破坏性行为。若目标应用对非预期输入的处理逻辑极其脆弱，极端情况下存在微小的未知风险。",
+      "sha256": "4007cd2bc296a314c313bfc6685f1641e056ab155a63faa8a2aec14682f14485",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "consult"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-187",
+      "topic": "Web 扫描器（主动验证）通过公网向应用服务发送特定验证请求（POC）模拟攻击行为以确认漏洞是否存在，可检测远程命令执行、SQL 注入等高风险漏洞；所有请求均为无害化探测，不会对系统造成实际破坏",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "Web 扫描器（主动验证） ：通过公网向应用服务发送特定的验证请求（POC），模拟攻击行为以确认漏洞是否存在。此方式可用于检测远程命令执行、SQL 注入等高风险漏洞。所有请求均为无害化探测，不会对系统造成实际破坏。",
+      "sha256": "d89194dfda3253e3dcc8760b5fea7632adece441efbfdb3d01f9efc6f7351eec",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-188",
+      "topic": "扫描报告显示漏洞数为 0：建议先手动执行一键扫描和病毒查杀任务，待扫描完成后再次查看或导出报告",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "excerpt": "扫描报告显示漏洞数为 0 ：如果扫描完成但报告显示漏洞数为 0，建议先手动执行 一键扫描 和病毒查杀任务，待扫描完成后再次查看或导出报告。",
+      "sha256": "9bbb5e2a6a10910eed8190408851ae6dac5cf10e402f4e3d3d7981d0e971812b",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-189",
+      "topic": "安全告警严重性四等级与我关注的等级筛选：未勾选任何等级则短信/邮件/站内信均不发送，钉钉机器人不受此限；类型匹配与等级匹配为 OR 逻辑",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "告警级别对通知触发的影响 云安全中心将安全事件按严重性分为严重、高危、中危、低危四个等级。告警级别本身不直接决定是否触发通知，但会影响通知的筛选过滤： 配置通知时，可通过「我关注的等级」选择只接收特定严重级别的告警通知（如仅接收严重和高危等级）。 未勾选任何「我关注的等级」时 ，短信、邮件、站内信三种通知方式均不会发送任何告警通知。但钉钉机器人通知不受此限制，仍会按照配置的通知范围发送。 通知的触发规则中，类型匹配和等级匹配按 OR 逻辑生效，满足任一条件即发送通知。",
+      "sha256": "07ec02932535173f43f5c0b8e021fa5b5cd78e16bf36c9b4400dbbf26f88485b",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-190",
+      "topic": "安全告警通知非营销推送；通知等级（紧急/可疑/提醒）与安全事件严重性等级（严重/高危/中危/低危）是两套分类体系互不对应",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "云安全中心的安全告警通知基于网络层面流量分析和行为检测，在发现资产可能存在被入侵风险时发送，属于安全检测通知，而非营销推送。 通知等级分为 紧急 、 可疑 、 提醒 三个级别，均为安全检测分类，与安全事件的严重性等级（严重、高危、中危、低危）是不同的分类体系，二者互不对应。",
+      "sha256": "aaae7c4e720d4adc1f00429bc736c9acf185a2428804dc1ac6b1de448226c4d3",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-191",
+      "topic": "消息中心安全消息接收人完整配置路径：消息接收管理>基本接收管理>安全消息>云盾安全信息通知>修改>消息接收人；新增联系人须完成手机或邮箱验证，保存后立即生效",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "配置通知 配置 短信、 邮件、站内信通知 步骤一：配置通知接收人 配置告警项前，需先指定接收通知的安全联系人，默认消息接收人为账号联系人（即注册账号时填写的联系人）。 登录 阿里云消息中心 ，进入 消息接收管理 > 基本接收管理 页面。 在 安全消息 页签定位到 云盾安全信息通知 ，单击操作列的 修改 ，打开 修改消息接收配置 面板。 在该面板的 消息接收人 页签，管理通知接收人。 选择已有联系人 ：在该页签的联系人列表中，勾选希望接收通知的联系人。 添加新联系人 ：单击 消息接收人管理 ， 跳转至账号中心，在 地址和联系人 页面，单击 新增联系人 ， 填写姓名 、手机 和邮箱后保存。 说明 新添加的 手机或 邮箱 必须完成验证 才能接收告警。请及时查收系统发送的 验证短信或 邮件，并按提示完成操作，更多内容请参见 基本消息接收管理 、 修改地址和联系人 。 修改联系人 ：单击 消息接收人管理 ， 跳转至账号中心，在 地址和联系人 页面， 填写姓名 、手机 和邮箱后保存。 完成选择后，点击 保存 ，配置将立即生效。",
+      "sha256": "6eb5757713453b8ac1187c0322a7cc90b129516a1720c39672af0e14ef482b7f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-192",
+      "topic": "安全日报仍发旧联系人排查：确认修改位置、完成验证、检查其他云产品（如云监控）独立告警规则是否仍配置旧联系人",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "为什么修改/添加联系人后，告警依然发给旧联系人或新联系人收不到？ 请按以下步骤排查： 确认修改位置 ：确保正确修改或添加了联系人，并完成了手机或邮箱的 验证 。具体步骤请参考 步骤一：配置通知接收人 。 检查其他产品配置 ：检查是否有其他云产品（如云监控）的独立告警规则中仍配置了旧的联系人。",
+      "sha256": "d22a5f2bd5c573b66ef6dcd3aa2a742515695e413463c3a748ea6331b3cec700",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-193",
+      "topic": "暂不支持按角色批量配置消息接收人，可用职位标签统一识别",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "如何按岗位角色（如运维、开发）批量配置告警接收人？ 暂不支持按角色批量配置，但可通过新增或修改时设置\"职位\"标签统一识别联系人。",
+      "sha256": "f180308d007053f907a1b82dcecdef3bdbd8161cf4e8e2334705846ffb97958a",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-194",
+      "topic": "关闭短信/邮件/站内信通知的官方路径",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "关闭通知 关闭 短信、 邮件、站内信通知 在左侧导航栏，选择 系统设置 > 通知设置 。在控制台左上角，选择需防护资产所在的区域： 中国内地 或 非中国内地 。 在 短信/邮件/站内信 页签，定位至目标通知项，在 通知方式 列取消勾选不希望接收通知的渠道。",
+      "sha256": "977f1e1e30209a1608e4195db2a327472ac6c62bef71e52f24e9875da44bbede",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-195",
+      "topic": "减少恶意 IP 攻击告警短信频率五法：安全组限高风险端口仅可信 IP、加白该 IP 后同类告警不再生成、我关注的等级仅勾严重高危、通知方式改邮件或站内信、钉钉频率调 5-10 分钟合并",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "减少恶意 IP 攻击告警短信频率 每天多次收到云安全中心关于恶意 IP 攻击的提示短信时，可以通过以下方式减少通知频率： 从源头减少攻击尝试 ：在服务器安全组中限制高风险端口（如远程桌面端口）仅对可信 IP 开放，防止暴力破解远程登录密码，从而减少攻击尝试和告警短信。 告警屏蔽 ：在 安全告警设置 中，将特定恶意 IP 添加至白名单。具体步骤：在安全告警页面的告警列表中，找到恶意 IP 相关告警，选择「加白名单」，将该 IP 加入白名单后，同类告警将不再生成。 调整通知策略 ：在通知设置中，通过以下方式减少短信发送频率： 调整「我关注的等级」 ：仅勾选严重和高危等级，过滤低优先级告警的短信通知。 修改通知方式 ：将恶意 IP 相关告警的通知方式从短信改为邮件或站内信，减少短信骚扰。 调整钉钉机器人通知频率 ：配置钉钉机器人通知后，可将通知频率调整为 5 分钟、10 分钟或更长，以合并同类告警，减少通知数量。",
+      "sha256": "9d253c23a5f34645ea3e11f3225c3d1423ac2a8fcfd74ba82db508d97dc0024d",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-196",
+      "topic": "安全告警通知每日限流：实时发送，每个阿里云账号 24 小时内最多 5 条、同一台服务器 24 小时内最多 1 条；新增安全事件同一事件每天只通知 1 次（含新增和更新），新增和更新累计每天不超过 5 条",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "安全告警 实时发送 每个阿里云账号 24 小时内最多发送 5 条。 同一台服务器 24 小时内最多发送 1 条。 新增安全事件 同一个事件每天只通知 1 次（包括新增和更新）。 新增和更新累计每天不超过 5 条",
+      "sha256": "05c7a7bf189f1aba121805dd4e31991388f7c2c3fb3c3c246195baa4ded32889",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-197",
+      "topic": "关闭了异常登录告警项钉钉仍收到：通知等级勾了可疑且类型与等级为 OR 逻辑，解决为取消勾选可疑",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "为什么关闭了\"异常登录\"告警项，钉钉机器人还是收到了通知？ 原因 ：设置了安全告警的通知等级为 可疑， 而告警通知的触发规则是 \"类型\"或\"等级\"，满足任意一个条件就会发送。 解决方案： 进入通知设置，在安全告警通知等级分类中，取消勾选 可疑 。",
+      "sha256": "a4ae91fd883b4306543e1605b25afbf75dea18ec22196e83b3f8b8991e89ba83",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-198",
+      "topic": "收不到安全告警通知六步排查：接收人验证、通知项目开启与等级匹配、通知时间含触发时段、垃圾箱与短信拦截、当天限流上限、配置区域与资产区域一致",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "常见未收到通知的原因排查 如果配置告警通知后收不到通知，可按以下步骤排查： 检查接收人 ：确认手机号或邮箱已在消息接收人管理中添加并完成验证。 检查通知配置 ：确认相关通知项目已开启，且「我关注的等级」与告警等级匹配。确认通知时间设置包含告警触发的时段。 检查垃圾箱 ： 检查邮件的垃圾箱或短信的拦截记录。 检查限流 ：对照 配额与限制 章节，确认是否已达到当天的发送上限。 检查区域 ：确保配置通知的区域（中国内地或非中国内地）与产生告警的资产所在区域一致。",
+      "sha256": "95830932851d0dbcad79c59dfcc5116071ebcc6e1545319d40c7fff304648cfc",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-199",
+      "topic": "只有先在云安全中心开启云监控推送，云监控才能接收告警数据；推送后可用云监控事件订阅转发至飞书群或企业微信群；路径为系统设置-通知设置>云监控推送页签",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "配置 云监控推送 在云安全中心开启云监控推送功能，使云安全中心的告警事件能够被云监控接收。事件推送至云监控后，可以借助云监控的事件订阅功能，将云安全中心产生的告警事件转发至 飞书群 或 企业微信群 等渠道。 重要 只有在云安全中心开启云监控推送后，云监控才能接收到对应的告警数据。 访问 云安全中心控制台-系统设置-通知设置 ，在页面左侧顶部，选择需防护资产所在的区域： 中国内地 或 非中国内地 。 在 云监控推送 页签，根据需要勾选通知项目。",
+      "sha256": "89620e311910adb46105f7f6fa76f2046e602dfe64e640bd2c1ddb3f48073b06",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-200",
+      "topic": "云监控推送频率：基线检查/云安全态势管理/漏洞汇总每周四固定一次；客户端组件状态每日 08:00（北京时间）逐条推送，全部正常也发送",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "漏洞 推送结果 汇总 ：每周四固定发送一次。 推送结果 明细 ：可自定义选择。 系统漏洞和应用漏洞的检测结果和汇总通知。 客户端组件状态 推送结果 （逐条） ：每日 08:00（北京时间） 每天 08:00（北京时间）发送客户端组件状态汇总，包含在线、未开启策略、离线、安装失败及失败原因的组件台数，全部正常时也会发送。",
+      "sha256": "ba99ee64b953880e6bb6c5650ed672e0415373fa1196fe3b2e796400c7797eeb",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-201",
+      "topic": "安全周报主题为阿里云云安全中心周报，内容含未处理漏洞数量与修复建议、基线风险数量、告警信息；账号下无 ECS 实例或 ECS 已停止运行/已被释放则不发送周报",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "附录：通知内容说明 定期报告 通知项目 说明 安全周报 发送主题为 阿里云云安全中心周报 的通知。通知内容为资产中未处理的漏洞数量、漏洞修复建议、基线风险数量和告警信息等。 说明 如果您的账号下没有 ECS 实例，或 ECS 实例已停止运行或已被释放，系统将不会发送安全周报。",
+      "sha256": "b407989806aa88bacebc47022d73b3b743d5328240cefc6991f81e26e26de46f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-202",
+      "topic": "应急漏洞情报仅在近期大范围爆发且云安全中心支持检测时发送；如需接收资产中存在漏洞的通知须创建钉钉机器人或使用安全报告",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "应急漏洞情报 近期有大范围爆发的应急漏洞情报并且云安全中心支持检测时发送通知。 说明 如果需要接收资产中存在漏洞的通知，可以创建钉钉机器人，或使用云安全中心安全报告功能。具体操作，请参见 配置钉钉机器人通知 和 安全报告 。",
+      "sha256": "daad5b17c72fd297a7734756368dfbc1cc2828c8aaab98ccd10bad830871c56f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-203",
+      "topic": "钉钉机器人适用范围：包年包月高级版/企业版/旗舰版，或按量付费已开通任一按量功能",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "配置钉钉机器人通知 配置钉钉机器人通知后，可通过钉钉群实时接收云安全中心识别的威胁预警信息。 适用范围 包年包月服务 ： 高级版 、 企业版 或 旗舰版 （若当前版本不支持，请进行 升级 ）。 按量付费服务 ：已开通任一按量付费功能（若未开通，请前往 购买 ） 。",
+      "sha256": "407feaf6991e5bc84933b7a9832068b054a060f0af7862c3d965dadb81ae9c51",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-204",
+      "topic": "钉钉通知范围等级与类型按 OR 生效；单个 Webhook 每分钟不超过 20 条",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "通知范围 选择需要钉钉机器人通知的告警类型和风险等级。 说明 通知项的等级和类型以或的方式生效，即满足任意一条件即可触发通知。 通知频率 钉钉机器人发送通知的间隔周期。 重要 钉钉机器人单个 Webhook 每分钟最多可接收 20 条通知。详情请参见 钉钉机器人频率和限流规则 。",
+      "sha256": "db862b25b46e9d93eafdbc693d589ce44cbec29b111cc71740b981a4610f3069",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-205",
+      "topic": "新建钉钉机器人默认启用；Webhook 地址须保管好不得公布，泄露有安全风险",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "重要配置项说明如下： 说明 新创建的钉钉机器人通知默认为 启用 状态。 配置项 说明 Webhook 地址 复制粘贴 步骤 1 中获取的 Webhook 地址。 重要 请保管好 Webhook 地址，不要公布在外部网站上。Webhook 地址泄露可能会产生安全风险。",
+      "sha256": "b331810030925de24017938b775b8cddab01f2de05453c60d67f3ebcc614ca75",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-206",
+      "topic": "非选中通知时间外触发的部分通知项目会延迟发送；发送频率为系统配置不支持修改",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "重要 在非选中的通知时间外触发通知事件时，部分通知项目会延迟发送通知，请以实际收到为准。 发送频率为系统配置，不支持修改，详情请参见 配额与限制 。",
+      "sha256": "94a84e965c7ded6379bf845e25ceb28296f7eba4632e2efbde439c9f20a59da8",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-207",
+      "topic": "频繁收到通知三原因：持续检测到新风险每次触发、事件待处理且有新增关联告警发更新通知、多检测规则分别触发",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "为什么会频繁收到安全告警通知？ 频繁收到通知通常由以下原因导致： 系统持续检测到新的安全风险，每次检测到新风险都会触发一次通知。 安全事件状态为待处理，且有新增关联安全告警时，会发送更新通知。 病毒扫描、基线检查、精准防御等多个检测规则分别触发通知，同一时间段内可能收到多条不同来源的通知。",
+      "sha256": "8ff6a874f641171f55cf50336641d13650a5cb41bd129c2213c4b82d1ab66115",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-208",
+      "topic": "已处理告警超过 100 条时自动归档 30 天前的告警数据，未处理的告警不会被归档；已归档告警无法在控制台直接查看，可下载到本地分析",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "查看已归档的告警数据 当已处理的告警数量超过 100 条 时，云安全中心会自动归档 30 天 前的告警数据（未处理的告警不会被归档）。已归档的告警无法在控制台直接查看，但可以将其下载到本地进行分析。",
+      "sha256": "f6bb78e9f9fedbe49f23c8a86c6dd50bb2c20748d8bbca527b9ab20ca0faa92e",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-209",
+      "topic": "归档数据下载路径：安全告警页右上角云工作负载告警管理>归档数据>下载链接列；XLSX 格式一般 2~5 分钟；字段含告警 ID/名称/详情/等级/状态/影响资产/影响资产备注名称/影响概况/发生时间；状态已经过期表示发生告警后 30 天内未做任何处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "在 安全告警 页面右上角，单击 云工作负载告警管理 > 归档数据 。 在 归档数据 对话框，查看已归档的数据。 在已归档数据的 下载链接 列单击 下载 ，将归档数据下载到本地。 归档数据的文件格式为 XLSX。归档数据下载时间依赖于网络带宽和文件大小，一般需要 2~5 分钟。 下载完成后，可以在归档数据文件中，查看历史告警的告警 ID、告警名称、告警详情、告警等级、状态、影响资产、影响资产备注名称、影响概况和告警发生时间。 说明 告警状态为 已经过期 ，说明在发生告警后的 30 天内，未对该告警做任何处理。",
+      "sha256": "3ca15aafe8b58b341711c7fe7564d9cb82d0037a19bc8a474ea8c9a13d894696",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-210",
+      "topic": "告警导出支持按紧急程度/是否已处理/发生时间/资产分组/告警名称筛选",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "导出告警数据 云安全中心支持根据紧急程度、是否已处理、发生时间、资产分组、告警名称等条件筛选并导出安全告警数据。",
+      "sha256": "8df61c53bab1f56e00d5bef54f4b35e4d3ab6842795cb73a868a52ca11c741e5",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-211",
+      "topic": "文件隔离 30 天后自动清除，期间确定无安全风险可一键恢复",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "查看和恢复隔离文件 云安全中心可对检测到的威胁文件进行隔离处理，被成功隔离的文件会添加到文件隔离箱中。文件隔离 30 天 后将被自动清除，在此期间，如果确定被隔离的文件无安全风险，可一键恢复被隔离的文件。",
+      "sha256": "144e4783d086f0d8b8f35e0acd87a54e1112751d242c3d5d61e1f31cfbfceae3",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-212",
+      "topic": "文件隔离箱路径与列表字段（主机/路径/状态/隔离时间）；恢复后文件从隔离箱移除并可能重新出现在待处理告警列表",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "在 Agentic SOC 安全告警 页面右上角，单击 文件隔离箱 云工作负载告警管理 > 文件隔离箱 。 在 文件隔离箱 面板，执行以下操作： 查看隔离文件 ：列表展示了被隔离文件的主机、路径、状态和隔离时间。 恢复文件 ：在目标文件的 操作 列单击 恢复 。文件将从隔离箱中移除，并可能重新出现在待处理告警列表中。",
+      "sha256": "9262cf718d6430205ad225fee40058d1ff8550ea3242183f66ab2a080207847f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-213",
+      "topic": "网络防御告警攻击来源 TOP5 附 IP 所属地区与运营商；被攻击资产 TOP5 标注资产类型（ECS/SLB/RDS）及资产 ID；攻击详情列表提供攻击关联漏洞 CVE 与攻击载荷 Payload 用于攻击事件溯源",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "攻击来源 TOP 5 聚合统计并展示攻击次数最多的前 5 个攻击源 IP 地址，部分场景会附带 IP 所属地区、运营商等基础信息 快速锁定主要威胁来源，对于持续性、高频次攻击，可将这些 IP 作为重点分析对象（如溯源攻击组织）或直接纳入封禁名单。 被攻击资产 TOP 5 展示被攻击次数最多的前 5 个云资产，明确标注资产类型（如 ECS 弹性云服务器、SLB 负载均衡、RDS 数据库等）及资产 ID。 识别网络攻击中的 “热点” 资产，帮助优先定位高风险业务节点，集中资源对重点资产进行安全加固（如升级防护策略、修补漏洞）。 攻击详情列表 记录所有网络防御事件的完整日志，同时提供 攻击关联漏洞（CVE） 和 攻击载荷（Payload） 的信息。 提供原始、详细的攻击数据支撑，用于安全事件深度分析、合规审计（满足行业监管日志留存要求）及攻击事件溯源（如追踪特定攻击的完整链路）。",
+      "sha256": "7da98e44ee5dac9406f73fa9c0efd590a6c4fea988af6a006f7bec48d783b282",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-214",
+      "topic": "攻击详情字段为时间/源 IP/被攻击资产/类型/方法/状态，表格列含数据来源与端口，成功拦截显示已防御，上限 10000 条，更多可切时间范围",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "攻击详情列表 您可在攻击详情列表中查看您资产受到的攻击的详细信息，包含攻击发生的时间、攻击源 IP 地址、被攻击的资产信息、攻击类型、攻击方法和攻击状态。该页面顶部提供多个筛选条件，支持按不同维度过滤攻击事件。表格包含 攻击时间 、 攻击来源 、 被攻击资产 、 数据来源 、 攻击方法 、 端口 、 攻击类型 和 攻击状态 列。常见攻击类型包括 SSH 暴力破解、Java 通用 RCE 漏洞拦截等，成功拦截的攻击状态显示为 已防御 。 说明 攻击详情列表展示攻击数据上限为 10,000 条。如需查看更多数据可切换 时间范围 查看指定时间范围内的全部攻击数据。",
+      "sha256": "d4147768efde226198fcd13741fa95a89bd56468d7e2c19efa6f85cb1f69d8b5",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-215",
+      "topic": "攻击来源详情为发现时间/攻击源 IP/最后活跃时间/国家地区/威胁标签；IP 报告详情跳转威胁情报控制台查看该 IP 完整画像报告及所有关联威胁数据",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "支持的操作 查看攻击来源详情 单击操作列 详情 ，可查看指定网络防御告警的详细分析。 攻击来源情报 ： 分析攻击源的多种属性，包括： 基础信息 ：发现时间、攻击源 IP、最后活跃时间、国家/地区、威胁标签。 IP 报告详情 ：单击攻击源 IP 地址右侧的 详情 ，可跳转至 威胁情报控制台 ，查看该 IP 的完整画像报告及所有关联威胁数据。 攻击关联漏洞（CVE） ：展示与此告警行为直接关联的漏洞信息。若存在关联漏洞，建议您参考 查看和处理漏洞 及时处理，以闭环安全风险。 攻击载荷（Payload） ：攻击流量中最具威胁的部分，通常包含恶意指令或数据。例如，在一个 HTTP 请求中，攻击载荷可能是 POST 请求中携带的 JSON 或 XML 格式的数据，用于触发漏洞或执行恶意行为。",
+      "sha256": "5d49ea7ebbff6958bdfe1fac4bef70d6b8578ddde1a69f647566b60db5d4f05f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-216",
+      "topic": "网络防御告警入口变更：2025 年 9 月 30 日前在安全告警>攻击分析，变更后在检测响应>安全告警>CWPP>网络防御告警，以控制台实际菜单名称为准",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "2025 年 9 月 30 日前，在 安全告警 > 攻击分析 查看攻击详情；变更后，在 检测响应 > 安全告警 > 云工作负载保护平台(CWPP) > 网络防御告警 查看。请以控制台实际菜单名称为准。",
+      "sha256": "4c85d1890114c10140d36100ea841063958ce843f25634336b15d7a1720fb850",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-217",
+      "topic": "精准防御为恶意主机行为防御自动拦截的病毒告警，已自动拦截无需手动处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "精准防御 被 恶意主机行为防御 功能自动拦截的病毒告警数量。 说明 病毒被自动拦截表示云安全中心已成功防御，无需手动处理。 单击数值，可筛选查看所有被自动拦截的病毒告警。",
+      "sha256": "6ca365003164c39286ba21566a147cb9376cbfa4b01793ab7a90458536a9791a",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-218",
+      "topic": "告警带 AI 检出标记可筛选；目前 AI 检测仅支持恶意文件场景",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "查看 AI 检测的恶意文件告警 云安全中心新增大模型检测引擎，可智能识别恶意文件。命中该引擎的告警会带有\"AI 检出\"标记，并支持按此条件筛选。 重要 目前 AI 检测仅支持恶意文件场景，其他告警暂不支持检测。",
+      "sha256": "03ab514c7722b561e1a4fba016b9c90dde4d309c0aacb96e590e2ee7b55ab9e3",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-219",
+      "topic": "新购云产品需约 3 小时攻击数据同步；防御性告警为自动拦截结果无需做任何处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "重要 新购买的云产品，需等待云安全中心自动完成该产品的网络攻击数据同步后（攻击数据同步需要 3 小时左右的时间），才可查看相关的攻击分析信息。 防御性告警为云安全中心自动拦截的结果， 无需做任何处理。",
+      "sha256": "be5db87e03363f4f5fe4be6fca24f26a8812662bf0deb5cb02d3c06b4cbd71be",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-220",
+      "topic": "取消短信告警通知完整路径（含左上角区域选择）：系统设置>通知设置>短信/邮件/站内信页签>安全告警通知项目>通知方式列取消勾选短信",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "如何取消短信告警通知？ \n 登录 云安全中心控制台 。 \n 在左侧导航栏，选择 系统设置 > 通知设置 。在控制台左上角，选择需防护资产所在的区域： 中国内地 或 非中国内地 。 \n 在 短信/邮件/站内信 页签，定位至 安全告警 的通知项目。 \n 在 通知方式 列取消勾选 短信 。",
+      "sha256": "5d8dcda6a89664064d550ec41cc15309a9bddf8dd96cc59732acc2d46cacde1f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-221",
+      "topic": "病毒或恶意文件删除后仍持续通知：保留历史威胁记录（保留期约 1 年），未执行忽略或加白则基于历史记录持续发送通知",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "病毒/恶意文件删除后为什么告警仍然持续发送通知？ \n 云安全中心会保留历史威胁记录（保留期约 1 年）。即使病毒文件已被删除，如果未对告警执行处理操作（如忽略、加白等），系统仍会基于历史记录持续发送通知。处理建议： \n 确认威胁已清除后，在告警列表中对相关告警执行\"忽略\"或\"已手工处理\"操作。 \n 如果告警时间在安全操作之前，可以确认安全后忽略该告警。",
+      "sha256": "fb83f4dcb36a214fba09222df2bec8cdbc35385914e61b7995f81759bd9ccf0b",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-222",
+      "topic": "收到告警但控制台无数据：安全告警数据按地域分区展示，左上角切中国内地/非中国内地；部分告警来自阿里云流量监测和安全情报分析或其他安全产品，可能不在 CWPP 控制台显示",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "收到安全告警，但控制台没有相关的数据？ \n 云安全中心的安全告警数据按地域分区展示。安全告警页面左上角可切换 中国内地 和 非中国内地 地域。若收到告警通知但页面未显示对应告警，请在页面顶部切换地域控件，切换到另一地域查看。 \n 确认当前云安全中心版本：免费版功能有限，建议参考 购买付费版云安全中心 ，升级云安全中心版本至防病毒版本或企业版。 \n 部分告警可能来自阿里云流量监测和安全情报分析或阿里云其他安全产品检测告警，此类告警可能不在云安全中心 CWPP 控制台显示。",
+      "sha256": "5a081c93b380b175ab42ba423b0b8332d6932a725cab40f28efb9b8148786ab2",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-223",
+      "topic": "大模型检测引擎模型更新后可能对已存在旧文件重新检测产生新告警，属模型能力提升的正常表现并非误报；确认正常业务文件后加白；SLB 等集群环境 AI 检测按实例粒度执行，同一文件可能在不同服务器分别告警需逐台确认并加白",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "云安全中心的大模型检测引擎在模型更新后，可能对系统中已存在的旧文件重新检测，导致此前未触发告警的文件生成新告警。这是模型检测能力提升的正常表现，并非误报。确认文件为正常业务文件后，可对该告警执行 加白名单 处理，后续相同文件不再触发告警。在 SLB 等集群环境中，AI 检测按实例粒度执行，同一文件可能在不同服务器上分别触发告警，需逐台确认并加白。",
+      "sha256": "9be26672dd937338dcc52fc0506cf222b0d0591dc70097ced8535e4bee123540",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-224",
+      "topic": "加白名单与忽略的区别：适用场景（永久性例外 vs 临时性偶发误报）、影响范围（相同主机资产＋相同文件路径＋相同 MD5，其他加白规则后续符合也不再通知；忽略仅针对当前告警对后续无影响）；加白后相同告警与符合规则告警均不再通知须谨慎选择",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "加白名单 和 忽略 的区别 \n 差异点 \n 加白名单 \n 忽略 \n 适用场景 \n 永久性例外问题 \n 适用于临时性、偶发性的误报或已知问题。 \n 影响范围 \n 当相同主机资产，相同文件路径出现了和本次告警相同 MD5 的文件， \n 若设置其他加白规则，后续符合加白规则的告警也将不再进行通知。 \n 仅针对当前告警进行处理，对后续告警无影响。 \n 加白名单 \n 警告 \n 加白名单后，相同告警和符合加白规则的告警，均不再通知，请谨慎选择。",
+      "sha256": "7df2e952e9557a5624608df7b366aeabbd7562bbd25157f2054a23679479f4aa",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-225",
+      "topic": "忽略仅是告警状态管理操作，本身并不解决触发告警的根本安全问题；务必充分确认误报或已知接受风险后才使用，避免掩盖真实攻击；建议定期每周或每月查看已忽略列表",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "“忽略”仅是一种告警状态管理操作，它本身并不解决触发告警的根本安全问题。 \n 务必在充分确认是误报或已知/接受风险后才使用，避免掩盖真实的攻击。 \n 建议定期（例如每周或每月）查看“已忽略”状态的告警列表。",
+      "sha256": "23df89ec53e727d855264effd690ab301b31d17a433361023dc06d54300e6648",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-226",
+      "topic": "忽略的处理结果：本次告警变为已处理、告警状态是已忽略；对后续告警无影响，同类型告警再出现时云安全中心将再次告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "对当前告警 ：本次告警变为 “已处理”，告警状态是 已忽略 。 \n 对后续告警 ：无影响，对同类型告警再出现时，云安全中心将再次告警。",
+      "sha256": "e707749382e35216e582db97b2bdbe6f682f2405e9d44b20ee58b9a6a4bc561d",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-227",
+      "topic": "处理后验证四步：状态筛选已处理确认目标告警在列表、处置状态列查看处理方式名称、执行全盘扫描（需开通 AI 全盘调查按量付费）、持续观察同类型不再出现；反复出现可能存在持久化后门未清除",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "确认告警已处理 ：在安全告警列表中，将 状态 筛选条件设置为 已处理 ，确认目标告警出现在已处理列表中。在 处置状态 列查看处理方式名称（如病毒查杀、已忽略、已手工处理等），确认告警已按预期方式处理。 \n 执行全盘扫描 ：处理告警后，建议对服务器执行全盘扫描确认无新告警。全盘扫描功能需要开通 AI 全盘调查（按量付费），请参见病毒查杀相关文档。 \n 确认无新告警 ：处理后持续观察告警列表，确认同一类型的告警不再出现。如果告警仍然反复出现，可能说明存在持久化后门未清除，请参见下方”告警处理后又复发”的排查方案。",
+      "sha256": "3d8cfe3e2f7d8039f07938a3ec584f06ed8542cfe879b291c8758e22b1bb95bf",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-228",
+      "topic": "处理时只有加白与忽略选项表示告警对应进程已不在运行或文件已被删除；确认威胁已清除可忽略或已手工处理；仍需结束进程可先选结束进程后刷新页面重看选项",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "告警处理时只有\"加白\"和\"忽略\"选项怎么办？ \n 部分告警在处理时可能只有\"加白\"和\"忽略\"选项，缺少\"结束进程\"和\"病毒查杀\"选项。这通常是因为告警对应的进程已不在运行或文件已被删除。处理建议： \n 如果确认威胁已清除（进程已结束、文件已删除），可以选择\"忽略\"或\"已手工处理\"来关闭告警。 \n 如果仍需要结束进程，可先选择\"结束进程\"操作后刷新页面重新查看处理选项。 \n 对于顽固病毒或反复出现的告警，建议参照上方\"安全加固与攻击预防\"进行彻底处理。",
+      "sha256": "824d2b92143ae8201a3a43ed2b58e1ae46d606a4ec41a2bddff7c0b998894900",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-229",
+      "topic": "去处理按钮灰色或点击无反应的五类原因：免费版或未购防护授权（须防病毒版及以上且服务器已绑定授权）、包年包月实例到期处理能力失效须续费、RAM 用户需 AliyunYundunSASFullAccess（ReadOnlyAccess 不行）、服务器 Agent 离线指令无法下发",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "为什么告警的\"去处理\"按钮是灰色的或点击无反应？ \n 常见原因如下： \n 当前为免费版或未购买防护授权 ：免费版仅支持查看部分告警，不支持处理操作（隔离、拦截、加白等）。请先 购买云安全中心 防病毒版及以上版本，并确保受影响服务器已绑定授权。 \n 实例已到期 ：包年包月实例到期后处理能力失效，请续费后重试。 \n RAM 用户权限不足 ：需要 AliyunYundunSASFullAccess 权限，只读权限（ReadOnlyAccess）无法执行处理操作。 \n 告警对应的服务器 Agent 离线 ：处理指令无法下发，请先参考 Agent 离线排查 恢复客户端在线状态。",
+      "sha256": "b40fe4bd7b79bf2660e2e23e2b9fe367e9ab2a34233841e9724a0801b59abe7f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-230",
+      "topic": "取消自动加白规则与取消告警加白的官方路径：安全告警设置页告警处置规则区域处理方式选自动加白后删除目标规则；取消单条告警加白须先把是否已处理筛选为已处理再点操作列取消加白，可勾选多条批量取消",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "在 安全告警设置 页的 告警处置规则 区域，处理方式选择 自动加白 。 \n 定位至目标规则，单击操作列的删除，即可取消自动加白规则。 \n 取消告警加白 \n 需登录 云安全中心控制台 ，在左侧导航栏，选择选择 检测响应 > 告警 。 \n 说明 \n 已购买 Agentic SOC 服务时，请在左侧导航栏，选择 Agentic SOC > 告警 。 \n 云工作负载保护平台(CWPP) 页签，将 是否已处理 的筛选条件至为 已处理 。 \n 定位至需要取消加白的告警数据，点击操作列 取消加白 按钮，即可取消当前告警的加白。也可同时勾选多个告警数据后，单击列表底部的 取消加白 按钮，实现批量取消加白。",
+      "sha256": "7a5c2a1072137842cc873c9b6571d8aeb0335130702bb91613a153e099bf69c3",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-232",
+      "topic": "仅防御不通知：后续相同告警不再单独通知，适用精准防御类告警，后续命中相同规则自动进已处理列表不再通知，含取消该规则路径",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "后续相同告警不再单独通知，请谨慎选择。 \n 适用场景 \n 由 防护配置 > 主机防护 > 主机规则管理 中 恶意行为防御 规则生成的告警（告警类型为精准防御）。 \n 处理说明 \n 当前告警： 本次告警变为 “已处理”。 \n 后续告警 ：当再次命中相同的防御规则时，生成的告警事件将自动进入已处理列表中，不再进行告警通知。",
+      "sha256": "aacc73d9b3c4d340a16dcb45b767ff1f9be7684fbeeb153428fd8f7163ac18df",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-233",
+      "topic": "不再拦截此规则仅支持自适应 WebShell 通信拦截规则生成的告警，系统将不拦截对应 URI 请求不再产生告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "目前仅支持处理由 防护配置 > 主机防护 > 主机规则管理 中 恶意行为防御 的 系统防御规则 中 自适应 WebShell 通信拦截 规则生成的告警。 \n 处理说明 \n 系统将不拦截对应 URI 的请求，不再产生告警。",
+      "sha256": "c38e2d13b154c3392793ffa745c322999337ca59643a43487bf44c2ec4d44a0f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-234",
+      "topic": "通过安全事件处置功能处理由告警聚合而成的事件后，会自动更新 CWPP 页签下相关告警状态，无需手动更新",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "如果通过 安全事件处置 功能处理了由云安全中心告警聚合而成的事件，云安全中心会自动更新 云工作负载保护平台(CWPP) 页签下相关告警的状态，无需手动进行告警状态更新。",
+      "sha256": "3bba577b53a2446a7937cafb3db8c1dfd0145370751e9651de56f57f89544267",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-235",
+      "topic": "sshd_config 未显式配置 Port 时默认把 SSH 识别为 22 端口，即使实际端口已改告警详情仍可能显示 22，须结合服务器实际配置判断",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "为什么告警详情中的 SSH 端口显示为 22？ \n 如果 sshd_config 中未显式配置 Port 字段，云安全中心默认将 SSH 识别为 22 端口。即使服务器实际使用的端口已修改，告警详情中仍可能显示 22 端口；请结合服务器的实际 SSH 配置判断。",
+      "sha256": "b46b9e28be5c2d1821182290a4266e286ba1272f671a529ffd4394cede7c27dd",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-236",
+      "topic": "弱口令告警详情可查弱口令用户与用户口令信息；仍未显示可能是历史告警或数据已过期，建议及时修改为含大小写字母数字特殊符号的复杂密码",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "弱口令告警在详情中无法排查到具体的弱口令用户和密码？ \n 在告警页面右侧操作列表中点击\"详情\"按钮，可查看检测到的弱口令用户和用户口令信息。如果详情中仍未显示具体信息，可能是该告警为历史告警或数据已过期，建议及时修改相关账户密码为包含大小写字母、数字和特殊符号的复杂密码。",
+      "sha256": "d3e31533f729700882083d465723bb75f7d6c0797d3b7248d1d8d2abbdc13eca",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-237",
+      "topic": "换公网 IP 后旧 IP 告警基于历史登录行为，确认告警时间在换 IP 之前可忽略，并在资产中心同步最新资产信息",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "更换公网 IP 后仍收到旧 IP 的异常登录告警如何处理？ \n 更换 IP 后的旧 IP 告警通常是云安全中心基于历史登录行为触发的。处理建议： \n 确认告警时间在换 IP 之前的，可以忽略该告警。 \n 在资产中心同步最新资产信息，确保云安全中心记录的是当前有效的 IP 地址。",
+      "sha256": "2d8b7fa31dba35e6d88909fc13150d8d7db63667f67eeb422ba3289c4bf3a68f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-238",
+      "topic": "告警免打扰方式全集：加白名单、忽略、不再拦截此规则、仅防御不通知、已手工处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "云安全中心主要通过 加白名单 、 忽略 方式实现告警免打扰 ， 针对特定告警还支持 不再拦截此规则 、 仅防御不通知 、 已手工处理 。",
+      "sha256": "e62cc57c9bd4ab6d53e3ff722f36d5721d3b95cda84e73303a4111dcd4c5efe5",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-239",
+      "topic": "选我已手工处理后告警状态更新为我已手工处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "如果已手动处理该告警，请选择 我已手工处理 ，当前告警状态将更新为 我已手工处理 。",
+      "sha256": "08199b6eb52f59927487b0b33f96a200deec2416ce3aed52fb1c16cc59b8a258",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-240",
+      "topic": "AI 告警分析提供告警解释、攻击溯源和处置建议；版本要求为包年包月任意版本（防病毒/高级/企业/旗舰）或开通主机及容器安全后付费；仅支持部分告警类型",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/ai-alert-analysis-and-processing",
+      "excerpt": "云安全中心的 AI 告警分析功能利用大模型技术，对安全告警进行深度分析。该功能提供告警解释、攻击溯源和处置建议，以在海量告警中识别真实威胁，并确定响应和处置的优先级。 AI 告警分析 适用范围 版本要求： 需购买云安全中心包年包月任意版本（防病毒版、高级版、企业版或旗舰版）或开通 主机及容器安全 后付费服务，购买步骤请参见 购买付费版云安全中心 。 支持范围 ：AI 告警分析功能 仅支持部分告警类型 。具体支持的类型，请参见 附录：AI 告警分析支持详情表 。",
+      "sha256": "7664d48b9cd862b0007697116a556d73e6077ac9e2475f490a4feaefdf1f0a82",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-241",
+      "topic": "告警解释面板中间显示攻击溯源链图（节点与连线展示攻击路径）；告警溯源报告为溯源概因分析（攻击入口/利用手法/影响范围）与时间轴告警链回溯分析",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/ai-alert-analysis-and-processing",
+      "excerpt": "告警解释 安全 AI 助手 面板左侧显示告警详情（包括漏洞类型、漏洞编号、源 IP、进程信息等），中间显示攻击溯源链图（以节点和连线展示攻击路径），右侧 AI 告警分析 区域展示告警解释内容，包括攻击手法描述、涉及的漏洞信息（如 CVE 编号）、攻击来源和时间等详细分析说明。 告警分析结论及处置建议 该区域展示 AI 对告警的分析结论（如确认为真实攻击并说明攻击方式），以及编号处置建议清单，包括立即隔离受影响服务器、审查日志、修复漏洞、检查安全工具和深入调查分析等具体措施。 查看告警溯源报告 告警溯源报告 包含 溯源概因分析 （总结攻击入口、利用手法和影响范围）和 时间轴告警链回溯分析 （按时间顺序展示各阶段安全告警事件，如发现恶意脚本、异常指令执行、Web 漏洞利用、可疑命令执行、后门进程等），以及总结内容和处置建议。",
+      "sha256": "dd002850723eee1b2e8e24022d58a4ac72b9126fce4e3086c8bb631042fe49f9",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-242",
+      "topic": "AI 分析汇总告警主机最近 60 天可疑行为（异常行为数量统计、网络外联 IP 与域名威胁情报、按时间排列的可疑活动表格）；结合告警详情与 AI 分析报告判断真实攻击或误报",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/ai-alert-analysis-and-processing",
+      "excerpt": "查看告警主机最近 60 天的可疑行为 该区域展示告警主机最近 60 天的可疑行为汇总，包括异常行为数量统计、网络外联 IP/域名的威胁情报信息，以及按时间排列的可疑活动表格（包含外联目标、类型、威胁标签、访问时间等列），底部提供关联关系查询、其他安全告警查看等快捷入口。 处理安全告警 ： 结合 告警详情 和 AI 提供的 分析报告 （包含告警解释、溯源、处置建议），判断该告警为真实攻击或误报。",
+      "sha256": "b090fb58bd1fcc456cc9842c9f7cd66872e35b1ea3dd5433a3567dec303faa64",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-243",
+      "topic": "AI 研判三态为真实攻击、疑似误报、信息不足（未知）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/ai-alert-analysis-and-processing",
+      "excerpt": "在告警列表的 AI 分析 列，可以查看每条告警的研判结果： 真实攻击 ：高置信度确认为真实威胁，建议优先处理。 疑似误报 ：大概率为误报，可降低处理优先级。 信息不足 （未知）：因信息不足等原因，AI 暂时无法判断。",
+      "sha256": "27ef1375412672624bc80ac5aa7f6b4700643d39564d650a7ea1285ac6cf4c10",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-244",
+      "topic": "AI 配额：仅对开启后新产生的告警分析处置，历史告警不会被处理；每台主机每日最多 20 条 AI 研判（按产生时间排序）；AI 自动处置仅适用于研判为真实攻击且含明确可被处置实体的告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/ai-alert-analysis-and-processing",
+      "excerpt": "配额与限制 生效范围： 仅对 开启后新产生的告警 进行分析和处置，历史告警不会被处理。 每日研判数量限制 ： 每台主机每日最多对 20 条告警进行 AI 研判。 同时触发研判多条告警时，系统按告警产生时间排序。 AI 自动处置范围限制： AI 自动处置功能仅适用于同时满足以下两个条件的告警： 经 AI 研判为 真实攻击 告警； 告警中包含明确 可被处置的实体 （如文件、进程、IP 等）。",
+      "sha256": "8b78e431be2b89a02bde1a0845a80223756cf2f72328c1fbbdd6be326f28b70e",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-245",
+      "topic": "安全报告版本限制为高级/企业/旗舰或任一按量功能；每区域默认 10 个、两区域独立共 20 个；单个报告最多 10 个邮件接收人；新购付费用户数据 T+1",
+      "url": "https://help.aliyun.com/zh/security-center/create-a-security-report",
+      "excerpt": "版本限制 包年包月服务 ： 高级版 、 企业版 或 旗舰版 （若当前版本不支持，请进行 升级 ）。 按量付费服务 ：已开通任一按量付费功能（若未开通，请前往 购买 ） 。 \n 使用限制 \n 每个区域（中国、全球（不含中国））默认支持手动创建 10 个安全报告。两个区域的限额独立计算，即最多可手动创建 20 个安全报告。 \n 单个安全报告最多支持配置 10 个邮件接收人。 \n 新购云安全中心付费（包年包月和按量付费模式）用户，最新安全报告数据需要在 T+1 日才能查看。",
+      "sha256": "1e6d2062131fbb8ada076ab6c055684df0c923a3e7be60834333ee83d6186c82",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-246",
+      "topic": "接收邮箱最多 10 个；接收邮箱与归属人员是否注册阿里云账号无关；邮箱须通过验证才能接收报告",
+      "url": "https://help.aliyun.com/zh/security-center/create-a-security-report",
+      "excerpt": "设置接收安全报告的邮箱地址，最多支持 10 个。 \n 说明 \n 接收邮箱与归属人员是否注册阿里云账号无关。 \n 邮箱需通过验证后才能接收报告。云安全中心会发送验证邮件到对应邮箱，请根据邮件提示完成验证。",
+      "sha256": "ebe34175c59f3ad2fd2d609020a4acac5e7b44e5f14330af32454a55cd8acc70",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-247",
+      "topic": "安全报告仅支持查看当前周期详情，新周期开始后旧周期无法查看，须在新周期开始前导出 HTML/PDF 存档",
+      "url": "https://help.aliyun.com/zh/security-center/create-a-security-report",
+      "excerpt": "安全报告仅支持查看当前周期的报告详情。新的报告周期开始后，前一周期及更早周期的安全报告详情将无法查看。如需保留历史安全报告数据，请在新周期开始前单击 导出 ，将报告导出为 HTML 或 PDF 格式存档。",
+      "sha256": "cacfeb8c251c566355a8ec7471fc858e5153947e8bb0d740b0bbbaa1c5f87926",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-248",
+      "topic": "未勾选关注等级则短信/邮件/站内信收不到，钉钉可按配置收到，仍可在安全告警页面查看检测到的告警事件",
+      "url": "https://help.aliyun.com/zh/security-center/faq-about-the-system-configuration-module-of-security-center",
+      "excerpt": "如果设置告警通知时，我没有勾选任何关注等级能收到告警通知吗？ 将无法通过 短信、 邮件或站内信的方式收到安全告警通知。如果配置了钉钉机器人，可以按照配置收到对应的通知。 如果在安全告警的 我关注的等级 列没有勾选任一等级，云安全中心不会通过 短信、 邮件或站内信发送任何告警通知。在此情况下，可以在 安全告警 页面查看资产中检测到的安全告警事件。",
+      "sha256": "e92514c5da207bb738d09939cd307820dbb239b0e8d02952c763222f06dad5b8",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-249",
+      "topic": "周期报告支持最近 1 天/1 周/1 月/1 年/自定义天数；周期报告每天仅发送一次，当天修改发送时间次日生效；自定义报告须手动立即发送；报告在设定时间后 2 小时内发送",
+      "url": "https://help.aliyun.com/zh/security-center/create-a-security-report",
+      "excerpt": "周期报告： 按照设定的周期自动发送。支持选择 最近 1 天 、 最近 1 周 、 最近 1 月 、 最近 1 年 、 自定义最近天数 。 \n 自定义报告： 仅支持 自定义时间段 。无需设置发送时间，需手动发布报告。 \n 说明 \n 周期报告每天仅发送一次。即使当天修改 发送时间 ，也将在次日生效。 \n 自定义报告可在 安全报告 页面，单击安全报告卡片上的 立即发送 手动发送。",
+      "sha256": "b4794cb3446f8c8d66ef845b93bf15710e2aec452175291042a53214ceca1de5",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-250",
+      "topic": "安全报告范围：单账号、多账号（最多 30 账号，仅多账号安全管理管理员可选）、多分组（最多 30 分组，按资源组或资产分组，T+1 更新）",
+      "url": "https://help.aliyun.com/zh/security-center/create-a-security-report",
+      "excerpt": "根据数据分布情况，选择 单账号 、 多账号 或 多分组 。 \n 单账号 ：默认统计当前账号下所有数据。 \n 多账号 ：需要选择 报告对象 （统计数据的账号）。默认仅统计指定账号的数据，也可设置自动接入新账号。 \n 重要 \n 仅已配置的 多账号安全管理 管理员，才支持选择多账号。请参见 多账号安全管理 。 \n 多分组 ：需选择 报告分组 ，报表仅统计指定分组的数据。 \n 重要 \n 指定分组数据在配置生效后 T+1 日更新。 \n 报告对象 \n 仅当 报告范围 选择 多账号 时出现。 \n 选择限制： 支持多选，最多 30 个账号。 \n 账号来源： 数据同步自 多账号安全管理 配置的账户。 \n 自动接入新账号（推荐）： 勾选 新增账号默认接入 后，系统会自动将\"多账号安全管理\"中新增的账号纳入报告分析范围，无需手动配置。 \n 报告分组 \n 仅当 报告范围 选择 多分组 时出现。 \n 选择限制： 支持多选，最多 30 个分组。 \n 分组来源： \n 按资源组： 自动同步\"资源管理\"中配置的资源组。如何查看资源组信息，请参见 查看资源组 。 \n 按资产分组： 自动同步\"主机资产\"模块中配置的服务器组。如何查看服务器组信息，请参见 管理服务器 。",
+      "sha256": "c5815bbdba73d6fb297e4859ae07590c75e57ac9200a5e528deb2ae5fd87436d",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-251",
+      "topic": "网络防御告警前提为启用主机规则-恶意行为防御的网络防御类规则与防暴力破解策略",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "网络防御告警 （原攻击分析） 背景信息 若启用了 主机规则-恶意行为防御 的 网络防御 类的规则和 主机规则-防暴力破解 策略，云安全中心会根据这些防护规则自动拦截检测出的攻击，并在 网络防御告警 页面为您展示攻击相关的数据 。",
+      "sha256": "8ac45250379958625a8dd29e5bf54b58995f46f8e02dcb52b4e938d7c7217e57",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-252",
+      "topic": "网络防御为基础防护，核心业务建议结合 WAF、云防火墙与高风险源 IP 策略封禁",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "注意事项 本功能提供的是 基础防护 。对于承载核心业务的资产，涉及风险较高的攻击事件，可参考如下建议构建更精细化的纵深防护体系。 使用  Web 应用防火墙（WAF） 防护更复杂的应用层攻击。 配置  云防火墙（Cloud Firewall） 实现精细化的网络访问控制和边界防护。 针对高风险攻击来源 IP，可在云防火墙或安全组中进行策略封禁，实现更彻底的隔离。",
+      "sha256": "1d504e3033d8324d18115570291f8e7b2cab08a44a4e32c20d9894839654124f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-253",
+      "topic": "已拦截病毒为被隔离威胁文件，隔离后已无业务风险，可展开文件隔离箱查看",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "已拦截病毒 因处理告警而被隔离的威胁文件数量。病毒样本文件被隔离后，已无业务风险。 单击数值，可展开 文件隔离箱 面板，查看被隔离的文件详情。更多信息，请参见 查看和恢复隔离文件 。",
+      "sha256": "4437b033278fd06b2e62de3762f5cc2e88a228a8fb2b479855e3d326826f720e",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-254",
+      "topic": "Webshell 属外部入侵非系统自动操作，应结合告警详情与服务器本地日志排查入侵入口",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "Webshell 告警是否属于系统自动操作？ \n Webshell 攻击通常属于外部入侵行为。攻击者可能利用漏洞上传 Webshell，或利用代码执行漏洞写入后门，并非系统自动操作。应按入侵事件处理：结合 告警详情 和服务器本地日志排查入侵入口，清除恶意文件和异常进程，并完成漏洞修复、访问控制和账号安全加固。",
+      "sha256": "4f31c0994f5bd6d82fa2e7fa8d9b5a3d322a8ab0d9138b78e6ed7e5d480c1f3f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-255",
+      "topic": "对外攻击与肉鸡处置：服务器已关闭可先忽略；需继续使用建议重装系统彻底清除病毒，初始化云盘需在关机状态下操作；重装后做好安全加固（强密码、安全组仅允许指定 IP 远程登录、只放行必要业务端口）；重装后不再检测到对外攻击一般不会触发平台封禁",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "收到服务器疑似恶意行为通知（大规模 SSH 端口扫描/对外发起攻击）如何处理？ \n 服务器已关闭 ：如果服务器已不再使用，可先忽略该通知。 \n 需继续使用 ：建议重新安装系统彻底清除病毒。在 ECS 控制台找到对应实例，在右上角\"全部操作\"中找到\"初始化云盘\"（需在关机状态下操作）。重装后做好安全加固：配置强密码、限制安全组仅允许指定 IP 进行远程登录、只放行必要业务端口。 \n 关于封禁 ：重装系统后若不再检测到对外攻击行为，一般不会触发平台封禁处罚。病毒查杀无异常后通常不会有封禁，如存在访问问题需排查其他原因（如安全组配置、服务器内部防火墙等）。",
+      "sha256": "c88f6a3c79eb7d7620597f80b2cae287a970d2774c79a9305d28a125dc84c249",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-256",
+      "topic": "结束进程执行失败时可手动终止进程（kill 进程号）后选择我已手工处理；进程号可在告警详情页-更多信息中查看",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "云安全中心将尝试结束该进程的运行，若执行失败，可尝试手动终止进程 kill 进程号 ，然后选择“ 已手工处理 ”处理方式。 \n 说明 \n 进程号可在告警详情页-更多信息中查看。",
+      "sha256": "a211f8fc00e3bfc935a26b97aa926c882ea23be83e28dbed3b44287de45bc68a",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-257",
+      "topic": "批量处理告警仅支持批量加白、忽略、取消加白、取消忽略；路径为检测响应>安全告警列表批量勾选后单击左下角对应按钮",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "如何批量处理多条告警？ \n 目前云安全中心仅支持批量加白、忽略、取消加白、取消忽略等方式来处理安全告警。 \n 登录 云安全中心控制台 ，在左侧导航栏，选择 检测响应 > 安全告警 进入安全告警列表，批量勾选选择需要处理的告警。 \n 单击左下角 忽略本次 、 加白名单 、 取消加白 、 取消忽略 按钮即可。",
+      "sha256": "ba37eb305f1861f5b9f8f33c6d67f9800dd33499c0889f63a113a906d441795b",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-258",
+      "topic": "钉钉机器人暂时停用保留配置可重开，永久删除需重新配置",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "在 钉钉机器人 页签，定位至目标机器人，参考下表进行操作： 目标 操作方法 注意事项 暂时停用 （临时关闭所有通知） 关闭 启用状态 列的开关。 配置会被保留，可随时重新开启。 永久删除 （不再使用此机器人） 单击 操作 列的删除。 操作不可逆！  需要重新配置才能再次使用。",
+      "sha256": "b9ae87f0e864128df6051a893b8d6c0109f8d6bc527e4d7baa11e194ee5c108b",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-259",
+      "topic": "删除钉钉机器人不影响已设置的短信/邮件/站内信通知",
+      "url": "https://help.aliyun.com/zh/security-center/use-the-notification-feature",
+      "excerpt": "删除通知后，您将无法收到相关告警的钉钉机器人通知，但不影响您已设置的 短信、 邮件或站内信通知。",
+      "sha256": "07f5f6c02c71a8d70e870fe50519f18c1d82099a2277de4c9401bea9ce2217a8",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-260",
+      "topic": "急需处理的告警为风险等级紧急的告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "急需处理的告警 风险等级为 紧急 的待处理告警数量。 说明 建议优先处理此类告警。 单击数值，可快速筛选并定位所有 紧急 级别的告警。",
+      "sha256": "d7325a5e63dd6bdb49233ffa11244fd012386cf554f6f77fa095b234ba012e7f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-261",
+      "topic": "无影云电脑须用开通无影服务的账号登录并按资产名称筛选",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/management-alarm-information",
+      "excerpt": "说明 如果您的无影云电脑开通了防病毒能力，被隔离的文件同样在云安全中心控制台的 文件隔离箱 中管理。请使用开通无影服务的阿里云账号登录云安全中心控制台，在 文件隔离箱 中按资产名称筛选无影云电脑资产，即可查看和恢复被隔离的文件。",
+      "sha256": "24978a78446857e6776f4a15b2166302fd8dca44d4af0228cc2a4bfffe6c2e1f",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-262",
+      "topic": "处理前准备：处理安全告警前建议先为服务器创建快照备份，以防处理过程中影响业务或数据丢失；快照创建操作需在 ECS 控制台进行",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "创建快照备份 ：在处理安全告警前，建议先为服务器创建快照备份，以防处理过程中影响业务或数据丢失。快照创建操作需在 ECS 控制台进行，请参见 创建自动快照策略 。",
+      "sha256": "ff64e3c73bc50335f81da0714c74801f5866a8c37f8c14e146aac08cd8cde713",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-263",
+      "topic": "另一处官方 FAQ：安全告警处理按钮灰色须检查版本，免费版不支持处理；可开通 7 天企业版免费试用或开通防病毒/企业版；各版本支持检测的告警类型不同",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "为何安全告警处理按钮是灰色的？ \n 请检查当前云安全中心版本，免费版不支持处理安全告警。可 开通 7 天企业版免费试用 或者开通防病毒、企业版，详情参见 购买付费版云安全中心 。 \n 各版本支持检测的安全告警类型不同，可参见 安全告警类型 。",
+      "sha256": "3ad77a8c0baf787c0b457518d689af0b52879c652fc8cdbacd9451c9870b89a1",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-264",
+      "topic": "官方上机授权路径：在工单中填写授权信息授权阿里云工程师远程上机；高风险操作需先创建快照备份才能授权，无快照不允许操作；工程师无法代替用户创建快照；不知道服务器密码可在 ECS 控制台重置实例密码",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "如何授权阿里云工程师上机排查和处理病毒？ \n 在工单中填写授权信息，提供服务器密码，授权阿里云工程师远程上机协助排查处理。 \n 前置条件 ：高风险操作需先创建快照备份才能授权工程师上机，无快照不允许操作。工程师无法代替用户操作快照创建，请先自行完成快照备份。 \n 若不知道服务器密码，可在 ECS 控制台重置实例密码。",
+      "sha256": "bf09bdde69a2bbdf63a4eb71864815fb023033ef3c3b2e9e2f1dba88016494e1",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-265",
+      "topic": "不同类型告警支持的处理方式不同，请以控制台页面显示为准；可根据实际需要填写备注信息，备注可填写处置告警的原因和操作人，方便管理已处理告警",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "不同类型告警支持的处理方式不同，请以控制台页面显示为准。 \n 可以根据实际需要填写备注信息，备注可填写处置告警的原因和操作人，方便管理已处理告警。",
+      "sha256": "a3e2824b5ee3d04685637eee7b1e6121a72bf066146acc973a7b7f909cc42773",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-266",
+      "topic": "告警处理方式三分类：威胁清除（移除阻断已知威胁、修复感染）、告警免打扰（加白/忽略标记本次告警无效或无需处理并控制后续是否继续告警）、问题排查（客户端自身异常辅助诊断）",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/view-and-handle-alert-events",
+      "excerpt": "处理方式可分为以下几类： \n 威胁清除 ：直接移除和阻断已知安全威胁，修复感染，防止新的攻击、封堵威胁来源，保护资产安全 \n 告警免打扰： 用于处理误报、已知或可接受风险，通过加白、忽略等方式标记”本次告警为无效或无需处理”，并可控制后续是否继续告警。 \n 问题排查 ：排查云安全中心客户端自身异常，辅助诊断。",
+      "sha256": "32659186c5751f1076b3928b5e3669b4a73078800179954e97c9dde923cc730a",
+      "doc_url_note": "有效",
+      "domains": [
+        "alert-handling"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-267",
+      "topic": "防勒索诱饵文件夹归属与路径",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-host-protection",
+      "excerpt": "这些文件夹（包括 .aeqis、.zaegis 文件夹，以及各磁盘根目录或关键目录下的 !aegis 文件夹，例如 /root/.aegis/!~readme.txt 所在目录）是云安全中心 防勒索（诱饵捕获） 功能部署的安全诱饵文件，用于主动诱导勒索病毒访问以检测并拦截。",
+      "sha256": "a95a2da990444dba163cbcdba6d10bba004a94053e1f9425cc53e2b61f5430c3",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-268",
+      "topic": "关闭诱饵捕获后诱饵文件夹处理",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-host-protection",
+      "excerpt": "关闭 防勒索（诱饵捕获） 功能后，已创建的文件夹不会自动删除，可手动删除，但建议保留。",
+      "sha256": "18dbc5006c9a0b71f8e798eaab69f2dd11ab124ce227e8be9f72c5b37fa3d612",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-269",
+      "topic": "诱饵捕获与存储容量独立及版本要求",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/faq-about-host-protection",
+      "excerpt": "防勒索（诱饵捕获） 功能与防勒索存储容量是两项独立能力。仅购买防勒索存储容量不代表拥有诱饵捕获功能的使用权限，该功能要求云安全中心实例版本必须为 防病毒版 、 高级版 、 企业版 或 旗舰版 。",
+      "sha256": "eb54343432c390f30ae3f122f898ac22f81635c0f04ded3d86b15833f9aa5a58",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-270",
+      "topic": "诱饵捕获原理与部署目录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/overview-2",
+      "excerpt": "诱饵捕获是云安全中心高版本提供的一项 主动防御 功能。它通过在您的服务器中部署“蜜罐”文件，提前识别并阻断新型勒索病毒，从而保护真实数据安全。 工作原理 部署诱饵 ：在服务器的多个关键目录下（如  /home 、 /root 、C/D 盘根目录等）创建隐藏的“诱饵文件”。",
+      "sha256": "bc58acc185bd314a301d0444a1c47552225f646e11329af503e8d19bc289d395",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-271",
+      "topic": "事前拦截与事中诱捕及终止可疑进程",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/overview-2",
+      "excerpt": "事前拦截：恶意主机行为防御 基于云上威胁情报，在病毒感染服务器前，实时识别并拦截已知的勒索病毒家族， 事中诱捕：防勒索（诱饵捕获） 通过在服务器中部署陷阱文件（诱饵），实时捕捉并拦截未知的勒索病毒。一旦检测到针对诱饵的加密行为，系统会立即终止可疑进程，从而保护服务器上的真实数据。",
+      "sha256": "b22d32fa6f70716139353d1bc737c80d9f2d1e08235755a9931f14e66c9f8a4e",
+      "doc_url_note": "有效",
+      "domains": [
+        "ransomware-backup",
+        "active-defense"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-272",
+      "topic": "aegis_checker诊断工具检测分析日志",
+      "url": "https://help.aliyun.com/zh/security-center/install-the-security-center-agent",
+      "excerpt": "可先使用 aegis_checker.bin 诊断工具检测并分析日志，具体操作请参见 客户端问题排查 。",
+      "sha256": "5dd30428e6baa4ce706cbd4e6b8d874102c0ddadefe5f073695c9af51ca92f5b",
+      "doc_url_note": "有效",
+      "domains": [
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-273",
+      "topic": "客户端问题排查流程与诊断日志提交",
+      "url": "https://help.aliyun.com/zh/security-center/install-the-security-center-agent",
+      "excerpt": "在配置排查要求后，单击 开始诊断 。 问题类型 ： 全面检查（未知问题类型时使用） 。 模式 ： 增强模式 。 说明 增强模式将采集与客户端相关的网络、进程、日志等数据上报云安全中心进行分析，排查需要 5 分钟左右。 诊断结束，可在 主机资产 页面右上角的 客户端任务管理 ，查看排查任务结果。 在任务详情页，参照 结果 列中给出的解决方案处理。 重要 如果在 结果 列没有给出解决方案，请单击 下载诊断日志 ，将导出的诊断日志和 AliUid 提交给云安全中心技术人员进一步做验证分析。",
+      "sha256": "b59dcc67f93e8152dca5aca2ae7cc8a721108505340df461bca46baa3a186dcc",
+      "doc_url_note": "有效",
+      "domains": [
+        "agent-client"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-274",
+      "topic": "病毒扫描支持立即扫描与周期性扫描两种方式",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "病毒扫描支持 立即扫描 和 周期性扫描 两种方式",
+      "sha256": "46587efd6d61305466c3e7978d0db15da193a91f6994a00d7ea15fae24f6b49f",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-275",
+      "topic": "快速扫描自动检测活动进程启动项敏感目录约10分钟",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "快速扫描 ：自动检测活动进程、启动项、敏感目录等，通常耗时较短（约 10 分钟左右，具体视服务器性能和文件数量而定）。",
+      "sha256": "0b4b9b9fbf4951a2718e196395207c61da3674fce7af6d3bacc2bdf58892d108",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-276",
+      "topic": "扫描配额三限单次3万文件单文件10MB超时2小时",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "文件数量上限 ：单次任务最多支持扫描 30,000 个文件。超出限制可能导致任务超时或部分文件未被处理。 \n 文件大小上限 ：单个文件大小不得超过 10MB。 \n 执行时间上限 ：单次任务默认超时时间为 2 小时，超出限制的部分将被跳过。",
+      "sha256": "979925da43a8cc352739db4d37a3965324f6fd311952091cc40e9b64fd19315f",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-277",
+      "topic": "扫描超时优化拆分小范围自定义目录优先高危目录",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "优化建议 ：如果扫描任务经常超时或长时间无进展，建议将大范围扫描拆分为多个小范围的 自定义目录扫描 任务，优先扫描 /tmp 、 /var/tmp 、 /root 等高危目录，避免单次任务范围过大导致超时。",
+      "sha256": "197c0504be8bc55c559af12e679bf514eb897d56b80ffa8080bba5cdf8016907",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-278",
+      "topic": "任务状态长时间无变化属正常无需重复立即扫描",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "若任务状态长时间无变化，属于正常现象（扫描耗时取决于服务器数量和文件规模），请耐心等待扫描完成，无需重复单击 立即扫描 启动新任务。",
+      "sha256": "e902939c7e0233732ed0ac708dd73255abc5e9e988e86a9dc8aff359a26ed91a",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-279",
+      "topic": "深度查杀将病毒文件隔离至文件隔离箱支持恢复下载",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "隔离恶意文件 ：云安全中心会将病毒文件隔离至文件隔离箱中，支持 恢复和下载隔离文件 。",
+      "sha256": "bd20fe98375aaf787ae6659865352d26a60f5fa5f38dc848a4c0bb4339588752",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-280",
+      "topic": "加白后失去对该文件安全监控取消加白参见专门文档",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "加白后将失去对该特定文件的安全监控，请谨慎操作。如需取消加白，请参见 如何取消加白（白名单） 。",
+      "sha256": "b41d7383b216af982a1c51707c8ab006fe21d81b8e58e09e4d64b164c016d711",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-281",
+      "topic": "忽略仅是告警状态管理操作不解决实际问题",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "“忽略”仅是一种告警状态管理操作，并不会解决引发告警的实际安全问题。",
+      "sha256": "89ef47e2b6dfe608da0d143a0b79cb4a7e9eec50f981289c53b872fd633ac060",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-282",
+      "topic": "已手工处理仅是告警状态管理操作用于闭环",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "“ 已手工处理 ”仅是一种告警状态管理操作，用于闭环安全事件。",
+      "sha256": "7a332d931abf6179172262e8646ac7f62c471959dfe895fe0bd55b3ada865c43",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-283",
+      "topic": "隔离文件30天内可恢复下载过期自动清除入口病毒查杀页面右上角文件隔离箱",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "深度查杀 隔离的恶意文件，可以在 30 天内进行恢复或下载分析，过期系统将自动清除。 \n 在 病毒查杀 页面右上角，单击 文件隔离箱 。",
+      "sha256": "4a3d608b2afaf7a78c31b2a7352bdf181b8c3a5fa2cc667e33ad66540675406d",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-284",
+      "topic": "低规格1核1G低峰期快速扫描并关闭内存检测",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "对于 1 核 1G 等低规格服务器，建议在业务低峰期执行 快速扫描 ，并关闭 内存检测 。",
+      "sha256": "085389715928deb7b377106cade497462254a50228b34a837774b1e3b17b6e5a",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-285",
+      "topic": "深度查杀清除恶意进程Webshell及持久化项Crontab SSH公钥动态库劫持",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "深度查杀 ：使用云安全中心 深度查杀 功能，清除恶意进程、Webshell 及持久化项（包括 Crontab 定时任务、SSH 公钥 ~/.ssh/authorized_keys 、动态库劫持等）。",
+      "sha256": "f9afc9a432c8423f7e9194019ce29472b09852e5dafa7485bde6b46e249d4b1a",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-286",
+      "topic": "删除异常SSH密钥与病毒查杀是两个独立处置步骤须分别执行",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "删除异常密钥与病毒查杀扫描是两个独立的处置步骤，需要分别执行，请勿仅依赖病毒查杀扫描来清除异常 SSH 密钥。",
+      "sha256": "2305d2c0c7d087b786ab4eb6ffac607bb30e47e3d143aff08ce51e741ff91fd7",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-287",
+      "topic": "无实时防护不支持文件创建修改访问执行时自动检测拦截",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "无实时防护 ：不支持在文件创建、修改、访问或执行时自动检测并拦截威胁。",
+      "sha256": "cd7097c051f5dad9944eb54eab68ca49b6778366fa15cc5ab061f9095278984e",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-288",
+      "topic": "无病毒溯源不支持追溯病毒具体来源",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "无病毒溯源 ：不支持追溯病毒具体来源（如引入病毒的第三方软件）。",
+      "sha256": "7f839de5120afb4affc9ae49a3358ddd121521c6c06f1ce33c2f76bac285d133",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-289",
+      "topic": "全盘扫描默认仅高风险区域需开通AI全盘调查",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "全盘扫描限制： 默认仅聚焦于高风险区域进行扫描，不支持对服务器所有文件进行完整安全检查。如需全盘扫描能力，请开通 AI 全盘调查 。",
+      "sha256": "8446c2c74e9da6cdff8c0ff0a426bf231421c58d004e652dd2159787e4aabb14",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-290",
+      "topic": "病毒查杀模块不支持取消加白须前往检测响应安全告警已处理列表取消",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "病毒查杀模块暂不支持取消加白，可前往 检测响应 > 安全告警 ，在已处理的告警列表中执行取消加白操作，具体操作可参见 取消告警加白 。",
+      "sha256": "d512caf4e01c430ea88519a44ef51c9e5e20b40c644b2789fad3de51f781bfe0",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-291",
+      "topic": "加白可在安全告警已处理列表取消忽略无需撤销系统继续监控",
+      "url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "excerpt": "可在 检测响应 > 安全告警 的已处理列表中取消加白。 \n 无需撤销，忽略后系统会继续监控相同威胁。",
+      "sha256": "bc02c4d56b6d41195d4ceb499c23fece674de1e98a600981980394c65ad3a221",
+      "doc_url_note": "有效",
+      "domains": [
+        "malware"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-292",
+      "topic": "DescribeVulListPage 查询支持检测的漏洞列表 API 与漏洞库列表获取",
+      "url": "https://help.aliyun.com/zh/security-center/developer-reference/api-sas-2018-12-03-describevullistpage",
+      "excerpt": "查询支持检测的漏洞列表。调用DescribeVulListPage接口可分页查询云安全中心支持检测的漏洞列表，支持按CVE编号、漏洞名称和漏洞类型过滤，返回漏洞名称、CVE编号与发布时间等信息。",
+      "sha256": "1a8cc22f5a66302275f92c0cb3dcd59541a7131f5b06ce795a61b1d3de462fcf",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability",
+        "auth-api"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-293",
+      "topic": "CVE-2026-111943 Go 中间证书信任漏洞修复版本（Go 1.27.3 / 1.26.10 及以上）",
+      "url": "https://avd.aliyun.com/detail?id=AVD-2026-111943",
+      "excerpt": "Go中间证书信任漏洞(CVE-2026-111943)。将组件 go 升级至 1.27.3 及以上版本；将组件 go 升级至 1.26.10 及以上版本。",
+      "sha256": "65cf3607d6045e426d88449a801a00a06f72075f5bc89affbbc5bf32867a1739",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-294",
+      "topic": "CVE-2026-33186 gRPC-Go 鉴权绕过漏洞修复版本（v1.79.3 及以上）",
+      "url": "https://avd.aliyun.com/detail?id=AVD-2026-33186",
+      "excerpt": "gRPC-Go < 1.79.3 鉴权绕过漏洞(CVE-2026-33186)：由于 HTTP/2 :path 伪头部验证过宽导致授权绕过；将组件 grpc-go 升级至 1.79.3 及以上版本，将组件 github.com/grpc/grpc-go 升级至 v1.79.3 及以上版本，将组件 google.golang.org/grpc 升级至 v1.79.3 及以上版本。",
+      "sha256": "038850113ded8003acca8f0b51c844752383aad2e59b9345f7b41a2f13e31967",
+      "doc_url_note": "有效",
+      "domains": [
+        "vulnerability"
+      ],
+      "excerpt_verified": true
+    },
+    {
+      "id": "doc-295",
+      "topic": "WAF 3.0 什么是 Web 应用防火墙（产品概述）",
+      "url": "https://help.aliyun.com/zh/waf/web-application-firewall-3-0/product-overview/what-is-waf",
+      "excerpt": "Web 应用防火墙（Web Application Firewall，简称 WAF）通过对网站或 App 的业务流量进行恶意特征识别和防护，帮助抵御常见的 Web 攻击，将正常、安全的流量转发至服务器，有效保护业务稳定和数据安全。",
+      "sha256": "04c09ad83cca817a0e3e4c17001ecba5fb1f544a152c5690f54813b0a02fc09b",
+      "doc_url_note": "有效",
+      "domains": [
+        "consult"
+      ],
+      "excerpt_verified": true
+    }
+  ]
+}

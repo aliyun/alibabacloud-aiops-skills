@@ -1,0 +1,146 @@
+{
+  "fingerprints": [
+    {
+      "id": "err-133",
+      "match": [
+        "错误码\\s*133",
+        "\\b133\\b",
+        "zhudongfangyu"
+      ],
+      "root_cause": "第三方主动防御（360 安全卫士/杀毒）拦截修复",
+      "check": "查进程 zhudongfangyu.exe 是否运行",
+      "fix": "优先卸载 360 安全卫士/杀毒；或把云安全中心进程加入其白名单后重试",
+      "key_knowledge": "关闭杀软界面 ≠ 停止主动防御进程——仅关闭界面后进程可能仍在后台运行，修复仍被拦截，故优先卸载而非加白",
+      "verify": "控制台重新执行修复；仍失败要新报错截图转其它分支"
+    },
+    {
+      "id": "kernel-adapter",
+      "match": [
+        "防护插件暂未适配",
+        "未适配目标内核",
+        "内核版本",
+        "未兼容相关内核",
+        "需升级内核"
+      ],
+      "root_cause": "防护插件未适配目标内核版本，本次修复已暂停",
+      "check": "比对报错中的内核版本与插件适配范围",
+      "fix": "先试控制台『强制修复』勾选项；仍失败则手动执行控制台给出的推荐修复命令；或等待官方适配后客户端自动更新生效",
+      "key_knowledge": "漏洞扫描/病毒查杀/入侵检测/告警处置等核心功能不受影响，须明确告知以消解客户恐慌",
+      "verify": "手动修复后控制台主动验证；关注官方文档兼容情况"
+    },
+    {
+      "id": "boot-config",
+      "match": [
+        "所有漏洞修复失败",
+        "全部漏洞",
+        "批量失败",
+        "引导文件",
+        "grub"
+      ],
+      "root_cause": "内核引导文件异常致批量修复失败",
+      "check": "确认是否全部漏洞均失败（区别于单条失败）",
+      "fix": "创建快照备份后执行 grub2-mkconfig -o /boot/grub2/grub.cfg 重建引导，再修复",
+      "key_knowledge": "属改写操作，必须先快照（安全前置）；只给指引不代执行",
+      "verify": "重建后重试修复并回读漏洞 Status"
+    }
+  ],
+  "mitigations": [
+    {
+      "match": [
+        "session.upload_progress",
+        "upload_progress"
+      ],
+      "temporary": "禁用 session.upload_progress（php.ini 设 session.upload_progress.enabled=Off）",
+      "not_root": "仅关闭利用入口，PHP 本体漏洞仍在，不等于已修复",
+      "root_path": "升级 PHP 到官方修复版本（按 DescribeVulDetails.Cves[].Solution）",
+      "extra": "可配合 memory_limit 等参数收紧；WAF 兜底属计费产品须告知"
+    },
+    {
+      "match": [
+        "memory_limit",
+        "CVE-2026-109618",
+        "109618",
+        "请求体",
+        "multipart"
+      ],
+      "temporary": "强制设置 memory_limit=-1；在前端限制解码后的请求体大小、上传文件数量及输入复杂度；不使用 multipart 表单的应用可直接阻断此类请求",
+      "not_root": "临时缓解不等于修复；取消内存上限需评估资源耗尽（被大量请求打满内存）风险",
+      "root_path": "尽快升级 PHP 到官方修复版本（上游 GHSA 通告为准）",
+      "extra": "均需管理员强制配置并重启全部 PHP 工作进程，且要确认配置未被覆盖；不应使用 RLIMIT_AS 或 RLIMIT_DATA 作为替代防护；暂无法升级可考虑 WAF 防护",
+      "upstream_ref": "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp"
+    },
+    {
+      "match": [
+        "php2shell",
+        "109618",
+        "109619",
+        "php"
+      ],
+      "temporary": "打补丁或升级PHP版本期间，保持阿里云WAF或云防火墙防护启用，尽可能减少暴露风险",
+      "not_root": "**这些措施不能替代PHP修复**（官方通告逐字）",
+      "root_path": "PHP 8.2→8.2.35+；8.3→8.3.36+；8.4→8.4.27+；8.5→8.5.12+；8.1及更早已停止支持，须升级至受支持最新版本",
+      "extra": "如确认处于影响范围请及时升级；暂时无法升级先采取官方缓解措施降低被攻击风险",
+      "cves": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ]
+    }
+  ],
+  "advisory_steps": [
+    {
+      "name": "业务相关性判定",
+      "detail": "是否实际使用受影响组件；不使用则忽略",
+      "source": "官方文档"
+    },
+    {
+      "name": "账号级资产清点",
+      "detail": "查账号下 OS/组件版本；容器内组件须进容器单独核（php -v）",
+      "source": "官方文档"
+    },
+    {
+      "name": "能力清单核对",
+      "detail": "控制台 风险治理>漏洞管理>已支持漏洞 页确认 SAS 是否覆盖该 CVE",
+      "source": "官方文档"
+    },
+    {
+      "name": "版本匹配机制解释",
+      "detail": "扫描基于版本匹配，打补丁修复后仍可能被扫出——属机制非故障",
+      "source": "官方文档"
+    },
+    {
+      "name": "升级与缓解",
+      "detail": "给升级目标版本＋缓解措施＋WAF兜底；缓解属临时须明示未根治",
+      "source": "官方文档"
+    },
+    {
+      "name": "上游厂商通告核对",
+      "detail": "应用层漏洞以上游厂商 GHSA/advisory 为权威源；help 站内页给平台侧口径，两者须并列给出",
+      "source": "官方文档与上游厂商公告"
+    }
+  ],
+  "scan_cycle": {
+    "app": {
+      "options": [
+        "每隔3天",
+        "每隔一周",
+        "每隔两周"
+      ],
+      "can_stop": false
+    },
+    "emg": {
+      "options": [
+        "可设周期"
+      ],
+      "can_stop": true,
+      "stop_value": "停止扫描"
+    }
+  },
+  "pending_fingerprints": [
+    {
+      "error_string": "SYSTEM_DISK_NOT_EXIST",
+      "status": "待确认",
+      "note": "未识别的新错误串不得直接推断根因；先收集报错原文、漏洞类型与环境信息，再确认分支"
+    }
+  ],
+  "note": "错误串指纹与通告解读 playbook。字段规则不得作为已验证结论。"
+}

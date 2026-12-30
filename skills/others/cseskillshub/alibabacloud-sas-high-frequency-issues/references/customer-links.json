@@ -1,0 +1,19 @@
+{
+  "links": [
+    {
+      "id": "sas-console-overview",
+      "scene_prefix": "billing/",
+      "label": "云安全中心控制台",
+      "url": "https://yundun.console.aliyun.com/?p=sas#/overview/home/cn-hangzhou",
+      "source": "官方控制台入口"
+    },
+    {
+      "id": "doc-billing-overview",
+      "scene_prefix": "billing/",
+      "label": "计费说明",
+      "url": "https://help.aliyun.com/zh/security-center/billing-overview",
+      "source": "doc-anchors"
+    }
+  ],
+  "note": "对客可渲染链接白名单。代码只允许输出本表内的 URL，并二次校验域名白名单（help.aliyun.com / yundun.console.aliyun.com）；不在表内的链接一律不渲染（防幻觉）。"
+}

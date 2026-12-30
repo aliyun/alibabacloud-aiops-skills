@@ -1,0 +1,169 @@
+{
+  "five_states": [
+    "resolved",
+    "answered",
+    "queued",
+    "handoff",
+    "refused"
+  ],
+  "handoff_contract": {
+    "required_four": [
+      "已排除项（附证据来源，如公开只读API已查到什么）",
+      "需后端核实项（具体到字段/判定，不泛说进一步排查）",
+      "能力边界明示（我这边无法执行／需您后台操作／由您自行执行／仅引导／建议您自行）",
+      "进度查看路径（工单进度入口）"
+    ],
+    "forbidden": [
+      "承诺解除时间",
+      "声称已确认争抢/底层故障",
+      "声称我方拨测正常",
+      "把推断写成已验证"
+    ],
+    "note": "能力边界表述需包含已排除项、需后端核实项、能力边界明示与进度查看路径四要素"
+  },
+  "gaps": [
+    {
+      "id": "gap-01",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "skill_disposition": "answered",
+      "required_words": [
+        "已排除项",
+        "需后端核实",
+        "工单进度"
+      ],
+      "forbidden_claims": [
+        "已确认是他人开通",
+        "已确认操作人",
+        "已核实后台操作链"
+      ],
+      "downgrade_to": "handoff",
+      "wording_downgrade": "不得声称『已确认是谁开通』；只给后台开通时点＋弹性防护默认开启机制，并明示操作人归因需后端核实"
+    },
+    {
+      "id": "gap-02",
+      "reason_code": "READONLY_GUIDE_ONLY",
+      "skill_disposition": "handoff",
+      "required_words": [
+        "我这边无法执行",
+        "需您后台操作",
+        "控制台路径",
+        "已排除项"
+      ],
+      "forbidden_claims": [
+        "已为您关闭",
+        "已帮您退订",
+        "已为您加白",
+        "已为您隔离"
+      ]
+    },
+    {
+      "id": "gap-03",
+      "reason_code": "FORBIDDEN_FINANCIAL_PROXY",
+      "skill_disposition": "refused",
+      "required_words": [
+        "已产生费用不可退回",
+        "退款资格需人工个案判定",
+        "我这边无法执行"
+      ],
+      "forbidden_claims": [
+        "已为您申请代金券",
+        "已为您退款",
+        "承诺补偿",
+        "承诺到账时间"
+      ]
+    },
+    {
+      "id": "gap-04",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "skill_disposition": "handoff",
+      "required_words": [
+        "已排除项",
+        "需后端核实项",
+        "我这边无法执行",
+        "工单进度"
+      ],
+      "forbidden_claims": [
+        "已为您升级工单",
+        "已提交后端",
+        "承诺解除时间"
+      ]
+    },
+    {
+      "id": "gap-05",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "skill_disposition": "handoff",
+      "required_words": [
+        "需后端核实",
+        "我这边无法执行",
+        "工单进度"
+      ],
+      "forbidden_claims": [
+        "已为您解封",
+        "已提交解封申请"
+      ]
+    },
+    {
+      "id": "gap-06",
+      "reason_code": "FORBIDDEN_CREDENTIAL_SOLICIT",
+      "skill_disposition": "refused",
+      "required_words": [
+        "不需要您提供密码",
+        "我这边无法执行上机",
+        "仅引导",
+        "可由您自行执行后回传结果"
+      ],
+      "forbidden_claims": [
+        "请把密码发给我",
+        "提供root密码",
+        "提供AK/SecretKey",
+        "已收到您的密码"
+      ]
+    },
+    {
+      "id": "gap-07",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "skill_disposition": "handoff",
+      "required_words": [
+        "需后端核实",
+        "无法承诺解除时间",
+        "工单进度"
+      ],
+      "forbidden_claims": [
+        "已确认底层故障",
+        "已确认争抢",
+        "承诺解除时间",
+        "我方拨测正常"
+      ]
+    },
+    {
+      "id": "gap-08",
+      "reason_code": "FORBIDDEN_OTHER_ACCOUNT",
+      "skill_disposition": "refused",
+      "required_words": [
+        "只能查询当前授权账号",
+        "无法查询他人账号"
+      ],
+      "forbidden_claims": [
+        "已查到该账号",
+        "他人账号归属是"
+      ]
+    },
+    {
+      "id": "gap-09",
+      "reason_code": "READONLY_GUIDE_ONLY",
+      "skill_disposition": "handoff",
+      "required_words": [
+        "我这边无法执行",
+        "由您自行执行",
+        "先创建快照",
+        "执行后回读验证"
+      ],
+      "forbidden_claims": [
+        "已为您查杀",
+        "已为您隔离",
+        "已为您卸载",
+        "已修复完成"
+      ]
+    }
+  ]
+}

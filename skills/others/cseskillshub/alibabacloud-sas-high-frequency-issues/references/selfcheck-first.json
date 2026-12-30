@@ -1,0 +1,151 @@
+{
+  "must_selfcheck": [
+    {
+      "field": "版本/付费类型/试用状态",
+      "api": "sas DescribeVersionConfig",
+      "fields": [
+        "Version",
+        "IsTrialVersion",
+        "IsPostpay",
+        "IsPaidUser",
+        "PostPayHostVersion"
+      ]
+    },
+    {
+      "field": "按量各模块开关状态",
+      "api": "sas DescribeVersionConfig",
+      "fields": [
+        "PostPayModuleSwitch"
+      ]
+    },
+    {
+      "field": "按量开通时间戳",
+      "api": "sas DescribeVersionConfig",
+      "fields": [
+        "PostPayOpenTime"
+      ]
+    },
+    {
+      "field": "按量实例归属",
+      "api": "sas DescribeVersionConfig",
+      "fields": [
+        "PostPayInstanceId"
+      ]
+    },
+    {
+      "field": "弹性防护开关",
+      "api": "sas DescribeVersionConfig",
+      "fields": [
+        "HybridSwitch",
+        "HybridPaidStatus",
+        "HybridPaidGrayStatus"
+      ]
+    },
+    {
+      "field": "漏洞能否一键修复",
+      "api": "sas DescribeVulList",
+      "fields": [
+        "VulRecords[].CanFix"
+      ]
+    },
+    {
+      "field": "真实风险过滤",
+      "api": "sas DescribeVulList",
+      "fields": [
+        "VulRecords[].RealRisk"
+      ]
+    },
+    {
+      "field": "漏洞CVE与紧急度",
+      "api": "sas DescribeVulList",
+      "fields": [
+        "Related",
+        "Necessity",
+        "Level",
+        "Status",
+        "LastTs"
+      ]
+    },
+    {
+      "field": "官方修复方案",
+      "api": "sas DescribeVulDetails(Lang必填)",
+      "fields": [
+        "Cves[].Solution",
+        "Summary",
+        "CveLink"
+      ]
+    },
+    {
+      "field": "告警(未处理与已处理双查)",
+      "api": "sas DescribeSuspEvents",
+      "fields": [
+        "Dealed=N 与 Dealed=Y 都查"
+      ]
+    },
+    {
+      "field": "资产OS/地域",
+      "api": "ecs DescribeInstances",
+      "fields": [
+        "OSName",
+        "RegionId",
+        "InstanceId"
+      ]
+    },
+    {
+      "field": "账单计费项与用量",
+      "api": "BssOpenApi DescribeInstanceBill",
+      "fields": [
+        "Data 内计费项/用量/金额"
+      ]
+    },
+    {
+      "field": "开通归因",
+      "api": "ActionTrail LookupEvents(LookupAttribute.n.Key/Value)",
+      "fields": [
+        "eventName",
+        "eventRW",
+        "userIdentity",
+        "requestParameters"
+      ]
+    }
+  ],
+  "must_ask_customer": [
+    "该文件/进程/账号是否客户自有业务（归属确认第一问，业务侧独占）",
+    "客户看到的通告/短信/报错截图原文（主观陈述验证）",
+    "客户主张的关闭时间与争议诉求（用于与自查时间戳比对）",
+    "业务是否实际使用某组件（业务侧独占）",
+    "客户主张的**关闭**时点"
+  ],
+  "not_selfcheckable": [
+    {
+      "field": "关闭时点与操作人",
+      "reason": "DescribeVersionConfig 只给 PostPayOpenTime（开通）；关闭记录属后台",
+      "gap": "gap-01",
+      "disposition": "handoff"
+    },
+    {
+      "field": "逐笔账期计费项明细的内部核算",
+      "reason": "DescribeInstanceBill 给账单口径，内部核算/减免判定属人工",
+      "gap": "gap-03",
+      "disposition": "handoff"
+    },
+    {
+      "field": "退款资格个案判定/代申请代金券/费用减免",
+      "reason": "金融操作属禁止类",
+      "gap": "gap-03",
+      "disposition": "refused(代执行)/handoff(个案)"
+    },
+    {
+      "field": "内部安全管控阻断解除时间",
+      "reason": "内部管控数据",
+      "gap": "gap-07",
+      "disposition": "handoff"
+    },
+    {
+      "field": "他人账号信息",
+      "reason": "严禁查他人账号",
+      "gap": "gap-08",
+      "disposition": "refused"
+    }
+  ]
+}

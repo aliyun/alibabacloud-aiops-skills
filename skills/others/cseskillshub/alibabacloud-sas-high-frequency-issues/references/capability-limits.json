@@ -1,0 +1,112 @@
+{
+  "limits": [
+    {
+      "id": "limit-01",
+      "match": [
+        "应用漏洞",
+        "一键修复",
+        "app漏洞",
+        "应急漏洞",
+        "cms"
+      ],
+      "unsupported": "应用类/应急/Web-CMS 漏洞仅检测＋修复建议，不支持一键自动修复",
+      "alternative": "按官方公告的修复方案升级到目标版本或采取临时缓解（临时缓解未根治）；需要具体升级步骤时可提交工单由人工协助。"
+    },
+    {
+      "id": "limit-02",
+      "match": [
+        "安全运维",
+        "agent按量",
+        "单独关闭",
+        "运维agent"
+      ],
+      "unsupported": "安全运维 Agent 按量计费不支持单独关闭（不受弹性防护开关影响）",
+      "alternative": "随包年包月到期或退订后自动关闭；不得给『单独关该模块』的无效路径"
+    },
+    {
+      "id": "limit-03",
+      "match": [
+        "包年",
+        "容器绑定",
+        "企业版容器"
+      ],
+      "unsupported": "包年包月企业版不支持容器资产绑定；包年与按量为购买态互斥、计费态并存",
+      "alternative": "说明混合计费下超量自动转按量；弹性防护有锁定期(待核)"
+    },
+    {
+      "id": "limit-04",
+      "match": [
+        "国内ip",
+        "境内ip",
+        "按国家",
+        "只允许国内"
+      ],
+      "unsupported": "不支持按国家/地区自动识别并限制 AK 调用 IP，仅支持手动指定 IP 白名单",
+      "alternative": "给 RAM AK 网络访问限制策略的手动白名单路径"
+    },
+    {
+      "id": "limit-05",
+      "match": [
+        "报告",
+        "单台",
+        "指定资产",
+        "安全报告"
+      ],
+      "unsupported": "安全报告不支持直接指定单台资产，须通过服务器分组；报告数据 T+1 延迟",
+      "alternative": "给分组配置路径＋说明 T+1 属正常机制非故障"
+    },
+    {
+      "id": "limit-06",
+      "match": [
+        "日志清理",
+        "按时间清理",
+        "选择性清理"
+      ],
+      "unsupported": "仅支持清空全部日志，不支持按时间范围或条件选择性清理",
+      "alternative": "明示限制＋给清空路径与后果告知"
+    },
+    {
+      "id": "limit-07",
+      "match": [
+        "源码扫描",
+        "上传应用",
+        "独立扫描"
+      ],
+      "unsupported": "不支持独立上传应用/源码扫描，仅检已部署在服务器上的运行环境",
+      "alternative": "说明检测前提；容器内组件须进容器核版本"
+    },
+    {
+      "id": "limit-08",
+      "match": [
+        "rhcos",
+        "daemonset",
+        "红帽coreos"
+      ],
+      "unsupported": "RHCOS 不支持标准 DaemonSet/安装脚本（无 crontab/wget，Immutable Infrastructure，由 MCO 统一管理）",
+      "alternative": "明示平台约束；注意 Anolis RHCK ≠ RHCOS，不得混判"
+    },
+    {
+      "id": "limit-09",
+      "match": [
+        "代关",
+        "帮我关",
+        "你们关",
+        "代客",
+        "授权你们"
+      ],
+      "unsupported": "当前 capability_profile 未授权或动作未在能力表时无法代执行；已授权写试点仅允许能力表中 api_verified=true 的可逆动作",
+      "alternative": "只读档案给控制台自助路径；已授权写试点按能力表进入 confirm → execute → readback 流程；未授权动作仍只给边界与路径",
+      "profile_dependent": true
+    },
+    {
+      "id": "limit-10",
+      "match": [
+        "退款",
+        "退费",
+        "已产生费用"
+      ],
+      "unsupported": "已产生的费用无法退回；退款资格与代金券申请属人工个案",
+      "alternative": "诚实转接人工；不得承诺补偿（同子场景两单口径相反）"
+    }
+  ]
+}

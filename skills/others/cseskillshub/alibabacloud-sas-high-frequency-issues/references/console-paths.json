@@ -1,0 +1,399 @@
+{
+  "schema": 2,
+  "verified_date": "2026-12-19",
+  "policy": "控制台菜单路径会随版本改版，本表是 skill 对客控制台路径的唯一事实源。运行时所有对客路径必须通过 scripts/_customer_view.py 的 console_path()/console_chain() 读取，不得在 customer_view / areas 代码里硬编码。status!=active 或 path 缺失时使用 fallback 文案。",
+  "deprecated_terms": {
+    "版本与授权": "sas.authorization.subscription",
+    "费用中心": "billing.bill_detail",
+    "风险管理": "vulnerability.vuln_management"
+  },
+  "paths": {
+    "malware.virus_scan": {
+      "path": "防护配置 > 主机防护 > 病毒查杀",
+      "legacy_paths": [
+        "云安全中心 > 病毒查杀"
+      ],
+      "aliases": [
+        "病毒查杀"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『病毒查杀』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：登录云安全中心控制台，左侧导航栏选择 防护配置 > 主机防护 > 病毒查杀",
+      "status": "active"
+    },
+    "malware.scan_tasks": {
+      "path": "防护配置 > 主机防护 > 病毒查杀 > 任务管理",
+      "legacy_paths": [
+        "防护配置 > 主机防护 > 病毒查杀 > 扫描任务",
+        "病毒查杀 > 扫描任务"
+      ],
+      "aliases": [
+        "任务管理"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在病毒查杀页面右上角查找『任务管理』",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 病毒查杀 页面右上角，单击 任务管理，查看扫描任务状态和进展",
+      "status": "active"
+    },
+    "malware.isolation_box": {
+      "path": "防护配置 > 主机防护 > 病毒查杀 > 文件隔离箱",
+      "legacy_paths": [],
+      "aliases": [
+        "文件隔离箱"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在病毒查杀页面右上角查找『文件隔离箱』",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/use-the-virus-detection-and-removal-feature",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 病毒查杀 页面右上角，单击 文件隔离箱",
+      "status": "active"
+    },
+    "vulnerability.vuln_management": {
+      "path": "风险治理 > 漏洞管理",
+      "legacy_paths": [
+        "风险管理 > 漏洞管理"
+      ],
+      "aliases": [
+        "漏洞管理"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『漏洞管理』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 风险治理 > 漏洞管理；旧版菜单为 风险管理 > 漏洞管理",
+      "status": "active"
+    },
+    "vulnerability.scan_tasks": {
+      "path": "风险治理 > 漏洞管理 > 任务管理",
+      "legacy_paths": [
+        "风险管理 > 漏洞管理 > 任务管理"
+      ],
+      "aliases": [
+        "任务管理"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在漏洞管理页面右上角查找『任务管理』",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 漏洞管理 页面右上角单击 任务管理",
+      "status": "active"
+    },
+    "vulnerability.supported_vulns": {
+      "path": "风险治理 > 漏洞管理 > 已支持漏洞",
+      "legacy_paths": [
+        "风险管理 > 漏洞管理 > 已支持漏洞"
+      ],
+      "aliases": [
+        "已支持漏洞"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在漏洞管理页面概览区域查找『已支持漏洞』卡片",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在漏洞管理页面概览部分，找到『已支持漏洞』的统计卡片",
+      "status": "active"
+    },
+    "vulnerability.settings": {
+      "path": "风险治理 > 漏洞管理 > 漏洞管理设置",
+      "legacy_paths": [
+        "风险管理 > 漏洞管理 > 漏洞管理设置"
+      ],
+      "aliases": [
+        "漏洞管理设置"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在漏洞管理页面右上角查找『漏洞管理设置』",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/scan-for-vulnerabilities",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 漏洞管理 页面右上角，单击 漏洞管理设置",
+      "status": "active"
+    },
+    "sas.alert": {
+      "path": "检测响应 > 告警",
+      "legacy_paths": [
+        "检测响应 > 安全告警"
+      ],
+      "alternate_paths": [
+        "Agentic SOC > 告警"
+      ],
+      "aliases": [
+        "告警",
+        "安全告警"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『告警』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/configure-alert-settings",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 检测响应 > 告警；开通 Agentic SOC 后入口为 Agentic SOC > 告警",
+      "status": "active"
+    },
+    "sas.image_scan": {
+      "path": "防护配置 > 容器防护 > 镜像安全扫描",
+      "legacy_paths": [],
+      "aliases": [
+        "镜像安全扫描"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『镜像安全扫描』进入",
+      "source_url": "",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：左侧导航栏选择 防护配置 > 容器防护 > 镜像安全扫描",
+      "status": "active"
+    },
+    "sas.asset_host": {
+      "path": "资产中心 > 主机资产",
+      "legacy_paths": [],
+      "aliases": [
+        "主机资产"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『主机资产』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/authorization-number-management",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 资产中心 > 主机资产 页面的 服务器 页签",
+      "status": "active"
+    },
+    "sas.authorization.subscription": {
+      "path": "总览 > 包年包月服务 > 服务器防护授权",
+      "legacy_paths": [
+        "总览 > 版本与授权"
+      ],
+      "aliases": [
+        "服务器防护授权",
+        "包年包月服务"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台 总览 页的『包年包月服务』区域查找『服务器防护授权』",
+      "source_url": "https://help.aliyun.com/zh/security-center/authorization-number-management",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏单击 总览；在 包年包月服务 区域，单击 服务器防护授权 右侧的 管理",
+      "status": "active"
+    },
+    "sas.authorization.postpay": {
+      "path": "总览 > 按量付费服务 > 主机及容器安全",
+      "legacy_paths": [],
+      "aliases": [
+        "主机及容器安全"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台 总览 页的『按量付费服务』区域查找『主机及容器安全』",
+      "source_url": "https://help.aliyun.com/zh/security-center/authorization-number-management",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在 按量付费服务 区域，单击 主机及容器安全 处的 授权管理",
+      "status": "active"
+    },
+    "sas.agentic_soc.events": {
+      "path": "Agentic SOC > 安全事件",
+      "legacy_paths": [],
+      "aliases": [
+        "安全事件"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『安全事件』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/handling-security-incidents-agentic-soc",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 Agentic SOC > 安全事件",
+      "status": "active"
+    },
+    "sas.agentic_soc.response_rules": {
+      "path": "Agentic SOC > 管理 > 响应规则",
+      "legacy_paths": [
+        "Agentic SOC > 自动响应规则"
+      ],
+      "aliases": [
+        "响应规则",
+        "自动响应规则"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在 Agentic SOC 的『管理』下查找『响应规则』",
+      "source_url": "",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 Agentic SOC > 管理 > 响应规则",
+      "status": "active"
+    },
+    "sas.notification_settings": {
+      "path": "系统设置 > 通知设置",
+      "legacy_paths": [],
+      "aliases": [
+        "通知设置"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台顶部搜索『通知设置』进入",
+      "source_url": "https://help.aliyun.com/zh/security-center/user-guide/configure-alert-settings",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 系统设置 > 通知设置",
+      "status": "active"
+    },
+    "billing.overview": {
+      "path": "费用与成本 > 首页",
+      "legacy_paths": [],
+      "aliases": [
+        "费用与成本"
+      ],
+      "scope": "billing",
+      "fallback": "如页面菜单有调整，请登录 费用与成本 控制台查看首页欠费/待办提醒",
+      "source_url": "",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：欠费/透支在 费用与成本 > 首页（总览）待办提醒区域查看并结清",
+      "status": "active"
+    },
+    "billing.bill_detail": {
+      "path": "费用与成本 > 账单 > 账单详情",
+      "legacy_paths": [
+        "费用与成本 > 账单详情",
+        "费用中心 > 账单详情"
+      ],
+      "aliases": [
+        "账单详情",
+        "账单"
+      ],
+      "scope": "billing",
+      "fallback": "如页面菜单有调整，请在 费用与成本 控制台搜索『账单详情』",
+      "source_url": "https://help.aliyun.com/zh/user-center/developer-reference/overview-of-bill-related-api-operations",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：控制台路径 费用与成本 – 账单 – 账单详情 – 明细账单",
+      "status": "active"
+    },
+    "billing.resource_renewal": {
+      "path": "费用与成本 > 订购订单 > 资源续订",
+      "legacy_paths": [
+        "费用与成本 > 资源续订"
+      ],
+      "aliases": [
+        "资源续订"
+      ],
+      "scope": "billing",
+      "fallback": "如页面菜单有调整，请在 费用与成本控制台 的『订购订单』下查找『资源续订』",
+      "source_url": "https://help.aliyun.com/zh/user-center/support/renewal-guide-q-a",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：费用与成本控制台 - 订购订单 > 资源续订页面",
+      "status": "active"
+    },
+    "billing.resource_unsubscribe": {
+      "path": "费用与成本 > 订购订单 > 资源退订",
+      "legacy_paths": [],
+      "aliases": [
+        "资源退订"
+      ],
+      "scope": "billing",
+      "fallback": "如页面菜单有调整，请在 费用与成本控制台 的『订购订单』下查找『资源退订』",
+      "source_url": "https://help.aliyun.com/zh/user-center/support/renewal-guide-q-a",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：费用与成本控制台 - 订购订单 > 资源退订页面",
+      "status": "active"
+    },
+    "billing.orders": {
+      "path": "费用与成本 > 订购订单 > 我的订单",
+      "legacy_paths": [],
+      "aliases": [
+        "我的订单",
+        "订单详情"
+      ],
+      "scope": "billing",
+      "fallback": "如页面菜单有调整，请在 费用与成本控制台 的『订购订单』下查找『我的订单』",
+      "source_url": "https://help.aliyun.com/zh/user-center/support/renewal-guide-q-a",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：费用与成本控制台 订购订单 > 我的订单",
+      "status": "active"
+    },
+    "billing.postpay_services": {
+      "path": "总览 > 按量付费服务",
+      "legacy_paths": [],
+      "aliases": [
+        "按量付费服务"
+      ],
+      "scope": "sas",
+      "fallback": "如页面菜单有调整，可在云安全中心控制台 总览 页查找『按量付费服务』",
+      "source_url": "https://help.aliyun.com/zh/security-center/product-overview/billing-overview",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：登录云安全中心控制台 > 总览，在 按量付费服务 区域单击 一键关闭",
+      "status": "active"
+    },
+    "ram.users": {
+      "path": "RAM 控制台 > 身份管理 > 用户",
+      "legacy_paths": [],
+      "aliases": [
+        "身份管理 > 用户"
+      ],
+      "scope": "ram",
+      "fallback": "如页面菜单有调整，请在 RAM 控制台查找『身份管理 > 用户』",
+      "source_url": "https://help.aliyun.com/zh/ram/user-guide/create-a-ram-user",
+      "verified_by": "official_doc",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：登录 RAM 控制台，在左侧导航栏选择 身份管理 > 用户",
+      "status": "active"
+    },
+    "actiontrail.events": {
+      "path": "操作审计控制台 > 事件 > 事件查询",
+      "legacy_paths": [],
+      "aliases": [
+        "事件查询"
+      ],
+      "scope": "actiontrail",
+      "fallback": "如页面菜单有调整，请在 操作审计 控制台查找『事件查询』",
+      "source_url": "",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在操作审计控制台左侧导航栏选择 事件 > 事件查询",
+      "status": "active"
+    },
+    "actiontrail.ak_events": {
+      "path": "操作审计控制台 > AccessKey审计 > AccessKey事件查询",
+      "legacy_paths": [],
+      "aliases": [
+        "AccessKey事件查询",
+        "AccessKey审计"
+      ],
+      "scope": "actiontrail",
+      "fallback": "如页面菜单有调整，请在 操作审计 控制台查找『AccessKey事件查询』",
+      "source_url": "",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：在左侧导航栏，选择 AccessKey审计 > AccessKey事件查询",
+      "status": "active"
+    },
+    "ecs.cloud_assistant": {
+      "path": "ECS 控制台 > 运维与监控 > 发送命令/文件（云助手） > 执行记录",
+      "legacy_paths": [
+        "ECS 控制台 > 云助手 > 执行记录",
+        "ECS 控制台 > 云助手 > 命令"
+      ],
+      "aliases": [
+        "云助手",
+        "执行记录"
+      ],
+      "scope": "ecs",
+      "fallback": "如页面菜单有调整，请在 ECS 控制台查找『发送命令/文件（云助手）』的『执行记录』",
+      "source_url": "https://help.aliyun.com/zh/ecs/user-guide/use-cloud-assistant",
+      "verified_by": "official_doc_search",
+      "verified_date": "2026-12-19",
+      "evidence": "官方文档：登录 ECS 管理控制台，左侧导航栏选择 运维与监控 > 发送命令/文件（云助手），在执行记录页签查看",
+      "status": "active"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "read_capabilities",
+  "policy": {
+    "default_profile": "sas_readonly",
+    "read_only": true,
+    "max_calls_per_turn": 16,
+    "facts_source_values": [
+      "live",
+      "sandbox",
+      "replay",
+      "synthetic",
+      "stub",
+      "offline"
+    ],
+    "no_secret_or_internal_output": true,
+    "note": "Only verified customer-side read APIs and deterministic rules/knowledge are allowed. Write actions remain in action-capabilities.json."
+  },
+  "capabilities": [
+    {
+      "id": "version_config",
+      "domains": [
+        "billing",
+        "vulnerability",
+        "access",
+        "malware"
+      ],
+      "apis": [
+        "sts:GetCallerIdentity",
+        "sas:DescribeVersionConfig"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "billing_evidence",
+      "domains": [
+        "billing"
+      ],
+      "apis": [
+        "sas:DescribeVersionConfig",
+        "bssopenapi:DescribeInstanceBill",
+        "actiontrail:LookupEvents"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "alert_scan",
+      "domains": [
+        "malware",
+        "alert-handling",
+        "mining",
+        "web-tamper",
+        "active-defense",
+        "ransomware-backup"
+      ],
+      "apis": [
+        "sas:DescribeSuspEvents",
+        "sas:DescribeAlarmEventDetail",
+        "sas:DescribeSuspEventDetail",
+        "sas:ListVirusScanTask",
+        "sas:DescribeSuspEventQuaraFiles",
+        "ecs:DescribeSnapshots",
+        "sas:GetAssetSelectionConfig"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "vuln_impact",
+      "domains": [
+        "vulnerability"
+      ],
+      "apis": [
+        "sas:DescribeVulList",
+        "sas:DescribeVulDetails",
+        "sas:DescribeGroupedVul",
+        "sas:GetAuthSummary",
+        "sas:GetAuthVersionStatistic",
+        "ecs:DescribeInstances"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "ak_audit_ram",
+      "domains": [
+        "ak-leak",
+        "access",
+        "asset-auth"
+      ],
+      "apis": [
+        "actiontrail:LookupEvents",
+        "sas:DescribeLoginSwitchConfigs",
+        "ram:ListUsers",
+        "ram:GetUser",
+        "ram:ListAccessKeys",
+        "ram:ListPoliciesForUser",
+        "ram:GetUserMFAInfo",
+        "ram:GetAccessKeyLastUsed"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "asset_exposure",
+      "domains": [
+        "abnormal-login",
+        "web-tamper"
+      ],
+      "apis": [
+        "ecs:DescribeInstances",
+        "ecs:DescribeSecurityGroups",
+        "ecs:DescribeSecurityGroupAttribute",
+        "ecs:DescribeSnapshots",
+        "sas:DescribeExposedInstanceList"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "baseline_compliance",
+      "domains": [
+        "baseline",
+        "compliance"
+      ],
+      "apis": [
+        "sas:DescribeCheckWarningSummary",
+        "sas:DescribeFieldStatistics",
+        "sas:DescribeSecurityStatInfo"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "cloud_assistant_readback",
+      "domains": [
+        "agent-client"
+      ],
+      "apis": [
+        "ecs:DescribeInvocations",
+        "ecs:DescribeInvocationResults"
+      ],
+      "status": "implemented",
+      "note": "read-only cloud-assistant invocation history on the current account; never executes commands"
+    },
+    {
+      "id": "host_selfcheck",
+      "domains": [
+        "malware",
+        "alert-handling"
+      ],
+      "apis": [],
+      "status": "boundary_only",
+      "note": "host process/file/SSH inspection is not a customer read API; self-check or handoff"
+    },
+    {
+      "id": "auth_quota",
+      "domains": [
+        "asset-auth"
+      ],
+      "apis": [
+        "sas:GetAuthSummary",
+        "sas:GetAuthVersionStatistic"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "edr_status",
+      "domains": [
+        "malware",
+        "edr"
+      ],
+      "apis": [],
+      "status": "not_connected",
+      "note": "Agentic EDR 状态/席位目前无已验证客户侧只读 API，读侧仅能给控制台自查路径；禁止臆造调用。"
+    }
+  ]
+}

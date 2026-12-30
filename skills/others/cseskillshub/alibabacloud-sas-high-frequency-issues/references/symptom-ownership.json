@@ -1,0 +1,87 @@
+{
+  "handoff": [
+    {
+      "family": "挖矿家族",
+      "tokens": [
+        "挖矿",
+        "矿池",
+        "xmrig",
+        "kdevtmpfsi",
+        "kinsing",
+        "sysmond",
+        "coin miner"
+      ],
+      "target": "alibabacloud-mining-attack-diagnosis",
+      "required_input": "UID"
+    },
+    {
+      "family": "AK泄露调查",
+      "tokens": [
+        "ak泄露",
+        "accesskey泄露",
+        "密钥泄露",
+        "凭证泄露",
+        "ak被盗",
+        "异常调用ak"
+      ],
+      "target": "alibabacloud-ak-leak-incident-response",
+      "required_input": "UID"
+    },
+    {
+      "family": "网页被篡改/劫持",
+      "tokens": [
+        "网页被篡改",
+        "首页被改",
+        "暗链",
+        "跳转到赌博",
+        "博彩跳转",
+        "cloaking",
+        "网站被黑"
+      ],
+      "target": "alibabacloud-website-malware-check",
+      "required_input": "域名/URL"
+    },
+    {
+      "family": "有访问日志的攻击分析",
+      "tokens": [
+        "cc攻击",
+        "http flood",
+        "代理池",
+        "访问日志分析",
+        "nginx日志",
+        "iis日志",
+        "apache日志"
+      ],
+      "target": "alibabacloud-web-application-attacks-analysis",
+      "required_input": "日志文件路径(该技能禁止扫盘找日志)"
+    }
+  ],
+  "boundary_rulings": [
+    "通用病毒/木马/勒索/webshell 查杀与隔离入口 → 本skill（mining 只覆盖挖矿家族）",
+    "AK 网络限制策略咨询（如只允许国内IP）→ 本skill；AK泄露调查 → 转派",
+    "AK泄露的次生计费 → 本skill做费用部分，入侵调查转派（一单两域分别承载）",
+    "网页防篡改功能/内核兼容/配置不下发 → 本skill；页面真被改 → 转派",
+    "异常登录告警判定/GeoIP误判/PAM出口IP/安全组暴露面 → 本skill；拿访问日志分析攻击 → 转派"
+  ],
+  "cross_product": [
+    "WAF",
+    "云防火墙",
+    "DDoS黑洞",
+    "内容安全",
+    "图片审核",
+    "滑块验证",
+    "数据安全中心",
+    "先知平台",
+    "SSL证书/数字证书",
+    "轻量应用服务器本体",
+    "ECS本体故障"
+  ],
+  "human_boundary": [
+    "退款资格与代金券申请",
+    "功能上线时间承诺",
+    "法务披露/律师调查令",
+    "举报他人账号/阿里云IP扫描",
+    "渗透测试报告与合规资质出具"
+  ],
+  "note": "症状家族唯一归属。已由四个配套已发布技能覆盖的家族本skill不实现，只识别与命名转派。"
+}

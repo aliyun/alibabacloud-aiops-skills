@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pinned public packages for the four companion security skills handed off from the SAS skill. Downloads are verified file by file against these hashes before anything is written to the skill-owned cache.",
+  "sourceOrder": [
+    "platform",
+    "github"
+  ],
+  "platformEndpoint": "https://skills.aliyun.com/api/public/skills/{slug}/download",
+  "skills": [
+    {
+      "slug": "alibabacloud-mining-attack-diagnosis",
+      "version": "0.0.2",
+      "sources": [
+        "platform",
+        "github"
+      ],
+      "install": {
+        "github_path": "skills/others/cseskillshub/alibabacloud-mining-attack-diagnosis",
+        "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-mining-attack-diagnosis",
+        "github": {
+          "repo": "aliyun/alibabacloud-aiops-skills",
+          "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+          "prefix": "skills/others/cseskillshub/alibabacloud-mining-attack-diagnosis/"
+        }
+      },
+      "integrity": {
+        "fileCount": 22,
+        "totalBytes": 154317,
+        "packageDigest": "9fc6f69df2bd6b47c0b016edda7d18258f2039fe46c785a243eb6b55c8ffe4af",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "size": 12804,
+            "blobSha": "7c01d8b6035467e9b5e1980d084af15e7b62ecd5"
+          },
+          {
+            "path": "references/detection_flow.md",
+            "size": 3637,
+            "blobSha": "fe332b512c8931eabecd08d811f77701426f9320"
+          },
+          {
+            "path": "references/manifest.json",
+            "size": 19,
+            "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+          },
+          {
+            "path": "references/mining_indicators.md",
+            "size": 2887,
+            "blobSha": "0c8ff103445fb3c94e8d54811442915ae8d0e2a8"
+          },
+          {
+            "path": "references/module1_alert_detection.md",
+            "size": 4562,
+            "blobSha": "a6a7a18b5bca99ba67f1bb7b4a0cdb4720e633e7"
+          },
+          {
+            "path": "references/module2_alert_detail_ioc.md",
+            "size": 2639,
+            "blobSha": "c023b3563776c71bd5d24617630bd18618b69bf9"
+          },
+          {
+            "path": "references/module3_affected_assets.md",
+            "size": 2077,
+            "blobSha": "75c67c07262a4867db30836ac905907f05615282"
+          },
+          {
+            "path": "references/module4_attack_surface.md",
+            "size": 3224,
+            "blobSha": "d614d36db4756c0a51ee4ec617ad1a4993f6ad8e"
+          },
+          {
+            "path": "references/module5_remediation_best_practices.md",
+            "size": 5732,
+            "blobSha": "aa0be3786fbf6a622b5bfa848a499eab8a238535"
+          },
+          {
+            "path": "references/module6_corroboration.md",
+            "size": 4314,
+            "blobSha": "79e5d42271af0c5a4a38997105ba1f49d8676a45"
+          },
+          {
+            "path": "references/module7_deep_scan.md",
+            "size": 2596,
+            "blobSha": "daa5f012869128be1fdcdbb5f22ade601bc7a4b6"
+          },
+          {
+            "path": "references/ram-policies.md",
+            "size": 3271,
+            "blobSha": "9f482286ecc7e7d79f1451cde366838733af6099"
+          },
+          {
+            "path": "scripts/_cli.py",
+            "size": 17153,
+            "blobSha": "fca3e2136977f4060cb057e07e8c766fbe8ebded"
+          },
+          {
+            "path": "scripts/_constants.py",
+            "size": 5180,
+            "blobSha": "6385db9f9f81566e747dbb53e5b6eca8e6bbcd7e"
+          },
+          {
+            "path": "scripts/mining_investigation.py",
+            "size": 40604,
+            "blobSha": "7f2ee9c7f76eb5a2a9000e3b389c9369c2f04b4e"
+          },
+          {
+            "path": "scripts/query_alert_detail.py",
+            "size": 7388,
+            "blobSha": "1f9683d46fcdd0a6bcbd38e9749d744ac5bdc52d"
+          },
+          {
+            "path": "scripts/query_attack_surface.py",
+            "size": 7399,
+            "blobSha": "14d1db46c030e012bef140bc92a5107d992caa2c"
+          },
+          {
+            "path": "scripts/query_cpu_metrics.py",
+            "size": 5502,
+            "blobSha": "b9af5b7afd668a72ab0020a4fe46bdc983647190"
+          },
+          {
+            "path": "scripts/query_deep_scan.py",
+            "size": 8969,
+            "blobSha": "9d32fea6bdfa52cc2671ff6812037422eee2a424"
+          },
+          {
+            "path": "scripts/query_intrusion_trace.py",
+            "size": 5538,
+            "blobSha": "9449f8df23a84159d019afd97ab1845abb0ce0b6"
+          },
+          {
+            "path": "scripts/query_mining_alerts.py",
+            "size": 8285,
+            "blobSha": "d4235b53df2299756e9f0c3233a5241dd0d6d14e"
+          },
+          {
+            "path": "scripts/requirements.txt",
+            "size": 537,
+            "blobSha": "c20e5eb88a83826d9e189ece97aefaad0680145c"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "alibabacloud-ak-leak-incident-response",
+      "version": "0.0.3",
+      "sources": [
+        "platform"
+      ],
+      "install": {
+        "github_path": "skills/others/cseskillshub/alibabacloud-ak-leak-incident-response",
+        "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-ak-leak-incident-response"
+      },
+      "integrity": {
+        "fileCount": 19,
+        "totalBytes": 290225,
+        "packageDigest": "7ebb4ed348814ee8e245a908cce8168567721c43198482b3c8d4194b3195750a",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "size": 20393,
+            "blobSha": "f6fb0023b4887ba51de13583646b0841e475be55"
+          },
+          {
+            "path": "references/high_risk_api_list.md",
+            "size": 16362,
+            "blobSha": "986fca93e7542d9b8e23c74d80e801316763a873"
+          },
+          {
+            "path": "references/incident_rule_knowledge.md",
+            "size": 15522,
+            "blobSha": "a2aff29957a2beb44cd75b3a0bb4763135218c9d"
+          },
+          {
+            "path": "references/internal_implementation.md",
+            "size": 5571,
+            "blobSha": "020901cbf5ad083f49b8f493f5d66c376e327c29"
+          },
+          {
+            "path": "references/investigation_flow.md",
+            "size": 5545,
+            "blobSha": "5353c3c6d0da9365a75fa89295cd9534ceed6858"
+          },
+          {
+            "path": "references/manifest.json",
+            "size": 19,
+            "blobSha": "966c12532ac7cec383daebe9a8bf0ed5c9a1d991"
+          },
+          {
+            "path": "references/module1_notification_check.md",
+            "size": 8731,
+            "blobSha": "e119e08197b624610cfe794cfd8a8671c6b1af6d"
+          },
+          {
+            "path": "references/module2_ak_lifecycle_lookup.md",
+            "size": 9340,
+            "blobSha": "00b1ab9e17c76782dde5c55c67dee15053fe3790"
+          },
+          {
+            "path": "references/module3_actiontrail_audit.md",
+            "size": 13487,
+            "blobSha": "4bef7545e3b99fa8173c5ce327d9e5517c15a82f"
+          },
+          {
+            "path": "references/module4_timeline_report.md",
+            "size": 11097,
+            "blobSha": "8b7b7f9abcadfc98167ad65c876c286453f34495"
+          },
+          {
+            "path": "references/module5_remediation_best_practices.md",
+            "size": 17517,
+            "blobSha": "6c5b28aab3f841ac6459ce8cbe70b9a8c779de06"
+          },
+          {
+            "path": "references/ram-policies.md",
+            "size": 3278,
+            "blobSha": "634ca32000df090958deeda568b40824f2e3b600"
+          },
+          {
+            "path": "scripts/_cli.py",
+            "size": 37094,
+            "blobSha": "0518c302252ba328d9b1220ebaf33a22f4cfbd3b"
+          },
+          {
+            "path": "scripts/_constants.py",
+            "size": 7816,
+            "blobSha": "a7cdc387cb21a8d4fb27e570b33ddd0d98551848"
+          },
+          {
+            "path": "scripts/ak_leak_investigation.py",
+            "size": 75054,
+            "blobSha": "48f5cb7601c23c5acb6028bdbd7ca82d0604344e"
+          },
+          {
+            "path": "scripts/query_account_info.py",
+            "size": 17443,
+            "blobSha": "a5d0c277ac63a754611b2f346d27e00e8dac1c5f"
+          },
+          {
+            "path": "scripts/query_actiontrail_audit.py",
+            "size": 12412,
+            "blobSha": "b514c7d07d5356173b975b88a2bf31b962515cac"
+          },
+          {
+            "path": "scripts/query_notification.py",
+            "size": 12422,
+            "blobSha": "d9119e6dd4d55f1159ab53d433d91d3f3c7bf4f5"
+          },
+          {
+            "path": "scripts/requirements.txt",
+            "size": 1122,
+            "blobSha": "88374bd0f2016c9ba26ef42efbb18bad58132971"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "alibabacloud-website-malware-check",
+      "version": "0.0.1",
+      "sources": [
+        "platform",
+        "github"
+      ],
+      "install": {
+        "github_path": "skills/others/cseskillshub/alibabacloud-website-malware-check",
+        "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-website-malware-check",
+        "github": {
+          "repo": "aliyun/alibabacloud-aiops-skills",
+          "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+          "prefix": "skills/others/cseskillshub/alibabacloud-website-malware-check/"
+        }
+      },
+      "integrity": {
+        "fileCount": 10,
+        "totalBytes": 102698,
+        "packageDigest": "e6baf75af37714a90e36439e6dbda8b2baa21c287ad506537c745d024c8bd9dd",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "size": 16869,
+            "blobSha": "576ff2cecfc8f9d778498dfc0d3366bff979d3ff"
+          },
+          {
+            "path": "references/detection-capabilities.md",
+            "size": 7063,
+            "blobSha": "28a4356a2e6fea39e1c6624ae7e6b305bc377fc7"
+          },
+          {
+            "path": "references/injection-types.md",
+            "size": 3731,
+            "blobSha": "83fff1dc80a5a7e41ff886b72e1532aef3241d84"
+          },
+          {
+            "path": "references/ram-policies.md",
+            "size": 2459,
+            "blobSha": "1e6ae19ecc4038cdf8fce1bdf0b8b45e2a597755"
+          },
+          {
+            "path": "references/remediation-guide.md",
+            "size": 5828,
+            "blobSha": "ca327d45bcccc5d96f768259b3b872b85dce4f5d"
+          },
+          {
+            "path": "references/report-template.md",
+            "size": 4303,
+            "blobSha": "f27effe7d4dbced467df89b380cc9d2915089135"
+          },
+          {
+            "path": "scripts/multi_ua_probe.py",
+            "size": 19049,
+            "blobSha": "48d351fc77c9b3e5a41026f56fc8cff213e37c4c"
+          },
+          {
+            "path": "scripts/requirements.txt",
+            "size": 158,
+            "blobSha": "4543a96a1b71547bc2e5bc40dd2d1cc1710b3869"
+          },
+          {
+            "path": "scripts/sts_token.py",
+            "size": 7336,
+            "blobSha": "591e619fdb7671efb53851f771194d3ccc455704"
+          },
+          {
+            "path": "scripts/website_malware_check.py",
+            "size": 35902,
+            "blobSha": "f6eac476e05a7739dac71a21528ca4acacfc4c1a"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "alibabacloud-web-application-attacks-analysis",
+      "version": "0.0.2",
+      "sources": [
+        "platform",
+        "github"
+      ],
+      "install": {
+        "github_path": "skills/others/cseskillshub/alibabacloud-web-application-attacks-analysis",
+        "command_or_url": "npx skills add aliyun/alibabacloud-aiops-skills --skill alibabacloud-web-application-attacks-analysis",
+        "github": {
+          "repo": "aliyun/alibabacloud-aiops-skills",
+          "commitSha": "e025a6898fba6e3be4519b5f9a0bf9afba691a4c",
+          "prefix": "skills/others/cseskillshub/alibabacloud-web-application-attacks-analysis/"
+        }
+      },
+      "integrity": {
+        "fileCount": 7,
+        "totalBytes": 137093,
+        "packageDigest": "624a7d3eb0df40198ea7ad5d6c08ae2347be1df1166e2efbb0f74e10225c552c",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "size": 12091,
+            "blobSha": "9a7679fdac6b2d0f104ac7b45e041be23d110db8"
+          },
+          {
+            "path": "references/attack-detection.md",
+            "size": 9385,
+            "blobSha": "ac5f683afe7e56f92e8a1b499b453f864493d291"
+          },
+          {
+            "path": "references/log_parsing.md",
+            "size": 4845,
+            "blobSha": "7873b2407f39199b87bf09eae88c8bf03779042e"
+          },
+          {
+            "path": "references/manifest.json",
+            "size": 19,
+            "blobSha": "88ac47ca86061b07d3d637f43ade948da809dfcc"
+          },
+          {
+            "path": "references/report-generation.md",
+            "size": 12235,
+            "blobSha": "07f7d8efbd2010143f58d0059a77d22edb30a946"
+          },
+          {
+            "path": "scripts/log_analyzer.py",
+            "size": 98050,
+            "blobSha": "ca40be2f481de31e8352d20c45403edb7edff5bb"
+          },
+          {
+            "path": "scripts/requirements.txt",
+            "size": 468,
+            "blobSha": "e939b4aa84bab2886a7b0ef552e2490c70ffc798"
+          }
+        ]
+      }
+    }
+  ]
+}

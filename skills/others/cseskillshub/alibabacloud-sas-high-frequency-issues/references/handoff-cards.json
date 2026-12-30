@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Customer-facing A/B handoff card copy for the four companion security skills. The assistant renders cardText verbatim in the host's structured choice control and never rewords or extends it; customerMessage is the exact text fallback when no such control exists.",
+  "rendering": {
+    "slots": {
+      "header": "the host control's short chip, at most 12 characters",
+      "question": "the host control's heading, one single line, never ending in a question mark",
+      "options": "exactly two options in this order: A then B"
+    },
+    "notes": [
+      "The host control has no body slot; add nothing before, after, or between its slots.",
+      "Option A transfers to the matched security skill. Option B leaves the request with the current skill without processing it.",
+      "When the host has no structured choice control, send customerMessage verbatim as the whole customer reply."
+    ]
+  },
+  "zh": {
+    "header": "技能转交",
+    "cards": {
+      "alibabacloud-mining-attack-diagnosis": {
+        "family": "挖矿家族",
+        "question": "匹配到「挖矿家族」对应的安全技能 alibabacloud-mining-attack-diagnosis，是否转交该技能继续只读排查",
+        "optionA": {
+          "label": "A 转交对应 skill（推荐）",
+          "description": "转入 alibabacloud-mining-attack-diagnosis 只读排查 · 不自动变更 · 随时可停"
+        },
+        "optionB": {
+          "label": "B 暂不处理",
+          "description": "留在当前技能，不转交对应 skill"
+        }
+      },
+      "alibabacloud-ak-leak-incident-response": {
+        "family": "AK 泄露调查",
+        "question": "匹配到「AK 泄露调查」对应的安全技能 alibabacloud-ak-leak-incident-response，是否转交该技能继续只读排查",
+        "optionA": {
+          "label": "A 转交对应 skill（推荐）",
+          "description": "转入 alibabacloud-ak-leak-incident-response 只读排查 · 不自动变更 · 随时可停"
+        },
+        "optionB": {
+          "label": "B 暂不处理",
+          "description": "留在当前技能，不转交对应 skill"
+        }
+      },
+      "alibabacloud-website-malware-check": {
+        "family": "网页被篡改/劫持",
+        "question": "匹配到「网页被篡改/劫持」对应的安全技能 alibabacloud-website-malware-check，是否转交该技能继续只读排查",
+        "optionA": {
+          "label": "A 转交对应 skill（推荐）",
+          "description": "转入 alibabacloud-website-malware-check 只读排查 · 不自动变更 · 随时可停"
+        },
+        "optionB": {
+          "label": "B 暂不处理",
+          "description": "留在当前技能，不转交对应 skill"
+        }
+      },
+      "alibabacloud-web-application-attacks-analysis": {
+        "family": "访问日志攻击分析",
+        "question": "匹配到「访问日志攻击分析」对应的安全技能 alibabacloud-web-application-attacks-analysis，是否转交该技能继续只读排查",
+        "optionA": {
+          "label": "A 转交对应 skill（推荐）",
+          "description": "转入 alibabacloud-web-application-attacks-analysis 只读排查 · 不自动变更 · 随时可停"
+        },
+        "optionB": {
+          "label": "B 暂不处理",
+          "description": "留在当前技能，不转交对应 skill"
+        }
+      }
+    }
+  },
+  "consent": {
+    "tokenField": "handoffConsentToken",
+    "ttlSeconds": 86400,
+    "singleUse": true,
+    "requiredAnswer": "A",
+    "ledger": "handoff-cards.json",
+    "resolve": "python3 scripts/sas_issue_analyzer.py --resolve-handoff --target-skill <target_skill> --customer-answer A --consent-token <handoffConsentToken> [--download-if-missing]",
+    "visibility": "host-internal; never shown to the customer or embedded in cardText/customerMessage",
+    "downloadIfMissing": "Only with a valid consent token and stated A; fetches the catalog-pinned package into the skill cache after hash verification; never overwrites a customer-local copy.",
+    "catalog": "references/handoff-catalog.json"
+  }
+}
