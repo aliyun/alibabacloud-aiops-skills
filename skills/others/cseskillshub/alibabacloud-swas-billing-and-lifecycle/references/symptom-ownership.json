@@ -1,0 +1,88 @@
+{
+ "caliber": "症状归属与转派；知识共享直答不计 hop，执行归属才转派",
+ "handoff": [
+  {
+   "family": "漏洞与入侵",
+   "target": "alibabacloud-sas-ticket-support / alibabacloud-mining-attack-diagnosis",
+   "required_input": "UID＋实例ID"
+  },
+  {
+   "family": "云解析DNS",
+   "target": "云解析技能或人工",
+   "required_input": "域名＋期望指向"
+  },
+  {
+   "family": "ECS 产品",
+   "target": "ECS 诊断技能",
+   "required_input": "i- 形态实例ID"
+  },
+  {
+   "family": "资金与账务内部审批",
+   "target": "费用/财务专员",
+   "required_input": "订单号＋实例ID"
+  }
+ ],
+ "boundary_rulings": [
+  "32hex 裸ID属 SWAS；i-/d- 形态属 ECS，不得强判",
+  "首问说 ECS 但资源为 32hex 且套餐为轻量档位 → 按语义与资源判 SWAS（需求台账实证）",
+  "多对象≠多意图：多盘/多实例漏覆盖记③，不进⑦b"
+ ],
+ "unbuilt": {
+  "billing/续费与价格": {
+   "direction": "活动价仅限新购首年，不支持活动价续费；差价以控制台页面为准",
+   "need_input": [
+    "实例ID与地域",
+    "期望时长"
+   ]
+  },
+  "billing/购买与优惠资格": {
+   "direction": "新人优惠每账号一次，退订不恢复资格",
+   "need_input": [
+    "账号是否新购",
+    "订单号"
+   ]
+  },
+  "billing/到期释放与保留": {
+   "direction": "到期立刻停服，第16天释放且快照与自定义镜像一并释放",
+   "need_input": [
+    "实例ID与地域",
+    "到期时间"
+   ]
+  },
+  "billing/欠费与账单": {
+   "direction": "是否关停取决于套餐是否含流量包",
+   "need_input": [
+    "实例ID与地域",
+    "账单周期"
+   ]
+  },
+  "billing/升降配": {
+   "direction": "仅支持升配不支持降配，禁跨规格族与跨云盘类型",
+   "need_input": [
+    "实例ID与地域",
+    "目标规格"
+   ]
+  },
+  "migrate/升级到ECS": {
+   "direction": "先创建自定义镜像再共享，仅同地域跨账号；公网IP会变",
+   "need_input": [
+    "实例ID与地域",
+    "目标地域"
+   ]
+  },
+  "migrate/跨地域迁移": {
+   "direction": "不支持直接修改地域，需镜像迁移路径",
+   "need_input": [
+    "实例ID",
+    "当前与目标地域"
+   ]
+  },
+  "migrate/跨账号转移": {
+   "direction": "镜像共享仅同地域跨账号",
+   "need_input": [
+    "实例ID与地域",
+    "目标账号"
+   ]
+  }
+ }
+}

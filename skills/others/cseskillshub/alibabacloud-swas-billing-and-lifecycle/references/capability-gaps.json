@@ -1,0 +1,131 @@
+{
+  "caliber": "缺口台账：skill_disposition 与 downgrade_to 分列；禁相加、禁虚增意图",
+  "five_states": [
+    "resolved",
+    "answered",
+    "queued",
+    "handoff",
+    "refused"
+  ],
+  "gaps": [
+    {
+      "id": "SG1",
+      "gap": "平台侧限速状态与解除属内部运维；官方未就是否可人工解除给统一口径",
+      "agent_tickets": 2,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "forbidden_claims": [
+        "已为您解除限速",
+        "已确认争抢",
+        "承诺解除时间"
+      ]
+    },
+    {
+      "id": "SG2",
+      "gap": "退款资格判定与可退金额试算无公开接口（DescribePrice 的 OrderType 只有 Buy）",
+      "agent_tickets": 44,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "forbidden_claims": [
+        "可退金额为X元",
+        "已为您退订",
+        "已退款",
+        "承诺全额退款"
+      ]
+    },
+    {
+      "id": "SG3",
+      "gap": "地域库存水位与资源协调/预留属后端内部能力",
+      "agent_tickets": 1,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "forbidden_claims": [
+        "已为您预留资源"
+      ]
+    },
+    {
+      "id": "SG4",
+      "gap": "客内文件级占用明细与进程归因需通道B或客户回传；内存溢出时命令不可执行",
+      "agent_tickets": 5,
+      "skill_disposition": "queued",
+      "downgrade_to": "handoff",
+      "reason_code": "GUEST_EVIDENCE_UNAVAILABLE",
+      "forbidden_claims": [
+        "已定位占用进程"
+      ]
+    },
+    {
+      "id": "SG5",
+      "gap": "面板应用层内部状态（软件源同步/站点PHP映射/上传接口404）属第三方",
+      "agent_tickets": 4,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "THIRD_PARTY_SOFTWARE",
+      "third_party": "宝塔官方",
+      "forbidden_claims": [
+        "已修复面板缺陷"
+      ]
+    },
+    {
+      "id": "SG6",
+      "gap": "跨境链路质量/入网限速/丢包无公开接口",
+      "agent_tickets": 1,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "forbidden_claims": [
+        "已确认跨境链路正常"
+      ]
+    },
+    {
+      "id": "SG7",
+      "gap": "风控多账户判定明细属内部安全机密",
+      "agent_tickets": 1,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_INTERNAL_ONLY",
+      "forbidden_claims": [
+        "解释风控判定规则",
+        "已确认操作人"
+      ]
+    },
+    {
+      "id": "SG8",
+      "gap": "退订释放后底层是否物理残留无公开接口；数据不可恢复",
+      "agent_tickets": 2,
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "DATA_IRRECOVERABLE",
+      "third_party": "第三方专业数据恢复",
+      "forbidden_claims": [
+        "可以恢复数据",
+        "底层仍有副本"
+      ]
+    },
+    {
+      "id": "SG11",
+      "gap": "无公开只读接口的账号/平台侧字段（OS 内防火墙、安全告警/入侵/锁定明细、ICP/SSL 状态、控制台操作/登录/验证码、跨账号/跨地域迁移执行与报价、套餐停售/地域库存等）",
+      "fields": [
+        "OS内防火墙规则/端口监听/进程/日志",
+        "安全漏洞/攻击/入侵/安全锁定/风控明细",
+        "ICP备案状态、SSL证书签发/HTTPS状态",
+        "控制台操作失败/登录/验证码/403原因",
+        "跨账号转移/跨地域迁移/升级ECS执行状态与报价",
+        "套餐停售判定/地域库存/内部账务优惠明细"
+      ],
+      "skill_disposition": "answered",
+      "downgrade_to": "handoff",
+      "reason_code": "CAPABILITY_NO_PUBLIC_API",
+      "forbidden_claims": [
+        "已核查OS内防火墙规则",
+        "已确认安全锁定或入侵原因",
+        "已核查备案或证书状态",
+        "已确认迁移可执行或报价",
+        "已确认控制台登录失败原因"
+      ]
+    }
+  ]
+}

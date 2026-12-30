@@ -1,0 +1,207 @@
+{
+ "caliber": "词法只出候选，永不派发；派发须满足 semantic_requires",
+ "dispatch_policy": {
+  "basis": "rule_semantic",
+  "lexical_only_candidates": true,
+  "ambiguity": "pending_main",
+  "model_path_default": false
+ },
+ "domains": [
+  "billing",
+  "migrate",
+  "refund"
+ ],
+ "built": [
+  "refund/退款退订",
+  "billing/续费与价格",
+  "billing/购买与优惠资格",
+  "billing/到期释放与保留",
+  "billing/欠费与账单",
+  "billing/升降配",
+  "migrate/升级到ECS",
+  "migrate/跨地域迁移",
+  "migrate/跨账号转移"
+ ],
+ "subscenes": {
+  "refund/退款退订": {
+   "tokens": [
+    "退订",
+    "退款",
+    "五天无理由",
+    "能退多少",
+    "可退",
+    "到账",
+    "优惠",
+    "新人资格",
+    "误退",
+    "注销"
+   ],
+   "token_type": "literal",
+   "need_any": [],
+   "specificity": 12,
+   "semantic_requires": [
+    "refund_or_lifecycle_intent"
+   ],
+   "domain": "refund",
+   "discriminator": "明确退订/退款/五天无理由/可退金额/误退订/退款未到账，含**退订流程页面阻塞（按钮无反应/点不动）**",
+   "priority": 2,
+   "role": "routing_key",
+   "built": true
+  },
+  "billing/购买与优惠资格": {
+   "tokens": [
+    "新购买|重新购买|优惠|代金券|新人券|优惠券|活动|特价|折扣|首年|资格"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "billing_or_lifecycle_intent"
+   ],
+   "domain": "billing",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "新购/新人优惠/活动资格/优惠消失/能否恢复资格/配额上限，含**下单因风控被拒**、尚未购买问哪款可后期升级",
+   "priority": 3,
+   "role_note": ""
+  },
+  "billing/续费与价格": {
+   "tokens": [
+    "续费|续费价格|价格|多少钱|费用|收费|计费"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "billing_or_lifecycle_intent"
+   ],
+   "domain": "billing",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "已有实例续费/续费价/价格咨询/含税/活动价续费，含**续费成功仍无法开机/仍显示停机**",
+   "priority": 3,
+   "role_note": ""
+  },
+  "billing/到期释放与保留": {
+   "tokens": [
+    "到期|释放|保留|过期|停机.*到期"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "billing_or_lifecycle_intent"
+   ],
+   "domain": "billing",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "到期/释放/保留期/数据保留多久/停机时限，含**已到期/已过期问资料能否取回**",
+   "priority": 3,
+   "role_note": ""
+  },
+  "billing/升降配": {
+   "tokens": [
+    "升级配置|升配|降配|升级套餐|变更配置|规格.*升级"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "billing_or_lifecycle_intent"
+   ],
+   "domain": "billing",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "主诉是**套餐规格变更**（CPU/内存/带宽/降配/升配流程与差价），含**升级中卡住/一直显示升级中/升配后状态不落地**",
+   "priority": 4,
+   "role_note": ""
+  },
+  "billing/欠费与账单": {
+   "tokens": [
+    "欠费|账单|扣费|余额|发票"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "billing_or_lifecycle_intent"
+   ],
+   "domain": "billing",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "欠费/扣费/账单金额/为什么扣费/欠款减免",
+   "priority": 3,
+   "role_note": ""
+  },
+  "migrate/升级到ECS": {
+   "tokens": [
+    "升级.*ECS|ECS.*升级|转.*ECS|ECS.*转|迁移.*ECS"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "migration_intent"
+   ],
+   "domain": "migrate",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确轻量转/升级到 ECS、迁移到 ECS",
+   "priority": 3,
+   "role_note": ""
+  },
+  "migrate/跨账号转移": {
+   "tokens": [
+    "跨账号|转移|过户|另一个账号|其他账号"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "migration_intent"
+   ],
+   "domain": "migrate",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确跨账号转移/过户/镜像共享给别的账号",
+   "priority": 3,
+   "role_note": ""
+  },
+  "migrate/跨地域迁移": {
+   "tokens": [
+    "跨地域|更换地域|切换地域|迁移至|迁移到|地域.*迁移"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "migration_intent"
+   ],
+   "domain": "migrate",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确要**换地域/迁移到别的区**（诉求），含镜像迁移路径",
+   "priority": 3,
+   "role_note": ""
+  }
+ },
+ "clarify_questions": {
+  "refund/退款退订": "请确认主要诉求：退款退订，并补充实例ID与现象原文",
+  "billing/购买与优惠资格": "请确认主要诉求：购买与优惠资格，并补充实例ID与现象原文",
+  "billing/续费与价格": "请确认主要诉求：续费与价格，并补充实例ID与现象原文",
+  "billing/到期释放与保留": "请确认主要诉求：到期释放与保留，并补充实例ID与现象原文",
+  "billing/升降配": "请确认主要诉求：升降配，并补充实例ID与现象原文",
+  "billing/欠费与账单": "请确认主要诉求：欠费与账单，并补充实例ID与现象原文",
+  "migrate/升级到ECS": "请确认主要诉求：升级到ECS，并补充实例ID与现象原文",
+  "migrate/跨账号转移": "请确认主要诉求：跨账号转移，并补充实例ID与现象原文",
+  "migrate/跨地域迁移": "请确认主要诉求：跨地域迁移，并补充实例ID与现象原文"
+ },
+ "cross_domain_namespaces": [
+  "consult"
+ ],
+ "match_preprocessing": [
+  "strip_urls",
+  "strip_resource_ids"
+ ],
+ "role_caliber": "routing_key＝客户问题场景（可派发）；check_node/root_cause_bucket＝诊断内部节点（不派发）；triage＝分诊入口"
+}

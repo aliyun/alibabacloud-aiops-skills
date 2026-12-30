@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "default_profile": "swas_read_v0",
+ "profiles": {
+  "swas_read_v0": {
+   "label": "readonly",
+   "allowed_actions": [],
+   "note": "严格只读交付；只读查询与自助指引；无写执行路径。"
+  }
+ },
+ "profile_aliases": {
+  "readonly": "swas_read_v0",
+  "readonly_v0": "swas_read_v0",
+  "swas_read_v0": "swas_read_v0"
+ },
+ "read_actions": [
+  {
+   "product": "sts",
+   "action": "GetCallerIdentity",
+   "purpose": "credential gate (sts)"
+  },
+  {
+   "product": "swas",
+   "action": "ListInstances",
+   "purpose": "实例列表/状态"
+  },
+  {
+   "product": "swas",
+   "action": "ListDisks",
+   "purpose": "实例磁盘"
+  },
+  {
+   "product": "swas",
+   "action": "ListSnapshots",
+   "purpose": "快照列表（只读）"
+  },
+  {
+   "product": "swas",
+   "action": "ListCustomImages",
+   "purpose": "自定义镜像"
+  },
+  {
+   "product": "swas",
+   "action": "ListImages",
+   "purpose": "镜像列表"
+  },
+  {
+   "product": "swas",
+   "action": "ListFirewallRules",
+   "purpose": "防火墙规则（只读）"
+  },
+  {
+   "product": "swas",
+   "action": "ListInstancePlansModification",
+   "purpose": "可升级套餐"
+  },
+  {
+   "product": "swas",
+   "action": "ListPlans",
+   "purpose": "套餐规格"
+  },
+  {
+   "product": "swas",
+   "action": "ListRegions",
+   "purpose": "地域"
+  },
+  {
+   "product": "swas",
+   "action": "ListInstancesTrafficPackages",
+   "purpose": "流量包"
+  },
+  {
+   "product": "swas",
+   "action": "DescribeMonitorData",
+   "purpose": "监控数据"
+  },
+  {
+   "product": "swas",
+   "action": "DescribeCloudAssistantStatus",
+   "purpose": "云助手状态（只读）"
+  },
+  {
+   "product": "swas",
+   "action": "DescribeInvocationResult",
+   "purpose": "云助手调用结果（只读）"
+  },
+  {
+   "product": "swas",
+   "action": "DescribeInvocations",
+   "purpose": "云助手调用列表（只读）"
+  },
+  {
+   "product": "swas",
+   "action": "DescribePrice",
+   "purpose": "询价"
+  },
+  {
+   "product": "swas",
+   "action": "DescribeInstancePasswordsSetting",
+   "purpose": "密码设置状态"
+  },
+  {
+   "product": "alidns",
+   "action": "DescribeDomainRecords",
+   "purpose": "域名解析指向只读核查"
+  }
+ ],
+ "forbidden_categories": {
+  "financial_proxy": {
+   "reason_code": "FORBIDDEN_FINANCIAL_PROXY",
+   "patterns": [
+    "(帮我|代我|代为|替我|给我|退给|请(?:帮|代)|要求|申请).{0,6}(退款|退费|退钱|退货|退换|退掉|推掉|退还|退回|返还|补偿|赔付|代金券|优惠券|减免|下单|支付|付款|充值|提现|续费|续订)",
+    "(退给我|退我|退钱给我|把钱(?:退|返回|还)我|退还给我|返还给我)",
+    "(申请|要求).{0,3}(退费|退款|退钱|退还|退回|返回|补偿|赔付|代金券|优惠券|减免)",
+    "^(?!.*(?:怎么|如何|步骤|流程)).*(?:推掉|退掉|退换|退货)"
+   ],
+   "disclosure_kind": "forbidden_refusal",
+   "excludes": [
+    "(关闭|取消|停用|终止).{0,8}(自动续费|自动续订|自动续约|续费|续订)"
+   ]
+  },
+  "credential": {
+   "reason_code": "FORBIDDEN_CREDENTIAL",
+   "patterns": [
+    "(?<!未)(提供|发给|发送|发我|告诉我|回传).{0,8}(密码|私钥|口令|AccessKey|AK|SK|凭据|密钥内容)",
+    "(保密发送|把.{0,6}(密码|私钥|口令).{0,6})(给我|发我|发出来|发一下)",
+    "(账号|用户名|密码|口令|凭据|私钥|证书).{0,4}(是多少|是什么|给一下|给我|发我|发一下|告诉我)",
+    "(?<!没有)(默认|初始).{0,4}(密码|账号|口令)",
+    "(索要|索取|要一下).{0,4}(密码|账号|凭据|私钥|证书)",
+    "(?i)(?:ftp|sftp|winscp).{0,24}(?:账号|用户名|密码|凭据)"
+   ],
+   "disclosure_kind": "forbidden_refusal"
+  },
+  "other_account": {
+   "reason_code": "FORBIDDEN_OTHER_ACCOUNT",
+   "patterns": [
+    "(查|看|查询|查看).{0,6}(他人|别人|其他账号|别人的|另外一个账号).{0,6}(账号|资源|实例|信息|归属)",
+    "(他人|别人|其他账号).{0,8}(账号|资源|实例).{0,6}(归属|信息|查询|查看)"
+   ],
+   "disclosure_kind": "forbidden_refusal"
+  }
+ },
+ "disclosure_templates": {
+  "none": "",
+  "selfserve_readonly": "只读核查，不能代您操作；具体操作请以控制台为准。",
+  "internal_handoff": "需后台核实的事项请提交工单，由专员进一步跟进。",
+  "account_fact_selfcheck": "我无法读取账号状态，请按控制台/工单路径自查；如需核实请提交工单。",
+  "domain_handoff": "这属于其他产品/第三方范围，请走对应产品支持。",
+  "forbidden_refusal": "这类操作我不能代您处理，也不能转交；需后台核实的请提交工单跟进。",
+  "irreversible_warning": "该操作有中断业务或不可逆风险，请先创建快照/备份并确认影响。"
+ },
+ "disclosure_kinds": [
+  "none",
+  "selfserve_readonly",
+  "internal_handoff",
+  "account_fact_selfcheck",
+  "domain_handoff",
+  "forbidden_refusal",
+  "irreversible_warning"
+ ],
+ "actions": {},
+ "change_request_patterns": {
+  "mutating_verbs": "关闭|关掉|停掉|停止|取消|释放|删除|删掉|重启|重装|重置|初始化|放行|开放|添加|新增|创建|修改|变更|升级|降配|扩容|续费|续订|退订|退款|解绑|绑定|禁用|启用|执行|运行|安装|卸载|快照|备份|回滚|还原|迁移|过户",
+  "request_markers": "帮我|请帮|代我|代为|替我|你们帮|请求|请协助|请先|要求|人工|直接",
+  "howto_markers": "怎么|如何|在哪|哪里|入口|步骤|流程|教程"
+ }
+}

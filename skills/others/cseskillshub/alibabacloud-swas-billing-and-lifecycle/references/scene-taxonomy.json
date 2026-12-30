@@ -1,0 +1,1143 @@
+{
+ "caliber": "路由键＝客户问题场景。每类含可判定 discriminator；症状伞为分诊入口；每域有兜底。includes 取自真实首问（剥URL），不编造。",
+ "generated_at": "2026-12-15",
+ "n_routing_keys": 49,
+ "n_downgraded": 3,
+ "n_triage": 1,
+ "n_merged": 3,
+ "merged": [
+  {
+   "from": "S5/应用镜像部署",
+   "to": "S6/镜像选择与部署",
+   "reason": "与 S6/系统镜像选择 无法区分：客户说『镜像没生效/选哪个镜像』时两者同指；合并为 S6/镜像选择与部署"
+  },
+  {
+   "from": "S5/建站与域名绑定",
+   "to": "S11/域名绑定与注册",
+   "reason": "与 S11/域名绑定与注册 同指『把域名绑到站点』，跨域重复；合并归 S11"
+  },
+  {
+   "from": "S6/系统镜像选择",
+   "to": "S6/镜像选择与部署",
+   "reason": "与合并后的 S6/镜像选择与部署 同指『选哪个镜像』，保留会造成同类二义；并入"
+  }
+ ],
+ "triage": [
+  {
+   "scene": "S3/网站服务访问不通",
+   "role": "triage_entry",
+   "tree": [
+    "网络层可达?",
+    "应用层报错?",
+    "客户侧环境?"
+   ],
+   "outputs": [
+    "S5/应用层错误",
+    "S3/丢包延迟断网",
+    "S1/无法登录泛诉",
+    "S11/SSL证书与HTTPS"
+   ]
+  }
+ ],
+ "downgraded": [
+  {
+   "scene": "S2/OS内防火墙",
+   "role": "check_node"
+  },
+  {
+   "scene": "S4/磁盘IO跑满",
+   "role": "root_cause_bucket"
+  },
+  {
+   "scene": "S12/命令助手与云助手",
+   "role": "check_node"
+  }
+ ],
+ "missing_discriminator": [],
+ "domains_without_fallback": [],
+ "scenes": {
+  "S1/SSH连接失败": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "明确提到 SSH/22端口/密钥/Permission denied/终端连接；未提工具则归兜底",
+   "discriminator": "明确提到 SSH/22端口/密钥/Permission denied/终端连接；未提工具则归兜底",
+   "excludes": [
+    "明确 Workbench/一键连接",
+    "明确 Windows 远程桌面",
+    "只说连不上无任何工具线索"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "[IP已脱敏]，端口22，经常agent无法访问，hermes agent，cursor，codex，workbuddy。PS C:\\Users\\admin> cd \"$env:U",
+    "轻量应用服务器 DescribeInvocations 返回 403 NoPermission。 RequestId： 01A10B31-AB94-8374-9E7F-620603"
+   ],
+   "lexical_pattern": "SSH|ssh|22端口|密钥|密钥对|Permission|permission",
+   "summary_freq": 520,
+   "dialog_available_n": 520,
+   "role": "routing_key"
+  },
+  "S1/Windows远程桌面": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "明确 Windows/RDP/3389/远程桌面/mstsc",
+   "discriminator": "明确 Windows/RDP/3389/远程桌面/mstsc",
+   "excludes": [
+    "Linux SSH",
+    "Workbench"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "我创建一个轻云服务器，为何远程桌面连接不上？",
+    "你好，我的网站使用阿里云轻量应用服务器，创建时选择的是 WordPress 6.0 镜像，没有安装宝塔面板。 最近看到 PHP 有严重安全漏洞的公告，我在 WordPress 后台",
+    "标题：新加坡轻量应用服务器公网 IP 内地三网 80/443 全部超时，海外正常 实例：WordPress-zvtx 实例 ID：[实例ID已脱敏] 地域：新加坡 ap-south"
+   ],
+   "lexical_pattern": "远程桌面|RDP|rdp|3389|mstsc|administrator",
+   "summary_freq": 201,
+   "dialog_available_n": 201,
+   "role": "routing_key"
+  },
+  "S1/Workbench连接": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "明确 Workbench/一键连接/浏览器远程连接/控制台连接按钮",
+   "discriminator": "明确 Workbench/一键连接/浏览器远程连接/控制台连接按钮",
+   "excludes": [
+    "SSH 客户端",
+    "RDP"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "广州轻量应用服务器，IP：[IP已脱敏]，实例 ID：[实例ID已脱敏]。控制台显示运行中，但一键安装命令助手并等待后，Agent 仍显示未安装；重启接口报 IncorrectIn",
+    "“你好，我的轻量服务器（IP：[IP已脱敏]，新加坡地域）公网失联。情况如下：1. 服务器内部正常运行，控制台 Workbench 可正常连接。2. 控制台显示未遭受 DDoS 黑",
+    "使用Workbench CLI连接轻量应用服务器时提示实例ID无效 workbench connect -i [实例ID已脱敏] ✗ 连接失败 Error: session res"
+   ],
+   "lexical_pattern": "Workbench|workbench|网页远程|控制台连接|VNC|vnc|救援",
+   "summary_freq": 394,
+   "dialog_available_n": 394,
+   "role": "routing_key"
+  },
+  "S1/密码重置与凭据": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "主诉是服务器密码/密钥丢失或重置，不是连不上本身",
+   "discriminator": "主诉是服务器密码/密钥丢失或重置，不是连不上本身",
+   "excludes": [
+    "控制台登录验证码",
+    "能连上但密码错属应用层"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "远程连接登录不成功，重启也没有用，修改密码也没有用",
+    "您好，，服务器重新修改密码后仍然无法进入",
+    "微信小程序访问轻量应用服务器 HTTPS 被重置，请协助排查网络入口。 域名：yuanchuangdesign.vip；公网IP：[IP已脱敏]；地域：北京。 复现时间：2026-"
+   ],
+   "lexical_pattern": "忘记密码|重置密码|密码错误|修改密码|账号密码|登录名",
+   "summary_freq": 148,
+   "dialog_available_n": 148,
+   "role": "routing_key"
+  },
+  "S1/实例启停异常": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "主诉是实例开机/关机/重启/状态卡住（Starting/Stopping），不是登录",
+   "discriminator": "主诉是实例开机/关机/重启/状态卡住（Starting/Stopping），不是登录",
+   "excludes": [
+    "登录失败",
+    "控制台操作报错",
+    "**因升降配/续费/到期/欠费流程导致**的启停异常归对应 S8 类（如『升级后一直显示升级中』『续费成功仍开不了』）"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "您好,我这边提示有台服务器存在异常行为,IP为[IP已脱敏],目前我们已经将服务器关停,后续重新开机再进行处理,请问目前这样处理可以吗,会影响到帐户上其他的在用资源吗?",
+    "无法停止云服务器一直显示停止中"
+   ],
+   "lexical_pattern": "无法启动|启动失败|无法重启|重启失败|停止中|启动中|无法开机|关机|开机|卡住",
+   "summary_freq": 287,
+   "dialog_available_n": 287,
+   "role": "routing_key"
+  },
+  "S1/无法登录泛诉": {
+   "domain": "S1",
+   "pack": "P1",
+   "definition": "**兜底类**：只说连不上/登录不了，无工具、无协议、无端口线索",
+   "discriminator": "**兜底类**：只说连不上/登录不了，无工具、无协议、无端口线索",
+   "excludes": [],
+   "priority": 9,
+   "is_fallback": true,
+   "fallback_of_domain": "无法登录泛诉",
+   "includes_verbatim": [
+    "我创建一个轻云服务器，为何远程桌面连接不上？",
+    "你好，帮我查一下我机子有什么问题，经常连不上",
+    "香港服务器需要把几百M文件上传 远程登录不了，只有控制台能登录 [实例ID已脱敏]"
+   ],
+   "lexical_pattern": "无法登录|登录不上|登不上|登录不了|无法连接|连不上|连接不上|无法远程",
+   "summary_freq": 724,
+   "dialog_available_n": 724,
+   "role": "routing_key"
+  },
+  "S2/端口放行": {
+   "domain": "S2",
+   "pack": "P1",
+   "definition": "主诉是**放行故障或开通诉求**：已加规则/已放行仍不通、telnet 不通、要开通某端口（含 25/465 等受限端口）、误删规则后服务打不开",
+   "discriminator": "主诉是**放行故障或开通诉求**：已加规则/已放行仍不通、telnet 不通、要开通某端口（含 25/465 等受限端口）、误删规则后服务打不开",
+   "excludes": [
+    "只问规则怎么配/规则语义/默认行为（归防火墙规则配置）",
+    "明确 iptables/firewalld/ufw 等 OS 内工具（归 OS内防火墙）",
+    "云安全中心漏扫白名单（套件外）"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "防火墙规则配置",
+   "includes_verbatim": [
+    "[实例ID已脱敏] 放行国外ip 国外IP不能连接",
+    "轻量应用服务器（中国香港，实例ID [实例ID已脱敏]，公网IP [IP已脱敏]）从中国内地大部分电信、联通、移动网络都无法访问：ping 和 HTTP(80端口) 均超时；从香港",
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异"
+   ],
+   "lexical_pattern": "放行|端口.*开|开放端口|添加规则|8888|8080|端口不通",
+   "summary_freq": 24,
+   "dialog_available_n": 24,
+   "role": "routing_key"
+  },
+  "S2/防火墙规则配置": {
+   "domain": "S2",
+   "pack": "P1",
+   "definition": "**兜底类**：防火墙规则怎么配/规则语义（禁用语义、来源 CIDR 重叠匹配、默认全放通）/概念对比（防火墙 vs 安全组）/能否只允许若干不连续 IP；以及只说防火墙有问题但无放行故障线索、无 OS 内工具名者；含**询问某端口是否开放/默认是否放通**（状态与语义咨询，非放行故障）",
+   "discriminator": "**兜底类**：防火墙规则怎么配/规则语义（禁用语义、来源 CIDR 重叠匹配、默认全放通）/概念对比（防火墙 vs 安全组）/能否只允许若干不连续 IP；以及只说防火墙有问题但无放行故障线索、无 OS 内工具名者；含**询问某端口是否开放/默认是否放通**（状态与语义咨询，非放行故障）",
+   "excludes": [
+    "已放行仍不通（归端口放行）",
+    "点名 OS 内工具（归 OS内防火墙）"
+   ],
+   "priority": 9,
+   "is_fallback": true,
+   "fallback_of_domain": "防火墙规则配置",
+   "includes_verbatim": [
+    "[IP已脱敏]，端口22，经常agent无法访问，hermes agent，cursor，codex，workbuddy。PS C:\\Users\\admin> cd \"$env:U",
+    "轻量应用服务器（中国香港，实例ID [实例ID已脱敏]，公网IP [IP已脱敏]）从中国内地大部分电信、联通、移动网络都无法访问：ping 和 HTTP(80端口) 均超时；从香港",
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异"
+   ],
+   "lexical_pattern": "防火墙|拒绝策略|规则.*拒绝|安全组",
+   "summary_freq": 40,
+   "dialog_available_n": 40,
+   "role": "routing_key"
+  },
+  "S3/带宽跑满与限速": {
+   "domain": "S3",
+   "pack": "P1",
+   "definition": "明确带宽/限速/被限制/网速上限/流量超额/ Mbps 数值不达标",
+   "discriminator": "明确带宽/限速/被限制/网速上限/流量超额/ Mbps 数值不达标",
+   "excludes": [
+    "只说卡顿未提带宽",
+    "规格性能不达预期"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "丢包延迟断网",
+   "includes_verbatim": [
+    "轻量云解除限速：[实例ID已脱敏]",
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "轻量云解除限速：[实例ID已脱敏]"
+   ],
+   "lexical_pattern": "限速|带宽.*满|跑满|峰值|带宽.*低|网速|测速|带宽不足",
+   "summary_freq": 1365,
+   "dialog_available_n": 1365,
+   "role": "routing_key"
+  },
+  "S3/丢包延迟断网": {
+   "domain": "S3",
+   "pack": "P1",
+   "definition": "明确丢包/延迟高/间歇断网/ping 超时，且无跨境与带宽线索",
+   "discriminator": "明确丢包/延迟高/间歇断网/ping 超时，且无跨境与带宽线索",
+   "excludes": [
+    "跨境地域差异",
+    "明确限速"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "丢包延迟断网",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "我们有两台香港轻量应用服务器，用作店铺业务的代理中转： - 香港01：[IP已脱敏] - 香港02：[IP已脱敏] - 配置：2核4GB，标称峰值公网带宽200Mbps。 10月7"
+   ],
+   "lexical_pattern": "丢包|延迟|断网|掉线|不稳定|时断|卡顿.*网络|ping",
+   "summary_freq": 1329,
+   "dialog_available_n": 1329,
+   "role": "routing_key"
+  },
+  "S3/跨境与地域访问": {
+   "domain": "S3",
+   "pack": "P1",
+   "definition": "明确境外/跨境/海外访问国内地域、或来源地域与实例地域不同；含『某地网络能某地不能』",
+   "discriminator": "明确境外/跨境/海外访问国内地域、或来源地域与实例地域不同；含『某地网络能某地不能』",
+   "excludes": [
+    "无地域线索的一般丢包",
+    "带宽跑满"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "丢包延迟断网",
+   "includes_verbatim": [
+    "海外轻量云服务器无法正常使用",
+    "[实例ID已脱敏] 放行国外ip 国外IP不能连接",
+    "申请了服务器在国外的主机，如何发布网站并绑定域名"
+   ],
+   "lexical_pattern": "跨境|海外|国外|大陆|境内|境外|国际|地域.*访问",
+   "summary_freq": 1442,
+   "dialog_available_n": 1442,
+   "role": "routing_key"
+  },
+  "S3/公网IP与网络属性": {
+   "domain": "S3",
+   "pack": "P1",
+   "definition": "主诉是公网IP本身（更换/保留/释放/属性/内网互通），不是速率",
+   "discriminator": "主诉是公网IP本身（更换/保留/释放/属性/内网互通），不是速率",
+   "excludes": [
+    "带宽慢",
+    "IP 连不上属连接族"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "丢包延迟断网",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "vpcCon-[实例ID已脱敏] 内网互通-vpc-xxxxxxxx 创建中 vpc-xxxxxxxx 172.16.0.0/1"
+   ],
+   "lexical_pattern": "公网IP|公网ip|换IP|更换IP|独享|IPv6|ipv6|BGP|机房|内网互通|私网",
+   "summary_freq": 1010,
+   "dialog_available_n": 1010,
+   "role": "routing_key"
+  },
+  "S3/流量包与超额": {
+   "domain": "S3",
+   "pack": "P1",
+   "definition": "明确流量包/月流量/超额计费/流量用量",
+   "discriminator": "明确流量包/月流量/超额计费/流量用量",
+   "excludes": [
+    "带宽峰值限速"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "丢包延迟断网",
+   "includes_verbatim": [
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异",
+    "实例 [实例ID已脱敏]（中国香港，[IP已脱敏]），套餐「不限流量 | 200Mbps 峰值」。 实测公网进出总吞吐长期只有约 1Mbps（单连接 ~120KB/s，6 并发合计",
+    "【问题】轻量应用服务器公网出口间歇性劣化：短时全速、持续传输归零 实例：Ubuntu-mnyx  - 实例ID：[实例ID已脱敏]  - 地域：日本（东京）ap-northeast"
+   ],
+   "lexical_pattern": "流量包|流量.*超|超额流量|流量用完|流量配额",
+   "summary_freq": 173,
+   "dialog_available_n": 173,
+   "role": "routing_key"
+  },
+  "S4/CPU内存负载高": {
+   "domain": "S4",
+   "pack": "P1",
+   "definition": "明确给出 **CPU/内存占用数值或占用告警**：CPU 100%/内存满/负载高/占用高/资源耗尽，且未卡死、未与所购规格对比",
+   "discriminator": "明确给出 **CPU/内存占用数值或占用告警**：CPU 100%/内存满/负载高/占用高/资源耗尽，且未卡死、未与所购规格对比",
+   "excludes": [
+    "卡死/无响应归卡顿宕机崩溃",
+    "『达不到买的规格』归性能不达预期",
+    "只说慢无任何指标归卡顿宕机崩溃"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "卡顿宕机崩溃",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "我们有两台香港轻量应用服务器，用作店铺业务的代理中转： - 香港01：[IP已脱敏] - 香港02：[IP已脱敏] - 配置：2核4GB，标称峰值公网带宽200Mbps。 10月7",
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异"
+   ],
+   "lexical_pattern": "CPU|cpu|内存|负载|占用.*高|资源占用|OOM",
+   "summary_freq": 331,
+   "dialog_available_n": 331,
+   "role": "routing_key"
+  },
+  "S4/卡顿宕机崩溃": {
+   "domain": "S4",
+   "pack": "P1",
+   "definition": "明确卡死/宕机/无响应/死机/夯住/需重启才恢复",
+   "discriminator": "明确卡死/宕机/无响应/死机/夯住/需重启才恢复",
+   "excludes": [
+    "只说慢但可用",
+    "明确带宽",
+    "给出CPU/内存占用数值归CPU内存负载高"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "卡顿宕机崩溃",
+   "includes_verbatim": [
+    "轻量应用服务器宕机20分钟",
+    "轻量应用服务器带宽占用低但网络卡顿，影响使用。",
+    "我正在使用轻量应用服务器，我的问题是你好内存占满死机问题"
+   ],
+   "lexical_pattern": "卡顿|很卡|太卡|卡死|宕机|死机|崩溃|蓝屏|黑屏|无响应|夯住",
+   "summary_freq": 218,
+   "dialog_available_n": 218,
+   "role": "routing_key"
+  },
+  "S4/性能不达预期": {
+   "domain": "S4",
+   "pack": "P1",
+   "definition": "明确『达不到买的规格/承诺性能/与规格不符』，未卡死",
+   "discriminator": "明确『达不到买的规格/承诺性能/与规格不符』，未卡死",
+   "excludes": [
+    "卡死宕机",
+    "明确带宽限速",
+    "给出CPU/内存占用数值归CPU内存负载高"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "卡顿宕机崩溃",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异",
+    "[实例ID已脱敏] 轻量应用服务器网速慢。需要海外或者中国香港服务器，99活动云服务器无法参与。"
+   ],
+   "lexical_pattern": "性能|慢|速度|规格.*不足|配置.*低",
+   "summary_freq": 153,
+   "dialog_available_n": 153,
+   "role": "routing_key"
+  },
+  "S5/宝塔面板": {
+   "domain": "S5",
+   "pack": "P2",
+   "definition": "明确宝塔/BT/面板/aaPanel/8888/安全入口/面板登录",
+   "discriminator": "明确宝塔/BT/面板/aaPanel/8888/安全入口/面板登录",
+   "excludes": [
+    "1Panel 等其他面板需注明",
+    "网站报错未提面板"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "应用层错误",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "宝塔面板提示无法使用，我设置安全组了也不行",
+    "你好，我的网站使用阿里云轻量应用服务器，创建时选择的是 WordPress 6.0 镜像，没有安装宝塔面板。 最近看到 PHP 有严重安全漏洞的公告，我在 WordPress 后台"
+   ],
+   "lexical_pattern": "宝塔|bt\\.cn|面板",
+   "summary_freq": 205,
+   "dialog_available_n": 205,
+   "role": "routing_key"
+  },
+  "S6/镜像选择与部署": {
+   "domain": "S6",
+   "pack": "P2",
+   "definition": "**合并类**（原 S5/应用镜像部署＋S6/系统镜像选择）：选哪个镜像/镜像未生效/应用镜像与系统镜像差异，含**应用镜像部署后的初始配置与凭据获取**（镜像自带应用的 APIkey 怎么用、首次获取并登录 WebUI 卡住、镜像内应用版本能否代升）",
+   "discriminator": "**合并类**（原 S5/应用镜像部署＋S6/系统镜像选择）：选哪个镜像/镜像未生效/应用镜像与系统镜像差异，含**应用镜像部署后的初始配置与凭据获取**（镜像自带应用的 APIkey 怎么用、首次获取并登录 WebUI 卡住、镜像内应用版本能否代升）",
+   "excludes": [
+    "重装/更换操作系统（已有实例换系统）",
+    "自定义镜像制作与共享",
+    "**应用已部署后的运行期报错**（WebUI 打不开/登录失败/网关无法运行/Provider认证失败/agent run failed）归 S5/应用层错误"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "镜像选择与部署",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "轻量服务器 Windows server 2012操作系统。系统日志中 存在大量 错误 ：【生成了一个严重警告并将其发送到远程终结点。这会导致连接终止。TLS 协议所定义的严重错误",
+    "轻量应用服务器遭持续SSH暴力破解8周约89.8万次，请求协助拦截与防护能力确认 我方实例 [实例ID已脱敏]（华北2北京，公网 [IP已脱敏]， Alibaba Cloud Li"
+   ],
+   "lexical_pattern": "系统镜像|镜像.*选择|操作系统.*版本|CentOS|Ubuntu|Debian|Windows Server|Alibaba Cloud Linux",
+   "summary_freq": 65,
+   "dialog_available_n": 65,
+   "role": "routing_key"
+  },
+  "S5/环境安装与配置": {
+   "domain": "S5",
+   "pack": "P2",
+   "definition": "自行安装/配置软件环境（nginx/mysql/php/swap/依赖），非镜像自带应用",
+   "discriminator": "自行安装/配置软件环境（nginx/mysql/php/swap/依赖），非镜像自带应用",
+   "excludes": [
+    "镜像选择与部署",
+    "因漏洞公告而升级 PHP 归 S10/漏洞通告与修复"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "应用层错误",
+   "includes_verbatim": [
+    "轻量应用服务器（中国香港，实例ID [实例ID已脱敏]，公网IP [IP已脱敏]）从中国内地大部分电信、联通、移动网络都无法访问：ping 和 HTTP(80端口) 均超时；从香港",
+    "广州轻量应用服务器，IP：[IP已脱敏]，实例 ID：[实例ID已脱敏]。控制台显示运行中，但一键安装命令助手并等待后，Agent 仍显示未安装；重启接口报 IncorrectIn",
+    "你好。麻烦帮我看看服务器上网站都打不开了。。shnwjx.cn www.lxlvxin.com javada.cn"
+   ],
+   "lexical_pattern": "环境配置|配置环境|安装.*软件|软件安装|安装.*数据库|数据库.*安装|PHP|php|Nginx|nginx|Java|java|Python",
+   "summary_freq": 157,
+   "dialog_available_n": 157,
+   "role": "routing_key"
+  },
+  "S5/应用层错误": {
+   "domain": "S5",
+   "pack": "P2",
+   "definition": "明确应用层报错：404/502/伪静态/数据库连接错误/程序报错，且网络层已可达",
+   "discriminator": "明确应用层报错：404/502/伪静态/数据库连接错误/程序报错，且网络层已可达",
+   "excludes": [
+    "网络层不通",
+    "面板自身打不开"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "应用层错误",
+   "includes_verbatim": [
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异",
+    "【日本轻量服务器：部分国内线路域名访问失败，请核查云侧及链路原因】 产品：轻量应用服务器，日本（东京）ap-northeast-1。 实例：Ubuntu-jwqt，ID ",
+    "[IP已脱敏]:40487 这是个什么端口？"
+   ],
+   "lexical_pattern": "404|502|500|伪静态|数据库连接|报错.*网站|网站.*报错|白屏",
+   "summary_freq": 63,
+   "dialog_available_n": 63,
+   "role": "routing_key"
+  },
+  "S11/域名绑定与注册": {
+   "domain": "S11",
+   "pack": "P2",
+   "definition": "**合并类**（原 S5/建站与域名绑定）：把域名绑到站点/注册域名/域名与站点关系",
+   "discriminator": "**合并类**（原 S5/建站与域名绑定）：把域名绑到站点/注册域名/域名与站点关系",
+   "excludes": [
+    "解析记录不生效归域名解析",
+    "证书"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "域名解析",
+   "includes_verbatim": [
+    "申请了服务器在国外的主机，如何发布网站并绑定域名",
+    "轻量应用服务器安装了1paner，新建里网站，绑定域名wx.ejiablue.com。域名也解析到这个服务器的IP，怎么域名不能访问",
+    "于10.09日晚购买为期六个月的香港地域的轻量应用服务器，结果后续绑定域名无法使用，迫于无奈，只得退订。优惠券也无法返回，感觉有点不合理"
+   ],
+   "lexical_pattern": "域名.*绑定|绑定.*域名|域名注册|域名.*过户",
+   "summary_freq": 25,
+   "dialog_available_n": 25,
+   "role": "routing_key"
+  },
+  "S6/更换操作系统": {
+   "domain": "S6",
+   "pack": "P2",
+   "definition": "已有实例要重装/重置/更换系统或镜像，关注数据清除后果",
+   "discriminator": "已有实例要重装/重置/更换系统或镜像，关注数据清除后果",
+   "excludes": [
+    "新购选镜像",
+    "自定义镜像制作"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "镜像选择与部署",
+   "includes_verbatim": [
+    "不是我，我已重置系统了，如再有异常登录需要双重验证",
+    "广州轻量应用服务器，IP：[IP已脱敏]，实例 ID：[实例ID已脱敏]。控制台显示运行中，但一键安装命令助手并等待后，Agent 仍显示未安装；重启接口报 IncorrectIn",
+    "你好 我要换系统 刚买错了"
+   ],
+   "lexical_pattern": "更换系统|系统更换|更换操作系统|换系统|重装系统|重置系统|系统重装",
+   "summary_freq": 55,
+   "dialog_available_n": 55,
+   "role": "routing_key"
+  },
+  "S6/自定义镜像": {
+   "domain": "S6",
+   "pack": "P2",
+   "definition": "明确自定义镜像的制作/共享/复制/配额/跨账号",
+   "discriminator": "明确自定义镜像的制作/共享/复制/配额/跨账号",
+   "excludes": [
+    "公共镜像选择"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "镜像选择与部署",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "你好，我的网站使用阿里云轻量应用服务器，创建时选择的是 WordPress 6.0 镜像，没有安装宝塔面板。 最近看到 PHP 有严重安全漏洞的公告，我在 WordPress 后台",
+    "实例 pewland-hk-1（ID：[实例ID已脱敏]，中国香港，套餐 2核2G、峰值带宽 200Mbps、BGP），公网带宽实际被限在约 1 Mbps，进出两个方向都是。 控制"
+   ],
+   "lexical_pattern": "自定义镜像|镜像.*创建|创建.*镜像|共享镜像|复制镜像",
+   "summary_freq": 21,
+   "dialog_available_n": 21,
+   "role": "routing_key"
+  },
+  "S7/磁盘空间满": {
+   "domain": "S7",
+   "pack": "P2",
+   "definition": "明确已满/爆满/空间不足/使用率100%/C盘满，是**现状故障**",
+   "discriminator": "明确已满/爆满/空间不足/使用率100%/C盘满，是**现状故障**",
+   "excludes": [
+    "问能不能扩容（诉求）",
+    "数据已丢"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "磁盘空间满",
+   "includes_verbatim": [
+    "深圳轻量实例双向 TCP 约 1 Mbps，大量重传，200 Mbps 峰值套餐 产品：轻量应用服务器，华南1（深圳）。 实例 ID：[实例ID已脱敏]。 底层实例 ID：",
+    "实例于 2026 年 10 月 20 日 19:42 左右收到阿里云诊断告警，提示受到底层宿主机软硬件故障影响。 随后实例出现以下异常： Linux /proc/pressure/",
+    "服务器无法连接无法使用。检查原因是这个 实例存在 4 项异常 严重问题 2 警告问题 2 严重操作系统因系统本身原因无法正常启动 ·该实例因操作系统本身或配置问题、或异常关机等，目"
+   ],
+   "lexical_pattern": "空间不足|空间.*满|磁盘满|磁盘空间|存储空间|系统盘.*满|数据盘.*满|空间用完",
+   "summary_freq": 52,
+   "dialog_available_n": 52,
+   "role": "routing_key"
+  },
+  "S7/磁盘扩容": {
+   "domain": "S7",
+   "pack": "P2",
+   "definition": "主诉是**扩容诉求**：能不能扩/怎么扩/扩到多大/多少钱，含系统盘随套餐升级",
+   "discriminator": "主诉是**扩容诉求**：能不能扩/怎么扩/扩到多大/多少钱，含系统盘随套餐升级",
+   "excludes": [
+    "已满的故障处置",
+    "加新数据盘",
+    "套餐CPU内存变更为主"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "磁盘空间满",
+   "includes_verbatim": [
+    "您好、我的本账号里面有个轻量、需要扩空间、请问可以吗？有什么配置怎么增加",
+    "怎么给服务器的硬盘扩容",
+    "我在服务器上运行一个一直在后台运行的python脚本。在运行一段时间后，长则20几天，短则几个小时，服务器会出现cpu占用异常升高，内存占用异常升高，磁盘读取异常升高的问题（可见1"
+   ],
+   "lexical_pattern": "扩容|扩空间|增加.*空间|磁盘.*增|升.*磁盘",
+   "summary_freq": 72,
+   "dialog_available_n": 72,
+   "role": "routing_key"
+  },
+  "S7/快照与备份": {
+   "domain": "S7",
+   "pack": "P2",
+   "definition": "主诉是**要做/管理**快照备份回滚（怎么做/配额/免费/能不能回滚）",
+   "discriminator": "主诉是**要做/管理**快照备份回滚（怎么做/配额/免费/能不能回滚）",
+   "excludes": [
+    "数据已丢要恢复",
+    "退订后快照被释放属 S8",
+    "要求恢复/导出/取回已有数据（含『导出最后的备份』）归数据丢失与恢复"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "磁盘空间满",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "轻量应用服务器遭持续SSH暴力破解8周约89.8万次，请求协助拦截与防护能力确认 我方实例 [实例ID已脱敏]（华北2北京，公网 [IP已脱敏]， Alibaba Cloud Li",
+    "您的轻量应用服务器实例（[实例ID已脱敏]）将于2026-10-03释放。 服务器忘记缴费，被释放了，数据没有备份。"
+   ],
+   "lexical_pattern": "快照|备份|回滚",
+   "summary_freq": 53,
+   "dialog_available_n": 53,
+   "role": "routing_key"
+  },
+  "S7/数据丢失与恢复": {
+   "domain": "S7",
+   "pack": "P2",
+   "definition": "数据**已丢失/误删/重装后没了**，要恢复",
+   "discriminator": "数据**已丢失/误删/重装后没了**，要恢复",
+   "excludes": [
+    "尚未丢，问怎么备份"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "磁盘空间满",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "广州轻量应用服务器，IP：[IP已脱敏]，实例 ID：[实例ID已脱敏]。控制台显示运行中，但一键安装命令助手并等待后，Agent 仍显示未安装；重启接口报 IncorrectIn",
+    "我的轻量服务器，实例：[实例ID已脱敏] 重启好像卡住了，好久了，一直处在停止中，我啥都干不了。请帮我强制重启一下，不用担心数据丢失，不是生产环境。"
+   ],
+   "lexical_pattern": "数据丢失|数据.*恢复|恢复.*数据|文件.*丢失|误删|数据.*找回",
+   "summary_freq": 51,
+   "dialog_available_n": 51,
+   "role": "routing_key"
+  },
+  "S7/数据盘挂载": {
+   "domain": "S7",
+   "pack": "P2",
+   "definition": "明确加/买/挂载**数据盘**、数据盘初始化分区格式化、数据盘与系统盘关系",
+   "discriminator": "明确加/买/挂载**数据盘**、数据盘初始化分区格式化、数据盘与系统盘关系",
+   "excludes": [
+    "扩已有盘",
+    "系统盘容量"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "磁盘空间满",
+   "includes_verbatim": [
+    "上海轻量服务器云盘读写受限复现，SSH 超时且 VNC 登录无法完成。 实例：[实例ID已脱敏]，华东2（上海），公网[IP已脱敏]；资源标识[ECS-ID已脱敏]，Ubuntu2",
+    "轻量应用服务器挂载的数据盘可以不续费吗？只续费服务器实例",
+    "轻量应用服务器系统盘扩容咨询，请联系人工客服。杭州实例[实例ID已脱敏]，公网IP[IP已脱敏]，4核16GiB、80GiB系统盘及80GiB数据盘。最近系统盘占用90.6%，剩余"
+   ],
+   "lexical_pattern": "挂载|数据盘|mount|fstab|分区",
+   "summary_freq": 68,
+   "dialog_available_n": 68,
+   "role": "routing_key"
+  },
+  "S8/购买与优惠资格": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "新购/新人优惠/活动资格/优惠消失/能否恢复资格/配额上限，含**下单因风控被拒**、尚未购买问哪款可后期升级",
+   "discriminator": "新购/新人优惠/活动资格/优惠消失/能否恢复资格/配额上限，含**下单因风控被拒**、尚未购买问哪款可后期升级",
+   "excludes": [
+    "已有实例续费"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "你好 我这边是新人账号，也没有买过你们的服务器，为什么没有新人券",
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "买了一个月发现配置有误退订后想买一年却无法享受首年优惠，希望积极并实质性解决我的问题，感谢您！！！"
+   ],
+   "lexical_pattern": "新购买|重新购买|优惠|代金券|新人券|优惠券|活动|特价|折扣|首年|资格",
+   "summary_freq": 443,
+   "dialog_available_n": 443,
+   "role": "routing_key"
+  },
+  "S8/续费与价格": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "已有实例续费/续费价/价格咨询/含税/活动价续费，含**续费成功仍无法开机/仍显示停机**",
+   "discriminator": "已有实例续费/续费价/价格咨询/含税/活动价续费，含**续费成功仍无法开机/仍显示停机**",
+   "excludes": [
+    "新购优惠资格",
+    "升降配差价"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "帮忙查询一下，我这个服务器带宽计费是额外算流量费的吗"
+   ],
+   "lexical_pattern": "续费|续费价格|价格|多少钱|费用|收费|计费",
+   "summary_freq": 661,
+   "dialog_available_n": 661,
+   "role": "routing_key"
+  },
+  "S8/退款退订": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "明确退订/退款/五天无理由/可退金额/误退订/退款未到账，含**退订流程页面阻塞（按钮无反应/点不动）**",
+   "discriminator": "明确退订/退款/五天无理由/可退金额/误退订/退款未到账，含**退订流程页面阻塞（按钮无反应/点不动）**",
+   "excludes": [
+    "到期释放时限",
+    "欠费扣费",
+    "只说网站/域名要注销而未提退订退款（归 S11/备案）"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "买了一个月发现配置有误退订后想买一年却无法享受首年优惠，希望积极并实质性解决我的问题，感谢您！！！"
+   ],
+   "lexical_pattern": "退款|退订|退钱|退费|无理由",
+   "summary_freq": 339,
+   "dialog_available_n": 339,
+   "role": "routing_key"
+  },
+  "S8/到期释放与保留": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "到期/释放/保留期/数据保留多久/停机时限，含**已到期/已过期问资料能否取回**",
+   "discriminator": "到期/释放/保留期/数据保留多久/停机时限，含**已到期/已过期问资料能否取回**",
+   "excludes": [
+    "欠费金额争议",
+    "主动退订"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "我今天将一台已到期的轻量应用服务器续费了1个月（约45元），随后误操作进行了退订，现在服务器已从轻量应用服务器控制台消失。服务器中有重要网站和数据库数据，请紧急协助确认底层实例、系",
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "**香港轻量应用服务器 TCP443 握手超时，请核查公网映射及回程** 您好！我们在两台 Windows 电脑及不同网络出口，对同一轻量应用服务器公网 IP 的 TCP443 进"
+   ],
+   "lexical_pattern": "到期|释放|保留|过期|停机.*到期",
+   "summary_freq": 309,
+   "dialog_available_n": 309,
+   "role": "routing_key"
+  },
+  "S8/升降配": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "主诉是**套餐规格变更**（CPU/内存/带宽/降配/升配流程与差价），含**升级中卡住/一直显示升级中/升配后状态不落地**",
+   "discriminator": "主诉是**套餐规格变更**（CPU/内存/带宽/降配/升配流程与差价），含**升级中卡住/一直显示升级中/升配后状态不落地**",
+   "excludes": [
+    "只问磁盘容量归 S7/磁盘扩容",
+    "尚未购买、问哪款可后期升级归购买与优惠资格"
+   ],
+   "priority": 4,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "我的轻量服务器，实例【[实例ID已脱敏]】，执行升级配置操作后，当前分配给它的公网IP地址是否能够保持不变？",
+    "**香港轻量应用服务器 TCP443 握手超时，请核查公网映射及回程** 您好！我们在两台 Windows 电脑及不同网络出口，对同一轻量应用服务器公网 IP 的 TCP443 进"
+   ],
+   "lexical_pattern": "升级配置|升配|降配|升级套餐|变更配置|规格.*升级",
+   "summary_freq": 106,
+   "dialog_available_n": 106,
+   "role": "routing_key"
+  },
+  "S8/欠费与账单": {
+   "domain": "S8",
+   "pack": "P3",
+   "definition": "欠费/扣费/账单金额/为什么扣费/欠款减免",
+   "discriminator": "欠费/扣费/账单金额/为什么扣费/欠款减免",
+   "excludes": [
+    "到期释放时限",
+    "退款"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "欠费与账单",
+   "includes_verbatim": [
+    "资源退订 本功能仅针对预付费(包年包月、资源包)商品，后付费(按量付费)商品请前往控制台处理。 您可能想了解 阿里云退订规则？ 为什么我购买的云产品无法退订？ 退订后资金流向？ 参",
+    "你不是包月的一个月24元怎么能欠费",
+    "您好，我的轻量应用服务器实例 ID：[ECS-ID已脱敏]，状态已禁用，还有 15 天才会释放，控制台找不到续费入口，请帮我生成 1 个月的续费订单，我账户可用额度充足，使用余额支"
+   ],
+   "lexical_pattern": "欠费|账单|扣费|余额|发票",
+   "summary_freq": 199,
+   "dialog_available_n": 199,
+   "role": "routing_key"
+  },
+  "S9/升级到ECS": {
+   "domain": "S9",
+   "pack": "P3",
+   "definition": "明确轻量转/升级到 ECS、迁移到 ECS",
+   "discriminator": "明确轻量转/升级到 ECS、迁移到 ECS",
+   "excludes": [
+    "ECS 自身故障（套件外）"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "跨地域迁移",
+   "includes_verbatim": [
+    "【紧急】轻量应用服务器（SWAS）平台层静默拦截 8888 端口致宝塔面板不可用，要求明确网络策略并修复，操作防火墙明确放行，依然拦截，你们自己装的宝塔镜像，一键放行方案，还有已经",
+    "ECS如何进行账户间转移",
+    "咨询轻量应用服务器 SAS（swas-open，API版本2020-06-01）云助手命令执行接口 的最小RAM授权和服务端单实例限制，请转产品技术支持确认，勿按ECS接口回答。"
+   ],
+   "lexical_pattern": "升级.*ECS|ECS.*升级|转.*ECS|ECS.*转|迁移.*ECS",
+   "summary_freq": 38,
+   "dialog_available_n": 38,
+   "role": "routing_key"
+  },
+  "S9/跨账号转移": {
+   "domain": "S9",
+   "pack": "P3",
+   "definition": "明确跨账号转移/过户/镜像共享给别的账号",
+   "discriminator": "明确跨账号转移/过户/镜像共享给别的账号",
+   "excludes": [
+    "同账号迁移"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "跨地域迁移",
+   "includes_verbatim": [
+    "实例ID [实例ID已脱敏] 轻量应用服务器 这个产品能转移到另一个账号下管理吗？",
+    "域名A记删除了，想要重新绑到新服务器还是报已经绑在其他账号，但那个账号不是我的",
+    "ECS如何进行账户间转移"
+   ],
+   "lexical_pattern": "跨账号|转移|过户|另一个账号|其他账号",
+   "summary_freq": 35,
+   "dialog_available_n": 35,
+   "role": "routing_key"
+  },
+  "S9/跨地域迁移": {
+   "domain": "S9",
+   "pack": "P3",
+   "definition": "明确要**换地域/迁移到别的区**（诉求），含镜像迁移路径",
+   "discriminator": "明确要**换地域/迁移到别的区**（诉求），含镜像迁移路径",
+   "excludes": [
+    "境外访问慢（故障）归 S3/跨境"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "跨地域迁移",
+   "includes_verbatim": [
+    "想更换一下服务器节点，从东京迁移到香港",
+    "# 公网下载吞吐异常，请协助检查线路 实例：[实例ID已脱敏]，韩国首尔，公网IP [IP已脱敏]。 2026-10-13 在实例内部直接使用 curl 下载中性测试文件，未使用 ",
+    "轻量应用服务器「内网互通」一直卡在「创建中」：华东1（杭州），今天 12:35 在轻量控制台→内网互通设置，接收端 VPC 选 vpc-xxxxxxxx（"
+   ],
+   "lexical_pattern": "跨地域|更换地域|切换地域|迁移至|迁移到|地域.*迁移",
+   "summary_freq": 73,
+   "dialog_available_n": 73,
+   "role": "routing_key"
+  },
+  "S10/漏洞通告与修复": {
+   "domain": "S10",
+   "pack": "P2",
+   "definition": "明确收到漏洞公告/CVE/补丁/版本修复，含因漏洞而升级 PHP",
+   "discriminator": "明确收到漏洞公告/CVE/补丁/版本修复，含因漏洞而升级 PHP",
+   "excludes": [
+    "一般环境升级归 S5",
+    "已被入侵"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "攻击与防护",
+   "includes_verbatim": [
+    "你好，我的网站使用阿里云轻量应用服务器，创建时选择的是 WordPress 6.0 镜像，没有安装宝塔面板。 最近看到 PHP 有严重安全漏洞的公告，我在 WordPress 后台",
+    "【阿里云】尊敬的dk*66：【安全风险通告】PHP曝出“php2shell”远程代码执行漏洞（CVE-2026-109618、CVE-2026-109619）。如您的业务使用PHP",
+    "阿里云提示 PHP 有严重漏洞，请帮我检查并升级"
+   ],
+   "lexical_pattern": "漏洞|风险通告|安全风险|远程代码执行|CVE|补丁|PHP.*版本",
+   "summary_freq": 128,
+   "dialog_available_n": 128,
+   "role": "routing_key"
+  },
+  "S10/入侵与挖矿": {
+   "domain": "S10",
+   "pack": "P2",
+   "definition": "明确主机**已失陷**：被入侵/挖矿/木马/异常进程/后门/被用作跳板对外攻击（主机侧失陷优先于流量型攻击）",
+   "discriminator": "明确主机**已失陷**：被入侵/挖矿/木马/异常进程/后门/被用作跳板对外攻击（主机侧失陷优先于流量型攻击）",
+   "excludes": [
+    "仅暴力破解尝试未成功",
+    "漏洞通告",
+    "纯流量型 DDoS/CC/黑洞清洗且主机未失陷"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "攻击与防护",
+   "includes_verbatim": [
+    "您好。我的轻量应用服务器套餐峰值带宽为 200Mbps，但实际公网出方向下载速度长期只有约 0.95Mbps（约 119KB/s），仅为套餐带宽的 0.5% 左右，差距极大，疑似异",
+    "系统检测到您使用多个账户参与实例活动，为保障活动的公平公正，避免重复、恶意占取活动资源，阿里云已关停您账号下所有的活动实例及服务（包含ECS、SWAS、百炼等），涉及关停的资源为：",
+    "我这里的服务器受到了恶意访问还留了勒索信 尽快回复我很急"
+   ],
+   "lexical_pattern": "入侵|挖矿|木马|病毒|恶意|后门|勒索|异常进程",
+   "summary_freq": 76,
+   "dialog_available_n": 76,
+   "role": "routing_key"
+  },
+  "S10/安全锁定与解封": {
+   "domain": "S10",
+   "pack": "P2",
+   "definition": "明确实例被锁定/禁用/封禁/解封诉求（DisableReason=SECURITY），或**违规内容已处理完要求恢复开通**",
+   "discriminator": "明确实例被锁定/禁用/封禁/解封诉求（DisableReason=SECURITY），或**违规内容已处理完要求恢复开通**",
+   "excludes": [
+    "欠费锁定归 S8",
+    "到期归 S8",
+    "仅给出域名而无封禁/开通线索",
+    "**明确不请求解封、只求取回数据**归 S7/数据丢失与恢复"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "攻击与防护",
+   "includes_verbatim": [
+    "您好,我这边提示有台服务器存在异常行为,IP为[IP已脱敏],目前我们已经将服务器关停,后续重新开机再进行处理,请问目前这样处理可以吗,会影响到帐户上其他的在用资源吗?",
+    "网站被黑了，里面放了不良信息，我想处理，但你们把我的服务器锁定了，我想登录都无法进去，轻量级应用服务器实例：[实例ID已脱敏]，至少能让我登录进去处理",
+    "轻量应用服务器（中国香港，实例ID [实例ID已脱敏]，公网IP [IP已脱敏]）从中国内地大部分电信、联通、移动网络都无法访问：ping 和 HTTP(80端口) 均超时；从香港"
+   ],
+   "lexical_pattern": "锁定|被封|关停|解封|封禁|处罚|违规",
+   "summary_freq": 70,
+   "dialog_available_n": 70,
+   "role": "routing_key"
+  },
+  "S10/暴力破解与异常登录": {
+   "domain": "S10",
+   "pack": "P2",
+   "definition": "明确暴力破解/爆破/异常登录告警/异地登录",
+   "discriminator": "明确暴力破解/爆破/异常登录告警/异地登录",
+   "excludes": [
+    "已确认被入侵归入侵与挖矿"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "攻击与防护",
+   "includes_verbatim": [
+    "不是我，我已重置系统了，如再有异常登录需要双重验证",
+    "轻量应用服务器遭持续SSH暴力破解8周约89.8万次，请求协助拦截与防护能力确认 我方实例 [实例ID已脱敏]（华北2北京，公网 [IP已脱敏]， Alibaba Cloud Li",
+    "被提示有异地登录，但是我没有登录，这种情况怎么办？"
+   ],
+   "lexical_pattern": "暴力破解|异常登录|爆破|异地登录",
+   "summary_freq": 31,
+   "dialog_available_n": 31,
+   "role": "routing_key"
+  },
+  "S10/攻击与防护": {
+   "domain": "S10",
+   "pack": "P2",
+   "definition": "明确**流量型**攻击与防护：DDoS/CC/黑洞清洗/防护能力/防护阈值，且主机未失陷",
+   "discriminator": "明确**流量型**攻击与防护：DDoS/CC/黑洞清洗/防护能力/防护阈值，且主机未失陷",
+   "excludes": [
+    "暴力破解登录",
+    "漏洞修复",
+    "主机已被入侵或被用作跳板对外攻击（归入侵与挖矿）"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "攻击与防护",
+   "includes_verbatim": [
+    "轻量应用服务器公网吞吐间歇降至约1Mbps，随后恢复高速，请协助核查平台侧原因。 实例：华东2上海，Debian-fleo；轻量实例ID [实例ID已脱敏]，公网IP ",
+    "轻量应用服务器 DescribeInvocations 返回 403 NoPermission。 RequestId： 01A10B31-AB94-8374-9E7F-620603",
+    "[实例ID已脱敏]"
+   ],
+   "lexical_pattern": "攻击|DDoS|ddos|CC|防护|WAF|waf",
+   "summary_freq": 85,
+   "dialog_available_n": 85,
+   "role": "routing_key"
+  },
+  "S11/域名解析": {
+   "domain": "S11",
+   "pack": "P2",
+   "definition": "明确解析不生效/指向错/A记录/DNS/换了IP打不开",
+   "discriminator": "明确解析不生效/指向错/A记录/DNS/换了IP打不开",
+   "excludes": [
+    "证书报错",
+    "备案"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "域名解析",
+   "includes_verbatim": [
+    "请只允许。outsiderart.cn 访问我的网站。阻止其他任何域名访问我的网站。现在网上好多域名指向我的网站",
+    "轻量应用服务器安装了1paner，新建里网站，绑定域名wx.ejiablue.com。域名也解析到这个服务器的IP，怎么域名不能访问",
+    "中国香港轻量应用服务器：部分中国内地网络无法连接公网 IP，海外访问正常，请排查线路。 实例公网 IP：[IP已脱敏]，实例名称 Ubuntu-piqs。故障测试日期：2026-1"
+   ],
+   "lexical_pattern": "解析|DNS|dns|NS记录|域名.*指向",
+   "summary_freq": 39,
+   "dialog_available_n": 39,
+   "role": "routing_key"
+  },
+  "S11/备案": {
+   "domain": "S11",
+   "pack": "P2",
+   "definition": "明确备案/备案服务号/ICP/免备案地域，或**网站/域名/主体要注销**（注销是备案术语）",
+   "discriminator": "明确备案/备案服务号/ICP/免备案地域，或**网站/域名/主体要注销**（注销是备案术语）",
+   "excludes": [
+    "解析",
+    "证书",
+    "仅给出域名或网址而无备案/注销字样（不得据域名推定备案）"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "域名解析",
+   "includes_verbatim": [
+    "【日本轻量服务器：部分国内线路域名访问失败，请核查云侧及链路原因】 产品：轻量应用服务器，日本（东京）ap-northeast-1。 实例：Ubuntu-jwqt，ID ",
+    "标题：WordPress 旧版镜像手动部署 SSL 证书，请求协助配置 HTTPS 描述： 轻量应用服务器实例：WordPress-qbuj，IP [IP已脱敏]。镜像为旧版 Wo",
+    "浙江个人APP备案需确认满足条件的最低配服务器及域名要求"
+   ],
+   "lexical_pattern": "备案|ICP|公安备案|备案服务号",
+   "summary_freq": 71,
+   "dialog_available_n": 71,
+   "role": "routing_key"
+  },
+  "S11/SSL证书与HTTPS": {
+   "domain": "S11",
+   "pack": "P2",
+   "definition": "明确证书/SSL/HTTPS 报错/不安全/过期/部署证书（**剥离URL后**判定）",
+   "discriminator": "明确证书/SSL/HTTPS 报错/不安全/过期/部署证书（**剥离URL后**判定）",
+   "excludes": [
+    "仅 URL 里含 https 不算",
+    "网站打不开无证书线索"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "域名解析",
+   "includes_verbatim": [
+    "中国香港轻量应用服务器：部分中国内地网络无法连接公网 IP，海外访问正常，请排查线路。 实例公网 IP：[IP已脱敏]，实例名称 Ubuntu-piqs。故障测试日期：2026-1",
+    "实例公网 IP：[IP已脱敏] 访问域名：www.senhaitech.com 受影响端口：TCP 80、443 问题开始时间：2026-10-14 晚间，当前仍可复现 业务影响：",
+    "**工单标题：Windows ECS 无法连接香港 VPS，TCP 出站连接超时** 我的阿里云 Windows ECS 信息如下： - 公网 IP：[IP已脱敏] - 私网 IP"
+   ],
+   "lexical_pattern": "证书|SSL|ssl|HTTPS|https",
+   "summary_freq": 38,
+   "dialog_available_n": 38,
+   "role": "routing_key"
+  },
+  "S12/控制台操作失败": {
+   "domain": "S12",
+   "pack": "P2",
+   "definition": "明确控制台页面操作报错/按钮不可用/页面空白/流程走不通（已登录）",
+   "discriminator": "明确控制台页面操作报错/按钮不可用/页面空白/流程走不通（已登录）",
+   "excludes": [
+    "登录控制台本身",
+    "API 调用",
+    "**退订/退款/续费/购买流程中的页面阻塞**归对应 S8 类（如『退订按钮点不动』『下单因风控被拒』）"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "控制台操作失败",
+   "includes_verbatim": [
+    "轻量服务器 Windows server 2012操作系统。系统日志中 存在大量 错误 ：【生成了一个严重警告并将其发送到远程终结点。这会导致连接终止。TLS 协议所定义的严重错误",
+    "轻量服务器控制台无法复制",
+    "“你好，我的轻量服务器（IP：[IP已脱敏]，新加坡地域）公网失联。情况如下：1. 服务器内部正常运行，控制台 Workbench 可正常连接。2. 控制台显示未遭受 DDoS 黑"
+   ],
+   "lexical_pattern": "控制台.*失败|控制台.*无法|控制台.*报错|操作.*失败|创建.*失败|页面.*异常",
+   "summary_freq": 74,
+   "dialog_available_n": 74,
+   "role": "routing_key"
+  },
+  "S12/API与SDK调用": {
+   "domain": "S12",
+   "pack": "P2",
+   "definition": "明确 API/SDK/OpenAPI/调用报错/RequestId/签名",
+   "discriminator": "明确 API/SDK/OpenAPI/调用报错/RequestId/签名",
+   "excludes": [
+    "明确403权限归权限与403"
+   ],
+   "priority": 3,
+   "is_fallback": false,
+   "fallback_of_domain": "控制台操作失败",
+   "includes_verbatim": [
+    "轻量应用服务器 DescribeInvocations 返回 403 NoPermission。 RequestId： 01A10B31-AB94-8374-9E7F-620603",
+    "使用Workbench CLI连接轻量应用服务器时提示实例ID无效 workbench connect -i [实例ID已脱敏] ✗ 连接失败 Error: session res",
+    "登陆轻量服务器的时候，报错了，requestId 01A1764B-D5EA-56CA-8A88-186FB498B2E1"
+   ],
+   "lexical_pattern": "OpenAPI|openapi|API|SDK|sdk|接口.*调用|调用.*接口|RequestId",
+   "summary_freq": 18,
+   "dialog_available_n": 18,
+   "role": "routing_key"
+  },
+  "S12/权限与403": {
+   "domain": "S12",
+   "pack": "P2",
+   "definition": "明确**云 API/RAM 侧** 403/NoPermission/Forbidden/授权/权限不足",
+   "discriminator": "明确**云 API/RAM 侧** 403/NoPermission/Forbidden/授权/权限不足",
+   "excludes": [
+    "其他 API 报错",
+    "OS 或应用内文件权限（上传无权限、目录不可写）归 S5/环境安装与配置",
+    "问服务器用户密码怎么看归 S1/密码重置与凭据"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "控制台操作失败",
+   "includes_verbatim": [
+    "轻量应用服务器 DescribeInvocations 返回 403 NoPermission。 RequestId： 01A10B31-AB94-8374-9E7F-620603",
+    "当前实例SSH服务依赖的文件访问权限配置不当，会导致实例无法通过SSH访问",
+    "技术故障复盘请求：轻量应用服务器网页超时及长时间重启。 实例ID：[实例ID已脱敏]；地域：cn-hangzhou；公网IP：[IP已脱敏]。 以下时间均为2026年10月17日北"
+   ],
+   "lexical_pattern": "403|NoPermission|权限|RAM|ram|鉴权|Forbidden",
+   "summary_freq": 20,
+   "dialog_available_n": 20,
+   "role": "routing_key"
+  },
+  "S12/验证码与登录控制台": {
+   "domain": "S12",
+   "pack": "P2",
+   "definition": "明确登录阿里云控制台本身/验证码/账号登录（不是登录服务器）",
+   "discriminator": "明确登录阿里云控制台本身/验证码/账号登录（不是登录服务器）",
+   "excludes": [
+    "服务器密码归 S1",
+    "登录后操作失败归控制台操作失败"
+   ],
+   "priority": 2,
+   "is_fallback": false,
+   "fallback_of_domain": "控制台操作失败",
+   "includes_verbatim": [
+    "香港服务器需要把几百M文件上传 远程登录不了，只有控制台能登录 [实例ID已脱敏]",
+    "广州轻量应用服务器，IP：[IP已脱敏]，实例 ID：[实例ID已脱敏]。控制台显示运行中，但一键安装命令助手并等待后，Agent 仍显示未安装；重启接口报 IncorrectIn",
+    "上海轻量服务器云盘读写受限复现，SSH 超时且 VNC 登录无法完成。 实例：[实例ID已脱敏]，华东2（上海），公网[IP已脱敏]；资源标识[ECS-ID已脱敏]，Ubuntu2"
+   ],
+   "lexical_pattern": "验证码|登录.*控制台|控制台.*登录|实名",
+   "summary_freq": 30,
+   "dialog_available_n": 30,
+   "role": "routing_key"
+  }
+ }
+}

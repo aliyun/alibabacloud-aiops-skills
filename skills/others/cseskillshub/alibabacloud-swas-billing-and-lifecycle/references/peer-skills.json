@@ -1,0 +1,704 @@
+{
+ "schema_version": "1.0",
+ "caliber": "本地内置 peer 目录：单包也可识别归属；只做 handoff 提示，实际执行需目标包存在",
+ "peers": [
+  {
+   "pack_id": "P1",
+   "name": "alibabacloud-swas-connect-and-performance",
+   "entry": "swas_p1.py",
+   "domains": [
+    "bandwidth",
+    "connect",
+    "firewall",
+    "perf"
+   ],
+   "built": [
+    "bandwidth/丢包延迟断网",
+    "bandwidth/公网IP与网络属性",
+    "bandwidth/带宽跑满与限速",
+    "bandwidth/流量包与超额",
+    "bandwidth/网站服务访问不通",
+    "bandwidth/跨境与地域访问",
+    "connect/SSH连接失败",
+    "connect/Windows远程桌面",
+    "connect/Workbench连接",
+    "connect/实例启停异常",
+    "connect/密码重置与凭据",
+    "connect/无法登录泛诉",
+    "firewall/OS内防火墙",
+    "firewall/端口放行",
+    "firewall/防火墙规则配置",
+    "perf/CPU内存负载高",
+    "perf/卡顿宕机崩溃",
+    "perf/性能不达预期",
+    "perf/磁盘IO跑满"
+   ],
+   "scenes": {
+    "bandwidth/带宽跑满与限速": {
+     "tokens": [
+      "带宽",
+      "限速",
+      "网速",
+      "下载慢",
+      "上传慢",
+      "丢包",
+      "延迟",
+      "断网",
+      "流量包",
+      "跑满",
+      "受限"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 12,
+     "role": "routing_key",
+     "discriminator": "主诉网速慢/带宽受限/被限速/带宽上限/共享带宽/Mbps 数值不达标；未明确跨境、流量包超额、丢包时优先归本场景"
+    },
+    "connect/SSH连接失败": {
+     "tokens": [
+      "SSH|ssh|22端口|密钥|密钥对|Permission|permission"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确提到 SSH/22端口/密钥/Permission denied/终端连接；未提工具则归兜底"
+    },
+    "connect/Windows远程桌面": {
+     "tokens": [
+      "远程桌面|RDP|rdp|3389|mstsc|administrator"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确 Windows/RDP/3389/远程桌面/mstsc"
+    },
+    "connect/Workbench连接": {
+     "tokens": [
+      "Workbench|workbench|网页远程|控制台连接|VNC|vnc|救援"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确 Workbench/一键连接/浏览器远程连接/控制台连接按钮"
+    },
+    "connect/密码重置与凭据": {
+     "tokens": [
+      "忘记密码|重置密码|密码错误|修改密码|账号密码|登录名"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是服务器密码/密钥丢失或重置，不是连不上本身"
+    },
+    "connect/实例启停异常": {
+     "tokens": [
+      "无法启动|启动失败|无法重启|重启失败|停止中|启动中|无法开机|关机|开机|卡住"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是实例开机/关机/重启/状态卡住（Starting/Stopping），不是登录"
+    },
+    "connect/无法登录泛诉": {
+     "tokens": [
+      "无法登录|登录不上|登不上|登录不了|无法连接|连不上|连接不上|无法远程"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "connection_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**兜底类**：只说连不上/登录不了，无工具、无协议、无端口线索"
+    },
+    "firewall/端口放行": {
+     "tokens": [
+      "放行|端口.*开|开放端口|添加规则|8888|8080|端口不通"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "port_or_firewall_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是**放行故障或开通诉求**：已加规则/已放行仍不通、telnet 不通、要开通某端口（含 25/465 等受限端口）、误删规则后服务打不开"
+    },
+    "firewall/防火墙规则配置": {
+     "tokens": [
+      "防火墙|拒绝策略|规则.*拒绝|安全组"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "port_or_firewall_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**兜底类**：防火墙规则怎么配/规则语义（禁用语义、来源 CIDR 重叠匹配、默认全放通）/概念对比（防火墙 vs 安全组）/能否只允许若干不连续 IP；以及只说防火墙有问题但无放行故障线索、无 OS 内工具名者；含**询问某端口是否开放/默认是否放通**（状态与语义咨询，非放行故障）"
+    },
+    "firewall/OS内防火墙": {
+     "tokens": [
+      "ufw|iptables|firewalld|系统防火墙|Windows防火墙"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "port_or_firewall_symptom"
+     ],
+     "specificity": 6,
+     "role": "check_node",
+     "discriminator": ""
+    },
+    "bandwidth/丢包延迟断网": {
+     "tokens": [
+      "丢包|延迟|断网|掉线|不稳定|时断|卡顿.*网络|ping"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确丢包/延迟高/间歇断网/ping 超时，且无跨境与带宽线索"
+    },
+    "bandwidth/网站服务访问不通": {
+     "tokens": [
+      "打不开|无法访问|访问不了|访问不通|网站.*开|拒绝连接|超时"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 6,
+     "role": "triage",
+     "discriminator": ""
+    },
+    "bandwidth/跨境与地域访问": {
+     "tokens": [
+      "跨境|海外|国外|大陆|境内|境外|国际|地域.*访问"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确境外/跨境/海外访问国内地域、或来源地域与实例地域不同；含『某地网络能某地不能』；只提下载国外网站慢但未明确跨境的归带宽跑满与限速"
+    },
+    "bandwidth/公网IP与网络属性": {
+     "tokens": [
+      "公网IP|公网ip|换IP|更换IP|独享|IPv6|ipv6|BGP|机房|内网互通|私网"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是公网IP本身（更换/保留/释放/属性/内网互通），不是速率"
+    },
+    "bandwidth/流量包与超额": {
+     "tokens": [
+      "流量包|流量.*超|超额流量|流量用完|流量配额"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "bandwidth_complaint"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确流量包/月流量/超额计费/流量用量"
+    },
+    "perf/CPU内存负载高": {
+     "tokens": [
+      "CPU|cpu|内存|负载|占用.*高|资源占用|OOM"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "performance_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确给出 **CPU/内存占用数值或占用告警**：CPU 100%/内存满/负载高/占用高/资源耗尽，且未卡死、未与所购规格对比"
+    },
+    "perf/磁盘IO跑满": {
+     "tokens": [
+      "IO|io|读写|磁盘.*慢|iops|IOPS"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "performance_symptom"
+     ],
+     "specificity": 6,
+     "role": "root_cause_bucket",
+     "discriminator": ""
+    },
+    "perf/卡顿宕机崩溃": {
+     "tokens": [
+      "卡顿|很卡|太卡|卡死|宕机|死机|崩溃|蓝屏|黑屏|无响应|夯住"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "performance_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确卡死/宕机/无响应/死机/夯住/需重启才恢复"
+    },
+    "perf/性能不达预期": {
+     "tokens": [
+      "性能|慢|速度|规格.*不足|配置.*低"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "performance_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确『达不到买的规格/承诺性能/与规格不符』，未卡死"
+    }
+   }
+  },
+  {
+   "pack_id": "P2",
+   "name": "alibabacloud-swas-instance-and-site-operations",
+   "entry": "swas_p2.py",
+   "domains": [
+    "console",
+    "disk",
+    "domain",
+    "image",
+    "panel",
+    "security",
+    "site",
+    "migration"
+   ],
+   "built": [
+    "console/API与SDK调用",
+    "console/命令助手与云助手",
+    "console/控制台操作失败",
+    "console/权限与403",
+    "console/验证码与登录控制台",
+    "disk/快照与备份",
+    "disk/数据丢失与恢复",
+    "disk/数据盘挂载",
+    "disk/磁盘扩容",
+    "disk/磁盘空间满",
+    "domain/SSL证书与HTTPS",
+    "domain/域名绑定与注册",
+    "domain/域名解析",
+    "domain/备案",
+    "image/更换操作系统",
+    "image/自定义镜像",
+    "image/镜像选择与部署",
+    "migration/升级到ECS",
+    "migration/跨地域迁移",
+    "migration/跨账号转移",
+    "panel/宝塔面板",
+    "security/入侵与挖矿",
+    "security/安全锁定与解封",
+    "security/攻击与防护",
+    "security/暴力破解与异常登录",
+    "security/漏洞通告与修复",
+    "site/域名绑定与注册",
+    "site/应用层错误",
+    "site/环境安装与配置",
+    "site/镜像选择与部署"
+   ],
+   "scenes": {
+    "panel/宝塔面板": {
+     "tokens": [
+      "宝塔",
+      "面板",
+      "bt ",
+      "8888",
+      "安全入口",
+      "php",
+      "网站打不开",
+      "login"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "panel_access_or_config"
+     ],
+     "specificity": 12,
+     "role": "routing_key",
+     "discriminator": "明确宝塔/BT/面板/aaPanel/8888/安全入口/面板登录；宝塔里部署的站点报 502/500/页面错误归应用层错误"
+    },
+    "disk/磁盘空间满": {
+     "tokens": [
+      "磁盘",
+      "空间满",
+      "爆满",
+      "硬盘",
+      "C盘",
+      "容量",
+      "扩容",
+      "数据盘",
+      "快照",
+      "df ",
+      "存储"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "disk_capacity_or_usage"
+     ],
+     "specificity": 12,
+     "role": "routing_key",
+     "discriminator": "现状故障：已满/爆满/空间不足/使用率100%/df 满/无法写入/C盘满 → 本场景（即使客户问『怎么办/能不能清理』）；若主诉是『能不能扩、怎么扩、扩到多大、多少钱』则归磁盘扩容"
+    },
+    "site/镜像选择与部署": {
+     "tokens": [
+      "镜像选择与部署"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "site_or_app_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**合并类**（原 S5/应用镜像部署＋S6/系统镜像选择）：选哪个镜像/镜像未生效/应用镜像与系统镜像差异，含**应用镜像部署后的初始配置与凭据获取**（镜像自带应用的 APIkey 怎么用、首次获取并登录 WebUI 卡住、镜像内应用版本能否代升）"
+    },
+    "site/环境安装与配置": {
+     "tokens": [
+      "环境配置|配置环境|安装.*软件|软件安装|安装.*数据库|数据库.*安装|PHP|php|Nginx|nginx|Java|java|Python"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "site_or_app_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "自行安装/配置软件环境（nginx/mysql/php/swap/依赖），非镜像自带应用"
+    },
+    "site/应用层错误": {
+     "tokens": [
+      "404|502|500|伪静态|数据库连接|报错.*网站|网站.*报错|白屏"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "site_or_app_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确应用层报错：404/502/伪静态/数据库连接错误/程序报错，且网络层已可达"
+    },
+    "site/域名绑定与注册": {
+     "tokens": [
+      "域名.*绑定|绑定.*域名|域名注册|域名.*过户"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "site_or_app_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**合并类**（原 S5/建站与域名绑定）：把域名绑到站点/注册域名/域名与站点关系"
+    },
+    "image/更换操作系统": {
+     "tokens": [
+      "更换系统|系统更换|更换操作系统|换系统|重装系统|重置系统|系统重装"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "image_or_reinstall_intent"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "已有实例要重装/重置/更换系统或镜像，关注数据清除后果"
+    },
+    "image/自定义镜像": {
+     "tokens": [
+      "自定义镜像|镜像.*创建|创建.*镜像|共享镜像|复制镜像"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "image_or_reinstall_intent"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确自定义镜像的制作/共享/复制/配额/跨账号"
+    },
+    "image/镜像选择与部署": {
+     "tokens": [
+      "镜像选择与部署"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "image_or_reinstall_intent"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**合并类**（原 S5/应用镜像部署＋S6/系统镜像选择）：选哪个镜像/镜像未生效/应用镜像与系统镜像差异，含**应用镜像部署后的初始配置与凭据获取**（镜像自带应用的 APIkey 怎么用、首次获取并登录 WebUI 卡住、镜像内应用版本能否代升）"
+    },
+    "disk/磁盘扩容": {
+     "tokens": [
+      "扩容|扩空间|增加.*空间|磁盘.*增|升.*磁盘"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "disk_capacity_or_usage"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是**扩容诉求**：能不能扩/怎么扩/扩到多大/多少钱，含系统盘随套餐升级；磁盘已经满了要排障归磁盘空间满"
+    },
+    "disk/快照与备份": {
+     "tokens": [
+      "快照|备份|回滚"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "disk_capacity_or_usage"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "主诉是**要做/管理**快照备份回滚（怎么做/配额/免费/能不能回滚）"
+    },
+    "disk/数据丢失与恢复": {
+     "tokens": [
+      "数据丢失|数据.*恢复|恢复.*数据|文件.*丢失|误删|数据.*找回"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "disk_capacity_or_usage"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "数据**已丢失/误删/重装后没了**，要恢复"
+    },
+    "disk/数据盘挂载": {
+     "tokens": [
+      "挂载|数据盘|mount|fstab|分区"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "disk_capacity_or_usage"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确加/买/挂载**数据盘**、数据盘初始化分区格式化、数据盘与系统盘关系"
+    },
+    "security/漏洞通告与修复": {
+     "tokens": [
+      "漏洞|风险通告|安全风险|远程代码执行|CVE|补丁|PHP.*版本"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "security_incident_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确收到漏洞公告/CVE/补丁/版本修复，含因漏洞而升级 PHP"
+    },
+    "security/入侵与挖矿": {
+     "tokens": [
+      "入侵|挖矿|木马|病毒|恶意|后门|勒索|异常进程"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "security_incident_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确主机**已失陷**：被入侵/挖矿/木马/异常进程/后门/被用作跳板对外攻击（主机侧失陷优先于流量型攻击）"
+    },
+    "security/安全锁定与解封": {
+     "tokens": [
+      "锁定|被封|关停|解封|封禁|处罚|违规"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "security_incident_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确实例被锁定/禁用/封禁/解封诉求（DisableReason=SECURITY），或**违规内容已处理完要求恢复开通**"
+    },
+    "security/暴力破解与异常登录": {
+     "tokens": [
+      "暴力破解|异常登录|爆破|异地登录"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "security_incident_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确暴力破解/爆破/异常登录告警/异地登录"
+    },
+    "security/攻击与防护": {
+     "tokens": [
+      "攻击|DDoS|ddos|CC|防护|WAF|waf"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "security_incident_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确**流量型**攻击与防护：DDoS/CC/黑洞清洗/防护能力/防护阈值，且主机未失陷"
+    },
+    "domain/域名解析": {
+     "tokens": [
+      "解析|DNS|dns|NS记录|域名.*指向"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "domain_or_dns_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确解析不生效/指向错/A记录/DNS/换了IP打不开"
+    },
+    "domain/备案": {
+     "tokens": [
+      "备案|ICP|公安备案|备案服务号"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "domain_or_dns_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确备案/备案服务号/ICP/免备案地域，或**网站/域名/主体要注销**（注销是备案术语）"
+    },
+    "domain/SSL证书与HTTPS": {
+     "tokens": [
+      "证书|SSL|ssl|HTTPS|https"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "domain_or_dns_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确证书/SSL/HTTPS 报错/不安全/过期/部署证书（**剥离URL后**判定）"
+    },
+    "domain/域名绑定与注册": {
+     "tokens": [
+      "域名.*绑定|绑定.*域名|域名注册|域名.*过户"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "domain_or_dns_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "**合并类**（原 S5/建站与域名绑定）：把域名绑到站点/注册域名/域名与站点关系"
+    },
+    "console/控制台操作失败": {
+     "tokens": [
+      "控制台.*失败|控制台.*无法|控制台.*报错|操作.*失败|创建.*失败|页面.*异常"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "console_or_api_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确控制台页面操作报错/按钮不可用/页面空白/流程走不通（已登录）"
+    },
+    "console/API与SDK调用": {
+     "tokens": [
+      "OpenAPI|openapi|API|SDK|sdk|接口.*调用|调用.*接口|RequestId"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "console_or_api_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确 API/SDK/OpenAPI/调用报错/RequestId/签名"
+    },
+    "console/权限与403": {
+     "tokens": [
+      "403|NoPermission|权限|RAM|ram|鉴权|Forbidden"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "console_or_api_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确**云 API/RAM 侧** 403/NoPermission/Forbidden/授权/权限不足"
+    },
+    "console/命令助手与云助手": {
+     "tokens": [
+      "命令助手|云助手|云助手命令执行接口|插件"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "console_or_api_symptom"
+     ],
+     "specificity": 6,
+     "role": "check_node",
+     "discriminator": ""
+    },
+    "console/验证码与登录控制台": {
+     "tokens": [
+      "验证码|登录.*控制台|控制台.*登录|实名"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "console_or_api_symptom"
+     ],
+     "specificity": 6,
+     "role": "routing_key",
+     "discriminator": "明确登录阿里云控制台本身/验证码/账号登录（不是登录服务器）"
+    },
+    "migration/跨地域迁移": {
+     "tokens": [
+      "迁移|换地域|跨地域|改地域|地域.*换|换.*地域"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "migration_intent"
+     ],
+     "specificity": 7,
+     "role": "routing_key",
+     "discriminator": "主诉是**换地域/跨地域迁移**：地域不支持直改，镜像复制迁移替代"
+    },
+    "migration/升级到ECS": {
+     "tokens": [
+      "升级到ECS|转ECS|迁移到ECS|换成ECS|轻量.*ECS|ECS.*轻量"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "ecs_migration_intent"
+     ],
+     "specificity": 7,
+     "role": "routing_key",
+     "discriminator": "主诉是**轻量转/升级到 ECS**：不支持直转，镜像共享+新购路径"
+    },
+    "migration/跨账号转移": {
+     "tokens": [
+      "跨账号|过户|转移.*账号|账号.*转移|换账号"
+     ],
+     "need_any": [],
+     "semantic_requires": [
+      "account_transfer_intent"
+     ],
+     "specificity": 7,
+     "role": "routing_key",
+     "discriminator": "主诉是**跨账号转移/过户**：SWAS 不支持直转，镜像共享替代"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "caliber": "可自查的客观信息不得转嫁客户；客户侧独占信息一律豁免",
+  "must_selfcheck": [
+    {
+      "field": "实例状态/业务状态/禁用原因/DDoS",
+      "api": "ListInstances",
+      "fields": [
+        "Instances[].Status",
+        "Instances[].BusinessStatus",
+        "Instances[].DisableReason",
+        "Instances[].DdosStatus"
+      ],
+      "fact": "instance_state"
+    },
+    {
+      "field": "套餐规格/峰值带宽/系统盘/到期时间",
+      "api": "ListInstances",
+      "fields": [
+        "Instances[].ResourceSpec.Cpu",
+        "Instances[].ResourceSpec.Memory",
+        "Instances[].ResourceSpec.DiskSize",
+        "Instances[].ResourceSpec.Bandwidth",
+        "Instances[].ResourceSpec.DiskCategory",
+        "Instances[].ExpiredTime",
+        "Instances[].PlanId",
+        "Instances[].PlanType"
+      ],
+      "fact": "instance_spec/instance_expiry"
+    },
+    {
+      "field": "公网IP与网络属性",
+      "api": "ListInstances",
+      "fields": [
+        "Instances[].PublicIpAddress",
+        "Instances[].NetworkAttributes[].PublicIpAddress",
+        "Instances[].NetworkAttributes[].PeakBandwidth"
+      ],
+      "fact": "instance_network"
+    },
+    {
+      "field": "流量包超额",
+      "api": "ListInstancesTrafficPackages",
+      "fields": [
+        "TrafficPackages[].TrafficUsed",
+        "TrafficPackages[].TrafficTotal",
+        "TrafficPackages[].TrafficOverflow"
+      ],
+      "unit": "Byte，须显式换算GB",
+      "fact": "traffic"
+    },
+    {
+      "field": "出/入网带宽、CPU、内存、磁盘使用量、磁盘IOPS",
+      "api": "DescribeMonitorData",
+      "fields": [
+        "Datapoints[].Average",
+        "Datapoints[].Maximum",
+        "Datapoints[].Minimum"
+      ],
+      "unit": "CPU=%；内存/磁盘/FLOW_USED=bytes；公网带宽=bits/s；IOPS=count/s；Datapoints 为 JSON 字符串",
+      "fact": "monitor"
+    },
+    {
+      "field": "防火墙放行规则",
+      "api": "ListFirewallRules",
+      "fields": [
+        "FirewallRules[].Port",
+        "FirewallRules[].SourceCidrIp",
+        "FirewallRules[].Action"
+      ],
+      "fact": "firewall"
+    },
+    {
+      "field": "磁盘清单与类型",
+      "api": "ListDisks",
+      "fields": [
+        "Disks[].DiskType",
+        "Disks[].Size",
+        "Disks[].Status",
+        "Disks[].Category"
+      ],
+      "unit": "Size=GiB；DiskType 实测小写 system/data",
+      "fact": "disk"
+    },
+    {
+      "field": "关联快照与自定义镜像",
+      "api": "ListSnapshots/ListCustomImages",
+      "fields": [
+        "Snapshots[].Status",
+        "Snapshots[].SourceDiskId",
+        "Snapshots[].SourceDiskType",
+        "CustomImages[].Status",
+        "CustomImages[].InstanceId"
+      ],
+      "fact": "snapshots/images"
+    },
+    {
+      "field": "可升配套餐档位",
+      "api": "ListInstancePlansModification",
+      "fields": [
+        "Plans[].PlanId",
+        "Plans[].DiskSize",
+        "Plans[].DiskType",
+        "Plans[].SupportPlatform",
+        "Plans[].Core",
+        "Plans[].Memory",
+        "Plans[].OriginPrice"
+      ],
+      "note": "返回项不含 PlanType；同规格族判定须以 ListPlans 按 PlanId 映射",
+      "fact": "disk_plan_upgrade"
+    },
+    {
+      "field": "云助手是否运行",
+      "api": "DescribeCloudAssistantStatus",
+      "type": "boolean",
+      "fact": "cloud_assistant"
+    },
+    {
+      "field": "实例密码/VNC 密码是否已设置",
+      "api": "DescribeInstancePasswordsSetting",
+      "fields": [
+        "InstancePasswordSetting",
+        "VncPasswordSetting"
+      ],
+      "type": "boolean（仅设置状态，不含凭据）",
+      "fact": "password_settings"
+    },
+    {
+      "field": "域名 A 记录指向",
+      "api": "alidns:DescribeDomainRecords",
+      "fields": [
+        "DomainRecords.Record[].Type",
+        "DomainRecords.Record[].Value",
+        "TotalCount"
+      ],
+      "note": "仅本账号名下域名；IncorrectDomainUser 属于无权限/非本账号；PageSize 最大 500，需翻页",
+      "fact": "dns"
+    },
+    {
+      "field": "新购询价",
+      "api": "DescribePrice",
+      "fields": [
+        "PriceInfo.Price.OriginalPrice",
+        "PriceInfo.Price.TradePrice",
+        "PriceInfo.Price.Currency"
+      ],
+      "note": "OrderType=Buy，仅新购非活动价；不用于退款/续费试算",
+      "fact": "price"
+    }
+  ],
+  "must_ask_customer": [
+    "面板安全入口路径与当前凭据是否存在（不得索要凭据内容）",
+    "系统内 df/du/lsblk 输出（通道B未启用时）",
+    "OS 内防火墙规则/端口监听/进程/日志/占用文件（客户自执行回贴）",
+    "应用层/面板的站点配置、PHP/上传错误、第三方软件内部状态",
+    "客户侧测速、热点/换网对照、丢包/延迟自证结果",
+    "业务数据哪些可删（不得代删）",
+    "是否已备份、是否接受优惠资格不可恢复",
+    "退订/迁移目标实例是哪一台、迁移目标地域与账号确认（多实例必须显式指定）",
+    "控制台登录/验证码/403 的实际报错截图与操作路径"
+  ],
+  "not_selfcheckable": [
+    {
+      "field": "平台侧限速状态与争抢判定",
+      "gap": "SG1",
+      "disposition": "handoff"
+    },
+    {
+      "field": "退款资格与可退金额",
+      "gap": "SG2",
+      "disposition": "handoff"
+    },
+    {
+      "field": "地域库存水位",
+      "gap": "SG3",
+      "disposition": "handoff"
+    },
+    {
+      "field": "风控判定明细",
+      "gap": "SG7",
+      "disposition": "handoff"
+    },
+    {
+      "field": "退订后底层数据残留",
+      "gap": "SG8",
+      "disposition": "handoff"
+    },
+    {
+      "field": "安全漏洞/攻击/入侵/安全锁定明细（SWAS 无公开只读接口）",
+      "gap": "SG11",
+      "disposition": "handoff"
+    },
+    {
+      "field": "ICP 备案状态、SSL 证书签发/HTTPS 配置状态",
+      "gap": "SG11",
+      "disposition": "handoff"
+    },
+    {
+      "field": "控制台操作失败/登录/验证码/403 的后台原因",
+      "gap": "SG11",
+      "disposition": "handoff"
+    },
+    {
+      "field": "跨账号转移/跨地域迁移/升级到 ECS 的执行状态与报价",
+      "gap": "SG11",
+      "disposition": "handoff"
+    },
+    {
+      "field": "套餐停售判定/地域库存/内部账务优惠明细",
+      "gap": "SG11",
+      "disposition": "handoff"
+    }
+  ]
+}
