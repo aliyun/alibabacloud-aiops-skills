@@ -1,0 +1,633 @@
+{
+  "schema_version": "fact_capabilities_v1",
+  "status": "phase2_implemented_rolled_out_A_class",
+  "updated_at": "2026-12-22",
+  "description": "SWAS 只读 API 事实契约（Fact Plane v0）：field -> API -> parser -> 对客模板 -> 降级/状态；A 类已接入，B/C 类保持引导/转交。",
+  "source_of_truth": {
+    "action_policy": "同目录 action policy 参考",
+    "selfcheck_first": "同目录 selfcheck-first 参考",
+    "formatter_reference": "scripts/_reply_facts.py (Fact Plane v0; shared core)"
+  },
+  "policy": {
+    "reply_priority": [
+      "api_facts",
+      "kb_official_answer",
+      "area_steps"
+    ],
+    "max_fact_lines_in_reply": 3,
+    "max_reply_chars": 350,
+    "states": [
+      "ok",
+      "partial",
+      "empty",
+      "unavailable",
+      "permission_denied"
+    ],
+    "state_semantics": {
+      "ok": "API 成功且（分页）完整，可以按模板陈述",
+      "partial": "部分 API/分页不完整，只能陈述已取回部分并标注不完整",
+      "empty": "API 成功但无匹配记录，不得表述为资源一定不存在",
+      "unavailable": "超时/服务错误/CLI 失败，不得编造事实",
+      "permission_denied": "403/Forbidden/IncorrectDomainUser/无权，不得推断为空"
+    },
+    "privacy_and_safety": [
+      "对客只输出白名单短句，禁止原始 payload、请求 ID、凭据、账号 ID、无关资源 ID",
+      "来源/as-of/API 错误码只保留内部 audit 字段",
+      "事实不可用不得声称已核查/已读取/已执行",
+      "金额、退款、释放、升级等不得由未返回的字段自算或承诺"
+    ],
+    "entry_schema": {
+      "legacy_ok": "plain field dict (treated as state=ok)",
+      "wrapper": {
+        "state": "ok|partial|empty|unavailable|permission_denied",
+        "fields": "customer-safe field dict"
+      }
+    },
+    "implemented_in": {
+      "fact_plane": "scripts/_reply_facts.py",
+      "shared_helpers": "scripts/_capabilities.py (plan_metadata/same_family_modification_plans), scripts/_instance_lookup.py",
+      "areas": "scripts/areas/* (A-class rollout; api_facts emitted on all return paths)",
+      "judge": "offline H5 judge/replay scripts (verifiable_facts, gold_conflict, deterministic checks)"
+    }
+  },
+  "common_state_templates": {
+    "partial": "只读查询结果不完整，以下仅列已取回部分，请以控制台为准。",
+    "empty": "当前只读查询未返回记录，不能据此判断资源不存在，请以控制台为准。",
+    "unavailable": "当前只读接口暂不可用，无法核实该项，请以控制台为准。",
+    "permission_denied": "当前只读凭证无权查询该项，无法据此判断状态，请以控制台或授权后核实。"
+  },
+  "facts": {
+    "instance_state": {
+      "scenes": [
+        "connect/密码重置与凭据",
+        "connect/Windows远程桌面",
+        "connect/Workbench连接",
+        "connect/无法登录泛诉",
+        "connect/实例启停异常",
+        "console/API与SDK调用",
+        "billing/退款退订"
+      ],
+      "api": "swas-open:ListInstances",
+      "params": {
+        "required": [
+          "InstanceIds(JSON string)",
+          "RegionId"
+        ],
+        "optional": [
+          "PageNumber",
+          "PageSize"
+        ]
+      },
+      "source_fields": {
+        "region": "Instances[].RegionId",
+        "status": "Instances[].Status",
+        "business_status": "Instances[].BusinessStatus",
+        "disable_reason": "Instances[].DisableReason",
+        "plan_id": "Instances[].PlanId",
+        "plan_type": "Instances[].PlanType"
+      },
+      "normalization": "取目标实例；空 DisableReason 不展示；不输出 InstanceId/名称/IP 除非场景明确需要",
+      "customer_template": "本次只读核查：实例地域 {region}，状态 {status}，业务状态 {business_status}{disable_reason}。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open list-instances --profile saspilot (STS AssumedRoleUser) + field shape check",
+        "observed": "返回 Instances[]；Status/BusinessStatus/DisableReason/PlanId/PlanType 为字符串；DisableReason 空串表示未禁用"
+      }
+    },
+    "instance_spec": {
+      "scenes": [
+        "bandwidth/带宽跑满与限速",
+        "bandwidth/流量包与超额",
+        "bandwidth/公网IP与网络属性",
+        "perf/CPU内存负载高",
+        "disk/磁盘扩容",
+        "disk/磁盘空间满"
+      ],
+      "api": "swas-open:ListInstances",
+      "params": {
+        "required": [
+          "InstanceIds(JSON string)",
+          "RegionId"
+        ]
+      },
+      "source_fields": {
+        "cpu": "Instances[].ResourceSpec.Cpu",
+        "memory_gib": "Instances[].ResourceSpec.Memory",
+        "disk_gib": "Instances[].ResourceSpec.DiskSize",
+        "disk_category": "Instances[].ResourceSpec.DiskCategory",
+        "peak_bandwidth_mbps": "Instances[].ResourceSpec.Bandwidth"
+      },
+      "normalization": "Cpu int 核；Memory float GiB；DiskSize int GiB；Bandwidth int Mbps；不得把带宽峰值写成业务 SLA",
+      "customer_template": "套餐规格：{cpu} 核 / {memory_gib} GiB 内存 / 系统盘 {disk_gib} GiB / 峰值带宽 {peak_bandwidth_mbps} Mbps。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "ListInstances response shape check",
+        "observed": "ResourceSpec={Cpu:int, Memory:float, DiskSize:int, Bandwidth:int, DiskCategory:str}"
+      }
+    },
+    "instance_expiry": {
+      "scenes": [
+        "billing/续费与价格",
+        "billing/到期释放与保留",
+        "billing/欠费与账单",
+        "billing/退款退订"
+      ],
+      "api": "swas-open:ListInstances",
+      "params": {
+        "required": [
+          "InstanceIds(JSON string)",
+          "RegionId"
+        ]
+      },
+      "source_fields": {
+        "expired_time": "Instances[].ExpiredTime",
+        "business_status": "Instances[].BusinessStatus"
+      },
+      "unit": "ISO-8601 UTC 字符串（yyyy-MM-ddTHH:mm:ssZ）",
+      "normalization": "原样保留 UTC 时间或按需标注 UTC；不得自行换算成可退金额/剩余天数承诺；仅目标实例",
+      "customer_template": "本次只读核查：实例到期时间 {expired_time}（UTC），业务状态 {business_status}。",
+      "reply_allowed": true,
+      "reply_constraints": [
+        "仅计费/到期/退款相关场景展示",
+        "不得据此承诺可退金额或释放时点"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "ListInstances response shape check",
+        "observed": "ExpiredTime 为 20 位 ISO-8601 UTC 字符串（yyyy-MM-ddTHH:mm:ssZ）"
+      }
+    },
+    "instance_network": {
+      "scenes": [
+        "bandwidth/公网IP与网络属性",
+        "bandwidth/丢包延迟断网",
+        "bandwidth/跨境与地域访问",
+        "site/域名绑定与注册"
+      ],
+      "api": "swas-open:ListInstances",
+      "params": {
+        "required": [
+          "InstanceIds(JSON string)",
+          "RegionId"
+        ]
+      },
+      "source_fields": {
+        "public_ip": "Instances[].PublicIpAddress or Instances[].NetworkAttributes[].PublicIpAddress",
+        "peak_bandwidth": "Instances[].NetworkAttributes[].PeakBandwidth",
+        "region": "Instances[].RegionId"
+      },
+      "normalization": "优先取 NetworkAttributes[0]；IP 仅目标实例且客户问题涉及访问/解析时展示；不得输出无关实例 IP",
+      "customer_template": "只读核查：实例地域 {region}，公网 IP {public_ip}，网络峰值带宽 {peak_bandwidth} Mbps。",
+      "reply_allowed": true,
+      "reply_constraints": [
+        "不展示公网 IP 之外的实例内部标识",
+        "丢包/延迟仍须客户端自证"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "ListInstances response shape check",
+        "observed": "存在 PublicIpAddress 及 NetworkAttributes[]（PeakBandwidth/PrivateIpAddress/PublicIpAddress/PublicIpDdosStatus）"
+      }
+    },
+    "password_settings": {
+      "scenes": [
+        "connect/密码重置与凭据",
+        "connect/Windows远程桌面",
+        "connect/Workbench连接",
+        "panel/宝塔面板"
+      ],
+      "api": "swas-open:DescribeInstancePasswordsSetting",
+      "params": {
+        "required": [
+          "InstanceId",
+          "RegionId"
+        ]
+      },
+      "source_fields": {
+        "instance_password_set": "InstancePasswordSetting",
+        "vnc_password_set": "VncPasswordSetting"
+      },
+      "normalization": "bool；只表达是否设置过，绝不返回/推断密码内容",
+      "customer_template": "密码设置状态（只读，不含凭据）：实例密码{instance_password_state}，VNC 密码{vnc_password_state}。",
+      "reply_allowed": true,
+      "reply_constraints": [
+        "不索要、不输出、不存储凭据",
+        "false 不等于密码错误或未初始化"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open describe-instance-passwords-setting --profile saspilot (real instance)",
+        "observed": "返回 InstancePasswordSetting(bool) / VncPasswordSetting(bool) / RequestId；不存在实例返回 404 InvalidInstanceId.NotFound"
+      },
+      "api_facts_key": "passwords_setting"
+    },
+    "disk": {
+      "scenes": [
+        "disk/磁盘扩容",
+        "disk/数据盘挂载",
+        "disk/磁盘空间满",
+        "disk/快照与备份"
+      ],
+      "api": "swas-open:ListDisks",
+      "params": {
+        "required": [
+          "RegionId"
+        ],
+        "optional": [
+          "InstanceId",
+          "DiskType",
+          "PageNumber",
+          "PageSize(max 100)"
+        ]
+      },
+      "source_fields": {
+        "system_gib": "Disks[].Size (DiskType=system)",
+        "data_disks": "Disks[].DiskType=data",
+        "data_gib": "Disks[].Size",
+        "status": "Disks[].Status",
+        "category": "Disks[].Category"
+      },
+      "unit": "Size=GiB（int）",
+      "normalization": "DiskType 实测返回小写 system/data，必须 lower() 比较；按 InstanceId 过滤前提是实例已由 ListInstances 定位；空列表不等于实例不存在",
+      "customer_template": "磁盘核查：系统盘 {system_gib} GiB，数据盘 {data_disks} 块{data_gib_part}，状态 {status}。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open list-disks --profile saspilot (real + nonexistent instance)",
+        "observed": "Top keys Disks/TotalCount/PageNumber/PageSize；磁盘含 DiskType/Size/Status/Device/Category；不存在的 InstanceId 返回 200 空 Disks[]（非报错）"
+      }
+    },
+    "disk_plan_upgrade": {
+      "scenes": [
+        "disk/磁盘扩容",
+        "disk/磁盘空间满",
+        "billing/升降配"
+      ],
+      "api": "swas-open:ListInstancePlansModification + swas-open:ListPlans",
+      "params": {
+        "required": [
+          "InstanceId",
+          "RegionId"
+        ],
+        "note": "ListPlans 需 RegionId 用于 PlanId→PlanType/DiskType 映射"
+      },
+      "source_fields": {
+        "plans": "Plans[]",
+        "disk_gib": "Plans[].DiskSize",
+        "cpu": "Plans[].Core",
+        "memory_gib": "Plans[].Memory",
+        "price": "Plans[].OriginPrice",
+        "currency": "Plans[].Currency",
+        "plan_type": "ListPlans.Plans[].PlanType",
+        "disk_type": "ListPlans.Plans[].DiskType or Plans[].DiskType",
+        "support_platform": "Plans[].SupportPlatform"
+      },
+      "normalization": "ListInstancePlansModification 返回项无 PlanType；不得直接用 x.PlanType 过滤（当前 bill_upgrade/disk_expand 存在该缺陷）；须用 ListPlans 以 PlanId 映射 PlanType，并结合 DiskType/SupportPlatform 过滤",
+      "customer_template": "升级核查：可变配套餐 {candidate_count} 个，同规格族 {same_family_count} 个{top_part}（差价以控制台升级页为准）。",
+      "reply_allowed": true,
+      "reply_constraints": [
+        "跨规格族/跨云盘类型套餐不得推荐",
+        "不得承诺可升级或具体差价"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open list-instance-plans-modification + list-plans --profile saspilot",
+        "observed": "Plans[] 字段：Bandwidth,Core,Currency,DiskSize,DiskType,Memory,OriginPrice,PlanId,SupportPlatform；无 PlanType；ListPlans 含 PlanType/IspType/PublicIpNum/Tags；ListPlans 返回含 PlanType",
+        "phase2_note": "已修复 disk_expand/bill_upgrade 的 PlanType 过滤：统一经 _capabilities.plan_metadata/same_family_modification_plans 用 ListPlans 映射"
+      }
+    },
+    "snapshots": {
+      "scenes": [
+        "disk/快照与备份",
+        "disk/数据丢失与恢复",
+        "billing/退款退订",
+        "disk/磁盘扩容",
+        "disk/数据盘挂载"
+      ],
+      "api": "swas-open:ListSnapshots",
+      "params": {
+        "required": [
+          "RegionId"
+        ],
+        "optional": [
+          "InstanceId",
+          "DiskId",
+          "SnapshotIds",
+          "SourceDiskType",
+          "PageNumber",
+          "PageSize(max 100)"
+        ]
+      },
+      "source_fields": {
+        "total": "TotalCount / Snapshots[]",
+        "usable": "Snapshots[].Status==accomplished",
+        "status": "Snapshots[].Status",
+        "source_disk_type": "Snapshots[].SourceDiskType",
+        "snapshot_id": "Snapshots[].SnapshotId"
+      },
+      "normalization": "usable=Status accomplished；progressing/failed/disabled 分别说明；不输出快照 ID 除非客户明确要求",
+      "customer_template": "当前快照 {total} 个，可用 {usable} 个。",
+      "reply_allowed": true,
+      "fallback": {
+        "empty": "当前只读查询未返回快照记录，未据此判断不存在。"
+      },
+      "verification": {
+        "status": "live_top_level_verified_docs_items",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open list-snapshots --profile saspilot + official doc response fields",
+        "observed": "Top keys PageNumber/PageSize/RequestId/Snapshots/TotalCount；账号无快照返回空数组；官方文档字段 Status∈progressing/accomplished/failed/disabled、SourceDiskType∈System/Data、CreationTime ISO8601、SnapshotId 等"
+      }
+    },
+    "images": {
+      "scenes": [
+        "image/系统镜像选择",
+        "image/更换操作系统",
+        "image/自定义镜像",
+        "disk/数据丢失与恢复",
+        "site/镜像选择与部署"
+      ],
+      "api": "swas-open:ListImages + swas-open:ListCustomImages",
+      "params": {
+        "required": [
+          "RegionId"
+        ],
+        "optional": [
+          "InstanceId",
+          "ImageIds",
+          "ImageNames",
+          "PageNumber",
+          "PageSize(max 100)"
+        ]
+      },
+      "source_fields": {
+        "public_count": "ListImages.Images[]",
+        "custom_count": "ListCustomImages.CustomImages[]",
+        "custom_status": "CustomImages[].Status"
+      },
+      "normalization": "公共/自定义分开计数；仅展示数量或与问题相关的镜像名",
+      "customer_template": "镜像核查：公共镜像 {public_count} 个，自定义镜像 {custom_count} 个。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "live_top_level_verified_docs_items",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open list-custom-images --profile saspilot + official doc response fields",
+        "observed": "返回 CustomImages/PageSize/PageNumber/RequestId/TotalCount；官方字段含 ImageId/Status/CreationTime/SystemSnapshotId/DataSnapshotId/InstanceId/InShare/InShareUser 等"
+      }
+    },
+    "traffic": {
+      "scenes": [
+        "bandwidth/带宽跑满与限速",
+        "bandwidth/流量包与超额",
+        "bandwidth/丢包延迟断网",
+        "bandwidth/跨境与地域访问"
+      ],
+      "api": "swas-open:ListInstancesTrafficPackages",
+      "params": {
+        "required": [
+          "RegionId",
+          "InstanceIds(JSON string)"
+        ]
+      },
+      "source_fields": {
+        "used_gb": "TrafficPackages[].TrafficUsed",
+        "total_gb": "TrafficPackages[].TrafficTotal",
+        "overflow_gb": "TrafficPackages[].TrafficOverflow"
+      },
+      "unit": "Byte→GB（显式除以 1024^3）",
+      "normalization": "保留 2 位小数；空列表与失败区分",
+      "customer_template": "当月流量：已用 {used_gb} GB，总量 {total_gb} GB，超额 {overflow_gb} GB。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "prior_live_record",
+        "date": "2026-12-16",
+        "method": "official_verification_results live_read_ok",
+        "observed": "Top keys includes TrafficPackages/TotalCount；Phase 2 需抽检测试"
+      }
+    },
+    "monitor": {
+      "scenes": [
+        "perf/卡顿宕机崩溃",
+        "perf/性能不达预期",
+        "perf/磁盘IO跑满",
+        "connect/无法登录泛诉",
+        "bandwidth/丢包延迟断网",
+        "bandwidth/跨境与地域访问",
+        "bandwidth/网站服务访问不通",
+        "perf/CPU内存负载高"
+      ],
+      "api": "swas-open:DescribeMonitorData",
+      "params": {
+        "required": [
+          "InstanceId",
+          "RegionId",
+          "MetricName",
+          "Period",
+          "StartTime",
+          "EndTime"
+        ],
+        "optional": [
+          "Length",
+          "NextToken"
+        ]
+      },
+      "source_fields": {
+        "cpu_peak_pct": "CPU_UTILIZATION -> Datapoints[].Maximum",
+        "cpu_avg_pct": "CPU_UTILIZATION -> Datapoints[].Average",
+        "mem_peak_gib": "MEMORY_ACTUALUSEDSPACE -> max/1024^3",
+        "disk_used_pct": "DISKUSAGE_USED + ListDisks capacity",
+        "disk_read_iops": "DISK_READ_IOPS -> Maximum",
+        "disk_write_iops": "DISK_WRITE_IOPS -> Maximum",
+        "out_bw_peak_mbps": "VPC_PUBLICIP_INTERNETOUT_RATE -> max/1e6",
+        "in_bw_peak_mbps": "VPC_PUBLICIP_INTERNETIN_RATE -> max/1e6"
+      },
+      "unit": "CPU=%；内存/磁盘/FLOW_USED=bytes；公网带宽=bits/s（÷1e6→Mbps）；IOPS=count/s；Period∈{60,300,900}；FLOW_USED Period=3600；时间窗≤31天",
+      "normalization": "Datapoints 为 JSON 字符串需二次 json.loads；取点键 Average/Maximum/Minimum；单实例维度；不得声称 BPS/延迟（仅 IOPS）；官方仅 8 指标",
+      "customer_template": "近 24 小时监控：CPU 峰值 {cpu_peak_pct}%，CPU 均值 {cpu_avg_pct}%，内存峰值 {mem_peak_gib} GiB，磁盘使用率 {disk_used_pct}%，出网峰值 {out_bw_peak_mbps} Mbps。",
+      "reply_allowed": true,
+      "fallback": {
+        "empty": "当前时间窗没有返回监控采样点，不能据此判断正常或异常。"
+      },
+      "reply_constraints": [
+        "指标名严格限定 8 个白名单",
+        "不得声称 BPS/延迟/宿主机硬件异常",
+        "无采样数据不等于零负载"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun swas-open describe-monitor-data --profile saspilot for CPU/memory/disk/read/write/out/in metrics",
+        "observed": "Datapoints 返回 JSON 字符串；点字段 Average/Maximum/Minimum/instanceId/timestamp/userId；CLI help 明确单位与 Period 约束"
+      }
+    },
+    "firewall": {
+      "scenes": [
+        "firewall/端口放行",
+        "firewall/防火墙规则配置",
+        "security/暴力破解与异常登录"
+      ],
+      "api": "swas-open:ListFirewallRules",
+      "params": {
+        "required": [
+          "InstanceId",
+          "RegionId"
+        ],
+        "pagination": "必须 run_paged 取全并检查 complete"
+      },
+      "source_fields": {
+        "port": "FirewallRules[].Port",
+        "verdict": "本地 verdict 计算",
+        "rule_count": "FirewallRules[]",
+        "complete": "run_paged.meta.complete"
+      },
+      "normalization": "verdict∈allowed/absent/scoped_out/dropped；分页不完 → partial，不得给完整结论",
+      "customer_template": "实例防火墙共 {rule_count} 条规则，端口 {port} {verdict_cn}。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "existing_openai_verified",
+        "date": "2026-12-16",
+        "method": "existing action + run_paged requirement",
+        "observed": "Client run_paged 默认首页 10 条，已验证 TotalCount=61 时须分页；本 API 既有实现"
+      }
+    },
+    "dns": {
+      "scenes": [
+        "domain/域名解析",
+        "domain/域名绑定与注册",
+        "bandwidth/网站服务访问不通",
+        "site/域名绑定与注册"
+      ],
+      "api": "alidns:DescribeDomainRecords",
+      "params": {
+        "required": [
+          "DomainName"
+        ],
+        "optional": [
+          "PageNumber",
+          "PageSize(max 500)",
+          "Type"
+        ],
+        "pagination": "记录数>PageSize 时须翻页/标 partial"
+      },
+      "source_fields": {
+        "a_records": "DomainRecords.Record[].Type=A -> Value",
+        "total": "TotalCount",
+        "cname": "DomainRecords.Record[].Type=CNAME -> Value",
+        "matches_instance": "A记录 Value 与本实例 PublicIpAddress 比较"
+      },
+      "normalization": "仅提取 A 记录与必要 CNAME；空记录 vs 无权限分开；错误 IncorrectDomainUser=非本账号/无权限不判不存在",
+      "customer_template": "域名 {domain} 的 A 记录：{a_records_or_none}。解析指向与本实例公网 IP {match_cn}。",
+      "reply_allowed": true,
+      "reply_constraints": [
+        "不输出 RecordId/账户信息",
+        "解析修改仅引导"
+      ],
+      "verification": {
+        "status": "live_verified",
+        "date": "2026-12-22",
+        "method": "aliyun alidns describe-domain-records --help + live call with example.com",
+        "observed": "example.com 返回 SDK.ServerError IncorrectDomainUser（非本账号域名）；官方字段含 DomainRecords.Record[]{Type,Value,RR,TTL,Status,RecordId...}, TotalCount, PageSize(max 500)；现有代码固定 PageSize=100 未翻页"
+      }
+    },
+    "price": {
+      "scenes": [
+        "billing/购买与优惠资格",
+        "billing/升降配"
+      ],
+      "api": "swas-open:DescribePrice",
+      "params": {
+        "required": [
+          "RegionId",
+          "CommodityType",
+          "PlanId",
+          "Period",
+          "OrderType=Buy"
+        ]
+      },
+      "source_fields": {
+        "original": "PriceInfo.Price.OriginalPrice",
+        "trade": "PriceInfo.Price.TradePrice",
+        "currency": "PriceInfo.Price.Currency"
+      },
+      "normalization": "仅新购询价；非活动价；不用于退款试算/续费试算",
+      "customer_template": "新购询价（只读，非活动价）：原价 {original}，交易价 {trade}，币种 {currency}。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "prior_live_record",
+        "date": "2026-12-16",
+        "method": "official_verification_results live_read_ok",
+        "observed": "OrderType 仅 Buy"
+      }
+    },
+    "cloud_assistant": {
+      "scenes": [
+        "console/命令助手与云助手",
+        "disk/磁盘空间满"
+      ],
+      "api": "swas-open:DescribeCloudAssistantStatus",
+      "params": {
+        "required": [
+          "RegionId",
+          "InstanceIds(JSON string)"
+        ]
+      },
+      "source_fields": {
+        "status": "CloudAssistantStatus[].Status"
+      },
+      "normalization": "bool/状态值；不推断命令执行结果",
+      "customer_template": "云助手插件：{status_cn}。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "prior_live_record",
+        "date": "2026-12-16",
+        "method": "official_verification_results live_read_ok",
+        "observed": "CloudAssistantStatus[]"
+      }
+    },
+    "invocations": {
+      "scenes": [
+        "console/API与SDK调用",
+        "console/命令助手与云助手"
+      ],
+      "api": "swas-open:ListInvocations / DescribeInvocationResult / DescribeInvocations",
+      "params": {
+        "required": [
+          "InstanceId",
+          "RegionId"
+        ]
+      },
+      "source_fields": {
+        "total": "TotalCount",
+        "result": "InvocationResult"
+      },
+      "normalization": "仅只读调用记录，不输出命令内容/凭据",
+      "customer_template": "云助手调用记录共 {total} 条。",
+      "reply_allowed": true,
+      "verification": {
+        "status": "existing_implementation",
+        "date": "2026-12-22",
+        "method": "existing facts formatter + prior action verification",
+        "observed": "待 Phase 2 抽检"
+      }
+    }
+  },
+  "excluded_no_public_api": {
+    "categories": [
+      "OS 内防火墙/端口监听/进程/日志",
+      "安全漏洞/攻击/入侵/风控/安全锁定明细",
+      "ICP 备案状态、SSL 证书签发/HTTPS 配置状态",
+      "控制台登录/验证码/403 实际报错",
+      "跨账号转移/跨地域迁移执行状态与报价",
+      "面板/站点应用层内部状态（第三方）"
+    ],
+    "disposition": "只能问客户或转专员；不得新增只读 API facts 或声称已核查"
+  }
+}

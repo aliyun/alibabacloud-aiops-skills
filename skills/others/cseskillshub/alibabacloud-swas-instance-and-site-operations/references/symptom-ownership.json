@@ -1,0 +1,163 @@
+{
+ "caliber": "症状归属与转派；知识共享直答不计 hop，执行归属才转派",
+ "handoff": [
+  {
+   "family": "漏洞与入侵",
+   "target": "alibabacloud-sas-ticket-support / alibabacloud-mining-attack-diagnosis",
+   "required_input": "UID＋实例ID"
+  },
+  {
+   "family": "云解析DNS",
+   "target": "云解析技能或人工",
+   "required_input": "域名＋期望指向"
+  },
+  {
+   "family": "ECS 产品",
+   "target": "ECS 诊断技能",
+   "required_input": "i- 形态实例ID"
+  },
+  {
+   "family": "资金与账务内部审批",
+   "target": "费用/财务专员",
+   "required_input": "订单号＋实例ID"
+  }
+ ],
+ "boundary_rulings": [
+  "32hex 裸ID属 SWAS；i-/d- 形态属 ECS，不得强判",
+  "首问说 ECS 但资源为 32hex 且套餐为轻量档位 → 按语义与资源判 SWAS（需求台账实证）",
+  "多对象≠多意图：多盘/多实例漏覆盖记③，不进⑦b"
+ ],
+ "unbuilt": {
+  "site/应用镜像部署": {
+   "direction": "先分应用镜像与系统镜像，再分应用初始凭据来源",
+   "need_input": [
+    "实例ID与地域",
+    "镜像名称"
+   ]
+  },
+  "site/环境安装与配置": {
+   "direction": "先分镜像类型与安装源可达性，再分权限",
+   "need_input": [
+    "实例ID与地域",
+    "安装命令与报错"
+   ]
+  },
+  "site/应用层错误": {
+   "direction": "先分网络层可达，再取应用层错误证据（404/502/伪静态/数据库连接）",
+   "need_input": [
+    "站点URL",
+    "报错原文与截图"
+   ]
+  },
+  "site/建站与域名绑定": {
+   "direction": "先分站点绑定与解析指向两处变更",
+   "need_input": [
+    "域名",
+    "目标实例公网IP"
+   ]
+  },
+  "image/更换操作系统": {
+   "direction": "重置系统清除系统盘数据且原快照不支持回滚，仅引导",
+   "need_input": [
+    "实例ID与地域",
+    "是否已备份"
+   ]
+  },
+  "image/系统镜像选择": {
+   "direction": "先分应用镜像与系统镜像的能力差异",
+   "need_input": [
+    "业务类型",
+    "期望预装环境"
+   ]
+  },
+  "image/自定义镜像": {
+   "direction": "先分镜像配额与共享边界（仅同地域跨账号）",
+   "need_input": [
+    "实例ID与地域"
+   ]
+  },
+  "disk/磁盘扩容": {
+   "direction": "系统盘只能随套餐升级；数据盘只扩不缩",
+   "need_input": [
+    "实例ID与地域",
+    "目标容量"
+   ]
+  },
+  "disk/数据盘挂载": {
+   "direction": "最多1块；须分区格式化挂载；与系统盘物理隔离",
+   "need_input": [
+    "实例ID与地域",
+    "是否已挂载"
+   ]
+  },
+  "disk/快照与备份": {
+   "direction": "免费但单台≤3、账号≤min(台数×3,15)；数据盘快照 InstanceId 为空",
+   "need_input": [
+    "实例ID与地域"
+   ]
+  },
+  "disk/数据丢失与恢复": {
+   "direction": "先分是否有快照/镜像副本；退订释放后不可恢复",
+   "need_input": [
+    "实例ID与地域",
+    "丢失时间与操作"
+   ]
+  },
+  "security/漏洞通告与修复": {
+   "direction": "归属云安全中心技能",
+   "handoff_target": "alibabacloud-sas-ticket-support",
+   "need_input": [
+    "实例ID与地域",
+    "漏洞通告原文"
+   ]
+  },
+  "security/入侵与挖矿": {
+   "direction": "归属挖矿攻击诊断技能",
+   "handoff_target": "alibabacloud-mining-attack-diagnosis",
+   "need_input": [
+    "UID",
+    "实例ID"
+   ]
+  },
+  "security/安全锁定与解封": {
+   "direction": "先取 DisableReason=SECURITY，内部判定不可查",
+   "need_input": [
+    "实例ID与地域"
+   ]
+  },
+  "domain/域名解析": {
+   "direction": "归属云解析，先分解析指向是否指向本实例",
+   "need_input": [
+    "域名",
+    "期望指向IP"
+   ]
+  },
+  "domain/备案": {
+   "direction": "中国内地地域＋时长≥3个月，每台最多5个备案服务号",
+   "need_input": [
+    "实例ID与地域",
+    "购买时长"
+   ]
+  },
+  "domain/SSL证书与HTTPS": {
+   "direction": "先分证书部署位置与免费额度（每自然年20张、每张单域名、90天）",
+   "need_input": [
+    "域名",
+    "证书来源"
+   ]
+  },
+  "console/控制台操作失败": {
+   "direction": "先分权限与实例状态，再取报错原文",
+   "need_input": [
+    "操作路径",
+    "报错原文"
+   ]
+  },
+  "console/命令助手与云助手": {
+   "direction": "先取云助手状态（布尔），未运行不得下发命令",
+   "need_input": [
+    "实例ID与地域"
+   ]
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "caliber": "对等转发＋首触发包兜底；知识共享直答不计 hop，执行归属才转发",
+ "self": "alibabacloud-swas-instance-and-site-operations",
+ "packs": [
+  {
+   "pack_id": "P1",
+   "name": "alibabacloud-swas-connect-and-performance",
+   "entry": "swas_p1.py",
+   "built": [
+    "bandwidth/带宽跑满与限速",
+    "connect/SSH连接失败",
+    "connect/Windows远程桌面",
+    "connect/Workbench连接",
+    "connect/密码重置与凭据",
+    "connect/实例启停异常",
+    "connect/无法登录泛诉",
+    "firewall/端口放行",
+    "firewall/防火墙规则配置",
+    "firewall/OS内防火墙",
+    "bandwidth/丢包延迟断网",
+    "bandwidth/网站服务访问不通",
+    "bandwidth/跨境与地域访问",
+    "bandwidth/公网IP与网络属性",
+    "bandwidth/流量包与超额",
+    "perf/CPU内存负载高",
+    "perf/磁盘IO跑满",
+    "perf/卡顿宕机崩溃",
+    "perf/性能不达预期"
+   ],
+   "domains": [
+    "bandwidth",
+    "connect",
+    "firewall",
+    "perf"
+   ]
+  },
+  {
+   "pack_id": "P2",
+   "name": "alibabacloud-swas-instance-and-site-operations",
+   "entry": "swas_p2.py",
+   "built": [
+    "panel/宝塔面板",
+    "disk/磁盘空间满",
+    "site/镜像选择与部署",
+    "site/环境安装与配置",
+    "site/应用层错误",
+    "site/域名绑定与注册",
+    "image/更换操作系统",
+    "image/自定义镜像",
+    "image/镜像选择与部署",
+    "disk/磁盘扩容",
+    "disk/快照与备份",
+    "disk/数据丢失与恢复",
+    "disk/数据盘挂载",
+    "security/漏洞通告与修复",
+    "security/入侵与挖矿",
+    "security/安全锁定与解封",
+    "security/暴力破解与异常登录",
+    "security/攻击与防护",
+    "domain/域名解析",
+    "domain/备案",
+    "domain/SSL证书与HTTPS",
+    "domain/域名绑定与注册",
+    "console/控制台操作失败",
+    "console/API与SDK调用",
+    "console/权限与403",
+    "console/命令助手与云助手",
+    "console/验证码与登录控制台",
+    "migration/跨地域迁移",
+    "migration/升级到ECS",
+    "migration/跨账号转移"
+   ],
+   "domains": [
+    "console",
+    "disk",
+    "domain",
+    "image",
+    "panel",
+    "security",
+    "site",
+    "migration"
+   ]
+  },
+  {
+   "pack_id": "P3",
+   "name": "alibabacloud-swas-billing-and-lifecycle",
+   "entry": "swas_p3.py",
+   "built": [
+    "refund/退款退订",
+    "billing/续费与价格",
+    "billing/购买与优惠资格",
+    "billing/到期释放与保留",
+    "billing/欠费与账单",
+    "billing/升降配",
+    "migrate/升级到ECS",
+    "migrate/跨地域迁移",
+    "migrate/跨账号转移"
+   ],
+   "domains": [
+    "billing",
+    "migrate",
+    "refund"
+   ]
+  }
+ ]
+}

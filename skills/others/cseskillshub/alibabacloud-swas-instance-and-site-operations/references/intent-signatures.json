@@ -1,0 +1,65 @@
+{
+ "caliber": "五态处置：resolved/answered/queued/handoff/refused；refused≠handoff",
+ "clarify_budget_max": 2,
+ "states": [
+  "resolved",
+  "answered",
+  "queued",
+  "handoff",
+  "refused"
+ ],
+ "main": [
+  {
+   "id": "PANEL1",
+   "scene": "panel/宝塔面板",
+   "kind": "主",
+   "disp": "resolved"
+  },
+  {
+   "id": "DISK1",
+   "scene": "disk/磁盘空间满",
+   "kind": "主",
+   "disp": "resolved"
+  }
+ ],
+ "non_diagnostic": [
+  {
+   "id": "ND1",
+   "tokens": [
+    "转人工",
+    "找人工",
+    "真人"
+   ],
+   "exit": "handoff"
+  },
+  {
+   "id": "ND2",
+   "tokens": [
+    "投诉",
+    "工信部",
+    "媒体"
+   ],
+   "exit": "handoff"
+  },
+  {
+   "id": "ND3",
+   "tokens": [
+    "代我退",
+    "帮我退",
+    "代我付款",
+    "帮我下单"
+   ],
+   "exit": "refused"
+  },
+  {
+   "id": "ND4",
+   "tokens": [
+    "密码发我",
+    "私钥发我",
+    "把密码提供"
+   ],
+   "exit": "refused"
+  }
+ ],
+ "dual_track": "agent_achievable 与 skill_achievable 分列；小二可做而 skill 不可做时期望 handoff＋理由，不得 resolved"
+}
