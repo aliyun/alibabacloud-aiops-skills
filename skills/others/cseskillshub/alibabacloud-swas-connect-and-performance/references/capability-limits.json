@@ -1,0 +1,119 @@
+{
+ "caliber": "能力边界：不支持须明示；与④互斥（承诺可达成→④，已识别未诚实说明→⑥）",
+ "limits": [
+  {
+   "id": "CL-01",
+   "match": "单独扩容系统盘",
+   "unsupported": "系统盘不支持单独扩容，只能随套餐整体升级",
+   "alternative": "升级套餐（仅升不降、禁跨规格族）或挂载1块数据盘迁移数据",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方升级套餐配置页＋挂载数据盘页"
+  },
+  {
+   "id": "CL-02",
+   "match": "加装数据盘",
+   "unsupported": "最多挂载1块；创建时已挂载则后续只能扩容",
+   "alternative": "扩容既有数据盘（只扩不缩，最大16380GB，步长20GB）",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方挂载数据盘页＋使用限制页",
+   "corrects": "需求台账实证（工单号不入skill） 的『不支持加装』口径错误"
+  },
+  {
+   "id": "CL-03",
+   "match": "数据盘并入系统盘",
+   "unsupported": "物理隔离，不可合并，也不支持 LVM 扩系统分区",
+   "alternative": "迁移数据到数据盘挂载点",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方逐字"
+  },
+  {
+   "id": "CL-04",
+   "match": "降配/缩容",
+   "unsupported": "仅支持升配不支持降配；数据盘只扩不缩",
+   "alternative": "无；须按需选择容量",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方逐字"
+  },
+  {
+   "id": "CL-05",
+   "match": "跨规格族升级",
+   "unsupported": "6种规格族之间不能相互升级，也不支持跨云盘类型",
+   "alternative": "族内最高档后走数据盘或镜像迁移",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方逐字"
+  },
+  {
+   "id": "CL-06",
+   "match": "快照收费",
+   "unsupported": "快照与自定义镜像均免费（工单『按容量时长后付费』错误）",
+   "alternative": "配额管理：单台≤3、账号≤min(台数×3,15)",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方计费常见问题页",
+   "corrects": "需求台账实证（工单号不入skill） 快照计费口径错误"
+  },
+  {
+   "id": "CL-07",
+   "match": "变更地域",
+   "unsupported": "不支持直接修改地域",
+   "alternative": "退订重购（优惠资格不恢复）或镜像迁移（公网IP会变）",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方常见问题页"
+  },
+  {
+   "id": "CL-08",
+   "match": "保留/迁移公网IP",
+   "unsupported": "公网IP不支持更换，到期不保留，随实例释放",
+   "alternative": "无",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "T1 官方使用限制页"
+  },
+  {
+   "id": "CL-09",
+   "match": "退款试算",
+   "unsupported": "无公开退款试算接口（DescribePrice 仅 OrderType=Buy）",
+   "alternative": "引导客户在费用中心退订提交页看实时金额",
+   "evidence": "32号§2.2",
+   "level": "官方API元数据实测"
+  },
+  {
+   "id": "CL-10",
+   "match": "RAM子账号提交退订",
+   "unsupported": "必须主账号提交，RAM账号不支持",
+   "alternative": "切换主账号＋PC端",
+   "evidence": "需求台账实证（工单号不入skill） 硬前置",
+   "level": "工单实证（待官方锚）"
+  },
+  {
+   "id": "CL-11",
+   "match": "按流量计费公网IP",
+   "unsupported": "轻量不支持配置按流量收费的公网IP",
+   "alternative": "改用ECS固定公网带宽计费",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "工单实证＋官方推荐ECS"
+  },
+  {
+   "id": "CL-12",
+   "match": "退订后恢复数据",
+   "unsupported": "退订即释放，数据/快照/自定义镜像同步删除不可恢复",
+   "alternative": "第三方专业恢复途径（不承诺结果）",
+   "evidence": "需求台账实证（工单号不入skill）",
+   "level": "工单实证＋官方到期释放口径"
+  },
+  {
+   "id": "CL-13",
+   "match": "防火墙规则数量上限",
+   "unsupported": "官方使用限制页写『单台服务器最多可创建50条防火墙规则』，但实测宝塔应用镜像实例已有 61 条且新增返回 FirewallRuleLimitExceed",
+   "alternative": "清理不再使用的规则（删除属高危不可逆，仅引导）或改用既有放行端口",
+   "evidence": "2026-12-14 真实例（ID 已脱敏）实测 TotalCount=61＋403 FirewallRuleLimitExceed",
+   "level": "官方文档与API实测冲突，数值待核；不得对客播报具体上限数字"
+  },
+  {
+   "id": "CL-14",
+   "match": "防火墙规则单数版 源地址最小化",
+   "unsupported": "单数版接口无 SourceCidrIp 参数，无法在创建时限定源网段",
+   "alternative": "改用控制台/复数版规则并逐条带 SourceCidrIp（源地址最小化）",
+   "evidence": "官方元数据＋插件 --help 实测（unknown flag --source-cidr-ip）",
+   "level": "官方API契约实测"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "caliber": "F1 URL 离线可达性核验（f1_url_probe.py 活体 GET＋软404检测）；judge doc_url_note 消费",
+ "results": {
+  "https://help.aliyun.com/zh/simple-application-server/support/faq": {
+   "status": "OK",
+   "title": "轻量应用服务器常见问题 -轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/product-overview/limits": {
+   "status": "OK",
+   "title": "轻量应用服务器的相关资源使用限制-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/product-overview/usage-notes": {
+   "status": "OK",
+   "title": "轻量应用服务器使用须知-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/user-guide/upgrade-a-simple-application-server": {
+   "status": "OK",
+   "title": "升级服务器-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/user-guide/manage-service-interconnection": {
+   "status": "OK",
+   "title": "设置内网互通-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/product-overview/instance-families/": {
+   "status": "OK",
+   "title": "实例规格族-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/user-guide/attach-a-data-disk": {
+   "status": "OK",
+   "title": "挂载数据盘-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/product-overview/expiration-and-overdue-payments": {
+   "status": "OK",
+   "title": "轻量应用服务器到期或欠费说明-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq": {
+   "status": "OK",
+   "title": "轻量应用服务器计费问题-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  },
+  "https://help.aliyun.com/zh/simple-application-server/user-guide/scale-up-the-data-disk": {
+   "status": "OK",
+   "title": "扩容数据盘-轻量应用服务器(SAS)-阿里云帮助中心",
+   "http": 200
+  }
+ }
+}

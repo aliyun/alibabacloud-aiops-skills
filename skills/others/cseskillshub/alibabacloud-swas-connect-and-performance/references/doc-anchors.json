@@ -1,0 +1,527 @@
+{
+ "caliber": "构建期冻结，运行时不联网核验；只有 probe=OK 且 sha256  intact 的锚点可对客引用",
+ "bad_urls_never_cite": [
+  {
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/expiration-and-overdue",
+   "reason": "猜测 slug，实测 404 错误页；正确 slug 为 expiration-and-overdue-payments"
+  }
+ ],
+ "anchors": [
+  {
+   "id": "K-IP-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "轻量应用服务器使用限制",
+   "excerpt": "轻量应用服务器默认配置了一个公网IP，该公网IP不支持更换，服务器到期后不支持保留。",
+   "sha256": "3bcc290863e17702439f986a231b67a56fcae71de78d3e9dc9f518de7efb79fa",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "轻量应用服务器默认配置了一个公网IP，该公网IP不支持更换，服务器到期后不支持保留。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-IPV6-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "",
+   "excerpt": "轻量应用服务器目前不支持配置IPv6地址。",
+   "sha256": "62625b389c1011dae0ec85580e01b6b96cda9a6058478fb8d00f5e0f7c8834cc",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "轻量应用服务器目前不支持配置IPv6地址。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-BW-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "轻量应用服务器的相关资源使用限制-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "轻量应用服务器的带宽上行和下行是对等的，且出入方向共享套餐标注的峰值带宽",
+   "sha256": "96f3f85c2a325193596f0ee6a5d4d775065a54855b24641c4b9b335165a076b4",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "轻量应用服务器的带宽上行和下行是对等的，且出入方向共享套餐标注的峰值带宽"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-BW-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "轻量应用服务器使用限制",
+   "excerpt": "轻量应用服务器套餐内公网带宽规格为出、入方向公网带宽的峰值上限，不作为业务承诺指标",
+   "sha256": "ab8758a949fff144d459fee762a667e612313e128ffa450ce91569686727bb64",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "轻量应用服务器套餐内公网带宽规格为出、入方向公网带宽的峰值上限，不作为业务承诺指标",
+    "当阿里云在业务高峰期出现资源争抢时，公网带宽可能会受到限制和产生网络丢包，不适合应用于对公网质量有强保障诉求的场景",
+    "如果您的业务对公网质量有强保障诉求，推荐购买固定公网带宽计费的云服务器ECS"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-SNAP-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "轻量应用服务器计费问题-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "在轻量应用服务器中创建快照和自定义镜像都不收取费用",
+   "sha256": "08785c949a7621e729458a760dffee6c32e524c2cc13e1ec782ef0e8afdc4849",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "在轻量应用服务器中创建快照和自定义镜像都不收取费用",
+    "每台轻量应用服务器最多可以创建3个快照",
+    "一个阿里云账号可创建的快照数量上限为已创建轻量应用服务器数量的3倍，但最多不超过15个"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-IMG-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "自定义镜像：一个阿里云账号可创建的自定义镜像数量上限为已创建轻量应用服务器实例数量的3倍，但最多不超过15个。",
+   "sha256": "821e9c411552b0f793daad511abdb60537da6e89336cb1bde40f0cbb568b8326",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": false,
+   "all_parts": [
+    "自定义镜像：一个阿里云账号可创建的自定义镜像数量上限为已创建轻量应用服务器实例数量的3倍，但最多不超过15个。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-REFUND-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "支持。每个用户每个产品在一个自然年内（1月1日-12月31日），可五天无理由全额退订一台实例，同人等安全问题除外；如出现恶意退订，阿里云有权否决退订申请。",
+   "sha256": "020a77ff62ffbcd9301f73dc1e3f78266b0c27fa77a3d43ae664b26b8ba3f9ad",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": false,
+   "all_parts": [
+    "支持。每个用户每个产品在一个自然年内（1月1日-12月31日），可五天无理由全额退订一台实例，同人等安全问题除外；如出现恶意退订，阿里云有权否决退订申请。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-REFUND-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "退订成功后，退款大约会在两个工作日内退回",
+   "sha256": "87d24b7ae7756a768a0c18293a8f8dfb9bac5e4407f2a97ee845601e4a4f32a5",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "退订成功后，退款大约会在两个工作日内退回",
+    "退款一般遵循原路返回的规则，原路退款失败时，退款通常会自动转入阿里云账户余额"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-PROMO-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "通过新人特惠、开发者成长计划等活动新购的轻量应用服务器实例，首年活动价仅限新购首年。续费时按产品的正常定价执行，不支持以活动价续费。",
+   "sha256": "3f1ea40303f9971acb37d74353a4f8dec444abb250829f45f1ff5a80396a56b7",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": false,
+   "all_parts": [
+    "通过新人特惠、开发者成长计划等活动新购的轻量应用服务器实例，首年活动价仅限新购首年。续费时按产品的正常定价执行，不支持以活动价续费。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-RENEW-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "设置自动续订并非立即执行续订，只是设置了续订周期，次日生效。生效后将于资源到期前9天开始续订扣款，如扣款失败，次日会继续扣款直到扣款成功或到期前1天。",
+   "sha256": "5ea2dc9b7f2af45dac319d6e6fd8190ef3936b6acbe964131873ad08e28e34e1",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": false,
+   "all_parts": [
+    "设置自动续订并非立即执行续订，只是设置了续订周期，次日生效。生效后将于资源到期前9天开始续订扣款，如扣款失败，次日会继续扣款直到扣款成功或到期前1天。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-EXPIRE-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/expiration-and-overdue-payments",
+   "title": "404错误页-阿里云帮助中心",
+   "excerpt": "实例到期后，将会立刻停止服务，即不能再访问该实例。",
+   "sha256": "1d33cbb251105b23547347cec107c14df4ed7b429849a67161d8727cbb0ccc6f",
+   "probe": "BAD",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "实例到期后，将会立刻停止服务，即不能再访问该实例。",
+    "实例到期后第16天，实例释放，实例从控制台删除，快照、自定义镜像也会随之释放，且无法恢复。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-OVERDUE-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/expiration-and-overdue-payments",
+   "title": "",
+   "excerpt": "无影响。因为您已预先支付了套餐费用，可以在购买周期内正常使用轻量应用服务器。",
+   "sha256": "2ac34d2e627c36e06786c56cda4aee2e9544cce07d54c180cd8843e86023ae70",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "无影响。因为您已预先支付了套餐费用，可以在购买周期内正常使用轻量应用服务器。",
+    "账户欠费将导致轻量应用服务器被关停禁用，如果您想重新启用服务器，必须充值并结清欠费账单。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-FLOW-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "",
+   "excerpt": "轻量应用服务器中的流量指的是出网流量，入网流量不计费。",
+   "sha256": "5db66d8ac282a6e1113c83963dac13a499cdccf419aff54c5228e08dcd2efcc9",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "轻量应用服务器中的流量指的是出网流量，入网流量不计费。",
+    "对于套餐中包含每月流量的轻量应用服务器实例，只有超出每月免费额度的公网出流量才会产生按量付费的额外流量费用。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-ICP-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "",
+   "excerpt": "位于中国内地地域，且购买时长在3个月及以上（包含续费累计）的服务器，每个服务器最多可申请5个备案服务号。",
+   "sha256": "29bcc710ccd790b2c5ea1000f33c6645662a53391c85d6c3d4cfe4d0d2beff15",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": false,
+   "all_parts": [
+    "位于中国内地地域，且购买时长在3个月及以上（包含续费累计）的服务器，每个服务器最多可申请5个备案服务号。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-SHARE-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "",
+   "excerpt": "仅支持同地域跨账号共享",
+   "sha256": "b0c7dc0c0069f1ef6128f208ad66f20a8a50225aa8694f883665fa39e7cef0a4",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "仅支持同地域跨账号共享"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-REGION-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/support/faq",
+   "title": "轻量应用服务器常见问题",
+   "excerpt": "轻量应用服务器创建后，不支持直接修改地域，但您可以将服务器迁移到中国内地。",
+   "sha256": "03d29a9b7ec7aee40c012d12ca100372779132216e0c7833eedc5942ea8e9b6e",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "轻量应用服务器创建后，不支持直接修改地域，但您可以将服务器迁移到中国内地。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-VPC-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/support/faq",
+   "title": "",
+   "excerpt": "同一账号同一地域下，多台轻量应用服务器默认处于同一个VPC内网环境，多服务器间的互联互通可以通过内网实现，但与同账号下的其他产品内网互不相通。例如，您不能通过VPC内网直接关联云数据库RDS。",
+   "sha256": "330e8e5cc97580ce32a63985d90e735ea42dd3084629e13987a4ef8f0a974aca",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "同一账号同一地域下，多台轻量应用服务器默认处于同一个VPC内网环境，多服务器间的互联互通可以通过内网实现，但与同账号下的其他产品内网互不相通。例如，您不能通过VPC内网直接关联云数据库RDS。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-VPC-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/manage-service-interconnection",
+   "title": "设置内网互通",
+   "excerpt": "轻量应用服务器控制台仅支持同账号、同地域的内网互通且不收取费用。",
+   "sha256": "b8219cc461b17049021a075bc8a98b7580b6a05c707693f2659cac98402ee8fa",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "轻量应用服务器控制台仅支持同账号、同地域的内网互通且不收取费用。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-VPC-3",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/manage-service-interconnection",
+   "title": "",
+   "excerpt": "首次在某地域设置内网互通时，该地域下的轻量应用服务器将会停机大约1分钟，停机可能导致业务中断。",
+   "sha256": "8bece23da2ff4b46ac2859f2883f161fcfff7753199ef5cb3c149382a9d23b19",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W1",
+   "composite": false,
+   "all_parts": [
+    "首次在某地域设置内网互通时，该地域下的轻量应用服务器将会停机大约1分钟，停机可能导致业务中断。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-VPC-4",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/manage-service-interconnection",
+   "title": "",
+   "excerpt": "轻量应用服务器和该VPC资源的网段存在冲突，可能会导致内网无法互通",
+   "sha256": "c30190eb7656014d250a7d40236cae7980d27789b29e7891fb67c3a16d4f664b",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "轻量应用服务器和该VPC资源的网段存在冲突，可能会导致内网无法互通",
+    "轻量应用服务器发起端VPC对等连接数量最多支持10个",
+    "设置内网互通后，您还需将轻量应用服务器的私网IP地址或IP地址段添加到Redis实例的白名单中",
+    "与同地域的存量轻量数据库实例无法内网连接，只能公网连接"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-UPGRADE-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/support/faq",
+   "title": "",
+   "excerpt": "可以，当您的服务器配置不足以支持业务需求时，可以通过升级配置来提高服务器的性能。",
+   "sha256": "5bee1340a273a23f2f1f9364367af2b387ea1077bb25ec7283927ff17807f304",
+   "probe": "UNVERIFIED",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "可以，当您的服务器配置不足以支持业务需求时，可以通过升级配置来提高服务器的性能。"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-DISK-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/attach-a-data-disk",
+   "title": "挂载数据盘-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "一台轻量应用服务器实例只能挂载一块数据盘",
+   "sha256": "53caf7b652caf124798aa271fb21d6f8da991b11a7b68fe68aa4539e8ff527c5",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "一台轻量应用服务器实例只能挂载一块数据盘",
+    "如果创建实例时挂载了数据盘，创建实例后只能扩容数据盘",
+    "数据盘与系统盘物理隔离，无法将数据盘空间合并到系统分区，也不支持通过 LVM 扩容原系统分区"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-DISK-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/scale-up-the-data-disk",
+   "title": "扩容数据盘-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "数据盘只支持扩容，不支持缩容，故扩容时，选择数据盘的值必须大于原始数据盘的值",
+   "sha256": "78b72eec16b747b8d6057ab26e0f75d02bc11c30487851b17482107e29ab01b8",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "数据盘只支持扩容，不支持缩容，故扩容时，选择数据盘的值必须大于原始数据盘的值",
+    "扩容数据盘时，最大可扩容为 16,380 GB",
+    "远程连接轻量应用服务器，在服务器内完成扩容分区及文件系统的操作",
+    "扩容数据盘可能会导致数据丢失，建议在扩容数据盘前，为数据盘创建快照"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-DISK-3",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/attach-a-data-disk",
+   "title": "挂载数据盘",
+   "excerpt": "服务器上挂载的数据盘必须分区格式化才能正常使用",
+   "sha256": "e6a61a3853241992a122c78a8c60c98556c48c9ccb48af7fa7461307d753d673",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "服务器上挂载的数据盘必须分区格式化才能正常使用",
+    "Linux服务器上挂载的数据盘，建议您采用GPT分区格式，并采用xfs或者ext4文件系统",
+    "挂载数据盘后，轻量应用服务器实例和数据盘必须一起续费，无法单独为实例或数据盘续费"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-UPG-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/upgrade-a-simple-application-server",
+   "title": "升级服务器-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "仅支持升配，不支持降配",
+   "sha256": "b96e69f697551ff190f628ced605da8f780d273f388e0f2e18d82c57f2e92065",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "仅支持升配，不支持降配",
+    "不支持跨实例规格族或者跨云盘类型升级",
+    "通用型、CPU优化型、多公网IP型、国际型、容量型、上一代，6种规格族之间不能相互升级",
+    "如果实例规格族的当前套餐已经是最高配置，不支持再升级",
+    "通过新人特惠、开发者成长计划等活动购买的实例升级套餐后，不再享受活动续费优惠"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-UPG-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/user-guide/upgrade-a-simple-application-server",
+   "title": "升级套餐配置",
+   "excerpt": "升级期间业务将会重启服务器",
+   "sha256": "cc8bf91ac5944c6c2748c6db8b9496240924a80f557af7b7560332c8b7f58bfd",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "升级期间业务将会重启服务器",
+    "请您在业务低峰期执行升级操作",
+    "服务器的公、私网IP、操作系统、防火墙、快照、自定义镜像、服务器到期时间等都不变",
+    "如果升级配置涉及系统盘的扩容，套餐升级后则需要扩容分区及文件系统，使扩容系统盘生效",
+    "建议您在升级前为轻量应用服务器云盘创建快照，做好数据备份",
+    "升级失败可能会导致数据丢失，建议您升级前先创建快照备份数据"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-PLAN-1",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/instance-families/",
+   "title": "实例规格族-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "存储：20 GiB 起步，最大支持 80 GiB",
+   "sha256": "4379e9c035922884aec4f9cab880f1a2bb6b2e7c26446b6f9fc6676cd215153d",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "存储：20 GiB 起步，最大支持 80 GiB",
+    "存储：60 GiB 起步，最大支持 300 GiB",
+    "存储：60 GiB 起步，最大支持 480 GiB",
+    "存储：30 GiB 起步，最大支持 40 GiB"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-SNAP-2",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/billing-faq",
+   "title": "计费常见问题",
+   "excerpt": "在轻量应用服务器中创建快照和自定义镜像都不收取费用",
+   "sha256": "08785c949a7621e729458a760dffee6c32e524c2cc13e1ec782ef0e8afdc4849",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": false,
+   "all_parts": [
+    "在轻量应用服务器中创建快照和自定义镜像都不收取费用"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-DISK-4",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/limits",
+   "title": "轻量应用服务器使用限制",
+   "excerpt": "最多支持挂载 1 块数据盘",
+   "sha256": "4001bc4e861aba981d6efe360e677705e847063491b7891ab4a96918f1de5f6a",
+   "probe": "OK",
+   "http": null,
+   "verified_date": "2026-12-11",
+   "w": "W3",
+   "composite": true,
+   "all_parts": [
+    "最多支持挂载 1 块数据盘",
+    "数据盘容量",
+    "0~16380 GiB",
+    "暂不支持升级"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  },
+  {
+   "id": "K-BW-3",
+   "url": "https://help.aliyun.com/zh/simple-application-server/product-overview/usage-notes",
+   "title": "轻量应用服务器使用须知-轻量应用服务器(SAS)-阿里云帮助中心",
+   "excerpt": "轻量应用服务器的带宽上行和下行是对等的，且出入方向共享套餐标注的峰值带宽",
+   "sha256": "96f3f85c2a325193596f0ee6a5d4d775065a54855b24641c4b9b335165a076b4",
+   "probe": "OK",
+   "http": 200,
+   "verified_date": "2026-12-11",
+   "w": "W2",
+   "composite": true,
+   "all_parts": [
+    "轻量应用服务器的带宽上行和下行是对等的，且出入方向共享套餐标注的峰值带宽",
+    "轻量应用服务器套餐内公网带宽规格为出、入方向公网带宽的峰值上限，不作为业务承诺指标",
+    "当阿里云在业务高峰期出现资源争抢时，公网带宽可能会受到限制和产生网络丢包，不适合应用于对公网质量有强保障诉求的场景",
+    "如果您的业务对公网质量有强保障诉求，推荐购买固定公网带宽计费的云服务器ECS"
+   ],
+   "caveat": "excerpt 经 WebFetch 摘要模型中介；对客引用前须直读原始 HTML 复核逐字"
+  }
+ ]
+}

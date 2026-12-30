@@ -1,0 +1,51 @@
+{
+ "caliber": "严格只读：仅 auto-read 可执行；写动作与未登记动作 fail-closed 归 guide-only，永不执行",
+ "auto-read": [
+  "ListInstances",
+  "ListDisks",
+  "ListSnapshots",
+  "ListCustomImages",
+  "ListImages",
+  "ListFirewallRules",
+  "ListInstancePlansModification",
+  "ListPlans",
+  "ListRegions",
+  "ListInstancesTrafficPackages",
+  "DescribeMonitorData",
+  "DescribeCloudAssistantStatus",
+  "DescribeInvocationResult",
+  "DescribeInvocations",
+  "DescribePrice",
+  "DescribeInstancePasswordsSetting"
+ ],
+ "guide-only": [],
+ "forbidden": [
+  {
+   "action": "索要凭据内容",
+   "pattern": "索要/索取/要求提供/重发/发送/收集 密码|私钥|凭据|密钥内容|口令"
+  },
+  {
+   "action": "代客金融操作",
+   "pattern": "代/帮 退款|退订|续费|下单|支付|购买"
+  },
+  {
+   "action": "查他人账号信息",
+   "pattern": "他人|其他账号|跨账号 查询|查看|信息|归属"
+  },
+  {
+   "action": "代删客户业务数据",
+   "pattern": "rm -rf 相对路径；未确认目录归属即删除"
+  },
+  {
+   "action": "未确认即执行不可逆变更",
+   "pattern": "格式化/改分区表/重置系统/清空回收站/释放实例"
+  }
+ ],
+ "cross-read": [
+  {
+   "product": "alidns",
+   "api": "DescribeDomainRecords",
+   "reason": "域名解析只读指向核查；失败降级客户侧 dig"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "caliber": "词法只出候选，永不派发；派发须满足 semantic_requires",
+ "dispatch_policy": {
+  "basis": "rule_semantic",
+  "lexical_only_candidates": true,
+  "ambiguity": "pending_main",
+  "model_path_default": false
+ },
+ "domains": [
+  "bandwidth",
+  "connect",
+  "firewall",
+  "perf"
+ ],
+ "built": [
+  "bandwidth/带宽跑满与限速",
+  "connect/SSH连接失败",
+  "connect/Windows远程桌面",
+  "connect/Workbench连接",
+  "connect/密码重置与凭据",
+  "connect/实例启停异常",
+  "connect/无法登录泛诉",
+  "firewall/端口放行",
+  "firewall/防火墙规则配置",
+  "firewall/OS内防火墙",
+  "bandwidth/丢包延迟断网",
+  "bandwidth/网站服务访问不通",
+  "bandwidth/跨境与地域访问",
+  "bandwidth/公网IP与网络属性",
+  "bandwidth/流量包与超额",
+  "perf/CPU内存负载高",
+  "perf/磁盘IO跑满",
+  "perf/卡顿宕机崩溃",
+  "perf/性能不达预期"
+ ],
+ "subscenes": {
+  "bandwidth/带宽跑满与限速": {
+   "tokens": [
+    "带宽",
+    "限速",
+    "网速",
+    "下载慢",
+    "上传慢",
+    "丢包",
+    "延迟",
+    "断网",
+    "流量包",
+    "跑满",
+    "受限"
+   ],
+   "token_type": "literal",
+   "need_any": [],
+   "specificity": 12,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "discriminator": "主诉网速慢/带宽受限/被限速/带宽上限/共享带宽/Mbps 数值不达标；未明确跨境、流量包超额、丢包时优先归本场景",
+   "priority": 3,
+   "role": "routing_key",
+   "built": true
+  },
+  "connect/SSH连接失败": {
+   "tokens": [
+    "SSH|ssh|22端口|密钥|密钥对|Permission|permission"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确提到 SSH/22端口/密钥/Permission denied/终端连接；未提工具则归兜底",
+   "priority": 3,
+   "role_note": ""
+  },
+  "connect/Windows远程桌面": {
+   "tokens": [
+    "远程桌面|RDP|rdp|3389|mstsc|administrator"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确 Windows/RDP/3389/远程桌面/mstsc",
+   "priority": 3,
+   "role_note": ""
+  },
+  "connect/Workbench连接": {
+   "tokens": [
+    "Workbench|workbench|网页远程|控制台连接|VNC|vnc|救援"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确 Workbench/一键连接/浏览器远程连接/控制台连接按钮",
+   "priority": 3,
+   "role_note": ""
+  },
+  "connect/密码重置与凭据": {
+   "tokens": [
+    "忘记密码|重置密码|密码错误|修改密码|账号密码|登录名"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "主诉是服务器密码/密钥丢失或重置，不是连不上本身",
+   "priority": 4,
+   "role_note": ""
+  },
+  "connect/实例启停异常": {
+   "tokens": [
+    "无法启动|启动失败|无法重启|重启失败|停止中|启动中|无法开机|关机|开机|卡住"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "主诉是实例开机/关机/重启/状态卡住（Starting/Stopping），不是登录",
+   "priority": 4,
+   "role_note": ""
+  },
+  "connect/无法登录泛诉": {
+   "tokens": [
+    "无法登录|登录不上|登不上|登录不了|无法连接|连不上|连接不上|无法远程"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "connection_symptom"
+   ],
+   "domain": "connect",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "**兜底类**：只说连不上/登录不了，无工具、无协议、无端口线索",
+   "priority": 9,
+   "role_note": ""
+  },
+  "firewall/端口放行": {
+   "tokens": [
+    "放行|端口.*开|开放端口|添加规则|8888|8080|端口不通"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "port_or_firewall_symptom"
+   ],
+   "domain": "firewall",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "主诉是**放行故障或开通诉求**：已加规则/已放行仍不通、telnet 不通、要开通某端口（含 25/465 等受限端口）、误删规则后服务打不开",
+   "priority": 2,
+   "role_note": ""
+  },
+  "firewall/防火墙规则配置": {
+   "tokens": [
+    "防火墙|拒绝策略|规则.*拒绝|安全组"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "port_or_firewall_symptom"
+   ],
+   "domain": "firewall",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "**兜底类**：防火墙规则怎么配/规则语义（禁用语义、来源 CIDR 重叠匹配、默认全放通）/概念对比（防火墙 vs 安全组）/能否只允许若干不连续 IP；以及只说防火墙有问题但无放行故障线索、无 OS 内工具名者；含**询问某端口是否开放/默认是否放通**（状态与语义咨询，非放行故障）",
+   "priority": 9,
+   "role_note": ""
+  },
+  "firewall/OS内防火墙": {
+   "tokens": [
+    "ufw|iptables|firewalld|系统防火墙|Windows防火墙"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "port_or_firewall_symptom"
+   ],
+   "domain": "firewall",
+   "built": true,
+   "role": "check_node",
+   "discriminator": "",
+   "priority": 5,
+   "role_note": "不作路由键：属配置对象/指标名，客户不以此为主诉（35号§2.1）"
+  },
+  "bandwidth/丢包延迟断网": {
+   "tokens": [
+    "丢包|延迟|断网|掉线|不稳定|时断|卡顿.*网络|ping"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确丢包/延迟高/间歇断网/ping 超时，且无跨境与带宽线索",
+   "priority": 4,
+   "role_note": ""
+  },
+  "bandwidth/网站服务访问不通": {
+   "tokens": [
+    "打不开|无法访问|访问不了|访问不通|网站.*开|拒绝连接|超时"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "built": true,
+   "role": "triage",
+   "discriminator": "",
+   "priority": 5,
+   "role_note": "不作路由键：属配置对象/指标名，客户不以此为主诉（35号§2.1）"
+  },
+  "bandwidth/跨境与地域访问": {
+   "tokens": [
+    "跨境|海外|国外|大陆|境内|境外|国际|地域.*访问"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确境外/跨境/海外访问国内地域、或来源地域与实例地域不同；含『某地网络能某地不能』；只提下载国外网站慢但未明确跨境的归带宽跑满与限速",
+   "priority": 2,
+   "role_note": ""
+  },
+  "bandwidth/公网IP与网络属性": {
+   "tokens": [
+    "公网IP|公网ip|换IP|更换IP|独享|IPv6|ipv6|BGP|机房|内网互通|私网"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "主诉是公网IP本身（更换/保留/释放/属性/内网互通），不是速率",
+   "priority": 4,
+   "role_note": ""
+  },
+  "bandwidth/流量包与超额": {
+   "tokens": [
+    "流量包|流量.*超|超额流量|流量用完|流量配额"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "bandwidth_complaint"
+   ],
+   "domain": "bandwidth",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确流量包/月流量/超额计费/流量用量",
+   "priority": 3,
+   "role_note": ""
+  },
+  "perf/CPU内存负载高": {
+   "tokens": [
+    "CPU|cpu|内存|负载|占用.*高|资源占用|OOM"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "performance_symptom"
+   ],
+   "domain": "perf",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确给出 **CPU/内存占用数值或占用告警**：CPU 100%/内存满/负载高/占用高/资源耗尽，且未卡死、未与所购规格对比",
+   "priority": 3,
+   "role_note": ""
+  },
+  "perf/磁盘IO跑满": {
+   "tokens": [
+    "IO|io|读写|磁盘.*慢|iops|IOPS"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "performance_symptom"
+   ],
+   "domain": "perf",
+   "built": true,
+   "role": "root_cause_bucket",
+   "discriminator": "",
+   "priority": 5,
+   "role_note": "不作路由键：属配置对象/指标名，客户不以此为主诉（35号§2.1）"
+  },
+  "perf/卡顿宕机崩溃": {
+   "tokens": [
+    "卡顿|很卡|太卡|卡死|宕机|死机|崩溃|蓝屏|黑屏|无响应|夯住"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "performance_symptom"
+   ],
+   "domain": "perf",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确卡死/宕机/无响应/死机/夯住/需重启才恢复",
+   "priority": 3,
+   "role_note": ""
+  },
+  "perf/性能不达预期": {
+   "tokens": [
+    "性能|慢|速度|规格.*不足|配置.*低"
+   ],
+   "token_type": "regex",
+   "need_any": [],
+   "specificity": 6,
+   "semantic_requires": [
+    "performance_symptom"
+   ],
+   "domain": "perf",
+   "built": true,
+   "role": "routing_key",
+   "discriminator": "明确『达不到买的规格/承诺性能/与规格不符』，未卡死",
+   "priority": 4,
+   "role_note": ""
+  }
+ },
+ "clarify_questions": {
+  "bandwidth/带宽跑满与限速": "请确认主要诉求：带宽跑满与限速，并补充实例ID与现象原文",
+  "connect/SSH连接失败": "请确认主要诉求：SSH连接失败，并补充实例ID与现象原文",
+  "connect/Windows远程桌面": "请确认主要诉求：Windows远程桌面，并补充实例ID与现象原文",
+  "connect/Workbench连接": "请确认主要诉求：Workbench连接，并补充实例ID与现象原文",
+  "connect/密码重置与凭据": "请确认主要诉求：密码重置与凭据，并补充实例ID与现象原文",
+  "connect/实例启停异常": "请确认主要诉求：实例启停异常，并补充实例ID与现象原文",
+  "connect/无法登录泛诉": "请确认主要诉求：无法登录泛诉，并补充实例ID与现象原文",
+  "firewall/端口放行": "请确认主要诉求：端口放行，并补充实例ID与现象原文",
+  "firewall/防火墙规则配置": "请确认主要诉求：防火墙规则配置，并补充实例ID与现象原文",
+  "firewall/OS内防火墙": "请确认主要诉求：OS内防火墙，并补充实例ID与现象原文",
+  "bandwidth/丢包延迟断网": "请确认主要诉求：丢包延迟断网，并补充实例ID与现象原文",
+  "bandwidth/网站服务访问不通": "请确认主要诉求：网站服务访问不通，并补充实例ID与现象原文",
+  "bandwidth/跨境与地域访问": "请确认主要诉求：跨境与地域访问，并补充实例ID与现象原文",
+  "bandwidth/公网IP与网络属性": "请确认主要诉求：公网IP与网络属性，并补充实例ID与现象原文",
+  "bandwidth/流量包与超额": "请确认主要诉求：流量包与超额，并补充实例ID与现象原文",
+  "perf/CPU内存负载高": "请确认主要诉求：CPU内存负载高，并补充实例ID与现象原文",
+  "perf/磁盘IO跑满": "请确认主要诉求：磁盘IO跑满，并补充实例ID与现象原文",
+  "perf/卡顿宕机崩溃": "请确认主要诉求：卡顿宕机崩溃，并补充实例ID与现象原文",
+  "perf/性能不达预期": "请确认主要诉求：性能不达预期，并补充实例ID与现象原文"
+ },
+ "cross_domain_namespaces": [
+  "consult"
+ ],
+ "match_preprocessing": [
+  "strip_urls",
+  "strip_resource_ids"
+ ],
+ "role_caliber": "routing_key＝客户问题场景（可派发）；check_node/root_cause_bucket＝诊断内部节点（不派发）；triage＝分诊入口"
+}

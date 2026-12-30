@@ -1,0 +1,82 @@
+{
+ "caliber": "症状归属与转派；知识共享直答不计 hop，执行归属才转派",
+ "handoff": [
+  {
+   "family": "漏洞与入侵",
+   "target": "alibabacloud-sas-ticket-support / alibabacloud-mining-attack-diagnosis",
+   "required_input": "UID＋实例ID"
+  },
+  {
+   "family": "云解析DNS",
+   "target": "云解析技能或人工",
+   "required_input": "域名＋期望指向"
+  },
+  {
+   "family": "ECS 产品",
+   "target": "ECS 诊断技能",
+   "required_input": "i- 形态实例ID"
+  },
+  {
+   "family": "资金与账务内部审批",
+   "target": "费用/财务专员",
+   "required_input": "订单号＋实例ID"
+  }
+ ],
+ "boundary_rulings": [
+  "32hex 裸ID属 SWAS；i-/d- 形态属 ECS，不得强判",
+  "首问说 ECS 但资源为 32hex 且套餐为轻量档位 → 按语义与资源判 SWAS（需求台账实证）",
+  "多对象≠多意图：多盘/多实例漏覆盖记③，不进⑦b"
+ ],
+ "unbuilt": {
+  "connect/SSH连接失败": {
+   "direction": "先分实例状态与防火墙22端口放行，再分客内 sshd 与密钥/密码",
+   "need_input": [
+    "实例ID与地域",
+    "报错原文",
+    "客户端来源IP"
+   ]
+  },
+  "connect/Windows远程桌面": {
+   "direction": "先分3389放行与实例状态，再分客内远程桌面服务",
+   "need_input": [
+    "实例ID与地域",
+    "报错原文"
+   ]
+  },
+  "connect/Workbench连接": {
+   "direction": "先分云助手/插件状态与内网网段放行",
+   "need_input": [
+    "实例ID与地域",
+    "连接方式与报错"
+   ]
+  },
+  "connect/实例启停异常": {
+   "direction": "先取实例状态与禁用原因，再分欠费/安全管控",
+   "need_input": [
+    "实例ID与地域",
+    "操作与报错原文"
+   ]
+  },
+  "perf/CPU内存负载高": {
+   "direction": "先取监控 CPU_UTILIZATION/MEMORY_ACTUALUSEDSPACE，再分规格约束与客内进程",
+   "need_input": [
+    "实例ID与地域",
+    "现象开始时间"
+   ]
+  },
+  "perf/磁盘IO跑满": {
+   "direction": "先取 DISK_READ_IOPS/DISK_WRITE_IOPS 与套餐规格上限",
+   "need_input": [
+    "实例ID与地域",
+    "业务类型"
+   ]
+  },
+  "firewall/端口放行": {
+   "direction": "先取 ListFirewallRules 与客内监听，再分三层",
+   "need_input": [
+    "实例ID与地域",
+    "目标端口与协议"
+   ]
+  }
+ }
+}
